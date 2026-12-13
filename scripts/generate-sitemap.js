@@ -23,13 +23,19 @@ const notionDatabaseId = process.env.NOTION_DATABASE_ID || '30cf8285a7fd80979ba1
 const notionDatabasePageId = process.env.VITE_NOTION_DATABASE_ID || '30cf8285a7fd80018526e6f2c0e3e6cd';
 const notionApiKey = process.env.NOTION_API_KEY || process.env.VITE_NOTION_API_KEY || '';
 const notionTimeoutMs = Number(process.env.NOTION_SITEMAP_TIMEOUT_MS || 15000);
-const blogSitemapPath = path.join(process.cwd(), 'public', 'sitemap-blog.json');
-const blogDataCachePath = path.join(process.cwd(), 'public', 'blog-data', 'index.json');
+// In production Vite has already copied public assets into the output directory.
+const outputDir = process.argv.includes('--dist') ? 'dist' : 'public';
+const blogSitemapPath = path.join(process.cwd(), outputDir, 'sitemap-blog.json');
+const blogDataCachePath = path.join(process.cwd(), outputDir, 'blog-data', 'index.json');
 
 // Define all static pages with their priorities and change frequencies
 const staticPages = [
   {
     loc: '',
+    images: [{
+      loc: '/images/pinte-stamping-foils.webp',
+      caption: { en: 'PINTE gold, silver and holographic stamping foils', cn: '品特金色、银色与镭射烫金膜' },
+    }],
     changefreq: 'daily',
     priority: '1.0',
   },
@@ -78,21 +84,7 @@ const staticPages = [
     changefreq: 'monthly',
     priority: '0.8',
   },
-  {
-    loc: 'seo-geo-sop',
-    changefreq: 'monthly',
-    priority: '0.5',
-  },
-  {
-    loc: 'privacy',
-    changefreq: 'yearly',
-    priority: '0.3',
-  },
-  {
-    loc: 'terms',
-    changefreq: 'yearly',
-    priority: '0.3',
-  },
+
 ];
 
 const productCategories = Object.keys(CONTENT_EN.PRODUCT_DATA);
@@ -455,6 +447,7 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
   staticPages.forEach((page) => {
     addUrl({
       route: page.loc,
+      images: page.images,
       changefreq: page.changefreq,
       priority: page.priority,
     });
@@ -566,7 +559,7 @@ async function writeSitemap() {
   try {
     const blogPages = await collectBlogPages();
     const sitemapXml = generateSitemap(blogPages);
-    const outputPath = path.join(process.cwd(), 'public', 'sitemap.xml');
+    const outputPath = path.join(process.cwd(), outputDir, 'sitemap.xml');
 
     fs.writeFileSync(outputPath, sitemapXml, 'utf8');
     console.log(`✅ XML sitemap generated successfully at: ${outputPath}`);
@@ -583,7 +576,7 @@ async function writeSitemap() {
 
 // Generate robots.txt
 function generateRobotsTxt() {
-  const robotsPath = path.join(process.cwd(), 'public', 'robots.txt');
+  const robotsPath = path.join(process.cwd(), outputDir, 'robots.txt');
 
   const robotsContent = `User-agent: *
 Content-Signal: search=yes,ai-input=yes,ai-train=yes,use=full
@@ -698,7 +691,7 @@ function generateProductFeed() {
     }
   }
 
-  const outputPath = path.join(process.cwd(), 'public', 'product-feed.json');
+  const outputPath = path.join(process.cwd(), outputDir, 'product-feed.json');
   fs.writeFileSync(outputPath, JSON.stringify({
     generated_at: new Date().toISOString(),
     merchant: 'PINTE',

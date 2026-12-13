@@ -164,7 +164,7 @@ const SeoGeoSop: React.FC = () => {
 
   return (
     <>
-      <SEOMeta
+      <SEOMeta noIndex
         title={isCn ? 'SEO/GEO SOP 工作台 - PINTE' : 'SEO/GEO SOP Workspace - PINTE'}
         description={isCn
           ? 'PINTE SEO/GEO SOP 工作台，用于盘点 sitemap 覆盖、关键词映射、GSC/Bing 记录和 AI 搜索可见性检查。'

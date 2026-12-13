@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ProductId } from '../types';
 import { ArrowLeft, Layers, Thermometer, CheckCircle2, Star, Box, Palette, HelpCircle, ChevronRight } from 'lucide-react';
@@ -188,6 +188,7 @@ const ProductCategory: React.FC = () => {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
+    url: `https://www.pintecl.com/${lang}/products/category/${id}/`,
     alternateName: seo.keywords.slice(0, 6),
     description: seo.description,
     image: product.heroImage,
@@ -360,6 +361,7 @@ const ProductCategory: React.FC = () => {
               <p className="text-lg text-neutral-600 leading-relaxed mb-8">{product.description}</p>
               <div className="flex gap-4">
                  <button
+                    data-quote-click
                     onClick={() => setShowQuote(true)}
                     className="bg-pinte-blue text-white px-8 py-3 rounded-full font-bold hover:bg-pinte-dark transition-colors shadow-lg shadow-pinte-blue/30"
                  >
@@ -375,7 +377,9 @@ const ProductCategory: React.FC = () => {
         <section className="bg-white rounded-[2rem] border border-neutral-100 shadow-sm p-6 md:p-8 mb-12">
           <div className="mb-8">
             <span className="text-xs font-bold uppercase tracking-[0.24em] text-pinte-blue">
-              {lang === 'cn' ? '采购选型信息' : 'Buyer Selection Information'}
+              <Link to={`/${lang}/guides/hot-stamping-foil-buying-guide/`}>
+                {lang === 'cn' ? '采购选型信息' : 'Buyer Selection Information'}
+              </Link>
             </span>
             <h2 className="mt-3 text-2xl md:text-3xl font-display font-bold text-neutral-900">
               {lang === 'cn'
@@ -384,8 +388,8 @@ const ProductCategory: React.FC = () => {
             </h2>
             <p className="mt-3 text-neutral-600 leading-relaxed">
               {lang === 'cn'
-                ? `${product.name} 适用于 ${product.substrates.join('、')}，常见应用包括 ${product.applications.join('、')}。批量采购前建议用真实底材确认温度、压力、速度、附着力和转移完整度。`
-                : `${product.name} is suitable for ${product.substrates.join(', ')} and commonly used in ${product.applications.join(', ')}. Before bulk orders, confirm temperature, pressure, speed, adhesion, and transfer completeness on the actual substrate.`}
+                ? <>{product.name} 适用于 {product.substrates.join('、')}，常见应用包括 {product.applications.join('、')}。批量采购前建议用真实底材确认<Link to="/cn/guides/hot-stamping-sampling-checklist/">温度、压力、速度、附着力和转移完整度</Link>。</>
+                : <>{product.name} is suitable for {product.substrates.join(', ')} and commonly used in {product.applications.join(', ')}. Before bulk orders, confirm <Link to="/en/guides/hot-stamping-sampling-checklist/">temperature, pressure, speed, adhesion, and transfer completeness</Link> on the actual substrate.</>}
             </p>
           </div>
 
@@ -572,6 +576,7 @@ const ProductCategory: React.FC = () => {
                    <h3 className="text-2xl font-bold mb-4">{ui.products.needHelp}</h3>
                    <p className="mb-6 opacity-90">Our technical team is ready to solve your stamping problems.</p>
                    <button
+                     data-quote-click
                      onClick={() => setShowQuote(true)}
                      className="bg-white text-pinte-blue px-6 py-2 rounded-full font-bold hover:bg-neutral-100 transition-colors"
                    >
@@ -678,6 +683,7 @@ const ProductCategory: React.FC = () => {
                  }
                </p>
                <button
+                 data-quote-click
                  onClick={() => setShowQuote(true)}
                  className="bg-pinte-blue text-white px-8 py-3 rounded-full font-bold hover:bg-pinte-dark transition-colors shadow-lg shadow-pinte-blue/20"
                >

@@ -69,10 +69,13 @@ export async function fetchBlogArticles(): Promise<BlogArticle[]> {
         const articles = Array.isArray(payload?.articles)
           ? payload.articles.filter(isBlogArticle)
           : [];
-        for (const article of articles) articleCache.set(article.slug, article);
+        for (const article of articles) {
+          if (!articleCache.has(article.slug)) articleCache.set(article.slug, article);
+        }
         return articles;
       })
       .catch((error) => {
+        articleIndexRequest = null;
         console.error('Failed to load static blog index:', error);
         return [];
       });
@@ -94,14 +97,15 @@ export async function fetchBlogArticle(slug: string): Promise<BlogArticle | null
       .then(async (response) => {
         if (!response.ok) return null;
         const article = await response.json();
-        if (!isBlogArticle(article)) return null;
+        if (!isBlogArticle(article) || article.slug !== slug || !article.content) return null;
         articleCache.set(slug, article);
         return article;
       })
       .catch((error) => {
         console.error(`Failed to load static blog article ${slug}:`, error);
         return null;
-      });
+      })
+      .finally(() => articleRequests.delete(slug));
     articleRequests.set(slug, request);
   }
 

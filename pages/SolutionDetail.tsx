@@ -211,7 +211,7 @@ const SolutionDetail: React.FC = () => {
       'Europe',
       'North America',
     ],
-    url: `https://www.pintecl.com${canonicalUrl}`,
+    url: `https://www.pintecl.com${canonicalUrl}/`,
   };
 
   return (
@@ -392,6 +392,7 @@ const SolutionDetail: React.FC = () => {
                                 <p className="text-white/85 leading-relaxed max-w-2xl">{profile.sampleCta}</p>
                             </div>
                             <button
+                              data-quote-click
                               onClick={() => navigate(`/${lang}/quote`)}
                               className="shrink-0 rounded-full bg-white px-6 py-3 font-bold text-pinte-blue hover:bg-neutral-100 transition-colors"
                             >

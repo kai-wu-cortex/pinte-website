@@ -16,6 +16,7 @@ import {
 import { PinteLogo } from './PinteLogo';
 import { UILabels } from '../types';
 import emailjs from '@emailjs/browser';
+import { trackSalesEvent } from '../services/salesEvents';
 
 interface QuoteRequestProps {
   onBack: () => void;
@@ -138,7 +139,7 @@ const QuoteRequest: React.FC<QuoteRequestProps> = ({ onBack, ui = defaultUI }) =
         templateParams,
         EMAILJS_PUBLIC_KEY
       );
-      
+      trackSalesEvent('quote_submitted');
       setStep('success');
       window.scrollTo(0, 0);
     } catch (error: any) {
@@ -222,7 +223,7 @@ const QuoteRequest: React.FC<QuoteRequestProps> = ({ onBack, ui = defaultUI }) =
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-8">
+        <form onSubmit={handleSubmit} className="space-y-8" data-clarity-mask="true">
           
           {/* Section 1: Project Details */}
           <section className="bg-white p-8 md:p-10 rounded-[2rem] shadow-sm border border-neutral-100">

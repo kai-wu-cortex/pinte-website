@@ -267,7 +267,7 @@ interface GuideImageContext {
 }
 
 const stableImageIndex = (seed: string, offset = 0): number => {
-  if (GUIDE_LIBRARY_IMAGE_ASSETS.length === 0) return 0;
+  if (!GUIDE_LIBRARY_IMAGE_ASSETS.length) return 0;
 
   let hash = 2166136261;
   for (let index = 0; index < seed.length; index += 1) {
@@ -279,7 +279,7 @@ const stableImageIndex = (seed: string, offset = 0): number => {
 };
 
 export const resolveGuideLibraryImageAsset = (seed: string, offset = 0): GuideImageAsset => {
-  if (GUIDE_LIBRARY_IMAGE_ASSETS.length === 0) return GUIDE_IMAGE_ASSETS.selection;
+  if (!GUIDE_LIBRARY_IMAGE_ASSETS.length) return GUIDE_IMAGE_ASSETS.selection;
   return GUIDE_LIBRARY_IMAGE_ASSETS[stableImageIndex(seed, offset)] ?? GUIDE_IMAGE_ASSETS.selection;
 };
 

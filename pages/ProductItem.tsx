@@ -69,7 +69,7 @@ const ProductItem: React.FC = () => {
     },
     category: enrichedItem.subtitle || 'Hot Stamping Foil',
     material: enrichedItem.compatibleSubstrates?.join(', ') || enrichedItem.tags?.join(', '),
-    url: `https://www.pintecl.com${canonicalUrl}`,
+    url: `https://www.pintecl.com${canonicalUrl}/`,
     additionalProperty: [
       ...(enrichedItem.params || selectedSeries?.params || []).map((param) => ({
         '@type': 'PropertyValue',
@@ -150,12 +150,7 @@ const ProductItem: React.FC = () => {
         value: enrichedItem.moq || 'MOQ depends on color, finish, roll width, and customization scope.',
       },
     ],
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-      priceCurrency: 'USD',
-      url: `https://www.pintecl.com/${lang}/quote`,
-    },
+    sku: enrichedItem.id,
   };
   return (
     <>

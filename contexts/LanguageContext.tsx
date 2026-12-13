@@ -78,7 +78,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     setLanguage(nextLanguage);
   };
 
-  const availableLocales = [
+  const availableLocales: LanguageContextType['availableLocales'] = [
     { code: 'en_US', language: 'English', region: 'United States' },
     { code: 'en_GB', language: 'English', region: 'United Kingdom' },
     { code: 'en-MY', language: 'English', region: 'Malaysia' },

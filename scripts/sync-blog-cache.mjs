@@ -15,7 +15,7 @@ dotenv.config();
 
 const API_KEY = process.env.NOTION_API_KEY || process.env.VITE_NOTION_API_KEY || '';
 const DATABASE_ID = process.env.VITE_NOTION_DATABASE_ID || '';
-const OUTPUT_DIR = path.join(process.cwd(), 'public', 'blog-data');
+const OUTPUT_DIR = path.join(process.cwd(), process.argv.includes('--dist') ? 'dist' : 'public', 'blog-data');
 const NOTION_VERSION = '2022-06-28';
 const CONCURRENCY = Math.max(1, Number(process.env.NOTION_SYNC_CONCURRENCY || 3));
 const ALLOW_CACHE_FALLBACK = process.argv.includes('--fallback');
@@ -45,6 +45,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function notionRequest(pathname, options = {}, attempt = 0) {
   const response = await fetch(`https://api.notion.com/v1${pathname}`, {
+    signal: AbortSignal.timeout(20000),
     ...options,
     headers: {
       Authorization: `Bearer ${API_KEY}`,
@@ -220,19 +221,22 @@ async function main() {
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
+  if (!pages.length) throw new Error("Notion returned no articles");
   const articles = await mapConcurrent(pages, CONCURRENCY, async (page, index) => {
     const article = parsePage(page);
-    try {
-      article.content = await fetchPageContent(page.id);
-    } catch (error) {
-      console.warn(`Content fallback for ${article.slug}: ${error.message}`);
-      article.content = article.summary;
+    article.content = await fetchPageContent(page.id);
+    if (!article.content?.trim() || article.content.trim() === article.summary?.trim()) {
+      throw new Error('Missing full text for ' + article.slug);
     }
     console.log(`[${index + 1}/${pages.length}] ${article.title}`);
     return article;
   });
 
   const activeFiles = new Set(articles.map((article) => `${article.slug}.json`));
+  if (activeFiles.size !== articles.length || articles.some(a =>
+    !a.title?.trim() || !/^[\w-]+$/.test(a.slug) || a.slug === 'index')) {
+    throw new Error('Invalid blog metadata. Refusing to replace the cache.');
+  }
   for (const filename of fs.readdirSync(OUTPUT_DIR)) {
     if (filename !== 'index.json' && filename.endsWith('.json') && !activeFiles.has(filename)) {
       fs.unlinkSync(path.join(OUTPUT_DIR, filename));

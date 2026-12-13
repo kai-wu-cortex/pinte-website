@@ -3,7 +3,7 @@
  * 为每个页面注入SEO/SEM/GEO优化标签
  */
 
-import React, { useEffect } from 'react';
+import React from 'react';
 
 interface SEOMetaProps {
   title: string;
@@ -21,7 +21,6 @@ interface SEOMetaProps {
   geoPosition?: string;
   locale?: string;
   canonicalUrl?: string;
-  includeOrganizationSchema?: boolean;
   noIndex?: boolean;
   disableHreflang?: boolean;
 }
@@ -42,14 +41,12 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
   geoPosition,
   locale = 'en_US',
   canonicalUrl,
-  includeOrganizationSchema = false,
   noIndex = false,
   disableHreflang = false
 }) => {
   const siteName = 'PINTE 品特';
   const shortSiteName = 'PINTE';
   const siteUrl = 'https://www.pintecl.com';
-  const logoUrl = `${siteUrl}/logo.svg`;
   const normalizePath = (path?: string) => {
     if (!path) return '';
     const withLeadingSlash = path.startsWith('/') ? path : `/${path}`;
@@ -60,12 +57,9 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
   const pagePath = normalizePath(url) || canonicalPath;
   const fullUrl = pagePath ? `${siteUrl}${pagePath}` : siteUrl;
   const fullImage = image ? (image.startsWith('http') ? image : `${siteUrl}${image}`) : `${siteUrl}/og-image.jpg`;
-  const imageAlt = `${shortSiteName} hot stamping foil packaging solutions`;
+  const imageAlt = title;
   const fullTitle = /pinte|品特/i.test(title) ? title : `${title} | ${siteName}`;
 
-  useEffect(() => {
-    document.title = fullTitle;
-  }, [fullTitle]);
 
   // Supported languages for hreflang implementation
   // URL format: /en/path  /cn/path
@@ -128,9 +122,6 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={fullImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:type" content="image/jpeg" />
       <meta property="og:image:alt" content={imageAlt} />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:locale" content={locale} />
@@ -174,94 +165,6 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
       <meta name="robots" content={noIndex ? 'noindex, follow' : 'index, follow'} />
       <meta name="googlebot" content={noIndex ? 'noindex, follow' : 'index, follow'} />
 
-      {/* JSON-LD Structured Data - Manufacturer */}
-      {includeOrganizationSchema && (
-        <script type="application/ld+json">
-          {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Manufacturer",
-          "name": "PINTE 品特",
-          "alternateName": "Dongguan Best Craftwork Products Co., Ltd.",
-          "url": "https://www.pintecl.com",
-          "logo": logoUrl,
-          "description": "High-end hot stamping foil manufacturer specializing in hot stamping foil, cold foil, digital foil, pigment foil, holographic foil, metallic foil for packaging, leather, plastic, digital printing applications. Serving Vietnam, Southeast Asia, Thailand, Malaysia, Indonesia, Singapore, United States, United Kingdom, Europe.",
-          "foundingDate": "2000",
-          "foundingLocation": "Dongguan, Guangdong, China",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Dongguan",
-            "addressRegion": "Guangdong",
-            "addressCountry": "CN",
-            "streetAddress": "Chang'an Town"
-          },
-          "contactPoint": [
-            {
-              "@type": "ContactPoint",
-              "telephone": "+86-13192267509",
-              "contactType": "sales",
-              "name": "Manager Wu",
-              "availableLanguage": ["English", "Chinese"],
-              "email": "sales@bestglitter.com"
-            },
-            {
-              "@type": "ContactPoint",
-              "telephone": "+86-13316693097",
-              "contactType": "customer service",
-              "name": "Manager Hu",
-              "availableLanguage": ["English", "Chinese"]
-            }
-          ],
-          "areaServed": [
-            { "@type": "Country", "name": "Vietnam" },
-            { "@type": "Country", "name": "Thailand" },
-            { "@type": "Country", "name": "Malaysia" },
-            { "@type": "Country", "name": "Indonesia" },
-            { "@type": "Country", "name": "Singapore" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" },
-            { "@type": "Country", "name": "Germany" }
-          ],
-          "product": [
-            { "@type": "Product", "name": "Hot Stamping Foil" },
-            { "@type": "Product", "name": "Cold Foil" },
-            { "@type": "Product", "name": "Digital Foil" },
-            { "@type": "Product", "name": "Pigment Foil" },
-            { "@type": "Product", "name": "Holographic Foil" }
-          ],
-          "keywords": "hot stamping foil, cold foil, digital foil, pigment foil, holographic foil, metallic foil, Vietnam, Southeast Asia, packaging, leather, plastic, digital printing",
-          "makesOffer": {
-            "@type": "OfferCatalog",
-            "name": "PINTE Product Catalog",
-            "itemListElement": [
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Product",
-                  "name": "PK Brown Back Series",
-                  "description": "Hot stamping foil for rough surfaces with excellent coverage and stampability"
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Product",
-                  "name": "PC Plastic/Cold Foils",
-                  "description": "Specialized foils for plastic materials with excellent alcohol resistance"
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Product",
-                  "name": "PL/PY Pigment Foils",
-                  "description": "Non-aluminized pigment-based foils with pure, full colors"
-                }
-              }
-            ]
-          }
-          })}
-        </script>
-      )}
     </>
   );
 };
@@ -279,6 +182,7 @@ export const generateArticleSchema = (article: {
   url: string;
   category?: string[];
   tags?: string[];
+  relatedLinks?: string[];
   geo?: {
     region?: string;
     language?: string;
@@ -309,7 +213,8 @@ export const generateArticleSchema = (article: {
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `${siteUrl}${article.url}`
+      "@id": `${siteUrl}${article.url}`,
+      "relatedLink": article.relatedLinks
     },
     "articleSection": article.category?.[0] || 'Blog',
     "keywords": article.tags?.join(', '),

@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, Outlet, useParams } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
+import { trackSalesEvent } from './services/salesEvents';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 
@@ -31,14 +32,48 @@ const PageLoader = () => (
   </div>
 );
 
-// Helper to scroll to top on route change
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
-  React.useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+// Leave the static document usable until the route chunk actually commits.
+const shell = document.getElementById('root')!;
+let snapshot = shell.childElementCount ? document.createElement('div') : null;
+if (snapshot) {
+  snapshot.append(...shell.childNodes);
+  shell.before(snapshot);
+}
+const originalHead = document.head.querySelectorAll(
+  'title,meta[name="description"],meta[name="keywords"],meta[name="author"],meta[name="robots"],meta[name="googlebot"],meta[name="served-markets"],meta[name^="geo."],meta[property^="og:"],meta[property^="article:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang]'
+);
+const staticSchemas = document.head.querySelectorAll('script[type="application/ld+json"]');
+const entryPath = window.location.pathname;
+let firstPage = true;
+const RouteReady = () => {
+  const { pathname, hash } = useLocation();
+  React.useLayoutEffect(() => {
+    snapshot?.remove();
+    snapshot = null;
+    originalHead.forEach(tag => tag.remove());
+    const types = new Set(Array.from(shell.querySelectorAll('script[type="application/ld+json"]'),
+      tag => JSON.parse(tag.textContent!)['@type']));
+    staticSchemas.forEach(tag => {
+      if (pathname !== entryPath || types.has(JSON.parse(tag.textContent!)['@type'])) tag.remove();
+    });
+    document.documentElement.lang = pathname.startsWith('/en') ? 'en' : 'zh-CN';
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else if (!firstPage) window.scrollTo(0, 0);
+    firstPage = false;
+  }, [pathname, hash]);
   return null;
 };
+
+// Only send fixed event names, never contact details or form values.
+function trackContact(event: MouseEvent) {
+  if (!(event.target instanceof Element)) return;
+  const anchor = event.target.closest('a, [data-quote-click]');
+  if (anchor?.hasAttribute('data-quote-click')) return trackSalesEvent('quote_click');
+  if (!(anchor instanceof HTMLAnchorElement)) return;
+  if (anchor.protocol === 'tel:') trackSalesEvent('sales_phone_click');
+  else if (anchor.protocol === 'mailto:') trackSalesEvent('sales_email_click');
+  else if (/^\/(cn|en)\/quote\/?$/.test(anchor.pathname)) trackSalesEvent('quote_click');
+}
 
 const LanguageLayout = () => {
   return (
@@ -47,11 +82,7 @@ const LanguageLayout = () => {
         {/* NavBar is inside to use language context */}
         <NavBar />
 
-        <main className="flex-1">
-          <Suspense fallback={<PageLoader />}>
-            <Outlet />
-        </Suspense>
-        </main>
+        <div className="flex-1"><Outlet /></div>
 
         <Footer />
       </div>
@@ -95,7 +126,6 @@ const AppRoutes = () => {
       <Route path="/guides/:slug" element={<RedirectToCn buildPath={(params) => `/cn/guides/${params.slug}`} />} />
       <Route path="/privacy" element={<Navigate to="/cn/privacy" replace />} />
       <Route path="/terms" element={<Navigate to="/cn/terms" replace />} />
-      <Route path="/pintefoils" element={<Navigate to="/cn/pintefoils" replace />} />
       <Route path="/seo-geo-sop" element={<Navigate to="/cn/seo-geo-sop" replace />} />
 
       {/* All routes with language prefix - LanguageProvider reads lang from URL params */}
@@ -123,10 +153,16 @@ const AppRoutes = () => {
 };
 
 const App: React.FC = () => {
+  React.useEffect(() => {
+    document.addEventListener('click', trackContact, true);
+    return () => document.removeEventListener('click', trackContact, true);
+  }, []);
   return (
     <Router>
-      <ScrollToTop />
-      <AppRoutes />
+      <Suspense fallback={snapshot?.isConnected ? null : <PageLoader />}>
+        <RouteReady />
+        <AppRoutes />
+      </Suspense>
     </Router>
   );
 };

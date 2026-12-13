@@ -7,16 +7,16 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "npm run guides:build && vite",
-    "build": "npm run guides:verify && npm run sync-blog-cache:build && npm run generate-sitemap:build && vite build",
-    "build:seo": "npm run guides:verify && npm run sync-blog-cache:build && npm run generate-sitemap:build && vite build && npx tsc --skipLibCheck -p tsconfig.prerender.json && mkdir -p ./tmp-prerender/scripts && cp ./scripts/seo-geo-sop.config.mjs ./tmp-prerender/scripts/seo-geo-sop.config.mjs && node ./tmp-prerender/prerender.js && rm -rf ./tmp-prerender",
-    "prerender": "npm run guides:build && npx tsc --skipLibCheck -p tsconfig.prerender.json && mkdir -p ./tmp-prerender/scripts && cp ./scripts/seo-geo-sop.config.mjs ./tmp-prerender/scripts/seo-geo-sop.config.mjs && node ./tmp-prerender/prerender.js && rm -rf ./tmp-prerender",
+    "dev": "vite",
+    "build": "npm run guides:verify && vite build && npm run verify:static",
+    "build:seo": "npm run build",
+    "prerender": "npm run build",
     "preview": "vite preview",
     "sync-blog": "node scripts/fetch-blog.js",
     "sync-blog-cache": "node scripts/sync-blog-cache.mjs",
-    "sync-blog-cache:build": "node scripts/sync-blog-cache.mjs --fallback",
+    "sync-blog-cache:build": "node scripts/sync-blog-cache.mjs --fallback --dist",
     "generate-sitemap": "npm run guides:build && node --loader ts-node/esm scripts/generate-sitemap.js",
-    "generate-sitemap:build": "node --loader ts-node/esm scripts/generate-sitemap.js",
+    "generate-sitemap:build": "node --loader ts-node/esm scripts/generate-sitemap.js --dist",
     "guides:build": "node scripts/build-guide-content.mjs",
     "guides:topics": "node scripts/generate-guide-topics.mjs",
     "guides:topics:test": "node --test scripts/guide-topics.test.mjs",
@@ -26,7 +26,8 @@
     "guides:check": "npm run guides:test && npm run guides:verify",
     "seo:sop": "node scripts/seo-geo-sop.mjs",
     "seo:sop:test": "node scripts/seo-geo-sop.test.mjs",
-    "indexnow": "ts-node scripts/submit-sitemap-indexnow.ts"
+    "indexnow": "ts-node scripts/submit-sitemap-indexnow.ts",
+    "verify:static": "node scripts/verify-static-site.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "3.11.0",
@@ -35,6 +36,7 @@
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "@remix-run/router": "1.15.3",
+    "dompurify": "^3.5.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.559.0",
     "marked": "^18.0.6",
@@ -44,13 +46,13 @@
     "react-router": "6.22.3",
     "react-router-dom": "6.22.3",
     "sanitize-html": "^2.17.6",
-    "three": "^0.182.0",
-    "vite": "^7.3.1"
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.0",
     "dotenv": "^16.4.5",
+    "htmlparser2": "^12.0.0",
     "node-fetch": "^3.3.2",
     "ts-node": "^10.9.2",
     "typescript": "~5.8.2",

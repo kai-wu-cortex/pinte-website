@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import DOMPurify from 'dompurify';
+import { blogContent } from '../services/blogContent';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import SEOMeta, { generateArticleSchema, generateBreadcrumbSchema } from '../components/SEOMeta';
@@ -9,11 +11,11 @@ import {
 } from 'lucide-react';
 import { fetchBlogArticle, getEmbeddedBlogArticle, BlogArticle } from '../services/notionBlog';
 
-const BlogItem: React.FC = () => {
+const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> = ({ initialArticle, staticBody }) => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { lang } = useLanguage();
-  const embeddedArticle = slug ? getEmbeddedBlogArticle(slug) : null;
+  const embeddedArticle = initialArticle ?? (slug ? getEmbeddedBlogArticle(slug) : null);
   const [article, setArticle] = useState<BlogArticle | null>(embeddedArticle);
   const [loading, setLoading] = useState(!embeddedArticle);
   const [error, setError] = useState<string | null>(null);
@@ -21,6 +23,7 @@ const BlogItem: React.FC = () => {
 
   // Direct visits use embedded build data; client-side navigation uses static CDN JSON.
   useEffect(() => {
+    let active = true;
     const fetchArticle = async () => {
       const embedded = getEmbeddedBlogArticle(slug!);
       if (embedded) {
@@ -32,25 +35,29 @@ const BlogItem: React.FC = () => {
 
       try {
         setLoading(true);
+        setError(null);
         
         // Load the deployment's static article data.
         const article = await fetchBlogArticle(slug!);
         
+        if (!active) return;
         if (article) {
           setArticle(article);
         } else {
           throw new Error('Article not found');
         }
       } catch (err) {
+        if (!active) return;
         setError(lang === 'cn' ? '文章不存在或已被删除' : 'Article not found');
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
     if (slug) {
       fetchArticle();
     }
+    return () => { active = false; };
   }, [slug, lang]);
 
   // 复制链接
@@ -132,25 +139,27 @@ const BlogItem: React.FC = () => {
     { name: article.title, url: `https://www.pintecl.com/${lang}/blog/${article.slug}/` }
   ]);
 
+  const { html, description, relatedLinks } = blogContent(article, lang);
   // 文章结构化数据
   const articleSchema = generateArticleSchema({
     title: article.title,
-    description: article.summary,
-    image: article.cover,
+    description,
+    relatedLinks,
+    image: article.seo?.ogImage || article.cover,
     datePublished: article.date,
     dateModified: article.date,
     author: article.author,
-    url: `/${lang}/blog/${article.slug}`,
+    url: `/${lang}/blog/${article.slug}/`,
     category: article.category,
     tags: article.tags,
-    geo: article.geo
+    geo: { ...article.geo, language: lang === 'cn' ? 'zh-CN' : 'en' }
   });
 
   return (
     <>
       <SEOMeta
         title={article.seo?.title || article.title}
-        description={article.seo?.description || article.summary}
+        description={description}
         keywords={article.seo?.keywords || article.tags}
         image={article.seo?.ogImage || article.cover}
         url={`/${lang}/blog/${article.slug}`}
@@ -300,7 +309,6 @@ const BlogItem: React.FC = () => {
           </div>
 
           {/* Article Body - 渲染Markdown内容 */}
-          {/* Article Body - 渲染Markdown内容 */}
           {(article.content || article.summary) ? (
             <article 
               className="prose prose-lg max-w-none
@@ -314,15 +322,11 @@ const BlogItem: React.FC = () => {
                 prose-ul:text-neutral-600 prose-ol:text-neutral-600
                 prose-li:marker:text-pinte-blue
               "
-              dangerouslySetInnerHTML={{ __html: (article.content || article.summary || '')
-                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
-                .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
-                .replace(/\*(.*)\*/gim, '<em>$1</em>')
-                .replace(/\[([^\]]+)\]\(([^)]+)\)/gim, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-                .replace(/\n/gim, '<br />')
-              }}
+              data-blog-body=""
+              dangerouslySetInnerHTML={{ __html: staticBody ?? DOMPurify.sanitize(html, {
+                ALLOWED_TAGS: ['h2', 'h3', 'strong', 'em', 'br', 'a'],
+                ALLOWED_ATTR: ['href', 'target', 'rel'],
+              }) }}
             />
           ) : (
             <div className="text-center py-12 bg-neutral-50 rounded-2xl">

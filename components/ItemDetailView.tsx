@@ -85,6 +85,7 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
              Product Detail
            </span>
            <button 
+             data-quote-click
              onClick={() => setShowQuote(true)}
              className="bg-pinte-blue text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg shadow-pinte-blue/20 hover:bg-pinte-dark transition-colors"
            >

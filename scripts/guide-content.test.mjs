@@ -150,8 +150,8 @@ test('package deployment scripts verify guides without mutating source artifacts
   assert.equal(pkg.engines?.node, '>=22.12.0');
   assert.match(pkg.scripts['guides:verify'], /build-guide-content\.mjs --check/);
   assert.doesNotMatch(pkg.scripts['guides:check'], /guides:build/);
-  assert.match(pkg.scripts.build, /^npm run guides:verify && vite build$/);
-  assert.match(pkg.scripts['build:seo'], /^npm run guides:verify && vite build/);
+  assert.equal(pkg.scripts.build, 'npm run guides:verify && vite build && npm run verify:static');
+  assert.equal(pkg.scripts['build:seo'], 'npm run build');
 });
 
 test('omits dedicated FAQ and reference sections from bodyHtml while preserving frontmatter arrays', () => {

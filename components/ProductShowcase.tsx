@@ -24,7 +24,6 @@ interface ProductShowcaseProps {
   onBack: () => void;
   products: Record<ProductId, ProductDetail>;
   catalog: Record<ProductId, CatalogItem[]>;
-  onItemClick: (id: string) => void;
   ui?: UILabels['products'];
   defaultViewMode?: 'categories' | 'range';
 }
@@ -51,7 +50,7 @@ const defaultUI = {
     searchPlaceholder: "Search foils..."
 };
 
-const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, catalog, onItemClick, ui = defaultUI, defaultViewMode = 'categories' }) => {
+const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, catalog, ui = defaultUI, defaultViewMode = 'categories' }) => {
   const { lang } = useLanguage();
   const navigate = useNavigate();
   const [viewMode, setViewMode] = useState<'categories' | 'range'>(defaultViewMode);
@@ -103,12 +102,16 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
     <div className="min-h-screen bg-white text-neutral-900 font-sans animate-in fade-in duration-500">
        
        {/* 3D Viewer Overlay */}
-       <Foil3DViewer 
-          isOpen={is3DOpen} 
-          onClose={() => setIs3DOpen(false)}
-          initialFoil={selectedFoil}
-          allFoils={FOIL_CATALOG}
-       />
+       {is3DOpen && (
+         <Suspense fallback={null}>
+           <Foil3DViewer
+             isOpen={is3DOpen}
+             onClose={() => setIs3DOpen(false)}
+             initialFoil={selectedFoil}
+             allFoils={FOIL_CATALOG}
+           />
+         </Suspense>
+       )}
 
        {/* Sticky Header */}
        <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-100 transition-all">
@@ -213,7 +216,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                      <div className="lg:w-1/4 shrink-0 flex flex-col justify-start items-start gap-8 lg:sticky lg:top-32 h-fit">
                         <div className="space-y-6">
                           <h2 className="text-3xl font-bold font-display leading-tight text-neutral-900">
-                              {product.name}
+                              <Link to={`/${lang}/products/category/${product.id}/`}>{product.name}</Link>
                           </h2>
                           <p className="text-neutral-500 leading-relaxed text-sm max-w-xs">
                               {product.description}
@@ -232,17 +235,15 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                      <div className="lg:w-3/4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
                         {items.length > 0 ? (
                           items.map((item) => (
-                            <div
+                            <Link
                                 key={item.id}
-                                role="button"
-                                tabIndex={0}
+                                to={`/${lang}/products/item/${item.id}/`}
                                 aria-label={lang === 'cn' ? `查看产品详情：${item.name}` : `View product details: ${item.name}`}
                                 className="bg-white rounded-2xl border border-neutral-100 overflow-hidden hover:shadow-2xl hover:shadow-neutral-200/50 transition-all duration-300 group/card flex flex-col h-full cursor-pointer hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-pinte-blue/40"
-                                onClick={() => onItemClick(item.id)}
                                 onKeyDown={(event) => {
-                                  if (event.key === 'Enter' || event.key === ' ') {
+                                  if (event.key === ' ') {
                                     event.preventDefault();
-                                    onItemClick(item.id);
+                                    event.currentTarget.click();
                                   }
                                 }}
                             >
@@ -309,7 +310,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                                          </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Link>
                           ))
                         ) : (
                           <div className="col-span-full py-12 text-center text-neutral-400 italic">

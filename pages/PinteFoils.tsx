@@ -1,14 +1,11 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Filter, ChevronDown, ArrowUpRight, Phone } from 'lucide-react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Environment } from '@react-three/drei';
-import * as THREE from 'three';
 import { FOIL_CATALOG } from '../data/foil_data';
 import { FoilItem } from '../types';
 import SEOMeta from '../components/SEOMeta';
-import { LanguageProvider, useLanguage } from '../contexts/LanguageContext';
+import { LanguageProvider, useLanguage, type Language } from '../contexts/LanguageContext';
 
 const PinteFoils: React.FC = () => {
   return (
@@ -745,165 +742,6 @@ const FoilCard: React.FC<{ foil: FoilItem; lang: Language }> = ({ foil, lang }) 
         </div>
       </div>
     </div>
-  );
-};
-
-// 3D Production Process Animation
-// Simulates vacuum metallization and coating process
-const ProductionAnimation = () => {
-  const [envLoaded, setEnvLoaded] = React.useState(true);
-
-  return (
-    <div className="w-full h-full">
-      <Canvas
-        camera={{ position: [8, 5, 8], fov: 45 }}
-        className="bg-[#0c0e11]"
-      >
-        <color attach="background" args={['#0c0e11']} />
-        <fog attach="fog" args={['#0c0e11', 10, 30]} />
-
-        {/* Ambient light */}
-        <ambientLight intensity={0.5} />
-        {/* Main spotlight */}
-        <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} />
-        {/* Accent light from gold */}
-        <pointLight position={[-10, -10, -10]} color="#e9c349" intensity={0.5} />
-
-        <ProductionScene />
-
-        <OrbitControls
-          enablePan={false}
-          enableZoom={true}
-          autoRotate={true}
-          autoRotateSpeed={0.5}
-        />
-        <Environment
-          preset="city"
-          background={false}
-          onSuccess={() => setEnvLoaded(true)}
-          onError={() => {
-            setEnvLoaded(false);
-            console.warn('Environment loading failed, using fallback lighting');
-          }}
-        />
-        {/* Fallback lights when HDR environment fails to load */}
-        {!envLoaded && (
-          <>
-            <directionalLight position={[5, 5, 5]} intensity={0.8} />
-            <directionalLight position={[-5, 3, -5]} intensity={0.4} />
-            <hemisphereLight args={['#e9c349', '#111316']} intensity={0.3} />
-          </>
-        )}
-      </Canvas>
-    </div>
-  );
-};
-
-const ProductionScene = () => {
-  // Main rollers
-  const rollerRef1 = useRef<THREE.Mesh>(null);
-  const rollerRef2 = useRef<THREE.Mesh>(null);
-  const foilRef = useRef<THREE.Mesh>(null);
-
-  // Animated particles for aluminum vapor deposition
-  const particlesRef = useRef<THREE.Points>(null);
-
-  useFrame((state) => {
-    const time = state.clock.getElapsedTime();
-    // Rotate rollers continuously
-    if (rollerRef1.current) rollerRef1.current.rotation.x = time * 0.5;
-    if (rollerRef2.current) rollerRef2.current.rotation.x = time * 0.5;
-    // Move foil forward slowly
-    if (foilRef.current) foilRef.current.position.z = -time * 0.5;
-    // Animate particles moving towards foil
-    if (particlesRef.current) {
-      particlesRef.current.position.z = -time * 0.5;
-    }
-  });
-
-  // Create aluminum vapor particles - reduced count for memory optimization
-  const particleCount = 100;
-  const particlesPosition = useMemo(() => {
-    const positions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 4;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 4;
-      positions[i * 3 + 2] = Math.random() * 8 - 2;
-    }
-    return positions;
-  }, []);
-
-  return (
-    <group position={[0, 0, 0]}>
-      {/* Vacuum chamber enclosure */}
-      <mesh position={[0, 0, 0]}>
-        <boxGeometry args={[12, 6, 8]} />
-        <meshBasicMaterial color="#0a0c0e" wireframe={true} transparent opacity={0.3} />
-      </mesh>
-
-      {/* Feed roller */}
-      <mesh ref={rollerRef1} position={[-3, 0, -1]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[1.2, 1.2, 5, 16]} />
-        <meshStandardMaterial color="#2a2c30" metalness={0.8} roughness={0.3} />
-      </mesh>
-
-      {/* Take-up roller */}
-      <mesh ref={rollerRef2} position={[3, 0, -1]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[1.2, 1.2, 5, 16]} />
-        <meshStandardMaterial color="#2a2c30" metalness={0.8} roughness={0.3} />
-      </mesh>
-
-      {/* Coating roller */}
-      <mesh position={[0, 0.8, 2]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.8, 0.8, 4.8, 16]} />
-        <meshStandardMaterial color="#3a3c40" metalness={0.6} roughness={0.4} />
-      </mesh>
-
-      {/* Backing roller */}
-      <mesh position={[0, -0.8, 2]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.8, 0.8, 4.8, 16]} />
-        <meshStandardMaterial color="#3a3c40" metalness={0.6} roughness={0.4} />
-      </mesh>
-
-      {/* PET film / foil moving through process */}
-      <mesh ref={foilRef} position={[0, 0, 0]} rotation={[Math.PI * 0.5, 0, 0]}>
-        <planeGeometry args={[5, 4.5]} />
-        <meshPhysicalMaterial
-          color="#d4af37"
-          metalness={0.9}
-          roughness={0.1}
-          clearcoat={1.0}
-          clearcoatRoughness={0.1}
-        />
-      </mesh>
-
-      {/* Aluminum vapor particles (simulating deposition) */}
-      <points ref={particlesRef}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={particleCount}
-            array={particlesPosition}
-            itemSize={3}
-          />
-        </bufferGeometry>
-        <pointsMaterial
-          size={0.05}
-          color="#e9c349"
-          transparent
-          opacity={0.8}
-          blending={THREE.AdditiveBlending}
-        />
-      </points>
-
-      {/* Process stage labels (as 3D text placeholder) */}
-      <group position={[-5, 2.5, 0]}>
-        <mesh position={[0, 0, 0]}>
-          <boxGeometry args={[0.3, 0.3, 0.3]} />
-          <meshBasicMaterial color="#e9c349" />
-        </mesh>
-      </group>
-    </group>
   );
 };
 

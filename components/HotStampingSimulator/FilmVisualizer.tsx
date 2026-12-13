@@ -15,7 +15,7 @@ interface VisualizerProps {
   onStepChange: (step: ProcessStep) => void;
   autoCamera: boolean;
   totalMeters: number;
-  language: Language;
+  language?: Language;
 }
 
 // --- Materials ---
@@ -623,10 +623,12 @@ export const FilmVisualizer: React.FC<VisualizerProps> = (props) => {
 
         <Environment
           preset="warehouse"
-          onSuccess={() => setEnvLoaded(true)}
-          onError={() => {
-            setEnvLoaded(false);
-            console.warn('Environment HDR loading failed, using fallback lighting');
+          {...{
+            onSuccess: () => setEnvLoaded(true),
+            onError: () => {
+              setEnvLoaded(false);
+              console.warn('Environment HDR loading failed, using fallback lighting');
+            },
           }}
         />
         <ambientLight intensity={0.6} />

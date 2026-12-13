@@ -1,16 +1,18 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { guideModules } from './prerender/guide-modules';
 import { prerender } from './prerender';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), {
+  plugins: [react(), guideModules(), {
     ...prerender,
     apply: 'build' as const,
   }],
-  // Use relative base path to ensure assets are found regardless of deployment directory
-  base: './',
+  // Every localized route reuses Vite's emitted entry, CSS and preload tags.
+  base: '/',
   build: {
+    manifest: true,
     outDir: 'dist',
     assetsDir: 'assets',
     emptyOutDir: true,
@@ -20,7 +22,6 @@ export default defineConfig({
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           three: ['three'],
-          notion: ['@notionhq/client', 'notion-to-md'],
         },
       },
     },

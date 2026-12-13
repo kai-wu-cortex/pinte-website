@@ -1,4 +1,4 @@
-import generatedGuides from './generatedGuides';
+import { summaries, loaders } from 'virtual:pinte-guides';
 import type { GuideLang } from './geoGuides';
 
 export interface GuideSource {
@@ -40,23 +40,17 @@ export interface GeneratedGuideRecord {
 }
 
 export interface GuideSummary {
+  readonly lang: GuideLang;
   readonly slug: string;
   readonly title: string;
   readonly description: string;
   readonly cluster: string;
 }
 
-const publishedGuides = generatedGuides
-  .filter((guide) => guide.status === 'published') as unknown as readonly GeneratedGuideRecord[];
+export const getGeneratedGuide = (slug: string | undefined, lang: GuideLang) =>
+  summaries.find(guide => guide.slug === slug && guide.lang === lang);
 
-export const getGeneratedGuide = (
-  slug: string | undefined,
-  lang: GuideLang,
-): GeneratedGuideRecord | undefined => {
-  if (!slug) return undefined;
-  return publishedGuides.find((guide) => guide.slug === slug && guide.lang === lang);
-};
+export const getPublishedGuideSummaries = (lang: GuideLang) =>
+  summaries.filter(guide => guide.lang === lang);
 
-export const getPublishedGuideSummaries = (lang: GuideLang): GuideSummary[] => publishedGuides
-  .filter((guide) => guide.lang === lang)
-  .map(({ slug, title, description, cluster }) => ({ slug, title, description, cluster }));
+export const loadGeneratedGuide = (slug: string, lang: GuideLang) => loaders[lang + '/' + slug]();

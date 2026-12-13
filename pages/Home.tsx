@@ -623,7 +623,6 @@ const Home: React.FC = () => {
         geoPosition="22.7860 113.8860"
         locale={lang === 'cn' ? 'zh_CN' : 'en_US'}
         canonicalUrl={`/${lang}`}
-        includeOrganizationSchema
       />
     </main>
   );

@@ -333,8 +333,8 @@ const GeoGuideCatalog: React.FC = () => {
               </h2>
               <p className="mb-4 leading-relaxed text-neutral-600">
                 {lang === 'cn'
-                  ? '本页不是普通博客列表，而是给采购、打样、机长和质量人员使用的烫金膜选型入口。建议先按底材和应用场景缩小范围，再进入对应指南核对参数、故障原因、打样方法和供应商询价信息。'
-                  : 'This page is more than a blog list. It is a selection entry point for buyers, sampling teams, press operators, and quality teams. Start with substrate and application, then use the matching guide to confirm parameters, failure causes, sampling method, and RFQ details.'}
+                  ? <>本页不是普通<Link to="/cn/blog/">博客列表</Link>，而是给采购、打样、机长和质量人员使用的<Link to="/cn/products/">烫金膜选型</Link>入口。建议先按底材和应用场景缩小范围，再进入对应指南核对参数、故障原因、打样方法和供应商询价信息。</>
+                  : <>This page is more than a <Link to="/en/blog/">blog list</Link>. It is a <Link to="/en/products/">selection entry point</Link> for buyers, sampling teams, press operators, and quality teams. Start with substrate and application, then use the matching guide to confirm parameters, failure causes, sampling method, and RFQ details.</>}
               </p>
               <p className="leading-relaxed text-neutral-600">
                 {lang === 'cn'

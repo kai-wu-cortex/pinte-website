@@ -1,0 +1,35 @@
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Readable document when a page chunk is slow or scripting is disabled. */
+.seo-snapshot { max-width: 1024px; padding: 24px; margin: auto; line-height: 1.75; overflow-wrap: anywhere; }
+.seo-snapshot nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 15px; font-size: 14px; }
+.seo-snapshot h1, .seo-snapshot h2, .seo-snapshot h3 { line-height: 1.25; font-weight: bold; margin: 1em 0 .5em; }
+.seo-snapshot h1 { font-size: 2rem; }
+.seo-snapshot h2 { font-size: 1.5rem; }
+.seo-snapshot h3 { font-size: 1.2rem; }
+.seo-snapshot p { margin: .8em 0; }
+.seo-snapshot a { color: #2563eb; text-decoration: underline; }
+.seo-snapshot :is(ul,ol) { list-style: revert; padding-left: 1.5em; }
+.seo-snapshot img { max-height: 420px; object-fit: contain; }
+.seo-snapshot table { display: block; overflow-x: auto; }
+.seo-snapshot :is(td, th) { padding: 8px; border: 1px solid #dfe1e7; min-width: 100px; }
