@@ -268,6 +268,49 @@ export const generateWebsiteSchema = () => {
 };
 
 /**
+ * Collection schema for large technical content hubs such as the blog.
+ * Keep the visible catalogue unchanged while exposing a concise, crawlable
+ * list of the most relevant articles to search and answer engines.
+ */
+export const generateCollectionPageSchema = (input: {
+  name: string;
+  description: string;
+  url: string;
+  language: string;
+  articles: Array<{ title: string; url: string; date?: string; image?: string }>;
+  totalItems?: number;
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: input.name,
+  description: input.description,
+  url: input.url,
+  inLanguage: input.language,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'PINTE 品特',
+    url: 'https://www.pintecl.com/'
+  },
+  numberOfItems: input.totalItems ?? input.articles.length,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: input.articles.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: article.url,
+      name: article.title,
+      item: {
+        '@type': 'Article',
+        headline: article.title,
+        url: article.url,
+        ...(article.date ? { dateModified: article.date } : {}),
+        ...(article.image ? { image: article.image } : {})
+      }
+    }))
+  }
+});
+
+/**
  * 生成Organization结构化数据
  */
 export const generateOrganizationSchema = () => {

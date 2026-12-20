@@ -22,6 +22,19 @@
 - [Sampling checklist](https://www.pintecl.com/en/guides/hot-stamping-sampling-checklist/) / [打样清单](https://www.pintecl.com/cn/guides/hot-stamping-sampling-checklist/)
 - [Technical articles](https://www.pintecl.com/en/blog/) / [技术文章](https://www.pintecl.com/cn/blog/)
 
+## UV cold foil problem-solving cluster
+
+- [UV cold foil technical article cluster](https://www.pintecl.com/en/blog/) / [UV 冷烫技术文章集](https://www.pintecl.com/cn/blog/). The current Notion editorial set contains 100 published bilingual problem-and-solution articles covering digital cold foil, screen printing cold foil, UV adhesive, substrate compatibility, transfer defects, curing, pressure, tension, rub resistance, color matching, and sampling.
+- [UV cold foil adhesive selection for labels](https://www.pintecl.com/en/blog/3d5f8285a7fd810f8277de46d5d6ae06/) / [标签印刷 UV 冷烫胶选型](https://www.pintecl.com/cn/blog/3d5f8285a7fd810f8277de46d5d6ae06/)
+- [Poor adhesion after UV curing](https://www.pintecl.com/en/blog/3d5f8285a7fd81dd8a41c8da9c4a9e08/) / [UV 固化后附着力差排查](https://www.pintecl.com/cn/blog/3d5f8285a7fd81dd8a41c8da9c4a9e08/)
+- [Incomplete cold foil transfer](https://www.pintecl.com/en/blog/3d5f8285a7fd8180b318ed13500ac907/) / [冷烫缺金转移不完整](https://www.pintecl.com/cn/blog/3d5f8285a7fd8180b318ed13500ac907/)
+- [Screen printing cold foil for spot UV](https://www.pintecl.com/en/blog/3d5f8285a7fd8159966ce440b61b6eee/) / [局部 UV 丝印冷烫](https://www.pintecl.com/cn/blog/3d5f8285a7fd8159966ce440b61b6eee/)
+- [Digital cold foil for short-run cosmetic boxes](https://www.pintecl.com/en/blog/3d5f8285a7fd8195912ff5a217e4c37e/) / [短单化妆品盒数码冷烫](https://www.pintecl.com/cn/blog/3d5f8285a7fd8195912ff5a217e4c37e/)
+- [Cold foil sampling checklist](https://www.pintecl.com/en/blog/3d5f8285a7fd81a6a421d24a140f6150/) / [批量采购冷烫膜打样清单](https://www.pintecl.com/cn/blog/3d5f8285a7fd81a6a421d24a140f6150/)
+- [Cold foil for cosmetic labels](https://www.pintecl.com/en/blog/3d5f8285a7fd81f9b8c8d947fe3eb4ef/) / [高端化妆品标签冷烫](https://www.pintecl.com/cn/blog/3d5f8285a7fd81f9b8c8d947fe3eb4ef/)
+- [Cold foil for plastic caps and ABS](https://www.pintecl.com/en/blog/3d5f8285a7fd817883bdcd7015e7f773/) / [塑料盖和 ABS 件冷烫](https://www.pintecl.com/cn/blog/3d5f8285a7fd817883bdcd7015e7f773/)
+- [Cold foil roll width and slitting](https://www.pintecl.com/en/blog/3d5f8285a7fd812f8e12c2a6ecd07f11/) / [冷烫膜宽幅与分切](https://www.pintecl.com/cn/blog/3d5f8285a7fd812f8e12c2a6ecd07f11/)
+
 ## Application notes
 
 - [Plastic surfaces](https://www.pintecl.com/en/solutions/plastic_surface/) / [塑料表面](https://www.pintecl.com/cn/solutions/plastic_surface/)

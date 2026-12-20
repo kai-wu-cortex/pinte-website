@@ -4,6 +4,7 @@ import type { BlogArticle } from './notionBlog';
 // technical markup or the copy stored in Notion.
 const topics: Array<[RegExp, string]> = [
   [/\b(?:digital foil|cold (?:stamping )?foil)(?:ing|s)?\b|数码烫金膜|冷烫(?:金膜|箔|膜)?/i, 'products/category/DIGITAL'],
+  [/\b(?:UV|LED)[ -]?(?:curable )?(?:adhesive|varnish|curing)|UV光油|UV固化|固化能量|丝印冷烫|数码冷烫/i, 'solutions/digital_cold'],
   [/\bplastic (?:caps?|parts?|hot stamping foils?)\b|塑(?:胶|料)(?:烫金膜|瓶盖|件)/i, 'products/category/PC'],
   [/\bpigment foils?\b|颜料箔/i, 'products/category/PLPY'],
   [/\b(?:textured paper|leather stamping|rough paper)\b|特种纸|皮革烫金/i, 'products/category/PK'],

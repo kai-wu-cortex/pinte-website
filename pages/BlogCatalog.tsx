@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
-import SEOMeta, { generateBreadcrumbSchema } from '../components/SEOMeta';
+import SEOMeta, { generateBreadcrumbSchema, generateCollectionPageSchema } from '../components/SEOMeta';
 import { 
   ArrowRight, Search, Calendar, User, Tag, 
   Filter, ChevronRight, Clock
@@ -105,6 +105,27 @@ const BlogCatalog: React.FC = () => {
     ? '探索烫金膜行业最新资讯、技术文章和行业见解'
     : 'Explore the latest insights, technical articles and industry knowledge about hot stamping foils';
 
+  const coldFoilArticles = articles
+    .filter((article) => /cold foil|冷烫|UV冷烫|数码冷烫|丝印冷烫/i.test(`${article.title} ${article.summary}`))
+    .slice(0, 20)
+    .map((article) => ({
+      title: article.title,
+      url: `https://www.pintecl.com/${lang}/blog/${article.slug}/`,
+      date: article.date,
+      image: article.cover || undefined,
+    }));
+
+  const collectionSchema = generateCollectionPageSchema({
+    name: lang === 'cn' ? '烫金膜与 UV 冷烫技术文章' : 'Hot Stamping Foil and UV Cold Foil Technical Articles',
+    description: lang === 'cn'
+      ? '品特整理 UV 冷烫、数码冷烫、丝印冷烫、标签与包装故障排查、打样和采购技术文章。'
+      : 'PINTE technical articles covering UV cold foil, digital cold foil, screen printing cold foil, packaging defects, sampling and purchasing.',
+    url: `https://www.pintecl.com/${lang}/blog/`,
+    language: lang === 'cn' ? 'zh-CN' : 'en-US',
+    articles: coldFoilArticles,
+    totalItems: articles.length,
+  });
+
   return (
     <>
       <SEOMeta
@@ -123,6 +144,9 @@ const BlogCatalog: React.FC = () => {
       {/* JSON-LD Structure Data */}
       <script type="application/ld+json">
         {JSON.stringify(breadcrumbSchema)}
+      </script>
+      <script type="application/ld+json">
+        {JSON.stringify(collectionSchema)}
       </script>
 
       <main className="min-h-screen bg-neutral-50 pt-32 pb-20">
