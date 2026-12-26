@@ -143,7 +143,7 @@ function checkMetadata(doc, pathname, noIndex, sitemapImages) {
   const schema = type => one(schemas.filter(s => s['@type'] === type), type + ' JSON-LD');
   schema('Organization');
   schema('WebSite');
-  if (suffix === '/' || suffix.startsWith('/guides/') || suffix.startsWith('/products/category/') || /^\/products\/item\/(?!G-)/.test(suffix)) {
+  if (suffix === '/' || suffix.startsWith('/guides/') || /^\/products\/(category|item)\//.test(suffix)) {
     const questions = schema('FAQPage').mainEntity;
     const copy = text(one(tags(doc, 'main'), 'main')).replace(/\s+/g, ' ');
     assert(questions.length, 'Missing FAQs');
@@ -188,12 +188,32 @@ function checkMetadata(doc, pathname, noIndex, sitemapImages) {
       }
     }
   } else if (/^\/products\/(item|category)\//.test(suffix)) {
-    assert.equal(schema('Product').url, canonical);
+    const main = one(tags(doc, 'main'), 'product content');
+    const product = schema(suffix.startsWith('/products/item/') ? 'Product' : 'CollectionPage');
+    assert.equal(product.url, canonical);
+    assert.equal(product.description, description);
+    assert.equal(product.image, meta('og:image'));
+    assert(sitemapImages.get(pathname)?.includes(product.image), 'Product image absent from sitemap');
+    if (/\/(GLITTER|G-Hex|G-Strip)\/$/.test(suffix)) {
+      assert(!/stamping temp|sample rolls|roll width|no fading|烫印温度|样卷|版温|不褪色/i.test(text(main)), 'Glitter inherits foil specifications or claims');
+    }
     if (suffix.startsWith('/products/item/')) {
-      assert.equal(schema('Product').name, text(one(tags(doc, 'h1'), 'product heading')));
+      assert.equal(product.name, text(one(tags(doc, 'h1'), 'product heading')));
+      assert.equal(product.sku, suffix.split('/')[3]);
+      assert(product.additionalProperty.some(field => field.name === (cn ? '适用底材' : 'Compatible substrates')));
       if (suffix.endsWith('/PC-Cold/')) {
         assert(!text(one(tags(doc, 'main'), 'main')).includes('°C'), 'Cold foil must not inherit hot die settings');
       }
+    } else {
+      const links = new Set(tags(main, 'a').map(a => new URL(a.attribs.href, canonical).href)
+        .filter(url => url.startsWith(site + pathname.slice(0, 3) + '/products/item/')));
+      const list = product.mainEntity;
+      assert.equal(list['@type'], 'ItemList');
+      assert(links.size > 0 && list.numberOfItems === links.size, 'Model count mismatch');
+      for (const [index, model] of list.itemListElement.entries()) {
+        assert(model.position === index + 1 && model.name && links.delete(model.url), 'Missing model: ' + model.url);
+      }
+      assert.equal(links.size, 0, 'Missing model in structured data');
     }
   } else if (suffix.startsWith('/solutions/')) {
     const service = schema('Service');
@@ -335,10 +355,20 @@ export function verifyStaticSite(directory = 'dist') {
   const paths = sitemapPaths(read('sitemap.xml'), sitemapImages, exists);
   const { products } = JSON.parse(read('product-feed.json'));
   assert(products.length && new Set(products.map(item => item.id)).size === products.length, 'Empty or duplicate product feed');
+  const models = new Map(products.filter(item => !item.id.startsWith('series-')).map(item => [item.id, item]));
   for (const product of products) {
     const url = new URL(product.link);
-    if (['PC-Cold', 'series-DIGITAL', 'series-GLITTER'].includes(product.id)) {
+    if (product.id.startsWith('series-')) {
+      const grades = product.grades;
+      assert(grades?.length && new Set(grades).size === grades.length, 'Empty or repeated grade in ' + product.id);
+      assert(grades.every(id => models.get(id)?.categories.includes(product.title)), 'Mismatched grade in ' + product.id);
+      assert(!product.recommended_temperature, 'One grade temperature applied to ' + product.id);
+    } else if (product.id === 'PC-Cold' || product.id.startsWith('G-')) {
       assert(!product.recommended_temperature, 'Hot stamping settings attached to ' + product.id);
+    }
+    if (product.id.startsWith('G-')) {
+      assert(!/roll|stamping/i.test(product.moq + product.sample_policy), 'Foil terms on glitter products');
+      assert(product.faq?.length && product.quality_tests?.length && product.specifications?.length);
     }
     assert(url.origin === site && paths.has(url.pathname), 'Invalid product URL: ' + product.link);
   }

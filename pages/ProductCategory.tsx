@@ -24,7 +24,7 @@ const ProductCategory: React.FC = () => {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold">Product Category Not Found</h2>
-          <button onClick={() => navigate(`/${lang}/products`)} className="mt-4 text-pinte-blue underline">Back to Catalog</button>
+          <button onClick={() => navigate(`/${lang}/products/`)} className="mt-4 text-pinte-blue underline">Back to Catalog</button>
         </div>
       </div>
     );
@@ -41,13 +41,13 @@ const ProductCategory: React.FC = () => {
   }> = {
     PK: {
       cn: {
-        title: `${product.name} | 粗面纸/皮革/酒盒礼盒 Hot Stamping Foil 烫金膜 | PINTE品特`,
-        description: 'PK咖啡底系列专为粗糙不平整表面设计的烫金箔，特别适合粗纹纸、压纹皮革、特种纸等难烫材料，特有抗氧化涂层保证重油墨纸张烫后光泽不发黑。东莞品特专业生产，供应东南亚市场。',
+        title: 'PK 粗面纸与皮革烫金膜：酒盒、礼盒和皮具标志 | 品特',
+        description: '粗纹纸漏烫、暗色印面失光，还是皮革压印边缘不清？对照品特 PK 通用型、强力型、哑光和镭射烫金膜，在实物上检查覆盖与折后附着。',
         keywords: ['PK咖啡底', 'PK系列', '粗面烫金箔', '粗糙表面烫金', '重油墨烫金', '抗氧化烫金箔', '粗纹纸烫金', '压纹皮革烫金', '特种纸烫金', 'PK咖啡底烫金箔厂家', '东莞PK烫金箔', '东南亚粗面烫金箔供应商', '难烫材料专用烫金箔'],
       },
       en: {
-        title: `${product.name} | Hot Stamping Foil for Rough Paper, Leather, Wine & Gift Boxes | PINTE`,
-        description: 'PK Brown Back series hot stamping foil designed for rough and uneven surfaces, specially for rough paper, embossed leather, specialty paper. Special anti-oxidation coating maintains gloss on heavy ink paper. Professional manufacturer from Dongguan China, supplying Southeast Asia market.',
+        title: 'Hot Stamping Foil for Textured Paper & Leather | PINTE PK',
+        description: 'Compare PK foils for textured boxes, coated paper and leather logos. Check fine edges, coverage in the grain and adhesion after folding before ordering.',
         keywords: ['PK brown back foil', 'PK series', 'rough surface foil', 'heavy ink oxidation resistant', 'rough paper stamping', 'embossed leather stamping', 'specialty paper foil', 'PK brown back foil manufacturer', 'Dongguan China', 'rough surface hot stamping foil supplier for Southeast Asia'],
       },
     },
@@ -65,13 +65,13 @@ const ProductCategory: React.FC = () => {
     },
     PLPY: {
       cn: {
-        title: `${product.name} | 纸盒礼盒/标签/高遮盖 Pigment Hot Stamping Foil 颜料箔 | PINTE品特`,
-        description: 'PL/PY颜料箔是以颜料为原料的非镀铝产品，解决印刷油墨遮盖力不足问题，色彩饱满呈现纯正色彩，适合各种纸质基材和礼品包装。',
+        title: 'PL 亮面与 PY 哑面颜料箔：深色纸盒、吊牌与白色烫印 | 品特',
+        description: '对比 PL 亮面、PY 哑面和白色颜料箔在深色纸盒、吊牌、标签上的遮盖力。用实际印刷底色打样，确认细字、色差与摩擦后的表现。',
         keywords: ['PL/PY颜料箔', '颜料烫金箔', '非镀铝烫金箔', '高遮盖力烫金', '色彩纯正烫金箔', '铜版纸颜料箔', '白卡纸烫金', '礼品盒颜料箔', '日期打码颜料箔', '东莞颜料箔生产厂家', '高档包装颜料烫金箔', '东南亚颜料箔供应商'],
       },
       en: {
-        title: `${product.name} | Pigment Hot Stamping Foil for Paper Gift Boxes, Tags & Opaque Color | PINTE`,
-        description: 'PL/PY pigment foils are non-aluminized products using pigment as raw material, solves insufficient ink coverage problem, provides full and pure colors, suitable for various paper substrates and gift packaging.',
+        title: 'Pigment Hot Stamping Foil for Boxes & Tags | PINTE PL/PY',
+        description: 'Compare glossy PL, matte PY and white pigment foil on your printed background. Check opacity, edge definition and rub resistance on the finished box or tag.',
         keywords: ['PL/PY pigment foil', 'pigment hot stamping foil', 'non-aluminized foil', 'high coverage foil', 'pure color foil', 'pigment foil for gift box', 'date coding foil', 'pigment foil manufacturer Dongguan China', 'premium packaging pigment foil supplier'],
       },
     },
@@ -89,14 +89,14 @@ const ProductCategory: React.FC = () => {
     },
     GLITTER: {
       cn: {
-        title: `${product.name} | 美甲/圣诞饰品/丝印 Glitter Powder 金葱粉 | PINTE品特`,
-        description: '品特25年生产经验金葱粉，六角形切片，耐高温耐溶剂，光泽持久不褪色，规格齐全从1/4英寸到1/500英寸，适合圣诞饰品、美甲、丝网印刷等应用。',
-        keywords: ['金葱粉', '闪粉', '六角形金葱粉', '耐高温金葱粉', '耐溶剂金葱粉', '高品质闪粉', '美甲金葱粉', '圣诞饰品金葱粉', '丝网印刷金葱粉', '东莞金葱粉厂家', '25年生产经验金葱粉'],
+        title: '金葱粉厂家：丝印、包装与美甲闪粉选样 | 品特',
+        description: '按粒径、形状与胶黏剂选择丝印金葱粉或装饰亮片。美甲闪粉需单独核对具体型号、目标市场的用途文件及配方相容性，不以工艺品样品代替。',
+        keywords: ['金葱粉', '闪粉', '六角形金葱粉', '耐高温金葱粉', '耐溶剂金葱粉', '高品质闪粉', '美甲金葱粉', '圣诞饰品金葱粉', '丝网印刷金葱粉', '东莞金葱粉厂家'],
       },
       en: {
-        title: `${product.name} | Premium Glitter Powder for Nail Art, Decoration & Screen Printing | PINTE`,
-        description: 'PINTE premium glitter powder with 25 years production experience, hexagonal cut, heat and solvent resistant, long-lasting shine no fading. Full range of sizes from 1/4" to 1/500", suitable for Christmas decorations, nail art, screen printing and more.',
-        keywords: ['premium glitter powder', 'hexagonal glitter', 'heat resistant glitter', 'solvent resistant glitter', 'glitter for nail art', 'glitter for Christmas decorations', 'glitter for screen printing', 'glitter manufacturer Dongguan China', '25 years experience glitter supplier'],
+        title: 'Glitter Powder Manufacturer: Screen Print & Nail Art | PINTE',
+        description: 'Compare glitter cuts for screen printing and packaging. For nail polish enquiries, request grade-specific documentation and test the intended base before ordering.',
+        keywords: ['premium glitter powder', 'hexagonal glitter', 'heat resistant glitter', 'solvent resistant glitter', 'glitter for nail art', 'glitter for Christmas decorations', 'glitter for screen printing', 'glitter manufacturer Dongguan China'],
       },
     },
   };
@@ -185,52 +185,42 @@ const ProductCategory: React.FC = () => {
         ],
   };
   const structureLayers = structureLayersByCategory[id] || structureLayersByCategory.PK;
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    url: `https://www.pintecl.com/${lang}/products/category/${id}/`,
-    alternateName: seo.keywords.slice(0, 6),
-    description: seo.description,
-    image: product.heroImage,
-    brand: {
-      '@type': 'Brand',
-      name: 'PINTE',
-    },
-    manufacturer: {
-      '@type': 'Organization',
-      name: 'PINTE 品特',
-      legalName: 'Dongguan Best Craftwork Products Co., Ltd.',
-      url: 'https://www.pintecl.com',
-      logo: 'https://www.pintecl.com/logo.svg',
-    },
-    category: product.subtitle,
-    material: product.substrates.join(', '),
-    additionalProperty: [
-      ...product.params.map((param) => ({
-        '@type': 'PropertyValue',
-        name: param.label,
-        value: param.value,
-      })),
-      {
-        '@type': 'PropertyValue',
-        name: lang === 'cn' ? '适用底材' : 'Compatible substrates',
-        value: product.substrates.join(', '),
-      },
-      {
-        '@type': 'PropertyValue',
-        name: lang === 'cn' ? '应用场景' : 'Applications',
-        value: product.applications.join(', '),
-      },
-      {
-        '@type': 'PropertyValue',
-        name: lang === 'cn' ? '颜色/效果' : 'Colors and effects',
-        value: product.colors.join(', '),
-      },
-    ],
-  };
   const cn = lang === 'cn';
   const digital = id === 'DIGITAL';
+  const glitter = id === 'GLITTER';
+  const categoryUrl = `https://www.pintecl.com/${lang}/products/category/${id}/`;
+  const models = content.CATALOG_DATA[id as ProductId];
+  // A series is not a grade: never apply one die setting to the full range.
+  const example = models.find(model => model.temp);
+  const trialExample = example?.temp
+    ? cn
+      ? `以 ${example.id} 为例，平烫 ${example.temp.flat}，圆烫 ${example.temp.round}。仅作试机起点，需按实物、机型与速度打样确认。不适用于冷烫。`
+      : `For ${example.id} only, start trials at ${example.temp.flat} for flat or ${example.temp.round} for rotary stamping. Confirm on the actual stock at the intended speed. Not for cold foil.`
+    : '';
+  const [checkTitle, firstLabel, firstValue, secondLabel, secondValue] = digital
+    ? (cn ? ['冷烫工艺', '固化', 'UV 固化', '转印', '冷压转移'] : ['Cold transfer process', 'Curing', 'UV curing', 'Transfer', 'Cold transfer'])
+    : glitter
+      ? (cn ? ['打样检查', '丝印', '网孔尺寸', '配方', '渗色'] : ['Sample checks', 'Print', 'Screen opening', 'Base', 'Colour bleed'])
+      : [`${example?.id} · ${ui.products.tempRec}`, ui.products.flat, example?.temp?.flat, ui.products.round, example?.temp?.round];
+  const categorySchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    url: categoryUrl,
+    name: product.name,
+    description: seo.description,
+    image: product.heroImage,
+    inLanguage: cn ? 'zh-CN' : 'en',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: models.length,
+      itemListElement: models.map((model, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: model.name,
+        url: `https://www.pintecl.com/${lang}/products/item/${model.id}/`,
+      })),
+    },
+  };
   const categoryFaqs = [
     digital ? {
       q: cn ? '数码冷烫和丝印冷烫可以共用一款膜吗？' : 'Can I use one foil for screen and digital embellishment?',
@@ -238,6 +228,9 @@ const ProductCategory: React.FC = () => {
     } : id === 'PC' ? {
       q: cn ? 'PP 和 ABS 瓶盖能用同一款塑胶烫金膜吗？' : 'Will one plastic foil work on both PP and ABS caps?',
       a: cn ? '先确认实际接触的是树脂、油漆还是底涂。分别用两种实盖试烫并冷却，按约定方法复测附着、耐磨和耐酒精。' : 'Check whether the foil contacts resin, paint or primer. Stamp each actual cap, allow it to cool and compare adhesion, rub and alcohol wipe results under agreed conditions.',
+    } : glitter ? {
+      q: cn ? '包装用金葱粉可以直接用于指甲油吗？' : 'Can I use packaging glitter in nail polish?',
+      a: cn ? '不能按外观判断。先向供应商核对具体型号、预期用途与销售地所需文件。再由配方团队在实际底液中检查渗色、沉降和颜色变化。' : 'Appearance alone is not enough. Request documentation for the exact grade, intended use and destination market. Have the formulator assess bleeding, settling and colour change in the actual base.',
     } : {
       q: cn ? '怎样确认底材是否适合？' : 'How can I confirm the substrate is suitable?',
       a: cn ? `参考底材：${product.substrates.join('、')}。以实际表面打样，后道加工后再确认外观和附着。` : `Start with ${product.substrates.join(', ')}. Test the actual finished surface and check appearance and adhesion after converting.`,
@@ -245,14 +238,12 @@ const ProductCategory: React.FC = () => {
     digital ? {
       q: cn ? '冷烫膜与热烫膜如何选择？' : 'Cold foil vs hot foil: which should I order?',
       a: cn ? '联机印胶转移要匹配胶与固化工艺。使用加热烫版的工单需选择热烫系列。两者不能按相同版温选型。' : 'For inline adhesive transfer, qualify the adhesive and cure path. For a heated die, choose a hot stamping grade. Die temperature is not a cold foil specification.',
-    } : id === 'GLITTER' ? {
+    } : glitter ? {
       q: cn ? '金葱粉如何选粒径？' : 'How should I select glitter particle size?',
       a: cn ? '请说明使用方式、网版或喷涂设备和目标闪光效果，先用实际载体测试分散与覆盖。' : 'Specify the application method, screen or spray equipment and desired finish. Trial dispersion and coverage in the actual medium.',
     } : {
       q: cn ? '推荐烫印温度是多少？' : 'What stamping temperature should I test?',
-      a: cn
-        ? `热烫参考：平面 ${product.temp.flat}，圆面 ${product.temp.round}。需结合具体型号、底材耐温和设备打样确认，不适用于冷烫。`
-        : `Hot stamping trial references: flat ${product.temp.flat}, round ${product.temp.round}. Confirm grade, heat tolerance and machine limits with a sample. Not for cold foil.`,
+      a: trialExample,
     },
     {
       q: cn ? '可以提供定制颜色吗？' : 'Do you offer custom colours?',
@@ -279,7 +270,7 @@ const ProductCategory: React.FC = () => {
       ? {
           process: '塑料件热烫、圆面滚烫、局部 Logo 转印，必要时配合底涂、火焰或电晕处理。',
           machineType: '平烫机、滚烫机、瓶盖/化妆品包材自动烫印设备。',
-          testWindow: `可从平面 ${product.temp.flat}、圆面 ${product.temp.round} 做起点测试；最终温度、压力、速度和停留时间需用真实 ABS、PP、PVC、PET 或亚克力部件打样确认。`,
+          testWindow: trialExample,
           qualityTests: '百格附着、耐酒精擦拭、耐磨、耐刮、耐温、转移完整度。',
           moqPolicy: '可提供色卡、样卷、分切规格和按塑料底材推荐型号；起订量、卷长和定制周期按颜色、宽幅和订单需求确认。',
           sampleNote: '塑胶件请提供树脂类型、表面处理、油污清洁方式、图案面积和耐性测试标准。',
@@ -287,7 +278,7 @@ const ProductCategory: React.FC = () => {
       : {
           process: 'Plastic hot stamping, roll-on stamping, local logo transfer, with primer, flame, or corona treatment if required.',
           machineType: 'Flat hot stamping machines, roll-on stamping machines, automatic cap and cosmetic component decorators.',
-          testWindow: `Start testing around ${product.temp.flat} for flat parts and ${product.temp.round} for round parts; final temperature, pressure, speed, and dwell time must be confirmed on real ABS, PP, PVC, PET, or acrylic components.`,
+          testWindow: trialExample,
           qualityTests: 'Cross-cut adhesion, alcohol rub, abrasion, scratch, heat resistance, and transfer completeness.',
           moqPolicy: 'Color cards, sample rolls, slitting specifications, and substrate-based model recommendations are available. MOQ, roll length, and custom lead time depend on color, width, and order requirement.',
           sampleNote: 'For plastic parts, send resin type, surface treatment, cleaning method, artwork area, and required durability tests.',
@@ -309,11 +300,28 @@ const ProductCategory: React.FC = () => {
           moqPolicy: 'Sample rolls, slitting widths, metallic/holographic/special finishes, and equipment-based matching are available. MOQ and lead time depend on width, effect, and testing requirement.',
           sampleNote: 'Send machine model, UV adhesive brand, label material, line speed range, artwork area, and whether lamination or varnish is required.',
         },
+    GLITTER: cn
+      ? {
+          process: '丝印混粉、涂胶撒粉；装饰亮片需另选固定方法。',
+          machineType: '注明丝网开孔、涂布方式或亮片固定工艺。',
+          testWindow: '固定胶黏剂、加粉比例和干燥条件，分别比较两个粒径与未加粉空样。',
+          qualityTests: '过网、分散、渗色、干后掉粉、折痕附近开裂。',
+          moqPolicy: '按粒径、颜色、包装单位和数量确认起订量、样品重量与交货期。',
+          sampleNote: '提供用途、载体、目标颜色、粒径单位和交付市场。美甲配方还需注明所需用途资料。',
+        }
+      : {
+          process: 'Screen printing or scatter coating with adhesive. Specify a separate attachment method for sequins.',
+          machineType: 'Specify screen aperture, coating line or sequin attachment method.',
+          testWindow: 'Compare two cuts and a blank. Keep the binder and drying conditions fixed and use the same loading for both cuts.',
+          qualityTests: 'Screen passage, dispersion, bleeding, dry rub-off and cracking near folds.',
+          moqPolicy: 'Confirm sample weight, minimum order and lead time by cut, colour, pack unit and quantity.',
+          sampleNote: 'Send the intended use, binder, colour, size units and destination. For nail polish, specify the product documentation required.',
+        },
     default: lang === 'cn'
       ? {
           process: '热烫、局部转印、金属色/颜料色效果和按底材匹配的烫印工艺。',
           machineType: '平烫机、圆压圆/滚烫设备、标签线和包装后道烫印设备。',
-          testWindow: `参考温度为平面 ${product.temp.flat}、圆面 ${product.temp.round}；实际参数需按底材、设备、图案面积和版材打样确认。`,
+          testWindow: trialExample,
           qualityTests: '附着力、耐磨、耐酒精、耐刮、耐温、耐折和转移完整度。',
           moqPolicy: '支持色卡、样卷、分切规格和定制颜色；起订量、卷长、宽幅和交期按订单确认。',
           sampleNote: '请提供真实底材、表面处理、印刷/覆膜信息、图案面积和验收测试标准。',
@@ -321,7 +329,7 @@ const ProductCategory: React.FC = () => {
       : {
           process: 'Hot stamping, local transfer, metallic/pigment effects, and substrate-matched foil stamping processes.',
           machineType: 'Flat stamping machines, rotary/roll-on equipment, label lines, and packaging finishing machines.',
-          testWindow: `Reference settings are ${product.temp.flat} for flat stamping and ${product.temp.round} for round stamping; final settings must be confirmed by sampling with substrate, machine, artwork area, and die.`,
+          testWindow: trialExample,
           qualityTests: 'Adhesion, rub, alcohol, scratch, heat, folding, and transfer completeness.',
           moqPolicy: 'Color cards, sample rolls, slitting specifications, and custom colors are supported. MOQ, roll length, width, and lead time are confirmed by order.',
           sampleNote: 'Send real substrate, surface treatment, printing/lamination details, artwork area, and acceptance test standard.',
@@ -337,12 +345,13 @@ const ProductCategory: React.FC = () => {
         title={seo.title}
         description={seo.description}
         keywords={seo.keywords}
+        image={product.heroImage}
         type="website"
         locale={lang === 'cn' ? 'zh_CN' : 'en_US'}
         canonicalUrl={`/${lang}/products/category/${id}`}
       />
       <script type="application/ld+json">
-        {JSON.stringify(productSchema)}
+        {JSON.stringify(categorySchema)}
       </script>
       <script type="application/ld+json">
         {JSON.stringify({
@@ -406,8 +415,8 @@ const ProductCategory: React.FC = () => {
         <section className="bg-white rounded-[2rem] border border-neutral-100 shadow-sm p-6 md:p-8 mb-12">
           <div className="mb-8">
             <span className="text-xs font-bold uppercase tracking-[0.24em] text-pinte-blue">
-              <Link to={`/${lang}/${digital ? 'solutions/digital_cold' : id === 'PC' ? 'solutions/plastic_surface' : 'guides/hot-stamping-foil-buying-guide'}/`}>
-                {lang === 'cn' ? '采购选型信息' : 'Buyer Selection Information'}
+              <Link to={`/${lang}/${digital ? 'solutions/digital_cold' : id === 'PC' ? 'solutions/plastic_surface' : glitter ? 'quote' : 'guides/hot-stamping-foil-buying-guide'}/`}>
+                {glitter ? (cn ? '咨询样品规格' : 'Ask about samples') : (cn ? '采购选型信息' : 'Buyer Selection Information')}
               </Link>
             </span>
             <h2 className="mt-3 text-2xl md:text-3xl font-display font-bold text-neutral-900">
@@ -420,11 +429,17 @@ const ProductCategory: React.FC = () => {
                 ? <>冷烫要匹配设备、胶层与实际面材。可先试 <Link to="/cn/products/item/PC-Cold/">PC-Cold 数码与丝印冷烫膜</Link>，再按<Link to="/cn/guides/uv-cold-foil-troubleshooting/">冷烫试机表</Link>核对固化、剥离和叠印附着。</>
                 : <>Match the foil to the machine, adhesive and stock. Compare <Link to="/en/products/item/PC-Cold/">PC-Cold for screen and digital foiling</Link> with a reference roll. Use the <Link to="/en/guides/uv-cold-foil-troubleshooting/">UV cold foil trial sheet</Link> to check transfer, cure and overprint adhesion.</>
               ) : id === 'PC' ? (cn
-                ? <>请在成型件上对比<Link to="/cn/products/item/PC-Standard/">标准塑胶箔</Link>与<Link to="/cn/products/item/PC-Alcohol/">耐酒精型号</Link>，按<Link to="/cn/guides/hot-stamping-troubleshooting/">热烫排查表</Link>分别确认接触、附着和擦拭耐性。</>
-                : <>Compare <Link to="/en/products/item/PC-Standard/">standard plastic foil</Link> and an <Link to="/en/products/item/PC-Alcohol/">alcohol-resistant grade</Link> on the moulded part. Use the <Link to="/en/guides/hot-stamping-troubleshooting/">hot stamping trial sheet</Link> to separate contact defects from adhesion failures.</>
-              ) : lang === 'cn'
-                ? <>{product.name} 适用于 {product.substrates.join('、')}，常见应用包括 {product.applications.join('、')}。批量采购前建议用真实底材确认<Link to="/cn/guides/hot-stamping-sampling-checklist/">温度、压力、速度、附着力和转移完整度</Link>。</>
-                : <>{product.name} is suitable for {product.substrates.join(', ')} and commonly used in {product.applications.join(', ')}. Before bulk orders, confirm <Link to="/en/guides/hot-stamping-sampling-checklist/">temperature, pressure, speed, adhesion, and transfer completeness</Link> on the actual substrate.</>}
+                ? <>请在成型件上对比<Link to="/cn/products/item/PC-Standard/">标准塑胶箔</Link>与<Link to="/cn/products/item/PC-Alcohol/">耐酒精型号</Link>，按<a href="/resources/cap-foil-trial-cn.pdf">瓶盖缺陷定位表</a>分别确认接触、附着和擦拭耐性。印胶冷转印另看 <Link to="/cn/products/item/PC-Cold/">PC-Cold</Link>。</>
+                : <>Compare <Link to="/en/products/item/PC-Standard/">standard plastic foil</Link> and an <Link to="/en/products/item/PC-Alcohol/">alcohol-resistant grade</Link> on the moulded part. Use the <a href="/resources/cap-foil-trial-en.pdf">cap inspection sheet</a> to separate contact defects from adhesion failures. For adhesive-based cold transfer, see <Link to="/en/products/item/PC-Cold/">PC-Cold</Link>.</>
+              ) : glitter ? (cn
+                ? <>比较<Link to="/cn/products/item/G-Hex/">六角金葱粉</Link>在胶层中的分散与干后掉粉。若图案需要单独固定的片材，请改看<Link to="/cn/products/item/G-Strip/">织物装饰亮片</Link>。美甲用途先核对型号文件，再试配方。</>
+                : <>Check <Link to="/en/products/item/G-Hex/">hexagonal glitter</Link> in the actual binder. For individually attached pieces, compare <Link to="/en/products/item/G-Strip/">decorative sequins</Link>. For nail polish, confirm the grade documentation before a formulation trial.</>
+              ) : id === 'PLPY' ? (cn
+                ? <>在同一张深色印样上对比<Link to="/cn/products/item/PL-Glossy/">PL 亮面</Link>、<Link to="/cn/products/item/PY-Matte/">PY 哑面</Link>和<Link to="/cn/products/item/PL-White/">白色或珠光箔</Link>。先看深浅底色交界是否透底，再看反白小字是否清楚。</>
+                : <>Compare <Link to="/en/products/item/PL-Glossy/">glossy PL</Link>, <Link to="/en/products/item/PY-Matte/">matte PY</Link> and <Link to="/en/products/item/PL-White/">white or pearl foil</Link> on one printed sheet. Check opacity across the dark and light areas and inspect small reversed letters.</>
+              ) : cn
+                ? <>以<Link to="/cn/products/item/PK-Universal/">通用型</Link>为对照，在纹路深的纸或皮革上试<Link to="/cn/products/item/PK-Heavy/">强力型</Link>。对光泽和纹样有要求时，分别看<Link to="/cn/products/item/PK-Matte/">哑光</Link>与<Link to="/cn/products/item/PK-Holo/">镭射</Link>实样。按<Link to="/cn/guides/hot-stamping-sampling-checklist/">打样清单</Link>复核折后附着。</>
+                : <>Start with <Link to="/en/products/item/PK-Universal/">PK Universal</Link> as a control. Compare <Link to="/en/products/item/PK-Heavy/">PK Heavy</Link> on textured board or leather, then review <Link to="/en/products/item/PK-Matte/">matte</Link> or <Link to="/en/products/item/PK-Holo/">holographic</Link> finishes against the approved sample. Check adhesion after folding with the <Link to="/en/guides/hot-stamping-sampling-checklist/">trial checklist</Link>.</>}
             </p>
           </div>
 
@@ -558,12 +573,12 @@ const ProductCategory: React.FC = () => {
                </div>
              </div>
              <div className="bg-white p-8 rounded-[2rem] border border-neutral-100">
-               <h3 className="text-xl font-bold mb-6 flex items-center gap-2"><Thermometer size={20} className="text-pinte-blue"/> {digital ? (cn ? '冷烫工艺' : 'Cold transfer process') : ui.products.tempRec}</h3>
+               <h3 className="text-xl font-bold mb-6 flex items-center gap-2"><Thermometer size={20} className="text-pinte-blue"/> {checkTitle}</h3>
                <div className="space-y-6">
                   <div>
                     <div className="flex justify-between mb-2">
-                      <span className="text-neutral-500">{digital ? (cn ? '固化' : 'Curing') : ui.products.flat}</span>
-                      <span className="font-bold text-pinte-blue">{product.temp.flat}</span>
+                      <span className="text-neutral-500">{firstLabel}</span>
+                      <span className="font-bold text-pinte-blue">{firstValue}</span>
                     </div>
                     <div className="h-2 bg-neutral-100 rounded-full overflow-hidden">
                       <div className="h-full bg-pinte-blue rounded-full w-2/3"></div>
@@ -571,8 +586,8 @@ const ProductCategory: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex justify-between mb-2">
-                      <span className="text-neutral-500">{digital ? (cn ? '转印' : 'Transfer') : ui.products.round}</span>
-                      <span className="font-bold text-pinte-blue">{product.temp.round}</span>
+                      <span className="text-neutral-500">{secondLabel}</span>
+                      <span className="font-bold text-pinte-blue">{secondValue}</span>
                     </div>
                     <div className="h-2 bg-neutral-100 rounded-full overflow-hidden">
                       <div className="h-full bg-pinte-blue rounded-full w-3/4"></div>
@@ -608,7 +623,7 @@ const ProductCategory: React.FC = () => {
                 </div>
                 <div className="bg-pinte-blue text-white p-8 rounded-[2rem] flex flex-col justify-center items-center text-center">
                    <h3 className="text-2xl font-bold mb-4">{ui.products.needHelp}</h3>
-                   <p className="mb-6 opacity-90">{cn ? '请提供底材、设备和打样要求，以便技术人员协助选型。' : 'Send the substrate, press and trial requirements for a grade recommendation.'}</p>
+                   <p className="mb-6 opacity-90">{glitter ? procurementProfile.sampleNote : cn ? '请提供底材、设备和打样要求，以便技术人员协助选型。' : 'Send the substrate, press and trial requirements for a grade recommendation.'}</p>
                    <button
                      data-quote-click
                      onClick={() => setShowQuote(true)}

@@ -122,9 +122,8 @@ const About: React.FC = () => {
         title={pageTitle}
         description={pageDesc}
         type="website"
-        geoRegion="CN"
-        geoPlacename="Dongguan, Guangdong"
-        geoPosition="22.7860 113.8860"
+        geoRegion="CN-44"
+        geoPlacename="Dongguan"
         locale={lang === 'cn' ? 'zh_CN' : 'en_US'}
         canonicalUrl={`/${lang}/about`}
       />

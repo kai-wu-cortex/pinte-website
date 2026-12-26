@@ -58,7 +58,7 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
   const fullUrl = pagePath ? `${siteUrl}${pagePath}` : siteUrl;
   const fullImage = image ? (image.startsWith('http') ? image : `${siteUrl}${image}`) : `${siteUrl}/og-image.jpg`;
   const imageAlt = title;
-  const fullTitle = /pinte|品特/i.test(title) ? title : `${title} | ${siteName}`;
+  const fullTitle = /pinte|品特/i.test(title) ? title : `${title} | ${locale === 'zh_CN' ? '品特' : shortSiteName}`;
 
 
   // Supported languages for hreflang implementation

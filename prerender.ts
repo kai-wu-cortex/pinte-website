@@ -93,10 +93,6 @@ function prepareShell(template: string, lang: Lang) {
   return (metadata: string, content: string) => parts[0] + metadata + parts[1] + content + parts[2];
 }
 
-function formatPageTitle(title: string): string {
-  return /pinte|品特/i.test(title) ? title : `${title} | PINTE 品特`;
-}
-
 function buildStaticHeadLinks(route: string, lang: Lang): string {
   const canonical = buildCanonicalUrl(route, lang);
   const en = buildCanonicalUrl(route, 'en');
@@ -120,7 +116,7 @@ function renderHead(
   const ogLocale = lang === 'cn' ? 'zh_CN' : 'en_US';
   const ogLocaleAlt = lang === 'cn' ? 'en_US' : 'zh_CN';
   const ogImage = socialImage(meta.image);
-  const pageTitle = formatPageTitle(meta.title);
+  const pageTitle = /pinte|品特/i.test(meta.title) ? meta.title : `${meta.title} | ${lang === 'cn' ? '品特' : 'PINTE'}`;
   const serializedBlogData = blogData ? JSON.stringify(blogData).replace(/</g, '\\u003c') : '';
 
   return `
@@ -132,7 +128,6 @@ function renderHead(
   <meta name="googlebot" content="${meta.noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
   <meta name="geo.region" content="CN-44">
   <meta name="geo.placename" content="Dongguan">
-  <meta name="geo.position" content="23.0489;113.7447">
 
   <meta property="og:type" content="${meta.type || 'website'}">
   <meta property="og:url" content="${escapeHtml(canonical)}">

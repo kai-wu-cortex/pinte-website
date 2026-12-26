@@ -41,7 +41,6 @@ export interface ProductDetail {
   substrates: string[];
   applications: string[];
   colors: string[];
-  temp: { flat: string; round: string };
 }
 
 // Updated CatalogItem for specific product pages

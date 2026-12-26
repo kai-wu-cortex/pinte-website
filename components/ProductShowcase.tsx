@@ -1,5 +1,5 @@
 
-import React, { useState, useMemo, useEffect, Suspense } from 'react';
+import React, { useState, useMemo, Suspense } from 'react';
 import { photoProps } from '../services/productImages';
 import {
   ArrowRight,
@@ -54,18 +54,13 @@ const defaultUI = {
 const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, catalog, ui = defaultUI, defaultViewMode = 'categories' }) => {
   const { lang } = useLanguage();
   const navigate = useNavigate();
-  const [viewMode, setViewMode] = useState<'categories' | 'range'>(defaultViewMode);
+  const viewMode = defaultViewMode;
   const [searchQuery, setSearchQuery] = useState('');
-
-  // Sync viewMode when defaultViewMode changes (URL navigation)
-  useEffect(() => {
-    setViewMode(defaultViewMode);
-  }, [defaultViewMode]);
 
   const handleBackClick = () => {
     if (viewMode === 'range') {
       // If we're on /products/foils, navigate back to /products
-      navigate(`/${lang}/products`);
+      navigate(`/${lang}/products/`);
     } else {
       onBack();
     }
@@ -122,13 +117,13 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
              className="flex items-center gap-2 text-neutral-500 hover:text-pinte-blue font-medium transition-colors"
             >
               <ArrowLeft size={20} />
-              <span>{viewMode === 'range' ? ui.backToList : 'Back to Home'}</span>
+              <span>{viewMode === 'range' ? ui.backToList : lang === 'cn' ? '返回首页' : 'Back to Home'}</span>
             </button>
             
             <div className="flex items-center gap-2">
                 <PinteLogo originalColors className="h-6 w-auto" />
                 <span className="font-display font-bold text-lg tracking-tight">
-                    {viewMode === 'range' ? 'FOIL RANGE' : 'PINTE CATALOG'}
+                    {lang === 'cn' ? (viewMode === 'range' ? '色卡' : '品特目录') : (viewMode === 'range' ? 'FOIL RANGE' : 'PINTE CATALOG')}
                 </span>
             </div>
 
@@ -163,14 +158,14 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                      <Filter size={16} className="text-neutral-400" />
                      
                      <div className="flex items-center gap-2">
-                         <span className="text-xs font-bold text-neutral-500 uppercase">Series:</span>
+                         <span className="text-xs font-bold text-neutral-500 uppercase">{lang === 'cn' ? '系列：' : 'Series:'}</span>
                          {seriesOptions.map(opt => (
                              <button
                                 key={opt}
                                 onClick={() => setSelectedSeries(opt)}
                                 className={`text-sm px-3 py-1 rounded-full transition-colors ${selectedSeries === opt ? 'bg-pinte-blue text-white' : 'hover:bg-neutral-100 text-neutral-600'}`}
                              >
-                                 {opt}
+                                 {lang === 'cn' && opt === 'All' ? '全部' : opt}
                              </button>
                          ))}
                      </div>
@@ -178,14 +173,14 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                      <div className="w-px h-6 bg-neutral-200"></div>
 
                      <div className="flex items-center gap-2">
-                         <span className="text-xs font-bold text-neutral-500 uppercase">Finish:</span>
+                         <span className="text-xs font-bold text-neutral-500 uppercase">{lang === 'cn' ? '光泽：' : 'Finish:'}</span>
                          {finishOptions.map(opt => (
                              <button
                                 key={opt}
                                 onClick={() => setSelectedFinish(opt)}
                                 className={`text-sm px-3 py-1 rounded-full transition-colors ${selectedFinish === opt ? 'bg-pinte-blue text-white' : 'hover:bg-neutral-100 text-neutral-600'}`}
                              >
-                                 {opt}
+                                 {lang === 'cn' ? (opt === 'All' ? '全部' : opt === 'Gloss' ? '亮面' : opt === 'Matte' ? '哑面' : opt) : opt}
                              </button>
                          ))}
                      </div>
@@ -199,7 +194,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
            <div className="max-w-[1400px] mx-auto px-6 py-20 space-y-32">
               <div className="text-center mb-16">
                  <h1 className="text-5xl md:text-7xl font-display font-bold uppercase tracking-tighter text-neutral-900 mb-6">
-                    {ui.discoverTitle.replace(/<br\/>/g, ' ')}
+                    {lang === 'cn' ? '烫金膜与冷烫膜选型' : 'Hot & Cold Foil Catalog'}
                  </h1>
                  <Link
                     to={`/${lang}/products/foils/`}
@@ -409,12 +404,12 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                
                {filteredFoils.length === 0 && (
                    <div className="py-20 text-center">
-                       <p className="text-neutral-400">No foils found matching filters.</p>
+                       <p className="text-neutral-400">{lang === 'cn' ? '未找到符合条件的色号。' : 'No foils found matching filters.'}</p>
                        <button 
                           onClick={() => {setSelectedSeries('All'); setSelectedFinish('All'); setSearchQuery('');}}
                           className="mt-4 text-pinte-blue font-bold text-sm underline"
                        >
-                           Clear Filters
+                           {lang === 'cn' ? '清除筛选条件' : 'Clear Filters'}
                        </button>
                    </div>
                )}
@@ -423,7 +418,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
 
        {/* Footer */}
        <div className="border-t border-neutral-100 py-12 text-center text-neutral-400 text-sm mt-auto">
-          <p>© 2026 PINTE Catalog. Colors are digital simulations and may vary.</p>
+          <p>{lang === 'cn' ? '屏幕颜色仅供参考，请以实物签样为准。' : 'Screen colours are approximate. Confirm the finish with a physical sample.'} <Link to={`/${lang}/quote/`}>{lang === 'cn' ? '索取色样' : 'Request a sample'}</Link></p>
        </div>
     </div>
   );

@@ -37,18 +37,6 @@ const nextSteps = {
   pigment: ['products/category/PLPY', 'Compare PL and PY pigment foils', '对照 PL 和 PY 颜料箔'],
 };
 
-function technicalSection(source, cn) {
-  const heading = cn ? '知乎中文科普版' : 'PrintPlanet 技术长评版';
-  const block = source.split(/^## /m).find(section => section.startsWith(heading + '\n'));
-  if (!block) throw new Error('Missing bilingual section: ' + heading);
-  let number = 0;
-  return block.slice(heading.length).trim().split('\n').map(line => {
-    if (/^1\. /.test(line)) return line.replace(/^1\./, ++number + '.');
-    if (line.trim()) number = 0;
-    return line.trimEnd();
-  }).join('\n');
-}
-
 function copyFor(post, entry, lang, guideLinks) {
   const cn = lang === 'cn';
   const [summary, ...parts] = entry[lang];
@@ -64,7 +52,7 @@ function copyFor(post, entry, lang, guideLinks) {
     return '[' + publisher + ': ' + (cn ? zh : en) + '](' + url + ')';
   });
   const content = [
-    ...(entry.extract ? [technicalSection(post.content, cn)] : parts.length ? parts : [post.content]),
+    ...(parts.length ? parts : [post.content]),
     ...(entry.trial === 'hot-stamping'
       ? ['[' + (cn ? '下载热烫版温、速度与停留时间记录表' : 'Record die temperature, speed and dwell time') +
         ' (PDF)](/resources/hot-stamping-trial-' + lang + '.pdf)'] : []),

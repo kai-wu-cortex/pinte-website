@@ -42,6 +42,7 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, backTo, lang, ui 
   };
   const isCn = lang === 'cn';
   const cold = item.id === 'PC-Cold';
+  const decorative = item.id === 'G-Hex' || item.id === 'G-Strip';
   const labels = {
     substrates: isCn ? '适用底材' : 'Compatible Substrates',
     colors: isCn ? '颜色与效果' : 'Colors and Effects',
@@ -200,7 +201,7 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, backTo, lang, ui 
                             {/* Temperature or Extra Info */}
                             <div className="bg-neutral-50 rounded-3xl p-8">
                                 <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
-                                    <Thermometer className="text-pinte-blue"/> {cold ? (isCn ? '冷烫工艺' : 'Cold transfer') : t.tempRec}
+                                    <Thermometer className="text-pinte-blue"/> {decorative ? (isCn ? '打样确认' : 'Sample approval') : cold ? (isCn ? '冷烫工艺' : 'Cold transfer') : t.tempRec}
                                 </h3>
                                 {item.temp ? (
                                     <div className="space-y-6">
@@ -228,7 +229,11 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, backTo, lang, ui 
                                     </div>
                                 ) : (
                                     <p className="text-neutral-500">
-                                        {cold ? (
+                                        {decorative ? (
+                                            <Link to={`/${lang}/quote/`}>
+                                                {isCn ? '提交目标尺寸、用量、材料与加工方式，确认样品和验收要求。' : 'Send the size, quantity, material and application method to confirm samples and acceptance criteria.'}
+                                            </Link>
+                                        ) : cold ? (
                                             <Link to={`/${lang}/guides/uv-cold-foil-troubleshooting/`}>
                                                 {isCn ? '使用冷烫试机表确认胶型、固化顺序、车速与剥离效果。' : 'Use the UV cold foil trial sheet to check adhesive, cure sequence, speed and release.'}
                                             </Link>
@@ -319,7 +324,7 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, backTo, lang, ui 
                                 </div>
                             ))}
                             {(!item.applications || item.applications.length === 0) && (
-                                <p className="text-neutral-400 italic">Suitable for general packaging.</p>
+                                <p className="text-neutral-400 italic">{isCn ? '请说明应用要求，以便确认型号。' : 'Please specify the intended application to confirm the grade.'}</p>
                             )}
                         </div>
                         {item.faqs?.length ? (

@@ -57,7 +57,6 @@ const ProductItem: React.FC = () => {
       logo: 'https://www.pintecl.com/logo.svg',
     },
     category: selectedSeries.name,
-    material: enrichedItem.compatibleSubstrates?.join(', ') || enrichedItem.tags?.join(', '),
     url: `https://www.pintecl.com${canonicalUrl}/`,
     additionalProperty: [
       ...[...(enrichedItem.params || []), ...(enrichedItem.technicalParameters || [])].map(({ label, value }) => ({

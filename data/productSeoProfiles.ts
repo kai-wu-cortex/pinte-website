@@ -38,6 +38,56 @@ const PLASTIC_TESTS_CN = ['附着力', '百格胶带测试', '耐酒精', '耐�
 
 const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
   en: {
+    'G-Hex': {
+      seoTitle: 'Hexagonal Glitter Powder for Screen Printing & Packaging',
+      compatibleSubstrates: ['Printed board', 'Coated labels', 'Tested textile stock'],
+      colors: ['Metallic', 'Holographic', 'Iridescent'],
+      specifications: [
+        { label: 'Cut', value: 'Hexagonal' },
+        { label: 'Particle size', value: 'Confirm nominal and maximum size in µm' },
+        { label: 'Pack unit', value: 'Confirm net weight per colour' },
+      ],
+      processes: ['Screen printing in a binder', 'Scatter coating on adhesive'],
+      technicalParameters: [
+        { label: 'Screen', value: 'Compare the largest particles with the clear opening, not mesh count alone. Check for blocked areas on repeat prints.' },
+        { label: 'Binder', value: 'Keep the binder, loading and drying conditions constant when comparing two cuts. Inspect a blank alongside both prints.' },
+      ],
+      qualityTests: ['Screen passage', 'Colour bleed', 'Dry rub-off', 'Fold inspection'],
+      applications: ['Gift cartons', 'Decorative labels', 'Cards', 'Textile prints'],
+      moq: 'Confirm the minimum per cut and colour, not just the total weight.',
+      samplePolicy: 'Send your binder type, mesh opening and finish reference. Agree on sample weight and shipping before dispatch.',
+      customizationLeadTime: 'Confirm the production date after approval of the cut and colour.',
+      imageAlt: 'Hexagonal glitter powder for decorative prints and packaging',
+      faqs: [
+        { question: 'Why does a print lose sparkle after drying?', answer: 'Compare the wet and dried print with an approved sample under the same light. Check particle coverage and whether the binder obscures the reflective faces before changing colour.' },
+        { question: 'Does a screen trial qualify this glitter for nail polish?', answer: 'No. A packaging trial only tests that print. Ask for grade-specific end-use documentation and have your formulator check the intended base separately.' },
+      ],
+    },
+    'G-Strip': {
+      seoTitle: 'Decorative Sequins for Fabrics, Trims & Craft Designs',
+      compatibleSubstrates: ['Fabric swatches', 'Trims', 'Craft backing'],
+      colors: ['Match the physical colour reference'],
+      specifications: [
+        { label: 'Profile', value: 'Confirm shape and edge finish' },
+        { label: 'Dimensions', value: 'Length and width in mm' },
+        { label: 'Attachment', value: 'Confirm hole layout if sewn' },
+      ],
+      processes: ['Stitching on punched designs', 'Bonding after a compatibility trial'],
+      technicalParameters: [
+        { label: 'Flexibility', value: 'Bend a decorated swatch at the intended seam. Check for edge lift and distortion against an untouched control.' },
+        { label: 'Appearance', value: 'Compare the assembled pattern under the agreed lighting, not only the loose pieces in a bag.' },
+      ],
+      qualityTests: ['Attachment retention', 'Edge condition', 'Flexibility', 'Colour match'],
+      applications: ['Garment details', 'Decorative trims', 'Craft panels'],
+      moq: 'Confirm the minimum per shape, size and finish and the counting or weighing unit.',
+      samplePolicy: 'Send a dimensioned drawing, backing sample and attachment method to agree on a small test set.',
+      customizationLeadTime: 'Check the schedule after shape and sample approval. Confirm any tooling requirement first.',
+      imageAlt: 'Decorative sequins for fabric trim and craft panels',
+      faqs: [
+        { question: 'What should a sequin drawing show?', answer: 'Give outside dimensions, the viewing face and any hole position and diameter. Include a finished sample if pieces overlap.' },
+        { question: 'How do I check the attachment on fabric?', answer: 'Use the production backing and fastening method. Compare loose or tilted pieces before and after the agreed flex or care test.' },
+      ],
+    },
     'PK-Universal': {
       seoTitle: 'Gold Hot Stamping Foil for Paper Packaging - 640mm x 120m',
       compatibleSubstrates: ['Paper', 'Coated paper', 'White card', 'OPP laminated paper', 'Printed cartons', 'Gift box board', 'Label stock'],
@@ -143,7 +193,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       applications: ['Security labels', 'Tobacco packaging', 'Alcohol packaging', 'Toothpaste boxes', 'Promotional cartons'],
       imageAlt: 'Gold, silver and holographic foil rolls for packaging',
       faqs: [
-        { question: 'Is holographic foil mainly decorative or anti-counterfeit?', answer: 'It can be decorative, security-oriented, or both. For higher anti-counterfeit requirements, confirm pattern, registration and customization needs before ordering.' },
+        { question: 'Is holographic foil mainly decorative or anti-counterfeit?', answer: 'A stock rainbow finish is decorative. A security project needs a defined custom feature, registration tolerance and a way for the intended verifier to check the mark.' },
         { question: 'Can holographic foil be used on paper boxes?', answer: 'Yes. Test on the actual printed or laminated paper to confirm adhesion, edge definition and holographic effect.' },
         { question: 'Does holographic foil need special machine settings?', answer: 'Use supplier ranges only as starting points. Holographic effect stability depends on substrate, pressure, temperature and foil tension.' },
         { question: 'Can PINTE send samples?', answer: COMMON_EN.samplePolicy },
@@ -320,6 +370,56 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
     },
   },
   cn: {
+    'G-Hex': {
+      seoTitle: '六角金葱粉：丝网印刷与礼盒包装闪粉',
+      compatibleSubstrates: ['印刷纸板', '涂布标签', '经打样的织物'],
+      colors: ['金属色', '镭射', '幻彩'],
+      specifications: [
+        { label: '切片', value: '六角形' },
+        { label: '粒径', value: '确认标称与最大尺寸（微米）' },
+        { label: '包装', value: '按颜色确认每包净重' },
+      ],
+      processes: ['混入胶浆丝印', '涂胶后撒粉'],
+      technicalParameters: [
+        { label: '过网', value: '用最大粒径核对网孔净开口，不只看目数。连续印刷后检查是否有局部堵网。' },
+        { label: '胶浆', value: '比较两种粒径时，保持同一胶浆、加粉比例与干燥条件，旁边留一张未加粉的空白对照。' },
+      ],
+      qualityTests: ['过网情况', '渗色', '干后摩擦掉粉', '折痕检查'],
+      applications: ['礼品盒', '装饰标签', '贺卡', '织物印花'],
+      moq: '按粒径、颜色分别确认起订量，不只看总重量。',
+      samplePolicy: '提供胶浆类型、网孔尺寸和目标效果，寄出前确认样品重量和运费。',
+      customizationLeadTime: '按确认的粒径与颜色核对生产排期。',
+      imageAlt: '用于丝印装饰和礼盒包装的六角金葱粉',
+      faqs: [
+        { question: '为什么干后没有刚印好时闪？', answer: '在同一光线下对照湿样、干样与签样。先看单位面积的颗粒覆盖率，再看胶层是否遮住反光面，不要直接换颜色。' },
+        { question: '丝印测试合格可以直接用于指甲油吗？', answer: '不可以。包装测试只说明该印样表现。须核对具体型号的用途资料，由配方团队另行评估实际底液。' },
+      ],
+    },
+    'G-Strip': {
+      seoTitle: '织物、服装饰边与手工装饰亮片',
+      compatibleSubstrates: ['织物样片', '饰边', '手工制品底板'],
+      colors: ['按实物色样确认'],
+      specifications: [
+        { label: '片形', value: '确认轮廓及边缘处理' },
+        { label: '尺寸', value: '以毫米注明长、宽' },
+        { label: '固定方式', value: '缝制款需确认孔位' },
+      ],
+      processes: ['带孔款缝制', '验证相容性后粘合'],
+      technicalParameters: [
+        { label: '柔韧性', value: '沿成品预定缝位弯折样片，与未处理样对照，检查翘边和变形。' },
+        { label: '外观', value: '在约定光线下比较排好图案后的效果，不只隔着包装袋看散片。' },
+      ],
+      qualityTests: ['固定牢度', '边缘状态', '柔韧性', '颜色比对'],
+      applications: ['服装局部装饰', '饰边', '手工作品'],
+      moq: '按形状、尺寸和效果核对起订量，注明按片还是按重量计价。',
+      samplePolicy: '提供尺寸图、实际面料和固定方式，确认小批试样数量。',
+      customizationLeadTime: '先核对是否需另开刀模，确认片形与实样后再安排交期。',
+      imageAlt: '用于织物饰边及手工作品的装饰亮片',
+      faqs: [
+        { question: '亮片打样图要标哪些尺寸？', answer: '标出外轮廓尺寸和正面方向。需要缝制时标明孔位和孔径；亮片会相互搭接时，请附成品参考样。' },
+        { question: '如何验证亮片在织物上的牢度？', answer: '采用量产面料和实际固定方式，在约定的弯折或护理测试前后，分别检查是否松动、歪斜或脱落。' },
+      ],
+    },
     'PK-Universal': {
       seoTitle: '纸盒彩盒用金色烫金膜 - 640mm x 120m',
       compatibleSubstrates: ['纸张', '铜版纸', '白卡纸', 'OPP 覆膜纸', '印刷纸盒', '礼盒纸板', '标签材料'],
@@ -425,7 +525,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       applications: ['防伪标签', '烟包', '酒包', '牙膏盒', '促销彩盒'],
       imageAlt: '金色、银色和镭射包装烫金膜卷材',
       faqs: [
-        { question: '镭射烫金膜是装饰还是防伪？', answer: '可以用于装饰，也可用于防伪。更高防伪需求需确认图案、定位精度和定制要求。' },
+        { question: '镭射烫金膜是装饰还是防伪？', answer: '通用彩虹图案用于装饰。防伪项目还要约定专属特征、套位公差以及谁用什么方法验真。' },
         { question: '镭射膜能用于纸盒彩盒吗？', answer: '可以，应在真实印刷或覆膜纸上确认附着力、边缘清晰度和镭射效果。' },
         { question: '镭射膜需要特殊参数吗？', answer: '供应商参数只能作为起点，镭射效果稳定性取决于底材、压力、温度和张力。' },
         { question: '能否寄样？', answer: COMMON_CN.samplePolicy },

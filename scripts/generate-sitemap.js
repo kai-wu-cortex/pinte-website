@@ -693,7 +693,7 @@ function generateProductFeed() {
       applications: series.applications,
       colors: series.colors,
       specifications: series.params,
-      recommended_temperature: ['DIGITAL', 'GLITTER'].includes(seriesId) ? undefined : series.temp,
+      grades: CONTENT_EN.CATALOG_DATA[seriesId].map(item => item.id),
       target_markets: ['Vietnam', 'Thailand', 'Malaysia', 'Indonesia', 'Singapore', 'Southeast Asia', 'United States', 'Europe'],
     });
   }

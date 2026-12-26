@@ -610,19 +610,19 @@ const Home: React.FC = () => {
           </div>
        </section>
       <SEOMeta
-        title={lang === 'cn' ? 'PINTE 品特｜烫金膜/电化铝/冷烫膜制造商｜纸盒、塑料、皮革、标签包装' : 'PINTE Hot Stamping Foil Manufacturer for Packaging, Labels, Plastic and Leather'}
+        title={lang === 'cn' ? '品特 PINTE 烫金膜与冷烫膜厂家｜纸盒、标签与塑胶烫印' : 'PINTE | Hot Stamping Foil & Cold Foil Manufacturer'}
+        image={content.HERO_SLIDES[0].image}
         description={lang === 'cn'
-          ? '品特 PINTE 是东莞烫金膜、电化铝、冷烫膜、镭射烫金膜和颜料箔制造商，服务纸盒彩盒、化妆品包装、标签、塑料件和皮革 Logo 烫印。可提供色卡、样卷、分切规格和按底材打样测试。'
-          : 'PINTE manufactures hot stamping foil, cold foil, holographic foil, pigment foil and electro aluminum foil for paper boxes, cosmetic packaging, labels, plastic caps, ABS parts and leather logos. Request color cards, sample rolls and substrate-based testing support.'
+          ? '东莞品特生产烫金膜（电化铝）、冷烫膜、镭射箔与颜料箔，适用于纸盒彩盒、标签、化妆品瓶盖和皮革标志。提供色卡、样卷、按底材打样与定制分切。'
+          : 'PINTE makes hot stamping foil and cold foil in Dongguan for cartons, labels, plastic caps and leather. Request a colour card, a trial roll or custom slitting.'
         }
         keywords={lang === 'cn'
           ? ['烫金箔', '烫金膜', '电化铝', '冷烫箔', '颜料箔', '全息烫金箔', '烫金', '包装印刷', '东莞', '中国', '东南亚', '越南', '东莞烫金膜', '塑胶烫金膜', '颜料箔', '化妆品烫印箔', '化妆品烫金', '纸张烫印', '纸张烫金加工', '东莞高端烫金箔生产厂家', '中国冷烫箔供应商', '东南亚烫金膜批发', '越南电化铝定制', '全息烫金箔厂家直销', '颜料箔生产厂家', '包装印刷用烫金箔', '塑胶皮革烫金膜', '数码冷烫', '数码冷烫烫金膜', '丝印冷烫', '丝印冷烫烫金膜', '数码印刷烫金箔', '出口东南亚烫金箔', '品特PINTE烫金箔', '烫金膜涂布', '定制化烫金箔']
           : ['hot stamping foil', 'cold foil', 'digital foil', 'pigment foil', 'holographic foil', 'metallic foil', 'packaging', 'leather', 'plastic', 'digital printing', 'Southeast Asia', 'Vietnam', 'China', 'manufacturer', 'high-end hot stamping foil manufacturer in Dongguan China', 'cold foil supplier for Southeast Asia', 'holographic hot stamping foil wholesale', 'pigment foil for packaging printing', 'custom metallic foil for leather', 'digital printing foil for plastic', 'hot stamping foil export to Vietnam', 'PINTE hot stamping foil factory', 'hot stamping foil coating', 'custom hot stamping foil']
         }
         type="website"
-        geoRegion="CN"
-        geoPlacename="Dongguan, Guangdong"
-        geoPosition="22.7860 113.8860"
+        geoRegion="CN-44"
+        geoPlacename="Dongguan"
         locale={lang === 'cn' ? 'zh_CN' : 'en_US'}
         canonicalUrl={`/${lang}`}
       />

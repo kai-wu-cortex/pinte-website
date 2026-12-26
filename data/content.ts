@@ -104,7 +104,7 @@ export const CONTENT_EN: ContentData = {
     "features": [
       {
         "title": "Anti-Oxidation",
-        "desc": "Special coating prevents oxidation on dark/heavy ink surfaces.",
+        "desc": "Compare dark printed and unprinted areas for changes in tone after conditioning.",
         "icon": "Zap"
       },
       {
@@ -157,26 +157,22 @@ export const CONTENT_EN: ContentData = {
       "Matte Silver",
       "Rose Gold"
     ],
-    "temp": {
-      "flat": "95 - 105°C",
-      "round": "140 - 170°C"
-    }
   },
   "PC": {
     "id": "PC",
-    "name": "PC Plastic/Cold Foils Series",
-    "subtitle": "PLASTIC/COLD FOILS SERIES",
+    "name": "PC Plastic Hot Stamping Foil",
+    "subtitle": "PC SERIES",
     "description": "PC hot stamping foil is designed for plastic packaging, cosmetic caps and appliance parts. Identify the resin, mould release, paint or topcoat on the stamping surface. Trial ABS, PP and PVC separately. For a cap that will contact fragrance, specify the liquid, contact time and rub method before comparing the standard and alcohol-resistant grades.",
     "heroImage": "https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pc.png",
     "features": [
       {
         "title": "Alcohol Resistant",
-        "desc": "Withstands alcohol wiping, meets cosmetic packaging standards.",
+        "desc": "For PC-Alcohol, agree the test liquid, load and rub count on the finished part.",
         "icon": "Droplet"
       },
       {
         "title": "Good Slitting",
-        "desc": "Neat edges, no burrs, no foil dusting.",
+        "desc": "Check the slit edges for loose coating and examine the transfer boundary on the part.",
         "icon": "Box"
       },
       {
@@ -223,10 +219,6 @@ export const CONTENT_EN: ContentData = {
       "Holographic",
       "Brushed"
     ],
-    "temp": {
-      "flat": "100 - 160°C",
-      "round": "180 - 230°C"
-    }
   },
   "PLPY": {
     "id": "PLPY",
@@ -237,7 +229,7 @@ export const CONTENT_EN: ContentData = {
     "features": [
       {
         "title": "High Coverage",
-        "desc": "Easily covers dark substrates without transparency.",
+        "desc": "Check opacity across a split of dark and unprinted stock.",
         "icon": "Layers"
       },
       {
@@ -290,10 +282,6 @@ export const CONTENT_EN: ContentData = {
       "Blue",
       "Pantone Custom"
     ],
-    "temp": {
-      "flat": "100 - 150°C",
-      "round": "150 - 190°C"
-    }
   },
   "DIGITAL": {
     "id": "DIGITAL",
@@ -352,10 +340,6 @@ export const CONTENT_EN: ContentData = {
       "Silver",
       "Holographic Plain"
     ],
-    "temp": {
-      "flat": "UV Curing",
-      "round": "Cold Transfer"
-    }
   },
   "GLITTER": {
     "id": "GLITTER",
@@ -365,8 +349,8 @@ export const CONTENT_EN: ContentData = {
     "heroImage": "https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/BST-005.jpg",
     "features": [
       {
-        "title": "Solvent Resistant",
-        "desc": "No fading or melting in nail polish or glue.",
+        "title": "Binder compatibility",
+        "desc": "Compare colour bleed and settling in the intended binder against an uncoloured control.",
         "icon": "Droplet"
       },
       {
@@ -386,8 +370,8 @@ export const CONTENT_EN: ContentData = {
         "value": "PET / PVC / Alum"
       },
       {
-        "label": "Heat Res",
-        "value": "180°C - 260°C"
+        "label": "Heat exposure",
+        "value": "Check grade, temperature and duration"
       },
       {
         "label": "Shape",
@@ -418,10 +402,6 @@ export const CONTENT_EN: ContentData = {
       "Metallic",
       "Iridescent"
     ],
-    "temp": {
-      "flat": "Room Temp",
-      "round": "Injection Temp"
-    }
   }
 },
   CATALOG_DATA: {
@@ -430,15 +410,15 @@ export const CONTENT_EN: ContentData = {
         id: 'PK-Universal',
         name: 'PK Universal',
         subtitle: 'Classic Formula, All-Round Application',
-        description: 'PK Universal is one of PINTE best-sellers with excellent versatility. Provides outstanding gloss and adhesion on coated paper, cardboard, and OPP laminates.',
-        content: 'Market-proven for years with a stable formula. Excellent performance on high-speed machines, light release, clean edges, and minimal dusting. The top choice for packaging inventory.',
+        description: 'Start with PK Universal gold hot stamping foil for coated paper and folding cartons. Test edges and fold adhesion on the printed or OPP-laminated stock.',
+        content: 'Include a solid patch, a reversed letter and a line near the crease in one proof. Keep a flat sheet beside the finished carton to see when the first break appears.',
         image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pk.png',
         detailImage: '',
         tags: ['Best Seller', 'General Use'],
         features: [
-          { title: 'Broad Applicability', desc: 'Compatible with 90% of paper and laminates' },
+          { title: 'Broad Applicability', desc: 'Compare the coated and laminated finishes separately' },
           { title: 'High Gloss', desc: 'Mirror-like effect elevates packaging' },
-          { title: 'Easy Operation', desc: 'Wide temperature window (95-130°C)' }
+          { title: 'Easy Operation', desc: 'Record dwell and speed with the measured die temperature' }
         ],
         params: [
           { label: 'Thickness', value: '12 micron' },
@@ -490,13 +470,13 @@ export const CONTENT_EN: ContentData = {
         id: 'PK-Holo',
         name: 'PK Holographic Plain',
         subtitle: 'Light Magic, Security Choice',
-        description: 'Uses high-precision molding to create rainbow-like halo effects. Seamless holographic plain foils enhance tech feel and offer security features.',
+        description: 'PK-Holo gives labels and cartons a shifting rainbow effect. Compare the repeat and viewing angle on a finished pack. A stock pattern alone does not authenticate an item.',
         image: 'https://www.pintecl.com/images/guides/source/hot-stamping-foil-metallic-roll-library-1200x675.webp',
         detailImage: '',
         tags: ['Security', 'Visual Effect'],
         features: [
           { title: 'High Brightness', desc: 'High diffraction efficiency, vivid colors' },
-          { title: 'Seamless', desc: 'Continuous embossing, no seam lines' }
+          { title: 'Pattern repeat', desc: 'Inspect a full repeat for joins across the artwork' }
         ],
         applications: ['Toothpaste Boxes', 'Security Labels', 'Tobacco/Alcohol Packaging'],
         temp: { flat: '95 - 110°C', round: '130 - 160°C' }
@@ -507,12 +487,12 @@ export const CONTENT_EN: ContentData = {
           id: 'PC-Standard',
           name: 'PC Standard Plastic Foil',
           subtitle: 'General Plastic Solution',
-          description: 'Suitable for general ABS, PS, Acrylic. Clear stamping edges, no burrs. Ideal for appliance panels and stationery.',
+          description: 'Trial PC Standard on ABS, PS or acrylic parts such as panels and pen barrels. Check the actual paint or moulded surface for fine edges and adhesion after cooling.',
           image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pc.png',
           detailImage: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/detail/PCdetail.jpg',
           features: [
             { title: 'Versatile', desc: 'Fits many hard plastics' },
-            { title: 'Easy Release', desc: 'Non-stick on high speed stamping' }
+            { title: 'Easy Release', desc: 'Check release at the target line speed' }
           ],
           applications: ['Appliance Panels', 'Pen Barrels', 'Switches'],
           temp: { flat: '120 - 150°C', round: '180 - 210°C' }
@@ -1016,7 +996,7 @@ export const CONTENT_ZH: ContentData = {
       description: "PK 咖啡底烫金膜可用于纸盒彩盒、压纹礼盒及部分带涂层的皮具打样。请提供印刷或覆膜后的实样，在同一张版上放入最细的字和最大实地。先看纹理低处有没有漏烫，再检查小字收边和折盒后附着情况，据此选型。",
       heroImage: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pk.png',
       features: [
-        { title: '重油墨不氧化', desc: '特有涂层配方，防止在深色/重油墨表面氧化。', icon: "Zap" },
+        { title: '重墨面测试', desc: '用深色实地和未印刷区对照，放置后复查金属色与光泽。', icon: "Zap" },
         { title: '强附着力', desc: '针对粗纹纸、压纹皮革等不平整表面优化。', icon: "Layers" },
         { title: '离型稳定', desc: '剥离干净，边缘锐利，适合大面积烫印。', icon: "CheckCircle2" },
       ],
@@ -1029,17 +1009,16 @@ export const CONTENT_ZH: ContentData = {
       substrates: ['粗纹纸', '特种纸', '人造皮 (PU/PVC)', '真皮', '充皮纸', '触感纸'],
       applications: ['高档酒盒', '化妆品包装', '皮具吊牌', '精装书封面'],
       colors: ['亮金', '亮银', '哑金', '哑银', '玫瑰金'],
-      temp: { flat: '95 - 105°C', round: '140 - 170°C' }
     },
     PC: {
       id: 'PC',
-      name: 'PC 塑胶/冷烫系列',
-      subtitle: 'Plastic/Cold Foils Series',
+      name: 'PC 塑胶烫金膜',
+      subtitle: 'PC SERIES',
       description: "PC 塑胶烫金膜用于化妆品瓶盖、塑料包装及电器装饰件。选型前先确认树脂、脱模残留、喷漆或罩光层。ABS、PP、PVC 需要分别试烫。接触香水的瓶盖，应先约定测试液、接触时间和擦拭方法，再比较标准级与耐酒精级。",
       heroImage: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pc.png',
       features: [
-        { title: '耐酒精', desc: '烫印后可耐酒精擦拭，符合化妆品包材标准。', icon: "Droplet" },
-        { title: '分切性好', desc: '烫印边缘整齐，无毛边，无金粉脱落。', icon: "Box" },
+        { title: '耐酒精', desc: 'PC 耐酒精级需在实件上约定测试液、负荷与擦拭次数。', icon: "Droplet" },
+        { title: '分切性好', desc: '检查分切边是否掉粉，并观察烫印后图案边缘。', icon: "Box" },
         { title: '兼容UV', desc: '支持在UV光油表面进行后续烫印。', icon: "Layers" },
       ],
       params: [
@@ -1048,10 +1027,9 @@ export const CONTENT_ZH: ContentData = {
         { label: '光泽度', value: '高亮 / 镜面' },
         { label: '测试', value: '3M胶带百格测试' },
       ],
-      substrates: ['ABS', 'PS', 'PVC', 'PMMA (亚克力)', '过油纸张', ' 过油PET胶片'],
-      applications: ['包装盒', '手机壳', '软管', '电子产品装饰件', '艺术纸'],
+      substrates: ['ABS', 'PS', 'PVC', 'PMMA (亚克力)', 'PP', 'PE 软管'],
+      applications: ['口红管', '粉盒', '睫毛膏管', '洁面乳软管', '电器面板'],
       colors: ['金属色', '全息色', '拉丝纹'],
-      temp: { flat: '100 - 160°C', round: '180 - 230°C' }
     },
     PLPY: {
       id: 'PLPY',
@@ -1073,7 +1051,6 @@ export const CONTENT_ZH: ContentData = {
       substrates: ['铜版纸', '白卡纸', '艺术纸', '充皮纸', '皮革'],
       applications: ['贺卡', '礼品盒', '吊牌', '铅笔杆', '日期打码'],
       colors: ['黑', '白', '红', '蓝', '以及Pantone定制色'],
-      temp: { flat: '100 - 150°C', round: '150 - 190°C' }
     },
     DIGITAL: {
       id: 'DIGITAL',
@@ -1095,7 +1072,6 @@ export const CONTENT_ZH: ContentData = {
       substrates: ['UV光油表面', '数码喷印胶层', '丝印 UV 胶层'],
       applications: ['个性化名片', '少量包装打样', '日化标签', '创意印刷品'],
       colors: ['亮金', '亮银', '全息素面'],
-      temp: { flat: 'UV 固化', round: '冷压转移' }
     },
     GLITTER: {
       id: 'GLITTER',
@@ -1104,20 +1080,19 @@ export const CONTENT_ZH: ContentData = {
       description: "选金葱粉先确定粒径、形状、颜色和成品使用的胶黏剂。礼盒和装饰标签打样，要等胶层干燥后再看闪度和覆盖范围，还要检查摩擦与折叠是否掉粉。针对有特殊要求的用途，请按具体型号核对适用范围和检测资料。",
       heroImage: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/BST-005.jpg',
       features: [
-        { title: '耐溶剂', desc: '在指甲油、胶水中不褪色、不溶化。', icon: "Droplet" },
+        { title: '载体相容性', desc: '与未加粉的空白载体对比，检查实际配方中的渗色与沉降。', icon: "Droplet" },
         { title: '形状规则', desc: '标准正六角形，边缘整齐。', icon: "Box" },
         { title: '规格齐全', desc: '从 1/4" 到 1/500" 多种粒径可选。', icon: "Star" },
       ],
       params: [
         { label: '材质', value: 'PET / PVC / 铝材' },
-        { label: '耐温', value: '180°C - 260°C' },
+        { label: '受热条件', value: '按型号核对温度与持续时间' },
         { label: '形状', value: '六角 / 四角 / 条状 / 异形' },
         { label: '检测文件', value: '按型号和用途核对' },
       ],
       substrates: ['纸张', '布料', '塑胶', '指甲油', '油墨'],
       applications: ['圣诞饰品', '丝网印刷', '美甲', '注塑', '贺卡'],
       colors: ['镭射', '七彩', '金银', '幻彩'],
-      temp: { flat: '常温', round: '注塑高温' }
     }
   },
   CATALOG_DATA: {
@@ -1126,15 +1101,15 @@ export const CONTENT_ZH: ContentData = {
         id: 'PK-Universal',
         name: 'PK 通用型 (Universal)',
         subtitle: '经典配方，全能应用',
-        description: 'PK 通用型是品特最畅销的系列之一，具有优异的通用性。无论是铜版纸、白卡纸还是OPP复膜表面，都能提供出色的光泽度和附着力。',
-        content: '该产品经过多年市场验证，配方稳定。在高速烫印机上表现优异，离型轻快，边缘清晰，极少出现拉丝或飞金现象。是印刷包装厂的常备库存首选。',
+        description: '铜版纸、白卡折叠盒可先试 PK 通用型金色烫金膜。印刷后与 OPP 覆膜后分别打样，比较细线收边和折后附着。',
+        content: '同一张样上放一块实地、一个反白字，并在折线附近加细线。保留未折的平张，与成盒样对照，确认最早出现断裂的工序。',
         image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pk.png',
         detailImage: '',
         tags: ['Best Seller', 'General Use'],
         features: [
-          { title: '广泛适用性', desc: '兼容90%的纸张与复膜材料' },
+          { title: '广泛适用性', desc: '分别比较涂布纸面和覆膜面的烫印效果' },
           { title: '高光泽度', desc: '镜面效果显著，提升包装档次' },
-          { title: '易操作', desc: '宽泛的温度适应范围 (95-130°C)' }
+          { title: '易操作', desc: '同步记录实测版温、速度与停留时间' }
         ],
         params: [
           { label: '厚度', value: '12 micron' },
@@ -1185,14 +1160,14 @@ export const CONTENT_ZH: ContentData = {
       {
         id: 'PK-Holo',
         name: 'PK 镭射素面 (Holographic)',
-        subtitle: '光影魔术，防伪首选',
-        description: '采用高精度模压技术，呈现彩虹般的光圈效果。无缝镭射素面不仅提升了包装的科技感，由于其制造难度高，还具有一定的防伪属性。',
+        subtitle: '纸盒与标签镭射装饰',
+        description: 'PK 镭射素面用于标签和纸盒上的彩虹变色效果。请在实样上核对重复周期和观察角度。普通镭射图案本身不能证明产品真伪。',
         image: 'https://www.pintecl.com/images/guides/source/hot-stamping-foil-metallic-roll-library-1200x675.webp',
         detailImage: '',
         tags: ['Security', 'Visual Effect'],
         features: [
           { title: '高亮度', desc: '衍射效率高，色彩鲜艳' },
-          { title: '无版缝', desc: '连续压印技术，无接缝痕迹' }
+          { title: '接缝检查', desc: '检查一个完整重复周期内是否有接缝穿过图文' }
         ],
         applications: ['牙膏盒', '防伪标贴', '烟酒包装'],
         temp: { flat: '95 - 110°C', round: '130 - 160°C' }
@@ -1203,12 +1178,12 @@ export const CONTENT_ZH: ContentData = {
         id: 'PC-Standard',
         name: 'PC 标准塑胶箔',
         subtitle: '通用塑胶方案',
-        description: '适用于一般 ABS, PS, 亚克力材质。烫印字迹清晰，边缘整齐无毛刺。是电子电器面板、文具用品的理想选择。',
+        description: 'ABS、PS 或亚克力面板和笔杆可试 PC 标准塑胶箔。分别核对喷涂面与原塑胶面，冷却后观察细字边缘和附着。',
         image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pc.png',
         detailImage: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/detail/PCdetail.jpg',
         features: [
           { title: '通用性强', desc: '适配多种硬质塑料' },
-          { title: '易剥离', desc: '高速冲压不粘模' }
+          { title: '易剥离', desc: '在目标速度下观察离型和收边' }
         ],
         applications: ['家电面板', '圆珠笔杆', '开关插座'],
         temp: { flat: '120 - 150°C', round: '180 - 210°C' }

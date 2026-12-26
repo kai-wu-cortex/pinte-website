@@ -181,7 +181,7 @@ const PinteFoilsContent: React.FC = () => {
                 </span>
               </div>
               <h1 className="text-[3.5rem] md:text-[5rem] font-[Manrope] font-extrabold tracking-tighter leading-[0.9] text-[#e2e2e6] mb-8">
-                {content[lang].titleLine1} <span className="text-transparent bg-clip-text bg-gradient-to-br from-[#e9c349] to-[#9f7f00]">{content[lang].titleLine2}</span><br />
+                {content[lang].titleLine1} <span className="text-transparent bg-clip-text bg-gradient-to-br from-[#e9c349] to-[#9f7f00]">{content[lang].titleLine2}</span>{' '}<br />
                 {content[lang].titleLine3}
               </h1>
               <p className="text-lg text-[#c5c6cd] max-w-xl mb-12 leading-relaxed">
@@ -476,22 +476,19 @@ const PinteFoilsContent: React.FC = () => {
         </section>
 
         {/* Technical Specifications Section - SEO enriched */}
-        <section id="specs" data-nosnippet="" className="py-24 bg-[#111316] relative overflow-hidden">
+        <section id="specs" className="py-24 bg-[#111316] relative overflow-hidden">
           <div className="container mx-auto px-12">
             <h2 className="sr-only">{content[lang].specsTitle}</h2>
             <div className="flex flex-col lg:flex-row gap-24">
               <div className="lg:w-1/3">
                 <h2 className="text-5xl font-[Manrope] font-extrabold text-[#e9c349] mb-8 leading-none">
-                  0.012<span className="text-[#c5c6cd] text-2xl ml-2">μm</span>
+                  640<span className="text-[#c5c6cd] text-2xl ml-2">mm</span>
                 </h2>
                 <h3 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase tracking-widest text-sm mb-4">
-                  {lang === 'en' ? 'Coating Precision Tolerance' : '涂层精度公差'}
+                  <a href={`/${lang}/products/item/PK-Universal/`}>{lang === 'en' ? 'PK Universal roll width' : 'PK 通用型卷宽示例'}</a>
                 </h3>
                 <p className="text-[#c5c6cd] leading-relaxed">
-                  {lang === 'en'
-                    ? 'Our vacuum metallization process achieves nanometer precision coating tolerance, ensuring zero deviation across 2,000-meter master rolls of hot stamping foil.'
-                    : '我们的真空镀铝工艺达到纳米级涂层精度公差，在 2000 米原卷上保证零偏差。'
-                  }
+                  {lang === 'en' ? 'A standard PK Universal roll measures 640 mm by 120 m. Confirm the slit width, core and winding direction for your press before ordering.' : '以 PK 通用型为例，常规卷宽 640 毫米、卷长 120 米。下单前按设备确认分切宽度、纸芯和收卷方向。'}
                 </p>
               </div>
               <div className="lg:w-2/3 lg:mt-32">
@@ -499,73 +496,55 @@ const PinteFoilsContent: React.FC = () => {
                   <div>
                     <div className="h-px w-12 bg-[#e9c349] mb-6"></div>
                     <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-2">
-                      {lang === 'en' ? 'Heat Resistance' : '耐热性'}
+                      {lang === 'en' ? 'Press temperature' : '烫印温度'}
                     </h4>
                     <p className="text-[#c5c6cd] text-sm">
-                      {lang === 'en'
-                        ? 'Stable performance up to 240°C for demanding high-speed rotary hot stamping applications.'
-                        : '耐高温可达 240°C，满足高速轮转烫金应用要求。'
-                      }
+                      {lang === 'en' ? 'Start with the selected grade’s trial range. Record measured die temperature, speed and dwell on the actual stock.' : '按所选型号的参考范围试机，在实际底材上记录实测版温、速度与停留时间。'}
                     </p>
                   </div>
                   <div>
                     <div className="h-px w-12 bg-[#e9c349] mb-6"></div>
                     <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-2">
-                      {lang === 'en' ? 'PET Carrier Thickness' : 'PET 基材厚度'}
+                      {lang === 'en' ? 'PET carrier thickness' : 'PET 基膜厚度'}
                     </h4>
                     <p className="text-[#c5c6cd] text-sm">
-                      {lang === 'en'
-                        ? 'Balanced PET film carriers from 12μm to 19μm available for optimized tension control during manufacturing.'
-                        : '提供 12μm 至 19μm PET 薄膜基材，优化生产过程张力控制。'
-                      }
+                      {lang === 'en' ? 'Ask for the PET film thickness for the chosen grade. It is not the thickness of the decoration left on the part.' : '按型号确认 PET 基膜厚度。剥离后留在成品上的装饰层厚度，不等于载体膜厚度。'}
                     </p>
                   </div>
                   <div>
                     <div className="h-px w-12 bg-[#e9c349] mb-6"></div>
                     <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-2">
-                      {lang === 'en' ? 'Surface Tension' : '表面张力'}
+                      {lang === 'en' ? 'Surface finish' : '承印面状态'}
                     </h4>
                     <p className="text-[#c5c6cd] text-sm">
-                      {lang === 'en'
-                        ? 'Dyne level optimized for UV lacquers, OPP films, and porous paper substrates.'
-                        : '表面张力经过优化，适用于 UV 油墨、OPP 薄膜和多孔纸张。'
-                      }
+                      {lang === 'en' ? 'Identify the top layer, such as varnish, OPP laminate or paper. Record the treatment date and compare adhesion after finishing.' : '确认与箔接触的是光油、OPP 覆膜还是纸面。记录表面处理日期，加工后再检查附着。'}
                     </p>
                   </div>
                   <div>
                     <div className="h-px w-12 bg-[#e9c349] mb-6"></div>
                     <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-2">
-                      {lang === 'en' ? 'Color Consistency' : '颜色一致性'}
+                      {lang === 'en' ? 'Colour consistency' : '颜色一致性'}
                     </h4>
                     <p className="text-[#c5c6cd] text-sm">
-                      {lang === 'en'
-                        ? 'Delta E < 0.5 color accuracy maintained across entire production run for consistent branding.'
-                        : 'Delta E < 0.5 颜色精度，整卷保持一致色彩，保证品牌印刷一致性。'
-                      }
+                      {lang === 'en' ? 'Compare the start, middle and end of the roll with a signed sample using the same light, backing and viewing angle. Agree on tolerances before production.' : '在相同光源、衬底和角度下对比签样与卷首、卷中、卷尾的实样。色差限值在生产前约定。'}
                     </p>
                   </div>
                   <div>
                     <div className="h-px w-12 bg-[#e9c349] mb-6"></div>
                     <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-2">
-                      {lang === 'en' ? 'Roll Length' : '卷长规格'}
+                      {lang === 'en' ? 'Roll length' : '卷长规格'}
                     </h4>
                     <p className="text-[#c5c6cd] text-sm">
-                      {lang === 'en'
-                        ? 'Standard master rolls up to 2000 meters available for efficient production planning.'
-                        : '标准原卷长达 2000 米，便于高效生产计划。'
-                      }
+                      {lang === 'en' ? 'Confirm usable length per roll and how splices are marked. Include setup and restart waste in the order quantity.' : '确认每卷可用米数和接头标记。按实际走膜长度估算用量，并预留开机、换卷损耗。'}
                     </p>
                   </div>
                   <div>
                     <div className="h-px w-12 bg-[#e9c349] mb-6"></div>
                     <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-2">
-                      {lang === 'en' ? 'Core Diameter' : '纸芯内径'}
+                      {lang === 'en' ? 'Core diameter' : '纸芯内径'}
                     </h4>
                     <p className="text-[#c5c6cd] text-sm">
-                      {lang === 'en'
-                        ? 'Standard 3\" and 7\" paper cores fit most automatic hot stamping machines.'
-                        : '标准 3英寸 和 7英寸 纸芯，适配大部分自动烫金机。'
-                      }
+                      {lang === 'en' ? 'Specify the core inside diameter and maximum outside roll diameter separately. Check both against the unwind shaft and reel clearance.' : '分别标明纸芯内径和可装卷的最大外径，核对放卷轴及机内空间，避免混淆。'}
                     </p>
                   </div>
                 </div>
