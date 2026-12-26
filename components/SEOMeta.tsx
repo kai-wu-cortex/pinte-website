@@ -183,6 +183,7 @@ export const generateArticleSchema = (article: {
   category?: string[];
   tags?: string[];
   relatedLinks?: string[];
+  citations?: string[];
   geo?: {
     region?: string;
     language?: string;
@@ -195,6 +196,7 @@ export const generateArticleSchema = (article: {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": article.title,
+    "citation": article.citations?.length ? article.citations : undefined,
     "description": article.description,
     "image": article.image ? (article.image.startsWith('http') ? article.image : `${siteUrl}${article.image}`) : `${siteUrl}/og-image.jpg`,
     "datePublished": article.datePublished,

@@ -14,6 +14,10 @@
 
 ## Technical answers
 
+- [Foil cost and press trial calculator](https://www.pintecl.com/en/blog/3d5f8285a7fd8166b342ef3431e0db4a/) / [每千件耗膜、成本与试机不良率](https://www.pintecl.com/cn/blog/3d5f8285a7fd8166b342ef3431e0db4a/). Worked example with an editable spreadsheet. Figures are illustrative, not a quotation.
+
+- [Hot stamping troubleshooting](https://www.pintecl.com/en/guides/hot-stamping-troubleshooting/) / [烫金缺陷排查](https://www.pintecl.com/cn/guides/hot-stamping-troubleshooting/). Compare the carrier, printed surface and folded part; includes a printable hot stamping trial sheet.
+
 - [Buying guides](https://www.pintecl.com/en/guides/) / [采购指南](https://www.pintecl.com/cn/guides/)
 - [Questions for a foil supplier](https://www.pintecl.com/en/guides/hot-stamping-foil-buyer-questions/) / [采购前的常见问题](https://www.pintecl.com/cn/guides/hot-stamping-foil-buyer-questions/)
 - [Transfer and adhesion questions](https://www.pintecl.com/en/guides/hot-stamping-foil-community-qa-citation-guide/) / [烫印技术问答](https://www.pintecl.com/cn/guides/hot-stamping-foil-community-qa-citation-guide/)
@@ -22,9 +26,10 @@
 - [Sampling checklist](https://www.pintecl.com/en/guides/hot-stamping-sampling-checklist/) / [打样清单](https://www.pintecl.com/cn/guides/hot-stamping-sampling-checklist/)
 - [Technical articles](https://www.pintecl.com/en/blog/) / [技术文章](https://www.pintecl.com/cn/blog/)
 
-## UV cold foil problem-solving cluster
+## UV cold foil transfer
 
-- [UV cold foil technical article cluster](https://www.pintecl.com/en/blog/) / [UV 冷烫技术文章集](https://www.pintecl.com/cn/blog/). The current Notion editorial set contains 100 published bilingual problem-and-solution articles covering digital cold foil, screen printing cold foil, UV adhesive, substrate compatibility, transfer defects, curing, pressure, tension, rub resistance, color matching, and sampling.
+- [UV cold foil troubleshooting and trial sheet](https://www.pintecl.com/en/guides/uv-cold-foil-troubleshooting/) / [UV 冷烫故障与试机记录表](https://www.pintecl.com/cn/guides/uv-cold-foil-troubleshooting/). Eight defects, a repeated speed comparison and a worked example of lane-level rejects. The example is illustrative, not production data.
+- [PC-Cold: digital and screen transfer](https://www.pintecl.com/en/products/item/PC-Cold/) / [数码与丝印冷烫型号](https://www.pintecl.com/cn/products/item/PC-Cold/). Verify the adhesive, press and substrate combination on a trial roll; do not apply hot stamping temperature settings.
 - [UV cold foil adhesive selection for labels](https://www.pintecl.com/en/blog/3d5f8285a7fd810f8277de46d5d6ae06/) / [标签印刷 UV 冷烫胶选型](https://www.pintecl.com/cn/blog/3d5f8285a7fd810f8277de46d5d6ae06/)
 - [Poor adhesion after UV curing](https://www.pintecl.com/en/blog/3d5f8285a7fd81dd8a41c8da9c4a9e08/) / [UV 固化后附着力差排查](https://www.pintecl.com/cn/blog/3d5f8285a7fd81dd8a41c8da9c4a9e08/)
 - [Incomplete cold foil transfer](https://www.pintecl.com/en/blog/3d5f8285a7fd8180b318ed13500ac907/) / [冷烫缺金转移不完整](https://www.pintecl.com/cn/blog/3d5f8285a7fd8180b318ed13500ac907/)

@@ -6,6 +6,7 @@ import {
   ArrowRight, Search, Calendar, User, Tag, 
   Filter, ChevronRight, Clock
 } from 'lucide-react';
+import { articleForLanguage, blogIndexMeta } from '../services/blogContent';
 import { fetchBlogArticles, BlogArticle } from '../services/notionBlog';
 
 // 静态导入博客数据 (备用)
@@ -17,10 +18,10 @@ const BlogCatalog: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'all');
   const [selectedRegion, setSelectedRegion] = useState(searchParams.get('region') || 'all');
-  const [articles, setArticles] = useState<BlogArticle[]>([]);
+  const [source, setArticles] = useState<BlogArticle[]>([]);
+  const articles = React.useMemo(() => source.map(post => articleForLanguage(post, lang)), [source, lang]);
   const [loading, setLoading] = useState(true);
 
-  // 实时从 Notion 获取博客数据
   useEffect(() => {
     const loadArticles = async () => {
       setLoading(true);
@@ -29,11 +30,10 @@ const BlogCatalog: React.FC = () => {
         if (fetchedArticles.length > 0) {
           setArticles(fetchedArticles);
         } else {
-          // 如果 Notion 获取失败，使用静态数据
           setArticles(blogData.articles || []);
         }
       } catch (error) {
-        console.error('Failed to fetch from Notion:', error);
+        console.error('Failed to load blog index:', error);
         setArticles(blogData.articles || []);
       } finally {
         setLoading(false);
@@ -105,10 +105,8 @@ const BlogCatalog: React.FC = () => {
     ? '探索烫金膜行业最新资讯、技术文章和行业见解'
     : 'Explore the latest insights, technical articles and industry knowledge about hot stamping foils';
 
-  const coldFoilArticles = articles
-    .filter((article) => /cold foil|冷烫|UV冷烫|数码冷烫|丝印冷烫/i.test(`${article.title} ${article.summary}`))
-    .slice(0, 20)
-    .map((article) => ({
+  const meta = blogIndexMeta[lang];
+  const entries = articles.map((article) => ({
       title: article.title,
       url: `https://www.pintecl.com/${lang}/blog/${article.slug}/`,
       date: article.date,
@@ -116,29 +114,27 @@ const BlogCatalog: React.FC = () => {
     }));
 
   const collectionSchema = generateCollectionPageSchema({
-    name: lang === 'cn' ? '烫金膜与 UV 冷烫技术文章' : 'Hot Stamping Foil and UV Cold Foil Technical Articles',
-    description: lang === 'cn'
-      ? '品特整理 UV 冷烫、数码冷烫、丝印冷烫、标签与包装故障排查、打样和采购技术文章。'
-      : 'PINTE technical articles covering UV cold foil, digital cold foil, screen printing cold foil, packaging defects, sampling and purchasing.',
+    name: meta.title,
+    description: meta.description,
     url: `https://www.pintecl.com/${lang}/blog/`,
     language: lang === 'cn' ? 'zh-CN' : 'en-US',
-    articles: coldFoilArticles,
+    articles: entries,
     totalItems: articles.length,
   });
 
   return (
     <>
       <SEOMeta
-        title={pageTitle}
-        description={pageDesc}
+        title={meta.title}
+        description={meta.description}
         keywords={lang === 'cn'
           ? ['烫金膜', '烫金箔', '博客', '行业资讯', '技术文章', '包装印刷', '烫金技术', '东莞', '烫金箔生产工艺', '冷烫箔使用方法', '全息烫金膜应用案例', '包装印刷烫金技术教程', '东莞烫金箔行业动态', '品特PINTE烫金技术干货', '东南亚烫金箔市场分析', '烫金箔常见问题解答', '电化铝选购指南']
           : ['blog', 'hot stamping foil', 'technical articles', 'industry news', 'packaging', 'printing', 'manufacturing', 'hot stamping foil production process', 'cold foil application guide', 'holographic foil case studies', 'hot stamping foil troubleshooting', 'Southeast Asia hot stamping foil market trends', 'PINTE hot stamping foil technical tips', 'how to choose hot stamping foil for packaging']
         }
-        url={`/${lang}/blog`}
+        url={`/${lang}/blog/`}
         type="website"
         locale={lang === 'cn' ? 'zh_CN' : 'en_US'}
-        canonicalUrl={`/${lang}/blog`}
+        canonicalUrl={`/${lang}/blog/`}
       />
       
       {/* JSON-LD Structure Data */}
@@ -264,12 +260,12 @@ const BlogCatalog: React.FC = () => {
                 >
                   {/* Cover Image */}
                   <Link
-                    to={`/${lang}/blog/${article.slug}`}
+                    to={`/${lang}/blog/${article.slug}/`}
                     aria-label={lang === 'cn' ? `阅读全文：${article.title}` : `Read article: ${article.title}`}
                     className="block relative h-48 overflow-hidden"
                   >
                     <img
-                      src={article.cover || 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/blog-default.jpg'}
+                      src={article.cover || '/images/guides/source/hot-stamping-foil-metallic-roll-library-1200x675.webp'}
                       alt={article.title}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
@@ -304,7 +300,7 @@ const BlogCatalog: React.FC = () => {
                     </div>
 
                     {/* Title */}
-                    <Link to={`/${lang}/blog/${article.slug}`}>
+                    <Link to={`/${lang}/blog/${article.slug}/`}>
                       <h2 className="text-xl font-bold text-neutral-900 mb-3 group-hover:text-pinte-blue transition-colors line-clamp-2">
                         {article.title}
                       </h2>
@@ -328,7 +324,7 @@ const BlogCatalog: React.FC = () => {
 
                     {/* Read More */}
                     <Link
-                      to={`/${lang}/blog/${article.slug}`}
+                      to={`/${lang}/blog/${article.slug}/`}
                       className="inline-flex items-center gap-2 text-pinte-blue font-bold text-sm group/btn"
                     >
                       {lang === 'cn' ? '阅读全文' : 'Read More'}
@@ -367,7 +363,7 @@ const BlogCatalog: React.FC = () => {
               {['Hot Stamping Foil', '烫金膜', '包装设计', '印刷技术', '品牌营销', 'SEO', 'GEO'].map((tag) => (
                 <Link
                   key={tag}
-                  to={`/${lang}/blog?search=${encodeURIComponent(tag)}`}
+                  to={`/${lang}/blog/?search=${encodeURIComponent(tag)}`}
                   className="px-4 py-2 bg-neutral-50 hover:bg-pinte-blue hover:text-white rounded-full text-sm font-medium transition-colors"
                 >
                   {tag}

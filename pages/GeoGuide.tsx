@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, ClipboardCheck, HelpCircle, Layers, Wrench } from 'lucide-react';
 import SEOMeta, { generateBreadcrumbSchema } from '../components/SEOMeta';
-import { GEO_GUIDES, getGeoGuide, guideCustomerText, type GuideLang } from '../data/geoGuides';
+import { getGeoGuide, guideCustomerText, type GuideLang } from '../data/geoGuides';
 import { useLanguage } from '../contexts/LanguageContext';
 import { resolveGuideImageAsset, resolveGuideInlineImageAssets } from '../data/guideImages';
 
@@ -22,6 +22,8 @@ const faqSchema = (guide: NonNullable<ReturnType<typeof getGeoGuide>>, lang: Gui
     },
   })),
 });
+
+const guideSection = (lang: GuideLang) => lang === 'cn' ? '烫印选型与试机指南' : 'Foil selection and press trials';
 
 const articleSchema = (guide: NonNullable<ReturnType<typeof getGeoGuide>>, lang: GuideLang) => {
   const image = resolveGuideImageAsset({
@@ -48,8 +50,24 @@ const articleSchema = (guide: NonNullable<ReturnType<typeof getGeoGuide>>, lang:
         url: `${SITE_URL}/logo.svg`,
       },
     },
-    mainEntityOfPage: `${SITE_URL}/${lang}/guides/${guide.slug}/`,
-    articleSection: 'Hot Stamping Foil Procurement Guide',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/${lang}/guides/${guide.slug}/` },
+    datePublished: guide.datePublished ?? '2026-06-26',
+    dateModified: guide.dateModified ?? guide.datePublished ?? '2026-06-26',
+    articleSection: guideSection(lang),
+    citation: guide.sourceReferences?.map(source => source.url),
+    ...(guide.worksheet && {
+      hasPart: [{
+        '@type': 'DigitalDocument',
+        url: `${SITE_URL}/resources/${guide.worksheet}-trial-${lang}.pdf`,
+        encodingFormat: 'application/pdf',
+        inLanguage: lang === 'cn' ? 'zh-CN' : 'en',
+      }, {
+        '@type': 'SpreadsheetDigitalDocument',
+        url: `${SITE_URL}/resources/foil-cost-trial-${lang}.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        inLanguage: lang === 'cn' ? 'zh-CN' : 'en',
+      }],
+    }),
     keywords: [guide.primaryKeyword[lang], ...guide.secondaryKeywords[lang]]
       .map((keyword) => guideCustomerText(keyword, lang))
       .join(', '),
@@ -67,7 +85,7 @@ const articleSchema = (guide: NonNullable<ReturnType<typeof getGeoGuide>>, lang:
 const GeoGuide: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const { lang: currentLang } = useLanguage();
+  const { lang: currentLang, content } = useLanguage();
   const lang = asGuideLang(currentLang);
   const guide = getGeoGuide(slug);
   const text = (value: string) => guideCustomerText(value, lang);
@@ -87,6 +105,16 @@ const GeoGuide: React.FC = () => {
     );
   }
 
+  const related = guide.relatedRoutes.flatMap(route => {
+    const [area, type, id] = route.split('/');
+    if (area === 'quote') return [];
+    let label: string | undefined;
+    if (area === 'guides') label = getGeoGuide(type)?.title[lang];
+    if (area === 'solutions') label = content.SOLUTIONS_DATA[type]?.title;
+    if (type === 'category') label = Object.values(content.PRODUCT_DATA).find(p => p.id === id)?.name;
+    if (type === 'item') label = Object.values(content.CATALOG_DATA).flat().find(p => p.id === id)?.name;
+    return label ? [{ route, label: text(label) }] : [];
+  });
   const canonicalUrl = `/${lang}/guides/${guide.slug}`;
   const keywords = [guide.primaryKeyword[lang], ...guide.secondaryKeywords[lang], 'PINTE', 'hot stamping foil'].map(text);
   const guideImage = resolveGuideImageAsset({
@@ -112,9 +140,9 @@ const GeoGuide: React.FC = () => {
         description={text(guide.metaDescription[lang])}
         keywords={keywords}
         type="article"
-        publishedTime="2026-06-26"
+        publishedTime={guide.datePublished ?? '2026-06-26'}
         author="PINTE"
-        section="Hot Stamping Foil Procurement"
+        section={guideSection(lang)}
         tags={keywords}
         image={guideImage.src}
         locale={lang === 'cn' ? 'zh_CN' : 'en_US'}
@@ -126,13 +154,13 @@ const GeoGuide: React.FC = () => {
 
       <main className="bg-neutral-50 pt-24 pb-20">
         <article className="max-w-[1120px] mx-auto px-6">
-          <button
-            onClick={() => navigate(-1)}
+          <Link
+            to={`/${lang}/guides/`}
             className="inline-flex items-center gap-2 text-neutral-600 hover:text-pinte-blue font-semibold mb-8"
           >
             <ArrowLeft size={18} />
-            {lang === 'cn' ? '返回' : 'Back'}
-          </button>
+            {lang === 'cn' ? '返回指南' : 'All guides'}
+          </Link>
 
           <section className="bg-white border border-neutral-100 rounded-3xl p-8 md:p-12 shadow-sm mb-8">
             <p className="text-sm font-bold tracking-wide uppercase text-pinte-blue mb-4">
@@ -147,6 +175,16 @@ const GeoGuide: React.FC = () => {
             <p className="mt-6 text-sm text-neutral-500">
               {lang === 'cn' ? '目标读者：' : 'Audience: '}
               {text(guide.audience[lang])}
+              {guide.worksheet && (
+                <>
+                <a className="block mt-3 font-semibold text-pinte-blue underline" href={`/resources/${guide.worksheet}-trial-${lang}.pdf`} download>
+                  {lang === 'cn' ? '下载试机记录表（A4 PDF）' : 'Download the press trial sheet (A4 PDF)'}
+                </a>
+                <a className="block mt-3 font-semibold text-pinte-blue underline" href={`/resources/foil-cost-trial-${lang}.xlsx`} download>
+                  {lang === 'cn' ? '每千件合格品成本与试机不良率计算表（Excel）' : 'Cost per 1,000 accepted units and trial defect rates (Excel)'}
+                </a>
+                </>
+              )}
             </p>
           </section>
 
@@ -164,7 +202,7 @@ const GeoGuide: React.FC = () => {
             </figcaption>
           </figure>
 
-          <section className="bg-white border border-neutral-100 rounded-3xl p-6 md:p-8 mb-8">
+          {!guide.worksheet && !guide.buyerQuestions && <section className="bg-white border border-neutral-100 rounded-3xl p-6 md:p-8 mb-8">
             <h2 className="text-2xl font-bold text-neutral-950 mb-4">
               {lang === 'cn' ? '深度判断框架' : 'Deep evaluation framework'}
             </h2>
@@ -194,7 +232,7 @@ const GeoGuide: React.FC = () => {
                 </p>
               </div>
             </div>
-          </section>
+          </section>}
 
           <section className="bg-white border border-neutral-100 rounded-3xl p-5 md:p-6 shadow-sm mb-8">
             <h2 className="text-2xl font-bold text-neutral-950 mb-5">
@@ -312,65 +350,35 @@ const GeoGuide: React.FC = () => {
             </section>
           )}
 
-          {guide.researchMatrix && (
+          {guide.buyerQuestions && (
             <section className="bg-white border border-neutral-100 rounded-3xl p-6 md:p-8 mb-8">
               <h2 className="text-2xl font-bold text-neutral-950 mb-3">
-                {lang === 'cn' ? '采购高频问题矩阵' : 'Buyer Question Matrix'}
+                {lang === 'cn' ? '按应用场景查找采购问答' : 'Buying questions by application'}
               </h2>
-              <p className="text-neutral-600 mb-5">
-                {lang === 'cn'
-                  ? '按采购型、对比型、故障解决型、参数型、应用场景型拆分，并给出真实采购顾虑、常见参考来源、页面类型和评分。'
-                  : 'Segmented by procurement, comparison, troubleshooting, parameter, and application intent, with buyer concerns, source types, page formats, and scores.'}
-              </p>
               <div className="overflow-x-auto">
-                <table className="min-w-[1180px] w-full text-left border-collapse text-sm">
+                <table className="min-w-[720px] w-full text-left border-collapse text-sm">
                   <thead>
                     <tr className="border-b border-neutral-200 text-neutral-500">
                       <th className="py-3 pr-4">#</th>
-                      <th className="py-3 pr-4">{lang === 'cn' ? '用途场景' : 'Scenario'}</th>
-                      <th className="py-3 pr-4">{lang === 'cn' ? '问题' : 'Question'}</th>
-                      <th className="py-3 pr-4">{lang === 'cn' ? '意图' : 'Intent'}</th>
-                      <th className="py-3 pr-4">{lang === 'cn' ? '真实采购顾虑' : 'Real buyer concern'}</th>
-                      <th className="py-3 pr-4">{lang === 'cn' ? '常见引用来源' : 'Common sources'}</th>
-                      <th className="py-3 pr-4">{lang === 'cn' ? '页面类型' : 'Page type'}</th>
-                      <th className="py-3 pr-4">{lang === 'cn' ? '转化' : 'Conv.'}</th>
-                      <th className="py-3 pr-4">{lang === 'cn' ? '参考价值' : 'Reference'}</th>
-                      <th className="py-3">{lang === 'cn' ? '优先级' : 'Priority'}</th>
+                      <th className="py-3 pr-4">{lang === 'cn' ? '用途场景' : 'Application'}</th>
+                      <th className="py-3 pr-4">{lang === 'cn' ? '采购问题与顾虑' : 'Question and risk'}</th>
+                      <th className="py-3">{lang === 'cn' ? '如何选择与验收' : 'What to check'}</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {guide.researchMatrix.map((row, index) => (
-                      <tr key={`${row.scenario.en}-${row.question.en}`} className="border-b border-neutral-100 align-top">
+                    {guide.buyerQuestions.map((row, index) => (
+                      <tr key={row.question.en} id={`question-${index + 1}`} className="border-b border-neutral-100 align-top">
                         <td className="py-4 pr-4 font-bold text-neutral-500">{index + 1}</td>
                         <td className="py-4 pr-4 font-semibold text-neutral-900">{text(row.scenario[lang])}</td>
-                        <td className="py-4 pr-4 text-neutral-900">{text(row.question[lang])}</td>
-                        <td className="py-4 pr-4 text-pinte-blue font-semibold">{text(row.intent[lang])}</td>
-                        <td className="py-4 pr-4 text-neutral-600">{text(row.concern[lang])}</td>
-                        <td className="py-4 pr-4 text-neutral-600">{text(row.sources[lang])}</td>
-                        <td className="py-4 pr-4 text-neutral-600">{text(row.pageType[lang])}</td>
-                        <td className="py-4 pr-4 font-bold text-neutral-900">{row.conversionScore}</td>
-                        <td className="py-4 pr-4 font-bold text-neutral-900">{row.citationScore}</td>
-                        <td className="py-4 font-bold text-pinte-blue">{row.priority}</td>
+                        <th scope="row" className="py-4 pr-4 text-neutral-900">
+                          {text(row.question[lang])}
+                          <span className="block mt-1 font-normal text-neutral-600">{text(row.concern[lang])}</span>
+                        </th>
+                        <td className="w-1/2 py-4 text-neutral-700">{text(row.answer[lang])}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-              </div>
-            </section>
-          )}
-
-          {guide.pageRecommendations && (
-            <section className="bg-white border border-neutral-100 rounded-3xl p-6 md:p-8 mb-8">
-              <h2 className="text-2xl font-bold text-neutral-950 mb-5">
-                {lang === 'cn' ? '站内页面分配建议' : 'Recommended Site Page Allocation'}
-              </h2>
-              <div className="grid md:grid-cols-2 gap-4">
-                {guide.pageRecommendations[lang].map((item) => (
-                  <div key={item.pageType} className="rounded-2xl bg-neutral-50 p-5">
-                    <h3 className="font-bold text-neutral-950 mb-2">{text(item.pageType)}</h3>
-                    <p className="text-neutral-600">{text(item.questions)}</p>
-                  </div>
-                ))}
               </div>
             </section>
           )}
@@ -487,12 +495,12 @@ const GeoGuide: React.FC = () => {
                 : 'Send your substrate, artwork, and testing standard. PINTE can provide color cards, sample rolls, slitting options, and substrate-based model recommendations.'}
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to={`/${lang}/quote`} className="bg-white text-pinte-blue px-6 py-3 rounded-full font-bold">
+              <Link to={`/${lang}/quote/`} className="bg-white text-pinte-blue px-6 py-3 rounded-full font-bold">
                 {lang === 'cn' ? '申请样品 / 报价' : 'Request Sample / Quote'}
               </Link>
-              {GEO_GUIDES.filter((item) => item.slug !== guide.slug).slice(0, 2).map((item) => (
-                <Link key={item.slug} to={`/${lang}/guides/${item.slug}`} className="border border-white/30 px-6 py-3 rounded-full font-semibold text-white">
-                  {text(item.title[lang])}
+              {related.slice(0, 2).map((item) => (
+                <Link key={item.route} to={`/${lang}/${item.route}/`} className="border border-white/30 px-6 py-3 rounded-full font-semibold text-white">
+                  {item.label}
                 </Link>
               ))}
             </div>

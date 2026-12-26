@@ -291,6 +291,9 @@ export const resolveGuideImageAsset = ({
 }: GuideImageContext): GuideImageAsset => {
   const haystack = `${slug} ${cluster} ${intent} ${primaryKeyword}`.toLowerCase();
 
+  if (slug === 'uv-cold-foil-troubleshooting') return GUIDE_IMAGE_ASSETS.labelColdFoil;
+  if (slug === 'hot-stamping-troubleshooting') return GUIDE_IMAGE_ASSETS.troubleshooting;
+  if (slug === 'hot-stamping-foil-community-qa-citation-guide') return GUIDE_IMAGE_ASSETS.sampling;
   if (slug || primaryKeyword) {
     return resolveGuideLibraryImageAsset(haystack);
   }

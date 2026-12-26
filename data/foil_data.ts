@@ -2,6 +2,8 @@
 
 import { FoilItem } from '../types';
 
+const swatches = 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/product/';
+
 export const FOIL_CATALOG: FoilItem[] = [
   {
     "id": "1",
@@ -11,8 +13,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Sterling.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk1.jpeg"
+    "image": swatches + "Sterling.png",
+    "previewImage": swatches + "pcpk1.jpeg"
   },
   {
     "id": "2",
@@ -22,8 +24,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Stellar.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk2.jpeg"
+    "image": swatches + "Stellar.png",
+    "previewImage": swatches + "pcpk2.jpeg"
   },
   {
     "id": "3",
@@ -33,8 +35,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-002M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk3.jpeg"
+    "image": swatches + "PK-002M.png",
+    "previewImage": swatches + "pcpk3.jpeg"
   },
   {
     "id": "4",
@@ -44,8 +46,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-003M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk4.jpeg"
+    "image": swatches + "PK-003M.png",
+    "previewImage": swatches + "pcpk4.jpeg"
   },
   {
     "id": "5",
@@ -55,8 +57,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Just.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk5.jpeg"
+    "image": swatches + "Just.png",
+    "previewImage": swatches + "pcpk5.jpeg"
   },
   {
     "id": "6",
@@ -66,8 +68,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Marlin.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk6.jpeg"
+    "image": swatches + "Marlin.png",
+    "previewImage": swatches + "pcpk6.jpeg"
   },
   {
     "id": "7",
@@ -77,8 +79,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-111.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk7.jpeg"
+    "image": swatches + "PK-111.png",
+    "previewImage": swatches + "pcpk7.jpeg"
   },
   {
     "id": "8",
@@ -88,8 +90,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Alchemist.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk8.jpeg"
+    "image": swatches + "Alchemist.png",
+    "previewImage": swatches + "pcpk8.jpeg"
   },
   {
     "id": "9",
@@ -99,8 +101,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Abyss.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk9.jpeg"
+    "image": swatches + "Abyss.png",
+    "previewImage": swatches + "pcpk9.jpeg"
   },
   {
     "id": "10",
@@ -110,8 +112,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-110M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk10.jpeg"
+    "image": swatches + "PK-110M.png",
+    "previewImage": swatches + "pcpk10.jpeg"
   },
   {
     "id": "11",
@@ -121,8 +123,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Queen’s.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk11.jpeg"
+    "image": swatches + "Queen’s.png",
+    "previewImage": swatches + "pcpk11.jpeg"
   },
   {
     "id": "12",
@@ -132,8 +134,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Queen’s.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk12.jpeg"
+    "image": swatches + "Queen’s.png",
+    "previewImage": swatches + "pcpk12.jpeg"
   },
   {
     "id": "13",
@@ -143,8 +145,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Lemon.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk13.jpeg"
+    "image": swatches + "Lemon.png",
+    "previewImage": swatches + "pcpk13.jpeg"
   },
   {
     "id": "14",
@@ -154,8 +156,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Lemon.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk14.jpeg"
+    "image": swatches + "Lemon.png",
+    "previewImage": swatches + "pcpk14.jpeg"
   },
   {
     "id": "15",
@@ -165,8 +167,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Brilliant.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk15.jpeg"
+    "image": swatches + "Brilliant.png",
+    "previewImage": swatches + "pcpk15.jpeg"
   },
   {
     "id": "16",
@@ -176,8 +178,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Showtime.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk16.jpeg"
+    "image": swatches + "Showtime.png",
+    "previewImage": swatches + "pcpk16.jpeg"
   },
   {
     "id": "17",
@@ -187,8 +189,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Parliament.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk17.jpeg"
+    "image": swatches + "Parliament.png",
+    "previewImage": swatches + "pcpk17.jpeg"
   },
   {
     "id": "18",
@@ -198,8 +200,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Ornate.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk18.jpeg"
+    "image": swatches + "Ornate.png",
+    "previewImage": swatches + "pcpk18.jpeg"
   },
   {
     "id": "19",
@@ -209,8 +211,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Plush.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk19.jpeg"
+    "image": swatches + "Plush.png",
+    "previewImage": swatches + "pcpk19.jpeg"
   },
   {
     "id": "20",
@@ -220,8 +222,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Olympic.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk20.jpeg"
+    "image": swatches + "Olympic.png",
+    "previewImage": swatches + "pcpk20.jpeg"
   },
   {
     "id": "21",
@@ -231,8 +233,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Deluxe.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk21.jpeg"
+    "image": swatches + "Deluxe.png",
+    "previewImage": swatches + "pcpk21.jpeg"
   },
   {
     "id": "22",
@@ -242,8 +244,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Bumble.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk22.jpeg"
+    "image": swatches + "Bumble.png",
+    "previewImage": swatches + "pcpk22.jpeg"
   },
   {
     "id": "23",
@@ -253,8 +255,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Blush.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk23.jpeg"
+    "image": swatches + "Blush.png",
+    "previewImage": swatches + "pcpk23.jpeg"
   },
   {
     "id": "24",
@@ -264,8 +266,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Astral Plus (2).png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk24.jpeg"
+    "image": swatches + "Astral Plus (2).png",
+    "previewImage": swatches + "pcpk24.jpeg"
   },
   {
     "id": "25",
@@ -275,8 +277,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Gentlemans.jpg",
-    "previewImage": "https://cos.pintecl.com/product/pcpk25.jpeg"
+    "image": swatches + "Gentlemans.jpg",
+    "previewImage": swatches + "pcpk25.jpeg"
   },
   {
     "id": "26",
@@ -286,8 +288,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Mottled.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk26.jpeg"
+    "image": swatches + "Mottled.png",
+    "previewImage": swatches + "pcpk26.jpeg"
   },
   {
     "id": "27",
@@ -297,8 +299,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-206M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk27.jpeg"
+    "image": swatches + "PK-206M.png",
+    "previewImage": swatches + "pcpk27.jpeg"
   },
   {
     "id": "28",
@@ -308,8 +310,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-207M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk28.jpeg"
+    "image": swatches + "PK-207M.png",
+    "previewImage": swatches + "pcpk28.jpeg"
   },
   {
     "id": "29",
@@ -319,8 +321,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Escova.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk29.jpeg"
+    "image": swatches + "Escova.png",
+    "previewImage": swatches + "pcpk29.jpeg"
   },
   {
     "id": "30",
@@ -330,8 +332,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/5AM.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk30.jpeg"
+    "image": swatches + "5AM.png",
+    "previewImage": swatches + "pcpk30.jpeg"
   },
   {
     "id": "31",
@@ -341,8 +343,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-210M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk31.jpeg"
+    "image": swatches + "PK-210M.png",
+    "previewImage": swatches + "pcpk31.jpeg"
   },
   {
     "id": "32",
@@ -352,8 +354,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-211M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk32.jpeg"
+    "image": swatches + "PK-211M.png",
+    "previewImage": swatches + "pcpk32.jpeg"
   },
   {
     "id": "33",
@@ -363,8 +365,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-212M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk33.jpeg"
+    "image": swatches + "PK-212M.png",
+    "previewImage": swatches + "pcpk33.jpeg"
   },
   {
     "id": "34",
@@ -374,8 +376,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-213M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk34.jpeg"
+    "image": swatches + "PK-213M.png",
+    "previewImage": swatches + "pcpk34.jpeg"
   },
   {
     "id": "35",
@@ -385,8 +387,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-214M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk35.jpeg"
+    "image": swatches + "PK-214M.png",
+    "previewImage": swatches + "pcpk35.jpeg"
   },
   {
     "id": "36",
@@ -396,8 +398,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-215M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk36.jpeg"
+    "image": swatches + "PK-215M.png",
+    "previewImage": swatches + "pcpk36.jpeg"
   },
   {
     "id": "37",
@@ -407,8 +409,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-216M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk37.jpeg"
+    "image": swatches + "PK-216M.png",
+    "previewImage": swatches + "pcpk37.jpeg"
   },
   {
     "id": "38",
@@ -418,8 +420,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-217M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk38.jpeg"
+    "image": swatches + "PK-217M.png",
+    "previewImage": swatches + "pcpk38.jpeg"
   },
   {
     "id": "39",
@@ -429,8 +431,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-218M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk39.jpeg"
+    "image": swatches + "PK-218M.png",
+    "previewImage": swatches + "pcpk39.jpeg"
   },
   {
     "id": "40",
@@ -440,8 +442,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-219M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk40.jpeg"
+    "image": swatches + "PK-219M.png",
+    "previewImage": swatches + "pcpk40.jpeg"
   },
   {
     "id": "41",
@@ -451,8 +453,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PK-220M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk41.jpeg"
+    "image": swatches + "PK-220M.png",
+    "previewImage": swatches + "pcpk41.jpeg"
   },
   {
     "id": "42",
@@ -462,8 +464,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Cheeky.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk42.jpeg"
+    "image": swatches + "Cheeky.png",
+    "previewImage": swatches + "pcpk42.jpeg"
   },
   {
     "id": "43",
@@ -473,8 +475,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Little.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk43.jpeg"
+    "image": swatches + "Little.png",
+    "previewImage": swatches + "pcpk43.jpeg"
   },
   {
     "id": "44",
@@ -484,8 +486,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Rossa.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk44.jpeg"
+    "image": swatches + "Rossa.png",
+    "previewImage": swatches + "pcpk44.jpeg"
   },
   {
     "id": "45",
@@ -495,8 +497,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-302M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk45.jpeg"
+    "image": swatches + "PK-302M.png",
+    "previewImage": swatches + "pcpk45.jpeg"
   },
   {
     "id": "46",
@@ -506,8 +508,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Ornate.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk46.jpeg"
+    "image": swatches + "Ornate.png",
+    "previewImage": swatches + "pcpk46.jpeg"
   },
   {
     "id": "47",
@@ -517,8 +519,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Seville.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk47.jpeg"
+    "image": swatches + "Seville.png",
+    "previewImage": swatches + "pcpk47.jpeg"
   },
   {
     "id": "48",
@@ -528,8 +530,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Saxon.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk48.jpeg"
+    "image": swatches + "Saxon.png",
+    "previewImage": swatches + "pcpk48.jpeg"
   },
   {
     "id": "49",
@@ -539,8 +541,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Steam.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk49.jpeg"
+    "image": swatches + "Steam.png",
+    "previewImage": swatches + "pcpk49.jpeg"
   },
   {
     "id": "50",
@@ -550,8 +552,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Industrial.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk50.jpeg"
+    "image": swatches + "Industrial.png",
+    "previewImage": swatches + "pcpk50.jpeg"
   },
   {
     "id": "51",
@@ -561,8 +563,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-505.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk51.jpeg"
+    "image": swatches + "PK-505.png",
+    "previewImage": swatches + "pcpk51.jpeg"
   },
   {
     "id": "52",
@@ -572,8 +574,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Escova (2).png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk52.jpeg"
+    "image": swatches + "Escova (2).png",
+    "previewImage": swatches + "pcpk52.jpeg"
   },
   {
     "id": "53",
@@ -583,8 +585,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Escova (2).png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk53.jpeg"
+    "image": swatches + "Escova (2).png",
+    "previewImage": swatches + "pcpk53.jpeg"
   },
   {
     "id": "54",
@@ -594,8 +596,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-508.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk54.jpeg"
+    "image": swatches + "PK-508.png",
+    "previewImage": swatches + "pcpk54.jpeg"
   },
   {
     "id": "55",
@@ -605,8 +607,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Epiphany.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk55.jpeg"
+    "image": swatches + "Epiphany.png",
+    "previewImage": swatches + "pcpk55.jpeg"
   },
   {
     "id": "56",
@@ -616,8 +618,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Sugar.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk56.jpeg"
+    "image": swatches + "Sugar.png",
+    "previewImage": swatches + "pcpk56.jpeg"
   },
   {
     "id": "57",
@@ -627,8 +629,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Verdant.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk57.jpeg"
+    "image": swatches + "Verdant.png",
+    "previewImage": swatches + "pcpk57.jpeg"
   },
   {
     "id": "58",
@@ -638,8 +640,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Forager.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk58.jpeg"
+    "image": swatches + "Forager.png",
+    "previewImage": swatches + "pcpk58.jpeg"
   },
   {
     "id": "59",
@@ -649,8 +651,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Poseidon.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk59.jpeg"
+    "image": swatches + "Poseidon.png",
+    "previewImage": swatches + "pcpk59.jpeg"
   },
   {
     "id": "60",
@@ -660,8 +662,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Emperor.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk60.jpeg"
+    "image": swatches + "Emperor.png",
+    "previewImage": swatches + "pcpk60.jpeg"
   },
   {
     "id": "61",
@@ -671,8 +673,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Mirage.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk61.jpeg"
+    "image": swatches + "Mirage.png",
+    "previewImage": swatches + "pcpk61.jpeg"
   },
   {
     "id": "62",
@@ -682,8 +684,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic", 
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-801.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk62.jpeg"
+    "image": swatches + "PK-801.png",
+    "previewImage": swatches + "pcpk62.jpeg"
   },
   {
     "id": "63",
@@ -693,8 +695,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Murex.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk63.jpeg"
+    "image": swatches + "Murex.png",
+    "previewImage": swatches + "pcpk63.jpeg"
   },
   {
     "id": "64",
@@ -704,8 +706,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PK",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Deco.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk64.jpeg"
+    "image": swatches + "Deco.png",
+    "previewImage": swatches + "pcpk64.jpeg"
   },
   {
     "id": "65",
@@ -715,8 +717,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Sterling.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk65.jpeg"
+    "image": swatches + "Sterling.png",
+    "previewImage": swatches + "pcpk65.jpeg"
   },
   {
     "id": "66",
@@ -726,8 +728,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Stellar.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk66.jpeg"
+    "image": swatches + "Stellar.png",
+    "previewImage": swatches + "pcpk66.jpeg"
   },
   {
     "id": "67",
@@ -737,8 +739,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-002M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk67.jpeg"
+    "image": swatches + "PK-002M.png",
+    "previewImage": swatches + "pcpk67.jpeg"
   },
   {
     "id": "68",
@@ -748,8 +750,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Just.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk68.jpeg"
+    "image": swatches + "Just.png",
+    "previewImage": swatches + "pcpk68.jpeg"
   },
   {
     "id": "69",
@@ -759,8 +761,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-111.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk69.jpeg"
+    "image": swatches + "PK-111.png",
+    "previewImage": swatches + "pcpk69.jpeg"
   },
   {
     "id": "70",
@@ -770,8 +772,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Alchemist.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk70.jpeg"
+    "image": swatches + "Alchemist.png",
+    "previewImage": swatches + "pcpk70.jpeg"
   },
   {
     "id": "71",
@@ -781,8 +783,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Queen’s.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk71.jpeg"
+    "image": swatches + "Queen’s.png",
+    "previewImage": swatches + "pcpk71.jpeg"
   },
   {
     "id": "72",
@@ -792,8 +794,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Queen’s.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk72.jpeg"
+    "image": swatches + "Queen’s.png",
+    "previewImage": swatches + "pcpk72.jpeg"
   },
   {
     "id": "73",
@@ -803,8 +805,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Lemon.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk73.jpeg"
+    "image": swatches + "Lemon.png",
+    "previewImage": swatches + "pcpk73.jpeg"
   },
   {
     "id": "74",
@@ -814,8 +816,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Lemon.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk74.jpeg"
+    "image": swatches + "Lemon.png",
+    "previewImage": swatches + "pcpk74.jpeg"
   },
   {
     "id": "75",
@@ -825,8 +827,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Brilliant.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk75.jpeg"
+    "image": swatches + "Brilliant.png",
+    "previewImage": swatches + "pcpk75.jpeg"
   },
   {
     "id": "76",
@@ -836,8 +838,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Showtime.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk76.jpeg"
+    "image": swatches + "Showtime.png",
+    "previewImage": swatches + "pcpk76.jpeg"
   },
   {
     "id": "77",
@@ -847,8 +849,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Parliament.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk77.jpeg"
+    "image": swatches + "Parliament.png",
+    "previewImage": swatches + "pcpk77.jpeg"
   },
   {
     "id": "78",
@@ -858,8 +860,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-220M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk78.jpeg"
+    "image": swatches + "PK-220M.png",
+    "previewImage": swatches + "pcpk78.jpeg"
   },
   {
     "id": "79",
@@ -869,8 +871,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-206M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk79.jpeg"
+    "image": swatches + "PK-206M.png",
+    "previewImage": swatches + "pcpk79.jpeg"
   },
   {
     "id": "80",
@@ -880,8 +882,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-213M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk80.jpeg"
+    "image": swatches + "PK-213M.png",
+    "previewImage": swatches + "pcpk80.jpeg"
   },
   {
     "id": "81",
@@ -891,8 +893,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Mottled.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk81.jpeg"
+    "image": swatches + "Mottled.png",
+    "previewImage": swatches + "pcpk81.jpeg"
   },
   {
     "id": "82",
@@ -902,8 +904,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Bumble.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk82.jpeg"
+    "image": swatches + "Bumble.png",
+    "previewImage": swatches + "pcpk82.jpeg"
   },
   {
     "id": "83",
@@ -913,8 +915,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/5AM.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk83.jpeg"
+    "image": swatches + "5AM.png",
+    "previewImage": swatches + "pcpk83.jpeg"
   },
   {
     "id": "84",
@@ -924,8 +926,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-207M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk84.jpeg"
+    "image": swatches + "PK-207M.png",
+    "previewImage": swatches + "pcpk84.jpeg"
   },
   {
     "id": "85",
@@ -935,8 +937,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PC-208M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk85.jpeg"
+    "image": swatches + "PC-208M.png",
+    "previewImage": swatches + "pcpk85.jpeg"
   },
   {
     "id": "86",
@@ -946,8 +948,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Astral Plus (2).png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk86.jpeg"
+    "image": swatches + "Astral Plus (2).png",
+    "previewImage": swatches + "pcpk86.jpeg"
   },
   {
     "id": "87",
@@ -957,8 +959,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PK-210M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk87.jpeg"
+    "image": swatches + "PK-210M.png",
+    "previewImage": swatches + "pcpk87.jpeg"
   },
   {
     "id": "88",
@@ -968,8 +970,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Cheeky.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk88.jpeg"
+    "image": swatches + "Cheeky.png",
+    "previewImage": swatches + "pcpk88.jpeg"
   },
   {
     "id": "89",
@@ -979,8 +981,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Little.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk89.jpeg"
+    "image": swatches + "Little.png",
+    "previewImage": swatches + "pcpk89.jpeg"
   },
   {
     "id": "90",
@@ -990,8 +992,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Ornate.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk90.jpeg"
+    "image": swatches + "Ornate.png",
+    "previewImage": swatches + "pcpk90.jpeg"
   },
   {
     "id": "91",
@@ -1001,8 +1003,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Saxon.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk91.jpeg"
+    "image": swatches + "Saxon.png",
+    "previewImage": swatches + "pcpk91.jpeg"
   },
   {
     "id": "92",
@@ -1012,8 +1014,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Seville.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk92.jpeg"
+    "image": swatches + "Seville.png",
+    "previewImage": swatches + "pcpk92.jpeg"
   },
   {
     "id": "93",
@@ -1023,8 +1025,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Saxon.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk93.jpeg"
+    "image": swatches + "Saxon.png",
+    "previewImage": swatches + "pcpk93.jpeg"
   },
   {
     "id": "94",
@@ -1034,8 +1036,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PC-503.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk94.jpeg"
+    "image": swatches + "PC-503.png",
+    "previewImage": swatches + "pcpk94.jpeg"
   },
   {
     "id": "95",
@@ -1045,8 +1047,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Seville.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk95.jpeg"
+    "image": swatches + "Seville.png",
+    "previewImage": swatches + "pcpk95.jpeg"
   },
   {
     "id": "96",
@@ -1056,8 +1058,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Steam.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk96.jpeg"
+    "image": swatches + "Steam.png",
+    "previewImage": swatches + "pcpk96.jpeg"
   },
   {
     "id": "97",
@@ -1067,8 +1069,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Kelly.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk97.jpeg"
+    "image": swatches + "Kelly.png",
+    "previewImage": swatches + "pcpk97.jpeg"
   },
   {
     "id": "98",
@@ -1078,8 +1080,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Forager.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk98.jpeg"
+    "image": swatches + "Forager.png",
+    "previewImage": swatches + "pcpk98.jpeg"
   },
   {
     "id": "99",
@@ -1089,8 +1091,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Matte",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PC-610M.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk99.jpeg"
+    "image": swatches + "PC-610M.png",
+    "previewImage": swatches + "pcpk99.jpeg"
   },
   {
     "id": "100",
@@ -1100,8 +1102,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Mirage.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk100.jpeg"
+    "image": swatches + "Mirage.png",
+    "previewImage": swatches + "pcpk100.jpeg"
   },
   {
     "id": "101",
@@ -1111,8 +1113,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Macaw.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk101.jpeg"
+    "image": swatches + "Macaw.png",
+    "previewImage": swatches + "pcpk101.jpeg"
   },
   {
     "id": "102",
@@ -1122,8 +1124,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Metallic",
     "series": "PC",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Orchid.png",
-    "previewImage": "https://cos.pintecl.com/product/pcpk102.jpeg"
+    "image": swatches + "Orchid.png",
+    "previewImage": swatches + "pcpk102.jpeg"
   },
   {
     "id": "103",
@@ -1132,8 +1134,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Pristine.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (1).jpeg",
+    "image": swatches + "Pristine.png",
+    "previewImage": swatches + "pypl (1).jpeg",
     "code": "白 白（White）"
   },
   {
@@ -1143,8 +1145,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Ace.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (2).jpeg",
+    "image": swatches + "Ace.png",
+    "previewImage": swatches + "pypl (2).jpeg",
     "code": "黑 黑（Black）"
   },
   {
@@ -1154,8 +1156,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Abyss.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (3).jpeg",
+    "image": swatches + "Abyss.png",
+    "previewImage": swatches + "pypl (3).jpeg",
     "code": "2379C 蓝灰色（Blue Gray）"
   },
   {
@@ -1165,8 +1167,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Deep.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (4).jpeg",
+    "image": swatches + "Deep.png",
+    "previewImage": swatches + "pypl (4).jpeg",
     "code": "4130C 蓝灰色（Blue Gray）"
   },
   {
@@ -1176,8 +1178,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Smoked.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (5).jpeg",
+    "image": swatches + "Smoked.png",
+    "previewImage": swatches + "pypl (5).jpeg",
     "code": "425C 灰色（Gray）"
   },
   {
@@ -1187,8 +1189,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PL-1202.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (6).jpeg",
+    "image": swatches + "PL-1202.png",
+    "previewImage": swatches + "pypl (6).jpeg",
     "code": "424C 灰色（Gray）"
   },
   {
@@ -1198,8 +1200,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Safari.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (7).jpeg",
+    "image": swatches + "Safari.png",
+    "previewImage": swatches + "pypl (7).jpeg",
     "code": "4C 浅灰（Light Gray）"
   },
   {
@@ -1209,8 +1211,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Serein.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (8).jpeg",
+    "image": swatches + "Serein.png",
+    "previewImage": swatches + "pypl (8).jpeg",
     "code": "2230C 浅灰（Light Gray）"
   },
   {
@@ -1220,8 +1222,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Pristine.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (9).jpeg",
+    "image": swatches + "Pristine.png",
+    "previewImage": swatches + "pypl (9).jpeg",
     "code": "2330C 浅灰（Light Gray）"
   },
   {
@@ -1231,8 +1233,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Fired.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (10).jpeg",
+    "image": swatches + "Fired.png",
+    "previewImage": swatches + "pypl (10).jpeg",
     "code": "1655C 橙（Orange）"
   },
   {
@@ -1242,8 +1244,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Icarus.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (11).jpeg",
+    "image": swatches + "Icarus.png",
+    "previewImage": swatches + "pypl (11).jpeg",
     "code": "021C 橙（Orange）"
   },
   {
@@ -1253,8 +1255,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/House.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (12).jpeg",
+    "image": swatches + "House.png",
+    "previewImage": swatches + "pypl (12).jpeg",
     "code": "橙 橙（Orange）"
   },
   {
@@ -1264,8 +1266,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Amp.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (13).jpeg",
+    "image": swatches + "Amp.png",
+    "previewImage": swatches + "pypl (13).jpeg",
     "code": "橙 橙（Orange）"
   },
   {
@@ -1275,8 +1277,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Jungle.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (14).jpeg",
+    "image": swatches + "Jungle.png",
+    "previewImage": swatches + "pypl (14).jpeg",
     "code": "橙 橙（Orange）"
   },
   {
@@ -1286,8 +1288,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Jersey.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (15).jpeg",
+    "image": swatches + "Jersey.png",
+    "previewImage": swatches + "pypl (15).jpeg",
     "code": "1205C 米黄（Beige）"
   },
   {
@@ -1297,8 +1299,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Cottage.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (16).jpeg",
+    "image": swatches + "Cottage.png",
+    "previewImage": swatches + "pypl (16).jpeg",
     "code": "米黄 米黄（Beige）"
   },
   {
@@ -1308,8 +1310,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Rich.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (17).jpeg",
+    "image": swatches + "Rich.png",
+    "previewImage": swatches + "pypl (17).jpeg",
     "code": "米黄 米黄（Beige）"
   },
   {
@@ -1319,8 +1321,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Rich.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (18).jpeg",
+    "image": swatches + "Rich.png",
+    "previewImage": swatches + "pypl (18).jpeg",
     "code": "米黄 米黄（Beige）"
   },
   {
@@ -1330,8 +1332,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Rich.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (19).jpeg",
+    "image": swatches + "Rich.png",
+    "previewImage": swatches + "pypl (19).jpeg",
     "code": "米黄 米黄（Beige）"
   },
   {
@@ -1341,8 +1343,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Rich.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (20).jpeg",
+    "image": swatches + "Rich.png",
+    "previewImage": swatches + "pypl (20).jpeg",
     "code": "米黄 米黄（Beige）"
   },
   {
@@ -1352,8 +1354,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Hot Rod.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (21).jpeg",
+    "image": swatches + "Hot Rod.png",
+    "previewImage": swatches + "pypl (21).jpeg",
     "code": "2347C 红（Red）"
   },
   {
@@ -1363,8 +1365,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Record.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (22).jpeg",
+    "image": swatches + "Record.png",
+    "previewImage": swatches + "pypl (22).jpeg",
     "code": "185C 红（Red）"
   },
   {
@@ -1374,8 +1376,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Jungle.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (23).jpeg",
+    "image": swatches + "Jungle.png",
+    "previewImage": swatches + "pypl (23).jpeg",
     "code": "红 红（Red）"
   },
   {
@@ -1385,8 +1387,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Razzleberry.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (24).jpeg",
+    "image": swatches + "Razzleberry.png",
+    "previewImage": swatches + "pypl (24).jpeg",
     "code": "1815C 暗红（Dark Red）"
   },
   {
@@ -1396,8 +1398,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Razzleberry.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (25).jpeg",
+    "image": swatches + "Razzleberry.png",
+    "previewImage": swatches + "pypl (25).jpeg",
     "code": "195C 暗红（Dark Red）"
   },
   {
@@ -1407,8 +1409,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Saddle.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (26).jpeg",
+    "image": swatches + "Saddle.png",
+    "previewImage": swatches + "pypl (26).jpeg",
     "code": "440C 咖啡（Coffee/Brown）"
   },
   {
@@ -1418,8 +1420,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Hunter.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (27).jpeg",
+    "image": swatches + "Hunter.png",
+    "previewImage": swatches + "pypl (27).jpeg",
     "code": "5615C 墨绿（Black Green）"
   },
   {
@@ -1429,8 +1431,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Trance.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (28).jpeg",
+    "image": swatches + "Trance.png",
+    "previewImage": swatches + "pypl (28).jpeg",
     "code": "360C 绿色（Green）"
   },
   {
@@ -1440,8 +1442,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Vast.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (29).jpeg",
+    "image": swatches + "Vast.png",
+    "previewImage": swatches + "pypl (29).jpeg",
     "code": "282C 墨兰色（Black Blue）"
   },
   {
@@ -1451,8 +1453,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PL-7101.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (30).jpeg",
+    "image": swatches + "PL-7101.png",
+    "previewImage": swatches + "pypl (30).jpeg",
     "code": "294C 宝蓝色（Royal Blue）"
   },
   {
@@ -1462,8 +1464,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/PL-7101.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (31).jpeg",
+    "image": swatches + "PL-7101.png",
+    "previewImage": swatches + "pypl (31).jpeg",
     "code": "2748C 宝蓝色（Royal Blue）"
   },
   {
@@ -1473,8 +1475,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Prussian.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (32).jpeg",
+    "image": swatches + "Prussian.png",
+    "previewImage": swatches + "pypl (32).jpeg",
     "code": "7686C 宝蓝色（Royal Blue）"
   },
   {
@@ -1484,8 +1486,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Disco.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (33).jpeg",
+    "image": swatches + "Disco.png",
+    "previewImage": swatches + "pypl (33).jpeg",
     "code": "2145C 蓝色（Blue）"
   },
   {
@@ -1495,8 +1497,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Maritime.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (34).jpeg",
+    "image": swatches + "Maritime.png",
+    "previewImage": swatches + "pypl (34).jpeg",
     "code": "2174C 蓝色（Blue）"
   },
   {
@@ -1506,8 +1508,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Passion.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (35).jpeg",
+    "image": swatches + "Passion.png",
+    "previewImage": swatches + "pypl (35).jpeg",
     "code": "204C 粉红（Pink）"
   },
   {
@@ -1517,8 +1519,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PL",
     "finish": "Gloss",
-    "image": "https://cos.pintecl.com/product/Sugar.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (36).jpeg",
+    "image": swatches + "Sugar.png",
+    "previewImage": swatches + "pypl (36).jpeg",
     "code": "2307C 粉红（Pink）"
   },
   {
@@ -1528,8 +1530,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Honest.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (37).jpeg",
+    "image": swatches + "Honest.png",
+    "previewImage": swatches + "pypl (37).jpeg",
     "code": "白 白（White）"
   },
   {
@@ -1539,8 +1541,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Ace.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (38).jpeg",
+    "image": swatches + "Ace.png",
+    "previewImage": swatches + "pypl (38).jpeg",
     "code": "黑 黑（Black）"
   },
   {
@@ -1550,8 +1552,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Ace.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (39).jpeg",
+    "image": swatches + "Ace.png",
+    "previewImage": swatches + "pypl (39).jpeg",
     "code": "黑 黑（Black）"
   },
   {
@@ -1561,8 +1563,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Ace.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (40).jpeg",
+    "image": swatches + "Ace.png",
+    "previewImage": swatches + "pypl (40).jpeg",
     "code": "黑 黑（Black）"
   },
   {
@@ -1572,8 +1574,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Metro.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (41).jpeg",
+    "image": swatches + "Metro.png",
+    "previewImage": swatches + "pypl (41).jpeg",
     "code": "4138U 哑灰色（Matte Gray）"
   },
   {
@@ -1583,8 +1585,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Metro.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (42).jpeg",
+    "image": swatches + "Metro.png",
+    "previewImage": swatches + "pypl (42).jpeg",
     "code": "4136U 哑灰色（Matte Gray）"
   },
   {
@@ -1594,8 +1596,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Gull.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (43).jpeg",
+    "image": swatches + "Gull.png",
+    "previewImage": swatches + "pypl (43).jpeg",
     "code": "哑浅灰 哑浅灰（Matte Light Gray）"
   },
   {
@@ -1605,8 +1607,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Clarity Light.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (44).jpeg",
+    "image": swatches + "Clarity Light.png",
+    "previewImage": swatches + "pypl (44).jpeg",
     "code": "哑浅灰 哑浅灰（Matte Light Gray）"
   },
   {
@@ -1616,8 +1618,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-1501.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (45).jpeg",
+    "image": swatches + "PY-1501.png",
+    "previewImage": swatches + "pypl (45).jpeg",
     "code": "435U 哑浅灰（Matte Light Gray）"
   },
   {
@@ -1627,8 +1629,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Banquet.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (46).jpeg",
+    "image": swatches + "Banquet.png",
+    "previewImage": swatches + "pypl (46).jpeg",
     "code": "165U 哑橙（Matte Orange）"
   },
   {
@@ -1638,8 +1640,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Banquet.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (46).jpeg",
+    "image": swatches + "Banquet.png",
+    "previewImage": swatches + "pypl (46).jpeg",
     "code": "021U 哑橙（Matte Orange）"
   },
   {
@@ -1649,8 +1651,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-2003.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (48).jpeg",
+    "image": swatches + "PY-2003.png",
+    "previewImage": swatches + "pypl (48).jpeg",
     "code": "149U 哑橙（Matte Orange）"
   },
   {
@@ -1660,8 +1662,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Butter.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (49).jpeg",
+    "image": swatches + "Butter.png",
+    "previewImage": swatches + "pypl (49).jpeg",
     "code": "121U 哑黄（Matte Yellow）"
   },
   {
@@ -1671,8 +1673,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Butter.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (50).jpeg",
+    "image": swatches + "Butter.png",
+    "previewImage": swatches + "pypl (50).jpeg",
     "code": "122U 哑黄（Matte Yellow）"
   },
   {
@@ -1682,8 +1684,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Jersey.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (51).jpeg",
+    "image": swatches + "Jersey.png",
+    "previewImage": swatches + "pypl (51).jpeg",
     "code": "475U 哑米黄（Matte Beige）"
   },
   {
@@ -1693,8 +1695,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Rich.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (52).jpeg",
+    "image": swatches + "Rich.png",
+    "previewImage": swatches + "pypl (52).jpeg",
     "code": "米黄 米黄（Beige）"
   },
   {
@@ -1704,8 +1706,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Rich.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (53).jpeg",
+    "image": swatches + "Rich.png",
+    "previewImage": swatches + "pypl (53).jpeg",
     "code": "米黄 米黄（Beige）"
   },
   {
@@ -1715,8 +1717,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-6001.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (54).jpeg",
+    "image": swatches + "PY-6001.png",
+    "previewImage": swatches + "pypl (54).jpeg",
     "code": "342U 哑墨绿（Matte Black Green）"
   },
   {
@@ -1726,8 +1728,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-6010.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (55).jpeg",
+    "image": swatches + "PY-6010.png",
+    "previewImage": swatches + "pypl (55).jpeg",
     "code": "624U 哑浅绿（Matte Light Green）"
   },
   {
@@ -1737,8 +1739,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-6101.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (56).jpeg",
+    "image": swatches + "PY-6101.png",
+    "previewImage": swatches + "pypl (56).jpeg",
     "code": "347U 哑绿（Matte Green）"
   },
   {
@@ -1748,8 +1750,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Hunter.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (57).jpeg",
+    "image": swatches + "Hunter.png",
+    "previewImage": swatches + "pypl (57).jpeg",
     "code": "361U 哑绿（Matte Green）"
   },
   {
@@ -1759,8 +1761,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-6103.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (58).jpeg",
+    "image": swatches + "PY-6103.png",
+    "previewImage": swatches + "pypl (58).jpeg",
     "code": "7488U 哑绿（Matte Green）"
   },
   {
@@ -1770,8 +1772,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Vast.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (59).jpeg",
+    "image": swatches + "Vast.png",
+    "previewImage": swatches + "pypl (59).jpeg",
     "code": "280U 哑墨蓝（Matte Black Blue）"
   },
   {
@@ -1781,8 +1783,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-7101.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (60).jpeg",
+    "image": swatches + "PY-7101.png",
+    "previewImage": swatches + "pypl (60).jpeg",
     "code": "072U 哑宝蓝（Matte Royal Blue）"
   },
   {
@@ -1792,8 +1794,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/Adventurers.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (61).jpeg",
+    "image": swatches + "Adventurers.png",
+    "previewImage": swatches + "pypl (61).jpeg",
     "code": "2190U 哑蓝（Matte Blue）"
   },
   {
@@ -1803,8 +1805,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-7301.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (62).jpeg",
+    "image": swatches + "PY-7301.png",
+    "previewImage": swatches + "pypl (62).jpeg",
     "code": "290U 哑湖蓝（Matte Lake Blue）"
   },
   {
@@ -1814,8 +1816,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-9001.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (63).jpeg",
+    "image": swatches + "PY-9001.png",
+    "previewImage": swatches + "pypl (63).jpeg",
     "code": "2375U 粉红（Pink）"
   },
   {
@@ -1825,8 +1827,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-9002.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (64).jpeg",
+    "image": swatches + "PY-9002.png",
+    "previewImage": swatches + "pypl (64).jpeg",
     "code": "224U 粉红（Pink）"
   },
   {
@@ -1836,8 +1838,8 @@ export const FOIL_CATALOG: FoilItem[] = [
     "type": "Pigment",
     "series": "PY",
     "finish": "Matte",
-    "image": "https://cos.pintecl.com/product/PY-9003.png",
-    "previewImage": "https://cos.pintecl.com/product/pypl (65).jpeg",
+    "image": swatches + "PY-9003.png",
+    "previewImage": swatches + "pypl (65).jpeg",
     "code": "粉红 粉红（Pink）"
   }
 ];

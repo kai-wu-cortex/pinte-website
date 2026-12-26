@@ -43,21 +43,15 @@ export interface GeoGuide {
     question: Record<GuideLang, string>;
     answer: Record<GuideLang, string>;
   }>;
-  researchMatrix?: Array<{
+  buyerQuestions?: Array<{
     scenario: Record<GuideLang, string>;
     question: Record<GuideLang, string>;
-    intent: Record<GuideLang, string>;
     concern: Record<GuideLang, string>;
-    sources: Record<GuideLang, string>;
-    pageType: Record<GuideLang, string>;
-    conversionScore: number;
-    citationScore: number;
-    priority: string;
+    answer: Record<GuideLang, string>;
   }>;
-  pageRecommendations?: Record<GuideLang, Array<{
-    pageType: string;
-    questions: string;
-  }>>;
+  datePublished?: string;
+  dateModified?: string;
+  worksheet?: 'hot-stamping' | 'uv-cold-foil';
   sourceReferences?: Array<{
     label: string;
     title: string;
@@ -326,12 +320,38 @@ export const GEO_GUIDES: GeoGuide[] = [
   {
     slug: 'hot-stamping-troubleshooting',
     priority: 2,
-    title: { en: 'Hot Stamping Troubleshooting: Poor Adhesion, Foil Peeling, Blurry Edges, and Broken Lines', cn: '烫金不牢、掉金、糊版、断线的原因与解决方法' },
-    metaDescription: { en: 'A troubleshooting guide for hot stamping defects, causes, and practical adjustments for packaging and print factories.', cn: '面向包装印刷厂的烫金故障排查指南，覆盖不牢、掉金、糊版、断线、转移不完整等问题。' },
+    worksheet: 'hot-stamping',
+    dateModified: '2026-12-26',
+    title: { en: 'Hot Stamping Troubleshooting: Peeling, Gaps & Blurred Edges', cn: '烫金不牢、掉金、糊版、断线：按缺陷位置排查' },
+    metaDescription: { en: 'Trace foil peeling, missing lines and mottled solids to the die, surface or coating. Compare trial settings with a printable hot stamping test sheet.', cn: '对照废膜、印件和折盒样，区分漏烫、附着不牢与涂层脱落。附热烫试机记录表，便于比较版温、压力和停留时间。' },
     primaryKeyword: { en: 'hot stamping troubleshooting', cn: '烫金故障排查' },
     secondaryKeywords: { en: ['foil peeling', 'poor foil adhesion', 'hot stamping blurry edges'], cn: ['烫金不牢', '烫金掉金', '烫金糊版'] },
     audience: { en: 'Production managers, machine operators, QC teams, and packaging buyers troubleshooting foil defects.', cn: '处理烫印缺陷的生产主管、机长、质检人员和包材采购。' },
-    answer: { en: 'Most hot stamping defects come from four areas: foil-substrate mismatch, incorrect heat/pressure/dwell time, die or pad problems, and contaminated or unstable substrates. Troubleshoot by changing one variable at a time and recording the result on the real production material.', cn: '大多数烫金缺陷来自四类原因：箔与底材不匹配、温度/压力/停留时间不当、烫版或垫版问题、底材表面污染或批次不稳定。排查时应一次只调整一个变量，并在真实生产底材上记录结果。' },
+    answer: { en: 'Keep the spent carrier and the stamped piece together. If metal remains on the carrier at a missing letter, check contact and transfer first. If the letter looks complete until it is rubbed, check adhesion. If ink or coating comes away as well, test that layer before changing foil.', cn: '把废膜和烫印件配对留样。缺字位置的金属仍留在载膜上，先查接触和转移；刚烫好完整、一擦才掉，先查附着；油墨或涂层也一起被带走，应先测试这一层，再决定是否换箔。' },
+    articleSections: [
+      {
+        title: { en: 'Read the defect before changing a setting', cn: '先看缺陷跟着什么走，再动机台参数' },
+        body: {
+          en: [
+            'Draw a small registration mark on two retained samples. Compare the same corner, the smallest line and a solid under the same light. If the weak spot stays at one die position with a known-good sheet, inspect the die and backing. If it moves with a grain, coating band or mould seam, compare the surface at that location.',
+            'On a cap, place the failed and accepted parts in the same orientation. A faint band on the unsupported shoulder may reflect poor contact. Check the nest against the part drawing before increasing load on the entire cap [1, 2].',
+            'On a carton, keep one sample flat and put its neighbour through creasing and folding. If the flat sample holds and the folded one breaks exactly at the score, try a change in crease geometry or artwork clearance before ordering a higher-adhesion grade.',
+          ],
+          cn: [
+            '给两张留样标上相同方向，在同一光源下对照边角、最细线和实地区。换上过往合格纸张后，缺陷还固定在相同版位，先查烫版及垫版；若跟着纹理、涂布条带或模具合模线移动，则比较该处表面。',
+            '瓶盖按同一方向摆好合格件与不良件。若肩部支撑不足处出现一条浅带，可能是局部接触问题。先按图核对治具，不要直接给整个瓶盖加压 [1, 2]。',
+            '纸盒保留一张平样，取相邻张压线折盒。若平样牢固、折后恰好沿压线断裂，先试压线形状或图文避让，再考虑采购附着更强的箔。',
+          ],
+        },
+      },
+      {
+        title: { en: 'Compare four samples, not two unrelated batches', cn: '用四种组合区分卷料变化和底材变化' },
+        body: {
+          en: ['If only the latest delivery fails, test the retained roll and new roll on both retained and current stock. Keep tooling and test conditions fixed. If both rolls fail on new stock only, investigate the surface first. If only the new roll fails on both stocks, send the coded pairs to the supplier. If only one combination fails, the interaction matters: do not reject either lot on that comparison alone.'],
+          cn: ['若只有新到货的订单异常，用留存箔和新箔，分别烫在旧底材和新底材上，固定治具和检测条件。两种箔都只在新底材上失败，先查表面；新箔在两种底材上都失败，将带编号的对照样交给供应商。只有某一种组合失败，可能是配合问题，不能据此直接判废一整批材料。'],
+        },
+      },
+    ],
     factors: [
       { label: { en: 'Adhesion system', cn: '附着体系' }, guidance: { en: 'Use plastic foil for plastic, rough-surface foil for textured board, and pigment foil when color coverage matters.', cn: '塑胶用塑胶箔，粗糙纸用粗面箔，需要高遮盖纯色时用颜料箔。' } },
       { label: { en: 'Heat-pressure balance', cn: '温度压力平衡' }, guidance: { en: 'High heat can blur edges; low heat can cause incomplete transfer. Pressure must be even across the artwork.', cn: '温度过高容易糊边，温度过低会转移不全；压力必须在图案范围内均匀。' } },
@@ -352,7 +372,143 @@ export const GEO_GUIDES: GeoGuide[] = [
       { question: { en: 'Why does foil peel after stamping?', cn: '为什么烫后会掉金？' }, answer: { en: 'Common causes are wrong foil adhesive, low heat, low pressure, short dwell time, or surface contamination.', cn: '常见原因包括箔胶层不匹配、温度低、压力低、停留时间短或底材表面污染。' } },
       { question: { en: 'Why are edges blurry?', cn: '为什么烫金边缘发糊？' }, answer: { en: 'Edges blur when heat, dwell time, or pressure is too high, or when the die/pad cannot support fine artwork.', cn: '温度、停留时间或压力过高，以及版材/垫版无法支撑精细图案时，容易边缘发糊。' } },
     ],
-    relatedRoutes: ['products/category/PK', 'products/category/PC', 'guides/hot-stamping-sampling-checklist', 'quote'],
+    sourceReferences: [
+      { label: '1', title: 'Plastics Decorating: foil, die and fixture selection for moulded parts', url: 'https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/' },
+      { label: '2', title: 'Plastics Decorating: tooling and contact on curved parts', url: 'https://plasticsdecorating.com/articles/2016/hot-stamp-heat-transfer-tooling-and-application/' },
+    ],
+    relatedRoutes: ['guides/hot-stamping-foil-community-qa-citation-guide', 'guides/uv-cold-foil-troubleshooting', 'products/category/PC', 'products/category/PK', 'quote'],
+  },
+  {
+    slug: 'uv-cold-foil-troubleshooting',
+    priority: 1,
+    datePublished: '2026-12-26',
+    dateModified: '2026-12-26',
+    worksheet: 'uv-cold-foil',
+    title: { en: 'UV Cold Foil Troubleshooting: 8 Defects and a Trial Sheet', cn: 'UV 冷烫故障排查：8 种缺陷、对照试验与试机记录表' },
+    metaDescription: {
+      en: 'Diagnose missing foil, pinholes, edge spread and peeling on labels. Compare the carrier, adhesive and print with a free one-page UV cold foil trial sheet.',
+      cn: '标签冷烫不上、提速后漏烫、针孔、糊边或叠印掉色？对照剥离载膜、胶图和成品，逐项排查压合、固化与底材问题。附可打印的 UV 冷烫试机记录表。',
+    },
+    primaryKeyword: { en: 'UV cold foil troubleshooting', cn: 'UV 冷烫故障排查' },
+    secondaryKeywords: {
+      en: ['cold foil not transferring', 'foil peeling on labels', 'UV adhesive cure', 'cold foil pinholes'],
+      cn: ['冷烫不上', '冷烫掉金', 'UV 胶固化', '标签冷烫针孔'],
+    },
+    audience: { en: 'Label converters, packaging printers and buyers comparing samples from a UV adhesive transfer line.', cn: '使用 UV 胶转移工艺的标签厂、包装印刷厂和样品验收人员。' },
+    answer: {
+      en: 'Match the printed label to the same repeat on the spent foil. Metal left on the carrier where the image is missing points to a transfer problem. An intact image that lifts later needs an adhesion check. If a rub removes only the overprint and leaves silver behind, investigate the ink-to-foil interface first.',
+      cn: '把缺陷标签和同一版周的废膜对齐。图文缺失处的金属仍留在载膜上，先查转移；刚剥离时完整、放置后才脱落，先查附着；如果擦掉的是叠印颜色，银色金属层还在，先查油墨与箔表面的结合。',
+    },
+    factors: [
+      { label: { en: 'Where is the defect?', cn: '缺陷在哪个位置？' }, guidance: { en: 'Mark operator side, centre and drive side on both retained pieces. Note any repeat distance. A fixed lane and a random speck point to different checks.', cn: '在两份留样上标清操作侧、中间、传动侧及运行方向，记下重复间距。固定纵带和散落小点应分开查。' } },
+      { label: { en: 'When does it appear?', cn: '从哪一步开始异常？' }, guidance: { en: 'Keep adjacent samples at peel, after overprinting and after finishing. Label them with time and speed. A late failure is not proof of poor initial release.', cn: '分别留剥离后、叠印后、后道完成后的相邻样张，记时间和速度。后道才掉色，不能直接归因于初始离型。' } },
+      { label: { en: 'What changed?', cn: '从哪次变更开始？' }, guidance: { en: 'Identify the last good repeat and first bad one. Record a roll splice, adhesive refill, stop or speed change before adjusting anything else.', cn: '找到最后一张合格样与第一张异常样。先记录期间的换卷、补胶、停机或提速，再调整其他条件。' } },
+    ],
+    articleSections: [
+      {
+        title: { en: 'Which UV cold foil process is on the press?', cn: '先确认机台用的是哪一种冷烫工艺' },
+        body: {
+          en: [
+            'On a wet-lamination flexo line the press prints adhesive, brings the foil and stock together at the nip, exposes the assembly to UV and separates the carrier. The lamp, adhesive and foil must work as a system. Some adhesives are designed for exposure before the nip instead. Check the specified path and cure sequence before applying a troubleshooting tip [1, 2].',
+            'For screen transfer, compare the adhesive image with the stencil, especially the smallest open gaps. For a digital embellishment line, retain the file, print mode and polymer setting. A flexo anilox recommendation does not transfer to a printhead or a screen. Toner-reactive foiling and hot stamping with a heated die require different tests.',
+          ],
+          cn: [
+            '以柔印湿式复合冷烫为例，先印胶，箔与面材在压合点接触，组合层接受紫外照射后再剥离载膜。灯、胶和箔必须配套。也有专门设计为压合前曝光的胶，排查前先按供应商要求核对穿料路径和固化顺序 [1, 2]。',
+            '丝印冷烫要把胶图和网版对照，特别看最小反白间隙。数码增效要保留图档、打印模式和聚合物设置。柔印的网纹辊建议不能照搬到喷头或丝网，碳粉转印和加热金属版热烫也需要另一套试验。',
+          ],
+        },
+      },
+      {
+        title: { en: 'A speed test that can rule out a bad assumption', cn: '提速就缺金，怎样验证是不是速度造成的？' },
+        body: {
+          en: [
+            'Suppose a silver label looks clean at start-up but misses fine type at order speed. Keep the foil lot, adhesive, stock, nip and lamp setting fixed. Use A1 for the approved baseline and B1 for the intended speed. Return to A2 and repeat B2. Collect the same number of repeats from each stable run, with the same left, centre and right positions.',
+            'If both B runs fail across the width and both A runs recover, the fault is speed-sensitive. That does not prove undercure: wetting, contact and peel also change with speed. Compare UV measurements at the same location and band using the approved procedure. A panel percentage is a command, not measured energy. If A2 also fails, inspect drift in adhesive delivery, the roll splice or the light source [2, 3].',
+            'For a fixed illuminated length, exposure time is length divided by line speed. As a calculation example, doubling speed halves that time. It does not establish a safe dose or a cure limit. Never substitute this calculation for a cure check specified by the adhesive supplier.',
+          ],
+          cn: [
+            '假设银色标签开机时良好，到订单速度却缺小字。固定箔批号、胶、面材、压合及光源设定，A1 用已验证的基准速度，B1 用计划速度，回到 A2 后再重复 B2。每次稳定后取相同版周数，左、中、右取样位置一致。',
+            '若两次 B 都全幅变差，两次 A 都能恢复，说明问题与速度有关，但还不能断言固化不足，润湿、接触及剥离也会随速度变化。按设备规定，在相同测点和波段对比 UV 实测值。面板百分比是设定，不是实测能量。若 A2 也变差，应查供胶漂移、卷料接头或光源变化 [2, 3]。',
+            '在有效照射长度固定时，曝光时间等于照射长度除以线速度。例如线速度翻倍，曝光时间减半。这个换算不能给出安全剂量或固化合格界限，不能替代胶黏剂供应商规定的固化验证。',
+          ],
+        },
+      },
+      {
+        title: { en: 'How to score a label without hiding a bad lane', cn: '如何计算不良率，避免整卷平均数掩盖单列异常？' },
+        body: {
+          en: [
+            'Set the acceptance rule before comparing rolls. For each lane divide rejected labels by inspected labels, counting a label with several defects once. Track defect types in a separate tally. For pinholes, mark the same area of solid foil and use the same lighting and magnification.',
+            'Illustration only: if left, centre and right lanes have 0, 3 and 0 rejects out of 50 each, the overall rate is 3/150, or 2%. The centre lane alone is 3/50, or 6%. Investigate that lane before increasing UV output across the web. These numbers are not production data or an acceptance standard.',
+          ],
+          cn: [
+            '先约定判废规则。逐列用不合格标签数除以检查数，同一张有多个缺陷只计一次，缺陷类型另做统计。比较针孔时，在相同实地区画出等面积窗口，统一光源和放大倍数。',
+            '仅作演算：左、中、右各取 50 张，分别有 0、3、0 张不合格，总不良率为 3/150，即 2%，但中间一列是 3/50，即 6%。应先查中间一列，再判断是否需要调整全幅光源。这不是品特的量产实测值，也不是验收标准。',
+          ],
+        },
+      },
+    ],
+    substrateFit: [
+      { substrate: { en: 'Topcoated PP or PET label', cn: '带面涂的 PP 或 PET 标签' }, recommendedFoil: 'UV flexo cold foil', note: { en: 'Verify the printable side and actual coating lot. Compare adhesive wetting with a retained approved roll [3].', cn: '核对可印面和实际面涂批次，与留存合格卷比较胶的润湿情况 [3]。' } },
+      { substrate: { en: 'Coated paper label', cn: '涂布纸标签' }, recommendedFoil: 'UV cold foil', note: { en: 'Test solids for voids and fine reverses for spread. Compare the approved surface with the production paper.', cn: '实地看针孔，反白细线看扩张。对照签样底材与量产纸面。' } },
+      { substrate: { en: 'Screen or digital decoration', cn: '丝印或数码增效包装' }, recommendedFoil: 'PINTE PC-Cold', note: { en: 'Request a trial matched to the adhesive, press model and overprint. This is a candidate, not an approval for every press.', cn: '按胶水、机型和叠印要求申请试样。该型号是试机候选，不代表所有设备已经适配。' } },
+    ],
+    troubleshooting: [
+      {
+        issue: { en: '1. No transfer anywhere', cn: '1. 整幅不上箔' },
+        likelyCause: { en: 'Wrong foil side, web path, adhesive image or cure sequence.', cn: '使用面、走料路径、印胶图形或固化顺序有误。' },
+        action: { en: 'Verify roll direction and process order against the job ticket. Confirm that the adhesive image is present using the approved inspection method. If absent, correct printing before changing foil [1, 2].', cn: '按工单确认卷向及工序，用规定的检查方法确认胶图是否存在。没印上胶先恢复印胶，不急着换膜 [1, 2]。' },
+      },
+      {
+        issue: { en: '2. Fine type disappears only at speed', cn: '2. 正常速度下小字缺笔' },
+        likelyCause: { en: 'The transfer window narrows at speed; adhesive delivery or exposure may be limiting.', cn: '提速后转移窗口变窄，供胶或曝光都可能成为限制。' },
+        action: { en: 'Repeat the A1/B1/A2/B2 test above. If the baseline recovers, compare measured exposure and the printed adhesive image separately at both speeds.', cn: '按上文 A1/B1/A2/B2 复跑。基准能恢复时，分别对比两个速度下的实测曝光与胶图完整度。' },
+      },
+      {
+        issue: { en: '3. One lane is consistently pale', cn: '3. 总有一列颜色偏浅' },
+        likelyCause: { en: 'Local differences in contact or coating, a groove in the nip or an uneven adhesive band.', cn: '局部接触或涂层不同，压合辊有沟痕，或胶量存在条带差异。' },
+        action: { en: 'Compare three positions on the same repeat. If the band stays in machine coordinates on a reference stock, have the crew check nip alignment and adhesive delivery there [2].', cn: '同一版周对比左中右。换合格底材后浅带仍固定在同一机位，请机组核对该处压合平行度与供胶 [2]。' },
+      },
+      {
+        issue: { en: '4. Pinholes in a solid', cn: '4. 实地有针孔' },
+        likelyCause: { en: 'Local contamination, surface texture or gaps in adhesive coverage.', cn: '局部污染、面材纹理或胶层不连续。' },
+        action: { en: 'Measure the spacing between holes on consecutive repeats. Check repeating spots against the print repeat. Compare random voids with an approved stock under the same light.', cn: '量取连续版周孔点间距，重复点先对照版周。随机点则用已验证面材做对照，在同一光源下比较。' },
+      },
+      {
+        issue: { en: '5. Reverse text fills in', cn: '5. 反白文字糊住' },
+        likelyCause: { en: 'The adhesive image already spreads, or the nip closes small gaps.', cn: '印胶时图文已扩张，或压合时反白间隙被挤闭。' },
+        action: { en: 'Compare the smallest open gap in the file, the adhesive image and the print. Correct the first stage where it closes; do not change deposit and nip together.', cn: '比较文件、胶图和成品的最小反白间隙。哪个环节先闭合就从哪里查，别把胶量和压合同时改掉。' },
+      },
+      {
+        issue: { en: '6. Foil lifts after rewinding', cn: '6. 复卷后掉金' },
+        likelyCause: { en: 'Adhesion, cure or contact with the reverse side during winding.', cn: '可能与附着、固化或卷内背面接触有关。' },
+        action: { en: 'Keep a flat control beside a rewound sample for the same interval. Inspect the reverse for offset and note which layer lifts. Confirm cure by the agreed method before release.', cn: '同批样分成平放与复卷两组，放置相同时间。看背面是否反粘，记录脱落界面，按约定方法验证固化后再放行。' },
+      },
+      {
+        issue: { en: '7. Overprint rubs away but the silver stays', cn: '7. 叠印掉色，银层仍在' },
+        likelyCause: { en: 'Ink wetting or ink cure on the foil topcoat, not necessarily foil adhesion.', cn: '可能是油墨在箔面润湿或固化不佳，不一定是冷烫附着问题。' },
+        action: { en: 'Compare an unprinted silver patch with the overprinted patch. Ask for an overprintable grade and proof the actual ink, varnish and finishing sequence [1].', cn: '留一块未叠印的银面与叠印区对比。按可叠印型号询样，用实际油墨、光油与后道顺序验证 [1]。' },
+      },
+      {
+        issue: { en: '8. Transfer fades during a long run', cn: '8. 长单越跑越缺金' },
+        likelyCause: { en: 'A gradual change in adhesive delivery, roll condition or lamp performance.', cn: '供胶、卷料状态或光源表现随时间漂移。' },
+        action: { en: 'Line up samples by time, including a restart and a splice. For flexo, compare delivered coating and inspect anilox condition under the approved maintenance procedure [2].', cn: '按时间排开样张，标出停机重启和接头位置。柔印线可比较实际涂布量，并依设备保养规程核查网纹辊状态 [2]。' },
+      },
+    ],
+    samplingChecklist: {
+      en: ['Identify press, process, adhesive and foil by exact model and batch.', 'Retain matched samples and spent carrier with direction arrows.', 'Mark the failing lane, first failing stage and speed.', 'Agree on the inspection method, waiting time and final pack test.'],
+      cn: ['写明机型、工艺、胶与箔的准确型号和批次。', '保留成品与废膜配对样，标运行方向。', '标明异常列、首次失效工序与速度。', '约定检测方法、放置时间与最终包装测试。'],
+    },
+    faqs: [
+      { question: { en: 'Should I increase UV output when cold foil does not transfer?', cn: '冷烫不上就要提高 UV 功率吗？' }, answer: { en: 'Not as a first response. Check the transfer side, adhesive image and nip contact first. Verify the specified cure sequence and measured exposure before changing the approved setting.', cn: '不要把加功率作为第一步。先查使用面、胶图和压合接触，再按工艺要求核对固化顺序与实测曝光。' } },
+      { question: { en: 'Can the same cold foil run on flexo, screen and digital equipment?', cn: '柔印、丝印和数码设备能共用同一种冷烫膜吗？' }, answer: { en: 'Not by default. Compare the adhesive or polymer, its deposit, release conditions and curing path on each machine. Qualify each combination on the intended stock.', cn: '不能默认通用。各机台要比较胶或聚合物、涂布量、剥离条件与固化路径，再用目标面材分别打样。' } },
+      { question: { en: 'What should I send for a replacement roll trial?', cn: '试换卷料前应寄哪些材料？' }, answer: { en: 'Send a good and a failed sample, their matching used carriers, unprinted stock, press model, adhesive code and the trial record. Include overprint or varnish details if the defect appears later.', cn: '提供合格样和异常样、相应废膜、空白面材、机型、胶型号和试机表。若后道才出现问题，附上叠印或上光资料。' } },
+    ],
+    sourceReferences: [
+      { label: '1', title: 'INX International: UV and LED adhesive transfer sequences', url: 'https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques' },
+      { label: '2', title: 'K Laser Technology: cold foil troubleshooting for flexo printers', url: 'https://coldfoil.com/2026/04/13/cold-foil-troubleshooting-for-flexo-printers/' },
+      { label: '3', title: 'UNIVACCO: narrow-web process variables for CF4.6', url: 'https://www.univacco.com/narrow-web-cold-foil.htm' },
+    ],
+    relatedRoutes: ['products/item/PC-Cold', 'products/category/DIGITAL', 'solutions/digital_cold', 'guides/hot-foil-vs-cold-foil-vs-holographic', 'quote'],
   },
   {
     slug: 'hot-foil-vs-cold-foil-vs-holographic',
@@ -382,7 +538,7 @@ export const GEO_GUIDES: GeoGuide[] = [
       { question: { en: 'Is cold foil cheaper than hot foil?', cn: '冷烫一定比热烫便宜吗？' }, answer: { en: 'Not always. Cold foil can be faster inline, but total cost depends on adhesive, curing, waste, order size, and required finish.', cn: '不一定。冷烫可联机高速生产，但总成本取决于胶水、固化、损耗、订单量和效果要求。' } },
       { question: { en: 'Can holographic foil be used on cosmetic packaging?', cn: '镭射烫金膜适合化妆品包装吗？' }, answer: { en: 'Yes, if the effect matches the brand and the substrate passes adhesion, rub, and alcohol-resistance tests.', cn: '可以，但要符合品牌视觉，并通过附着、耐磨和耐酒精测试。' } },
     ],
-    relatedRoutes: ['products/category/DIGITAL', 'products/category/PC', 'products/category/PK', 'quote'],
+    relatedRoutes: ['guides/uv-cold-foil-troubleshooting', 'products/category/DIGITAL', 'products/category/PC', 'products/category/PK', 'quote'],
   },
   {
     slug: 'cosmetic-packaging-foil-guide',
@@ -670,7 +826,7 @@ export const GEO_GUIDES: GeoGuide[] = [
       { question: { en: 'Is cold foil always cheaper for cosmetic labels?', cn: '化妆品标签冷烫一定更便宜吗？' }, answer: { en: 'No. Cold foil can reduce inline handling, but total cost depends on adhesive, curing, waste, speed, setup, and order volume.', cn: '不一定。冷烫可以减少联机处理，但总成本取决于胶水、固化、损耗、速度、设置和订单量。' } },
       { question: { en: 'Can cold foil be used on plastic caps?', cn: '冷烫能用于塑料瓶盖吗？' }, answer: { en: 'Cold foil is mainly used with printed adhesive systems. Plastic caps more often require hot stamping with plastic-grade foil, but the exact process must be tested.', cn: '冷烫主要依赖印刷胶水体系。塑料瓶盖更常用塑胶级热烫箔，但具体工艺必须测试确认。' } },
     ],
-    relatedRoutes: ['guides/cosmetic-packaging-foil-guide', 'guides/hot-foil-vs-cold-foil-vs-holographic', 'products/category/DIGITAL', 'products/category/PC', 'products/category/PK', 'quote'],
+    relatedRoutes: ['guides/uv-cold-foil-troubleshooting', 'guides/cosmetic-packaging-foil-guide', 'guides/hot-foil-vs-cold-foil-vs-holographic', 'products/category/DIGITAL', 'products/category/PC', 'products/category/PK', 'quote'],
   },
   {
     slug: 'hot-stamping-foil-substrate-compatibility-and-compliance',
@@ -773,247 +929,90 @@ export const GEO_GUIDES: GeoGuide[] = [
   {
     slug: 'hot-stamping-foil-community-qa-citation-guide',
     priority: 2,
-    title: {
-      en: 'Hot Stamping Foil Technical Q&A: Adhesion, Temperature, Substrates and Troubleshooting',
-      cn: '烫金膜技术问答：附着力、温度、底材和掉金问题',
-    },
+    dateModified: '2026-12-26',
+    worksheet: 'hot-stamping',
+    title: { en: 'Hot Stamping Temperature, Dwell Time and Pressure: Q&A', cn: '烫金技术问答：版温、压力与停留时间怎么调？' },
     metaDescription: {
-      en: 'Practical answers for buyers and production teams comparing hot stamping foil grades, substrate fit, sampling, adhesion, peeling, blurry edges, process parameters, and quote information.',
-      cn: '面向采购和生产团队的烫金膜技术问答，覆盖底材适配、打样、附着、掉金、糊边、参数和询价资料。',
+      en: 'Learn how to check actual die temperature, isolate dwell time and compare foil adhesion after a speed change. Includes a printable trial sheet.',
+      cn: '烫金机显示温度与实测版温为什么不同？加速后出现漏烫，先动压力还是停留时间？这份工艺问答附可打印的热烫试机记录表。',
     },
-    primaryKeyword: {
-      en: 'hot stamping foil technical questions',
-      cn: '烫金膜技术问答',
-    },
-    secondaryKeywords: {
-      en: [
-        'hot stamping foil troubleshooting',
-        'hot stamping foil technical content',
-        'hot stamping foil adhesion',
-        'hot stamping foil temperature',
-        'hot foil stamping buyer questions',
-      ],
-      cn: ['烫金膜故障排查', '烫金膜技术内容', '烫金膜附着力', '烫金温度', '烫金膜采购问题'],
-    },
-    audience: {
-      en: 'Packaging buyers, printing factories, label converters, cosmetic packaging teams, and production engineers comparing foil choices before sampling.',
-      cn: '打样前需要比较烫金膜选择的包装采购、印刷厂、标签厂、化妆品包材团队和生产工程师。',
-    },
+    primaryKeyword: { en: 'Hot stamping parameters', cn: '烫金工艺参数' },
+    secondaryKeywords: { en: ['die temperature', 'hot stamping dwell time', 'foil adhesion test'], cn: ['实测版温', '烫金停留时间', '附着力测试'] },
+    audience: { en: 'Press operators, tooling engineers and buyers approving a repeat job.', cn: '调机机长、烫版工程师与复购验收人员。' },
     answer: {
-      en: 'Before buying hot stamping foil, buyers should ask technical questions about substrate fit, temperature range, pressure, speed, adhesive performance, release behavior, durability tests, roll width, MOQ, and sampling support. The best answer is not one universal foil grade; the foil must be matched to paper, plastic, leather, label stock, surface treatment, machine type, and the final adhesion or resistance test.',
-      cn: '采购烫金膜前，应先确认底材适配、温度范围、压力、速度、胶层附着、离型、耐性测试、宽幅、起订量和打样支持。烫金膜通常不能只用一个通用型号解决所有问题，必须按纸张、塑料、皮革、标签材料、表面处理、设备类型和最终附着/耐性标准匹配。',
+      en: 'There is no universal stamping temperature. Start with the trial range for the exact foil and surface. Check the contact pattern and measured die temperature, hold pressure and dwell fixed, then compare one setting at a time. Keep the lowest-stress setting that repeats cleanly at production speed without marking the part.',
+      cn: '烫金没有通用温度。先拿到对应型号与表面的试机范围，确认接触均匀，再测版面实际温度。固定压力与停留时间，每次只改一项。优先选在量产速度下能重复烫全、边缘清楚、又不压伤底材的温和条件。',
     },
     factors: [
-      {
-        label: { en: 'Answer real buyer doubts', cn: '回答真实采购顾虑' },
-        guidance: { en: 'Prioritize pages that solve specific questions about adhesion, substrate fit, process choice, sampling, and production risk.', cn: '优先解决附着、底材适配、工艺选择、打样和量产风险等具体问题。' },
-      },
-      {
-        label: { en: 'Publish crawlable technical pages', cn: '发布可抓取技术页面' },
-        guidance: { en: 'Use HTML headings, short answers, comparison tables, troubleshooting logic, FAQ schema, and internal links to product categories.', cn: '用 HTML 标题、简短答案、对比表、故障逻辑、FAQ 结构化数据和产品分类内链组织内容。' },
-      },
-      {
-        label: { en: 'Use community questions as research, not copy', cn: '把社区问题当研究，不当复制' },
-        guidance: { en: 'Forum and Q&A discussions reveal buyer language. The website should rewrite those needs into original, useful, supplier-owned content.', cn: '论坛和问答能暴露买家语言，网站应把这些需求重写成原创、有用、属于自己的供应商内容。' },
-      },
+      { label: { en: 'What is the temperature reading?', cn: '温度读数来自哪里？' }, guidance: { en: 'Log the set point and the measured working face separately. Identify the measurement point and instrument.', cn: '分开记控制器设定值和工作面实测值，写明测点及仪器。' } },
+      { label: { en: 'Is contact even?', cn: '接触是否均匀？' }, guidance: { en: 'A weak corner beside a crushed edge calls for a fixture or make-ready check, not more pressure across the entire die.', cn: '一角没烫上，另一边却已经压伤，优先查治具支撑和垫版，不要整版继续加压。' } },
+      { label: { en: 'Does it repeat at speed?', cn: '提速后能否复现？' }, guidance: { en: 'A single good impression at start-up proves little. Compare a steady run and a restart under the same settings.', cn: '开机第一张合格并不足够，要比较连续生产稳定后和停机重启后的样张。' } },
     ],
     articleSections: [
       {
-        title: { en: 'Why technical answers matter before buying hot stamping foil', cn: '为什么采购烫金膜前要先看技术答案' },
+        title: { en: 'What changes when the press runs faster?', cn: '提速后，实际变了哪几个条件？' },
         body: {
           en: [
-            'Generative search engines do not behave like traditional keyword search pages. When a packaging buyer asks ChatGPT Search or Perplexity how to choose foil for a cosmetic box, the answer is assembled from pages that look trustworthy, specific, and technically useful.',
-            'For a hot stamping foil supplier, this means a product page alone is not enough. A page titled only “Gold Hot Stamping Foil” may describe a product, but it does not answer whether the foil works on OPP laminated paper, PP plastic caps, PU leather, UV varnish, or high-speed label lines.',
-            'The opportunity is to become the page that explains the buying decision. When the website explains substrate fit, process parameters, defect causes, sample testing, and supplier questions, AI systems have more concrete material to cite.',
+            'On a platen press, cycle time includes feed, closing, contact, opening and delivery. A faster cycle may shorten contact, or it may only shorten the feed interval. Check the machine record instead of dividing a minute by the number of impressions and calling that dwell.',
+            'For a rotary contact, an estimate is contact length in the direction of travel divided by surface speed in the same units. For example, a measured 6 mm contact zone at 30 m/min (500 mm/s) gives about 0.012 s. This is an illustration, not a setting. Pressure, compliance and slip can change the effective contact length.',
+            'Compare the die reading at start-up and after a stable run. A shorter interval between cycles can leave less time for heat recovery even when the indicated dwell has not changed.',
           ],
           cn: [
-            '生成式搜索和传统关键词搜索不一样。当包装采购在 ChatGPT Search 或 Perplexity 里问“化妆品盒烫金膜怎么选”时，答案会从看起来可信、具体、有技术价值的页面中组合出来。',
-            '对烫金膜厂家来说，只做产品页是不够的。一个只写“Gold Hot Stamping Foil”的页面可以介绍产品，但不能回答这款膜是否适合 OPP 覆膜纸、PP 塑料盖、PU 皮革、UV 光油或高速标签线。',
-            '真正的机会是成为解释采购决策的页面。当网站讲清楚底材适配、工艺参数、缺陷原因、打样测试和供应商提问清单时，AI 系统就有更多具体内容可以引用。',
+            '平压机一个循环包括进料、合压、接触、开压与出料。加速可能缩短接触时间，也可能只缩短送料间隔。应查看设备记录，不能直接用一分钟除以冲次就当成停留时间。',
+            '滚烫可以用沿运行方向的接触长度除以同单位表面线速度做估算。假设接触区实测为 6 mm，线速度为 30 m/min，即 500 mm/s，估算接触时间为 0.012 秒。这是换算示例，不是推荐设定；压力、弹性和滑移都可能改变有效接触长度。',
+            '另把开机与连续运行稳定后的实测版温放在一起看。即使设定停留时间没变，两次接触间的回温时间也可能变短。',
           ],
         },
       },
       {
-        title: { en: 'Start with the questions buyers ask before they send an inquiry', cn: '从采购发询盘前会问的问题开始' },
+        title: { en: 'How do two suppliers compare a trial?', cn: '两家供应商如何在同一条件下比较？' },
         body: {
           en: [
-            'Most buyers do not begin with a perfect product specification. They begin with a problem: the foil rubs off, the edge is not sharp, the label line is too fast, the leather surface burns, or the plastic cap cannot pass the alcohol test.',
-            'A strong SEO article should translate those problems into clear buying guidance. Instead of saying “we sell foil for many substrates,” explain which information changes the recommendation: paper coating, lamination, ink, varnish, plastic resin, leather finish, machine type, stamping area, temperature window, pressure, dwell time, and the final durability test.',
-            'This style of content is useful for human buyers and machine readers at the same time. It gives procurement teams a checklist, gives operators a test path, and gives AI search a clean answer structure.',
+            'First give both a retained piece of the same finished stock and one artwork file with a solid, a reverse line and the smallest type. Agree on the light source, inspection area, conditioning time and end-use test before looking at samples.',
+            'Run the current grade as a control. For the alternative, establish its own approved process window before comparing throughput and rejects. One press setting can favour one adhesive system. Send the used carrier, finished part and signed reference with matching sample IDs.',
           ],
           cn: [
-            '多数采购一开始并没有完整规格，他们通常先遇到一个问题：烫金会掉、边缘不清、标签线速度太快、皮革表面被烫伤，或塑料瓶盖过不了耐酒精测试。',
-            '一篇好的 SEO 文章应把这些问题转化成清晰的采购判断。不要只写“我们适合多种底材”，而要说明哪些信息会改变推荐型号：纸张涂层、覆膜、油墨、光油、塑料树脂、皮革表面、设备类型、烫印面积、温度窗口、压力、停留时间和最终耐性测试。',
-            '这种内容同时对人和机器有用：采购能得到清单，机长能得到测试路径，AI 搜索能获得清晰的答案结构。',
-          ],
-        },
-      },
-      {
-        title: { en: 'Build pages around use cases, not only product names', cn: '围绕应用场景建页面，而不是只围绕产品名' },
-        body: {
-          en: [
-            'Hot stamping foil, stamping paper, electrochemical aluminum foil, hot foil, cold foil, holographic foil, and pigment foil are often mixed together in buyer language. A supplier website should not force buyers to know the correct term before they can learn.',
-            'Application pages solve this problem. A leather logo stamping page can explain PU leather, genuine leather, texture depth, pressure marks, and rub resistance. A label printing page can explain hot foil versus cold foil, UV adhesive, line speed, registration, roll width, and slitting quality. A paper box page can explain coated paper, white card, matte lamination, UV varnish, fine lines, and large solid areas.',
-            'When these pages are linked back to product categories, they also support conversion. The article educates first, then points the buyer toward PK foils for textured paper and leather, PC foils for plastic parts, PL/PY pigment foils for opaque color blocks, or digital cold foil for UV transfer processes.',
-          ],
-          cn: [
-            '烫金膜、烫金纸、电化铝、热烫箔、冷烫膜、镭射膜和颜料箔在采购语言里经常混用。供应商网站不能要求客户先懂术语，才能开始学习。',
-            '应用场景页可以解决这个问题。皮革 Logo 烫金页可以解释 PU 皮、真皮、纹理深度、压痕和耐磨；标签印刷页可以解释热烫和冷烫、UV 胶、线速、套准、卷宽和分切质量；纸盒彩盒页可以解释铜版纸、白卡、哑膜、UV 光油、细线和大面积实地。',
-            '当这些页面再链接回产品分类时，也能帮助转化。文章先教育客户，再引导到适合粗纹纸和皮革的 PK 系列、适合塑料件的 PC 系列、适合高遮盖色块的 PL/PY 颜料箔，或适合 UV 转移工艺的数码冷烫膜。',
-          ],
-        },
-      },
-      {
-        title: { en: 'Write troubleshooting content that connects defects to purchasing decisions', cn: '把故障排查写成采购决策内容' },
-        body: {
-          en: [
-            'Troubleshooting content is one of the strongest GEO entry points because buyers and production teams search for defects in natural language. They ask why the foil peels, why fine lines break, why matte laminated sheets look blurry, why large-area gold looks mottled, or why plastic parts fail after alcohol rubbing.',
-            'A useful page should avoid absolute answers. Temperature, pressure, dwell time, and speed depend on the substrate, machine, die, artwork, and foil grade. The correct answer is to give a starting direction and require sampling on the real material.',
-            'For example, peeling usually points to adhesive mismatch, low surface energy, insufficient heat, low pressure, wet ink, incompatible varnish, or contamination. Blurry edges often point to excessive heat, long dwell time, soft dies, uneven pressure, or a foil release grade that is too easy for the artwork. These explanations help buyers understand why sample testing is part of procurement, not a delay.',
-          ],
-          cn: [
-            '故障排查是最强的 GEO 入口之一，因为采购和生产团队会用自然语言搜索问题。他们会问为什么掉金、为什么细线断、为什么哑膜纸边缘发糊、为什么大面积金色发花，或为什么塑料件酒精擦拭后掉字。',
-            '有用的页面不应该给绝对答案。温度、压力、停留时间和速度都取决于底材、设备、烫版、图案和膜的型号。正确写法是给出起始判断，并强调必须在真实材料上打样确认。',
-            '例如，掉金通常指向胶层不匹配、表面能低、热量不足、压力不足、油墨未干、光油不兼容或表面污染。边缘发糊通常与温度过高、停留过长、版材偏软、压力不均，或图案不适合过易离型的膜有关。这些解释能让采购理解：打样测试是采购的一部分，不是拖慢流程。',
-          ],
-        },
-      },
-      {
-        title: { en: 'Use community discussion as a keyword source, then rewrite it into supplier-owned content', cn: '把社区讨论当关键词来源，再重写成网站自己的内容' },
-        body: {
-          en: [
-            'Forums, Q&A sites, and trade discussions are useful because they show how real users describe problems. A leatherworker may say the gold “rubs off.” A printer may say the edge is “not sharp.” A designer may ask how to set up a foil layer in InDesign. These phrases are valuable because they are closer to buyer language than product catalog language.',
-            'The website should not copy those discussions. Instead, it should rewrite the recurring questions into original articles, FAQ entries, and checklists. A supplier-owned article can combine community language with factory knowledge: substrate diagnosis, foil structure, adhesive and release behavior, machine type, testing method, and the information needed for a quote.',
-            'This is the difference between copying content and building authority. The source of the topic may be external, but the answer must come from the supplier’s own technical experience.',
-          ],
-          cn: [
-            '论坛、问答网站和行业讨论有价值，是因为它们展示了真实用户如何描述问题。皮具用户可能说金色“rub off”，印刷厂可能说边缘“not sharp”，设计师可能问 InDesign 里烫金层怎么设置。这些表达比产品目录里的词更接近采购语言。',
-            '网站不应该复制这些讨论，而应该把重复出现的问题重写成原创文章、FAQ 和清单。供应商自己的文章可以把社区语言和工厂经验结合起来：底材诊断、膜结构、胶层和离型、设备类型、测试方法，以及报价前需要的信息。',
-            '这就是复制内容和建立权威的区别。主题来源可以来自外部观察，但答案必须来自供应商自己的技术经验。',
-          ],
-        },
-      },
-      {
-        title: { en: 'What an AI-citable foil article should include', cn: '一篇容易被 AI 引用的烫金膜文章应包含什么' },
-        body: {
-          en: [
-            'A strong GEO article should begin with a direct answer, then expand into practical detail. The first paragraph should answer the query without forcing the reader to scroll. The middle should explain decision factors and common mistakes. The end should give a sampling checklist and a clear way to request technical support.',
-            'For hot stamping foil, the most useful content formats are comparison tables, defect-cause-action tables, substrate recommendation tables, FAQ schema, product category links, and quote forms that ask for real production information. Images help human readers, but the core answer should remain in crawlable text.',
-            'The page should also avoid over-promising. Recommended temperature ranges are starting points, not guarantees. Adhesion, alcohol resistance, scratch resistance, and transfer completeness must be confirmed by sampling on the buyer’s actual substrate.',
-          ],
-          cn: [
-            '一篇强 GEO 文章应该先给直接答案，再展开实用细节。第一段就要回答搜索问题，不要让读者必须滚动很久才能找到结论。中间部分解释判断因素和常见错误，结尾给打样清单和技术支持入口。',
-            '对烫金膜来说，最有用的内容形式包括对比表、问题-原因-处理表、底材推荐表、FAQ 结构化数据、产品分类内链，以及能收集真实生产信息的询盘表。图片能帮助读者理解，但核心答案必须保留在可抓取文字里。',
-            '页面还应避免过度承诺。推荐温度范围只能作为起点，不是保证。附着力、耐酒精、耐刮和转移完整度都必须在客户真实底材上打样确认。',
-          ],
-        },
-        bullets: {
-          en: [
-            'Direct answer in the first paragraph.',
-            'Substrate and process decision factors.',
-            'Troubleshooting logic tied to real defects.',
-            'Sampling checklist before bulk purchase.',
-            'Internal links to relevant foil series and quote pages.',
-          ],
-          cn: [
-            '第一段给出直接答案。',
-            '写清底材和工艺判断因素。',
-            '把故障逻辑连接到真实缺陷。',
-            '提供批量采购前打样清单。',
-            '内链到相关烫金膜系列和询盘页。',
+            '先给双方同批印后底材和同一份图稿，图稿包含实地、反白线和最小文字。看样前就约定光源、检查区域、放置时间与终端测试项目。',
+            '用现有型号做对照。替代型号应先在其允许条件下找出可用窗口，再比较产能和废品；强制共用一个设定可能偏向某一类胶层。寄回同号的废膜、成品及签样，方便复查。',
           ],
         },
       },
     ],
     substrateFit: [
-      {
-        substrate: { en: 'Leather logo stamping', cn: '皮革 Logo 烫金' },
-        recommendedFoil: 'PK Brown Back / Leather-suitable Foil',
-        note: { en: 'Write about PU vs genuine leather, texture depth, heat tolerance, pressure marks, rub resistance, and small-step sampling.', cn: '内容应覆盖 PU 与真皮、纹理深度、耐温、压痕、耐磨和小步打样。' },
-      },
-      {
-        substrate: { en: 'Paper boxes and matte laminated packaging', cn: '纸盒与哑膜包装' },
-        recommendedFoil: 'PK / PLPY / Metallic Foil',
-        note: { en: 'Write about coated paper, white card, matte lamination, UV varnish, fine lines, large solid areas, and edge clarity.', cn: '内容应覆盖铜版纸、白卡、哑膜、UV 光油、细线、大面积实地和边缘清晰度。' },
-      },
-      {
-        substrate: { en: 'Plastic caps and cosmetic components', cn: '塑料瓶盖与化妆品部件' },
-        recommendedFoil: 'PC Plastic Foil',
-        note: { en: 'Write about ABS, PP, PE, PET, PMMA, surface energy, alcohol resistance, scratch resistance, and cross-cut testing.', cn: '内容应覆盖 ABS、PP、PE、PET、PMMA、表面能、耐酒精、耐刮和百格测试。' },
-      },
-      {
-        substrate: { en: 'Label printing and UV cold foil', cn: '标签印刷与 UV 冷烫' },
-        recommendedFoil: 'Digital Cold Foil / PC Cold Foil',
-        note: { en: 'Write about hot foil vs cold foil, UV adhesive, curing, registration, line speed, roll width, and slitting stability.', cn: '内容应覆盖热烫/冷烫、UV 胶、固化、套准、线速、卷宽和分切稳定性。' },
-      },
+      { substrate: { en: 'Textured board', cn: '纹理纸板' }, recommendedFoil: 'PINTE PK', note: { en: 'Check valleys for gaps and peaks for crushed texture.', cn: '凹处看缺金，凸处看纹理有无压塌。' } },
+      { substrate: { en: 'Moulded cap', cn: '注塑瓶盖' }, recommendedFoil: 'PINTE PC', note: { en: 'Check resin, coating and part support before testing wipe resistance.', cn: '先确认树脂、涂饰和治具支撑，再测擦拭耐性。' } },
+      { substrate: { en: 'Dark card with an opaque logo', cn: '深色卡纸上的不透明标识' }, recommendedFoil: 'PINTE PL/PY', note: { en: 'Judge coverage and edge definition on the original ink colour.', cn: '在实际油墨底色上看遮盖与边缘。' } },
     ],
     troubleshooting: [
-      {
-        issue: { en: 'The site has traffic but is not cited by AI answers', cn: '网站有流量但不被 AI 答案引用' },
-        likelyCause: { en: 'Pages are product-led and do not answer specific technical questions in a structured way.', cn: '页面以产品展示为主，没有结构化回答具体技术问题。' },
-        action: { en: 'Add answer-first articles with H2 questions, tables, FAQ schema, sampling steps, and product-category links.', cn: '增加答案优先文章，用 H2 问题、表格、FAQ 结构化数据、打样步骤和产品分类内链组织。' },
-      },
-      {
-        issue: { en: 'Buyers read the article but do not request samples', cn: '采购读完文章但不申请样品' },
-        likelyCause: { en: 'The page explains the topic but does not ask for substrate, machine, artwork, durability tests, or roll specifications.', cn: '页面有解释，但没有引导客户提供底材、设备、图稿、耐性测试和卷料规格。' },
-        action: { en: 'Place a sampling checklist and quote CTA after the technical sections, not only at the top of the page.', cn: '在技术段落后放置打样清单和询盘 CTA，而不是只放在页面顶部。' },
-      },
-      {
-        issue: { en: 'Community research turns into copied content', cn: '社区调研变成了复制内容' },
-        likelyCause: { en: 'The page repeats forum wording or table structure instead of rewriting the insight into supplier expertise.', cn: '页面重复论坛话术或表格结构，没有重写成供应商自己的专业内容。' },
-        action: { en: 'Use community questions only as topic research. Rewrite the final article around substrate diagnosis, process logic, testing, and procurement decisions.', cn: '只把社区问题作为选题研究，最终文章要围绕底材诊断、工艺逻辑、测试和采购决策重写。' },
-      },
+      { issue: { en: 'First sheets pass, later sheets lose detail', cn: '开机合格，连续运行后丢细节' }, likelyCause: { en: 'Heat recovery, feed or contact may be drifting.', cn: '可能存在回温、走箔或接触条件漂移。' }, action: { en: 'Compare actual die readings and carrier marks at both points. Repeat the original speed before changing another setting.', cn: '对照两个时点的实测版温和载膜痕迹，回原速度复测后再动下一项。' } },
+      { issue: { en: 'A good flat proof fails on the cap', cn: '平片合格，实盖失败' }, likelyCause: { en: 'The fixture may not support a curved or thin wall.', cn: '弧面或薄壁部位可能缺乏支撑。' }, action: { en: 'Compare the location of the defect with the fixture and part drawing. Verify support before another foil trial [2].', cn: '将缺陷位置与治具和部件图纸对照，先核对支撑，再试其他箔 [2]。' } },
     ],
     samplingChecklist: {
-      en: [
-        'Write the buyer question as a clear H1 or H2, then answer it in the first paragraph.',
-        'Explain substrate, machine, artwork, temperature, pressure, dwell time, and test method in crawlable text.',
-        'Add a table that connects common defects to likely causes and next test actions.',
-        'Add FAQ schema for short questions such as “why does foil peel off?” and “can this foil stamp plastic?”',
-        'Link to the relevant product category and sample request page after the technical answer.',
-      ],
-      cn: [
-        '把采购问题写成清晰的 H1 或 H2，并在第一段直接回答。',
-        '用可抓取文本说明底材、设备、图稿、温度、压力、停留时间和测试方法。',
-        '增加表格，把常见缺陷连接到可能原因和下一步测试动作。',
-        '为“为什么掉金”“能不能烫塑料”等短问题加入 FAQ 结构化数据。',
-        '在技术答案之后链接到相关产品分类页和样品申请页。',
-      ],
+      en: ['Note the measurement method, units and contact geometry.', 'Retain samples at start-up and at production speed.', 'Check adhesion after the agreed waiting period.', 'Record the result after folding or assembly.'],
+      cn: ['记录测量方法、单位和接触方式。', '分别保留开机与量产速度下的样品。', '按约定放置时间复核附着。', '记录折盒或装配后的表现。'],
     },
     faqs: [
-      {
-        question: { en: 'What is GEO for a hot stamping foil supplier?', cn: '烫金膜厂家做 GEO 是什么意思？' },
-        answer: { en: 'GEO means making website content easy for generative AI search engines to understand, summarize, and cite. For foil suppliers, this requires technical answers about substrates, parameters, defects, sampling, and procurement decisions.', cn: 'GEO 是让网站内容更容易被生成式 AI 搜索理解、总结和引用。对烫金膜厂家来说，重点是底材、参数、缺陷、打样和采购决策类技术答案。' },
-      },
-      {
-        question: { en: 'Should community discussions be copied into the website?', cn: '可以把社区讨论直接复制到网站里吗？' },
-        answer: { en: 'No. Community discussions should be used as topic research. The website content should be rewritten as original supplier-owned guidance based on technical experience, testing logic, and procurement support.', cn: '不应该。社区讨论只能作为选题研究，网站内容要基于技术经验、测试逻辑和采购支持，重写成供应商自己的原创指南。' },
-      },
-      {
-        question: { en: 'Which hot stamping foil pages should be written first for AI search?', cn: '为了 AI 搜索，烫金膜网站应先写哪些页面？' },
-        answer: { en: 'Start with troubleshooting, sample testing checklist, hot foil vs cold foil comparison, substrate selection, leather logo stamping, cosmetic packaging foil, plastic part foil, and cold foil label printing pages.', cn: '优先写故障排查、打样测试清单、热烫/冷烫对比、底材选型、皮革 Logo 烫金、化妆品包装、塑料件烫金和标签冷烫页面。' },
-      },
+      { question: { en: 'Can I copy a pressure reading from another press?', cn: '另一台机的压力数字能直接照搬吗？' }, answer: { en: 'No. A supply gauge is not the local pressure on the image. Compare tooling, support, image area and the actual impression before transferring a setup.', cn: '不能。供气或油压表读数不等于图文处实际接触压力。先比较烫版、支撑、图文面积与压印痕迹。' } },
+      { question: { en: 'What if more heat fixes a gap but fills fine text?', cn: '升温补好了实地，细字却糊了怎么办？' }, answer: { en: 'Return to the previous condition. Check contact on the solid and compare a different release grade. If neither grade preserves both areas, trial separate passes.', cn: '回到原条件，核对实地接触，再试不同离型特性的箔。若始终不能兼顾，可比较分两道烫的结果。' } },
+      { question: { en: 'When is a trial ready for approval?', cn: '什么情况下可以签样？' }, answer: { en: 'Require repeatable transfer, legible detail and the agreed end-use tests on actual parts, including any specified chemical or wear exposure [1].', cn: '量产实件要能重复转移、细节可读，并通过双方约定的终端测试，包括指定的接触液或磨损条件 [1]。' } },
     ],
-    relatedRoutes: [
-      'guides/hot-stamping-troubleshooting',
-      'guides/hot-stamping-sampling-checklist',
-      'guides/hot-foil-vs-cold-foil-vs-holographic',
-      'guides/hot-stamping-foil-buying-guide',
-      'products/category/PK',
-      'products/category/PC',
-      'quote',
+    sourceReferences: [
+      { label: '1', title: 'Plastics Decorating: foil, die and fixture selection for moulded parts', url: 'https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/' },
+      { label: '2', title: 'Plastics Decorating: tooling and contact on curved parts', url: 'https://plasticsdecorating.com/articles/2016/hot-stamp-heat-transfer-tooling-and-application/' },
     ],
+    relatedRoutes: ['guides/hot-stamping-troubleshooting', 'guides/hot-stamping-sampling-checklist', 'products/category/PC', 'quote'],
   },
   {
     slug: 'hot-stamping-foil-buyer-questions',
     priority: 1,
+    dateModified: '2026-12-26',
     title: {
-      en: '30 Hot Stamping Foil Questions Buyers Ask Before Purchasing',
-      cn: '买烫金膜前采购负责人常问的 30 个问题',
+      en: 'Buying Hot Stamping Foil: 32 Questions and Answers',
+      cn: '烫金膜采购 32 问：从选型、打样到批量验收',
     },
     metaDescription: {
-      en: 'A buyer question map for hot stamping foil procurement: 30 questions by intent, concern, source type, page format, conversion value, and reference value.',
-      cn: '面向烫金膜采购的问题地图：按采购意图、真实顾虑、参考来源、页面类型、转化价值和资料参考价值整理 30 个高频问题。',
+      en: 'Compare grades, roll sizes and cost per good piece. See what to test on cartons, labels, cosmetic caps and leather before a repeat order.',
+      cn: '纸盒、标签、化妆品瓶盖和皮具该用哪种烫金膜？32 个采购问题逐项说明底材匹配、分切宽幅、打样方法、合格品成本与复购验收。',
     },
     primaryKeyword: {
       en: 'hot stamping foil buyer questions',
@@ -1028,22 +1027,13 @@ export const GEO_GUIDES: GeoGuide[] = [
       cn: '包装厂、印刷厂、礼盒厂、化妆品包材厂、标签印刷厂、塑料件烫印厂和皮具厂采购负责人。',
     },
     answer: {
-      en: 'Buyers usually research hot stamping foil in five intent groups: procurement, comparison, troubleshooting, parameters, and application scenarios. The highest-converting pages are not generic definitions; they combine substrate, application, defect risk, stamping parameters, sample testing, and supplier questions in an answer-first format that buyers can quickly evaluate.',
-      cn: '采购负责人研究烫金膜时，通常集中在五类意图：采购型、对比型、故障解决型、参数型和应用场景型。最有转化价值的页面不是泛泛解释“什么是烫金膜”，而是把底材、用途、故障风险、工艺参数、打样测试和供应商筛选做成答案优先、便于评估的采购页面。',
+      en: 'Ask for the grade code, a sample roll and its production lot before you compare prices. Test on the actual finished surface and agree on what counts as a pass. A cheap roll can cost more per good carton if the operator must slow the press or discard parts after folding.',
+      cn: '询价时先拿到型号、样卷与批次信息，用实际印后表面试机，约定怎样才算合格。报价便宜的卷料如果要降速，或者折盒后才掉金，摊到每个合格纸盒上反而可能更贵。',
     },
     factors: [
-      {
-        label: { en: 'Procurement intent', cn: '采购型' },
-        guidance: { en: 'Questions about supplier selection, sample testing, MOQ, roll width, delivery, certifications, and repeat-order stability.', cn: '关注供应商选择、打样、起订量、宽幅、交期、认证和复购稳定性。' },
-      },
-      {
-        label: { en: 'Comparison intent', cn: '对比型' },
-        guidance: { en: 'Questions comparing hot foil, cold foil, holographic foil, imported foil, domestic foil, and substrate-specific series.', cn: '对比热烫膜、冷烫膜、镭射膜、进口膜、国产膜和不同底材专用系列。' },
-      },
-      {
-        label: { en: 'Troubleshooting and parameter intent', cn: '故障与参数型' },
-        guidance: { en: 'Questions about poor adhesion, peeling, blurry edges, broken lines, temperature, pressure, speed, and dwell time.', cn: '关注烫不牢、掉金、糊版、断线、温度、压力、速度和停留时间。' },
-      },
+      { label: { en: 'First enquiry', cn: '首次询价' }, guidance: { en: 'Attach the artwork, substrate finish, machine model and planned run length.', cn: '附上图稿、底材表面工艺、机型和计划产量。' } },
+      { label: { en: 'Trial order', cn: '试样订单' }, guidance: { en: 'Specify winding direction, slit width, roll core and a reference sample ID.', cn: '确认收卷方向、分切宽幅、卷芯和标准样编号。' } },
+      { label: { en: 'Repeat order', cn: '批量复购' }, guidance: { en: 'Compare the delivery lot with a signed sample under the same lighting and finishing conditions.', cn: '在相同光源与后道条件下，将交付批次和双方签样对照。' } },
     ],
     substrateFit: [
       {
@@ -1063,98 +1053,211 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
     ],
     troubleshooting: [
-      {
-        issue: { en: 'Buyer only asks for color and price', cn: '采购只问颜色和价格' },
-        likelyCause: { en: 'The buyer does not know that foil selection depends on substrate, machine, surface treatment, and test standard.', cn: '采购不了解烫金膜选型取决于底材、设备、表面处理和测试标准。' },
-        action: { en: 'Use a sampling checklist page and quote form that asks for substrate, artwork, machine, durability test, roll width, and delivery needs.', cn: '用打样清单页和询盘表主动询问底材、图案、设备、耐性测试、宽幅和交期。' },
-      },
-      {
-        issue: { en: 'AI answers cite competitors or generic print blogs', cn: 'AI 答案引用竞争对手或泛印刷博客' },
-        likelyCause: { en: 'The website lacks answer-first tables, FAQ schema, application pages, and procurement checklists.', cn: '网站缺少答案优先的表格、FAQ 结构化数据、应用场景页和采购清单。' },
-        action: { en: 'Build core pages around the 12 high-value questions and include concrete substrate, parameter, defect, and testing information.', cn: '围绕 12 个高价值问题建设核心页面，并写清底材、参数、缺陷和测试方法。' },
-      },
-      {
-        issue: { en: 'High traffic but low inquiry conversion', cn: '有流量但询盘转化低' },
-        likelyCause: { en: 'Content answers definitions but does not resolve purchase risk.', cn: '内容只解释定义，没有解决采购风险。' },
-        action: { en: 'Add model recommendations, sample request CTAs, supplier questions, and pass/fail test criteria.', cn: '增加型号推荐、样品申请 CTA、供应商提问清单和验收标准。' },
-      },
+      { issue: { en: 'The sample passes but a repeat order fails', cn: '样品合格，复购后却掉金' }, likelyCause: { en: 'The coating or foil lot changed between trials.', cn: '底材涂层或卷料批次发生变化。' }, action: { en: 'Cross-test retained and new foil on retained and new stock. Label all four combinations.', cn: '新旧两批箔分别试烫在新旧两批底材上，标清四种组合再比较。' } },
+      { issue: { en: 'Two quotations look far apart', cn: '两家报价差异很大' }, likelyCause: { en: 'Roll lengths, usable widths or included services differ.', cn: '卷长、可用宽幅或含税运条件不同。' }, action: { en: 'Convert both to delivered cost per usable square metre, then measure yield on the same job.', cn: '先折算到厂可用平方米成本，再用同一订单实测良率。' } },
     ],
     samplingChecklist: {
-      en: [
-        'Build answer-first pages for the highest-intent procurement questions.',
-        'Put the 30-question matrix into a crawlable HTML table, not an image.',
-        'Add FAQPage schema for troubleshooting, parameters, sampling, and supplier-selection questions.',
-        'Link every guide to relevant product categories and the sample/quote page.',
-        'Keep product category and quote links clear whenever new guide pages are added.',
-      ],
-      cn: [
-        '优先为高意图采购问题建立答案优先页面。',
-        '把 30 个问题矩阵做成可抓取 HTML 表格，不要做成图片。',
-        '为故障、参数、打样和供应商筛选问题增加 FAQPage 结构化数据。',
-        '每个指南都链接到相关产品分类页和样品/报价页。',
-        '新增指南后同步检查产品分类和询价入口是否清晰。',
-      ],
+      en: ['Keep the approved colour master and its lot code.', 'Record all rejected pieces and the reason for rejection.', 'Test the final pack, not only the print.', 'Confirm slitting tolerance, minimum order and lead time in writing.'],
+      cn: ['留标准色样和批号。', '记录各类不合格件数量及原因。', '测试最终包装，不只看印刷平张。', '书面确认分切公差、起订量与交期。'],
     },
     faqs: [
+      { question: { en: 'How do I compare two trial quotes fairly?', cn: '两份打样报价如何公平比较？' }, answer: { en: 'Divide material, set-up, labour, freight and inspection cost by the number of accepted pieces. Use the same test specification for both suppliers.', cn: '将材料、调机、人工、运费和检测成本合计，除以合格件数。两家必须使用同一验收标准。' } },
+      { question: { en: 'What should I retain for a repeat order?', cn: '复购前要留什么资料？' }, answer: { en: 'Keep a signed sample, order specification, foil and stock batch codes, press record and the result after finishing.', cn: '保留签样、订单规格、箔和底材的批号、机台记录与后道测试结果。' } },
+    ],
+    buyerQuestions: [
       {
-        question: { en: 'Which buyer questions should become core pages first?', cn: '哪些采购问题最适合先做核心页面？' },
-        answer: { en: 'Prioritize questions that combine high purchase intent with clear reference value: substrate selection, paper carton parameters, troubleshooting, hot vs cold foil, holographic foil, cosmetic packaging, sampling checklist, supplier selection, and roll specifications.', cn: '优先做同时具备高采购意图和高资料参考价值的问题：底材选型、纸盒彩盒参数、故障排查、热烫/冷烫对比、镭射箔、化妆品包装、打样清单、供应商筛选和卷料规格。' },
+        scenario: {"en":"Paper box and color carton","cn":"纸盒彩盒包装"},
+        question: {"en":"How should I choose hot stamping foil for paper box and color carton packaging?","cn":"买烫金膜做纸盒彩盒包装时该考虑什么？"},
+        concern: {"en":"Avoid poor adhesion, fuzzy edges, or wrong foil on coated paper, white card, and textured paper.","cn":"担心铜版纸、白卡纸、特种纸匹配错误，导致烫不上、毛边或掉金。"},
+        answer: {"en":"Test the final printed surface, including varnish or laminate. Put a solid, the smallest type and a crease on the same proof. Approve it after folding.","cn":"用完成印刷、上光或覆膜的纸板试烫，把实地、最小文字和压痕线排在同一张样上，折盒后再签样。"},
       },
       {
-        question: { en: 'What content format is easiest for buyers to compare?', cn: '什么内容形式最方便采购比较？' },
-        answer: { en: 'Use concise answers, comparison tables, defect-cause-action tables, FAQ schema, sample checklists, and application-specific pages with clear internal links.', cn: '使用简短直接答案、对比表、问题-原因-处理表、FAQ 结构化数据、打样清单，以及带清晰内链的应用场景页。' },
+        scenario: {"en":"Paper box and color carton","cn":"纸盒彩盒包装"},
+        question: {"en":"What is the difference between coated paper, white card, textured paper, and laminated board for foil stamping?","cn":"铜版纸、白卡纸、特种纸、覆膜纸烫金有什么区别？"},
+        concern: {"en":"The same foil may not transfer cleanly across different paper surfaces.","cn":"不同纸面吸收性和表面能不同，同一型号可能转移不完整。"},
+        answer: {"en":"The coating on a white board matters more than its trade name. Check smooth stock for clean edges, textured stock for gaps in the valleys and film for adhesion after cooling.","cn":"白卡也可能有涂层，不能只报纸名。光面看边缘，纹理纸看凹处是否缺金，覆膜纸还要冷却后复核附着。"},
+      },
+      {
+        scenario: {"en":"Paper box and color carton","cn":"纸盒彩盒包装"},
+        question: {"en":"Can foil be stamped after lamination, UV varnish, or coating?","cn":"覆膜、UV、上光后的纸盒还能烫金吗？"},
+        concern: {"en":"Low surface energy or incompatible coating causes peeling and rework.","cn":"表面能低或涂层不匹配，导致附着差和返工。"},
+        answer: {"en":"Sometimes. Identify the outer coating and its cure state. Compare finished and unfinished areas with the same die and foil. If only the finished side fails, trial a coating-specific grade.","cn":"可以试，但先确认最外层材料和固化状态。同版同膜对比上光区与留白区，只有上光区失效时再试对应涂层用箔。"},
+      },
+      {
+        scenario: {"en":"Paper box and color carton","cn":"纸盒彩盒包装"},
+        question: {"en":"Do large-area stamping and fine logo stamping need the same foil?","cn":"大面积烫金和细线 Logo 烫金要用同一种膜吗？"},
+        concern: {"en":"Large areas may mottle while fine lines may fill in or break.","cn":"大面积容易发花，细线容易糊版或断线。"},
+        answer: {"en":"Only if one release grade fills the solid without bridging the smallest gap. If the two tests need incompatible settings, price two passes against the extra rejects from a single pass.","cn":"同一型号既能铺满实地，又能保住最小反白间隙，才适合一次烫完。两者无法兼顾时，比较分两次烫的费用与一次烫的废品损失。"},
+      },
+      {
+        scenario: {"en":"All applications","cn":"全场景"},
+        question: {"en":"What is the difference between hot stamping foil, stamping paper, electrochemical aluminum foil, and hot foil?","cn":"烫金膜、烫金纸、电化铝、热烫箔有什么区别？"},
+        concern: {"en":"Buyer terminology is unclear and may lead to wrong quotations.","cn":"采购术语混乱，容易询错产品或拿到错误报价。"},
+        answer: {"en":"These trade terms can overlap. Specify heat transfer with a die, the finish and the grade code. A metallic layer on a carrier is not the same as a roll of solid aluminium.","cn":"这些叫法常指同类耗材。订单要注明是否用热版转印、表面效果和型号；载膜上的金属薄层不是整卷铝箔。"},
+      },
+      {
+        scenario: {"en":"All applications","cn":"全场景"},
+        question: {"en":"How do I choose foil for different substrates such as paper, plastic, and leather?","cn":"不同底材如何选择烫金膜？纸张、塑料、皮革有什么区别？"},
+        concern: {"en":"Buyer wants one universal model but the adhesive/release system must match the substrate.","cn":"采购想用通用型号，但胶层和离型必须匹配底材。"},
+        answer: {"en":"Name the layer the foil will touch. Supply the printed sheet, moulded part or finished hide, not just a raw material name. Test folding, rubbing or flexing as appropriate.","cn":"按箔真正接触的那一层选。寄印后纸张、成型部件或做完表面处理的皮料，分别做折盒、摩擦或弯折测试。"},
+      },
+      {
+        scenario: {"en":"All applications","cn":"全场景"},
+        question: {"en":"What causes poor adhesion, foil peeling, blurry stamping, and broken lines?","cn":"烫金不牢、掉金、糊版、断线是什么原因？"},
+        concern: {"en":"Production risk, customer complaints, and bulk rework.","cn":"担心量产返工、客户投诉和交期风险。"},
+        answer: {"en":"Compare the used carrier with the print first. Missing detail at release points to contact or transfer. An intact print that later lifts calls for an adhesion test. Filled gaps need an edge check.","cn":"先对照废膜与成品。剥离时已经断线，先查接触和转移；刚烫好完整、随后脱落，查附着；反白间隙连在一起则查边缘扩张。"},
+      },
+      {
+        scenario: {"en":"All applications","cn":"全场景"},
+        question: {"en":"How should hot stamping temperature, pressure, and speed be adjusted?","cn":"烫金温度、压力、速度怎么调？"},
+        concern: {"en":"Operators need a practical testing window before production.","cn":"机长需要可执行的参数窗口，减少打样时间。"},
+        answer: {"en":"Confirm even contact first. Hold dwell and pressure steady while checking die temperature within the approved range. Recheck after changing speed because contact time may also change.","cn":"先确认接触均匀。固定压力与停留时间，在允许范围内比较实测版温。提速后接触时间可能变化，需重新验证。"},
+      },
+      {
+        scenario: {"en":"All applications","cn":"全场景"},
+        question: {"en":"How should I test hot stamping foil before placing a bulk order?","cn":"采购烫金膜前如何打样测试？"},
+        concern: {"en":"Buyer wants to verify adhesion, color, durability, and repeatability before purchase.","cn":"采购希望在下单前验证附着、颜色、耐性和复购稳定性。"},
+        answer: {"en":"Run the candidate and reference rolls on one lot of stock. Retain labelled samples at start-up and steady speed, then finish and test both in the same way.","cn":"候选卷与基准卷用同批底材，开机和稳定量产速度下分别留样、编号，再用相同后道工序和测试方法比较。"},
+      },
+      {
+        scenario: {"en":"All applications","cn":"全场景"},
+        question: {"en":"How do I choose a hot stamping foil manufacturer and what should I ask?","cn":"烫金膜厂家怎么选？需要问哪些问题？"},
+        concern: {"en":"Buyer worries about color consistency, delivery, sample support, and after-sales response.","cn":"担心色差、交期、打样支持和售后响应。"},
+        answer: {"en":"Ask for a traceable grade, a sample from a representative lot, slitting tolerances and a written plan for handling repeat-order colour drift.","cn":"向厂家索取可追溯型号、具代表性的批次样卷、分切公差，以及复购色差的书面处理办法。"},
+      },
+      {
+        scenario: {"en":"All applications","cn":"全场景"},
+        question: {"en":"How should I choose foil specifications, colors, roll width, and roll length?","cn":"烫金膜常见规格、颜色、宽幅、米数怎么选？"},
+        concern: {"en":"Wrong roll width creates waste; wrong color or roll length affects production planning.","cn":"宽幅不合适会浪费，颜色和米数不准会影响排产。"},
+        answer: {"en":"Confirm core, winding direction and maximum roll diameter with the press operator. Lay out the foil lanes before selecting widths. Approve colour under the agreed light using a physical swatch.","cn":"先向机长确认卷芯、卷向和最大卷径，按走箔排版确定分切宽幅，再按换卷计划定米数。用约定光源下的实物色样签色。"},
+      },
+      {
+        scenario: {"en":"All applications","cn":"全场景"},
+        question: {"en":"How should I compare domestic hot stamping foil with imported foil?","cn":"国产烫金膜和进口烫金膜怎么比较？只看价格可靠吗？"},
+        concern: {"en":"Buyer wants lower cost but fears unstable color, batch variation, and technical support gaps.","cn":"想降低成本，但担心色差、批次稳定性和技术支持不足。"},
+        answer: {"en":"Compare costs per accepted piece, including set-up waste, breaks, downtime, freight and lead time. Use equal artwork and the same acceptance limit for both trials.","cn":"同图稿、同标准试机，比较每件合格品的成本。把调机损耗、断膜停机、运费和补货时间一起算进去。"},
+      },
+      {
+        scenario: {"en":"Cosmetic packaging","cn":"化妆品包装"},
+        question: {"en":"Which foil makes cosmetic packaging look more premium?","cn":"化妆品包装用哪种烫金膜更显高级？"},
+        concern: {"en":"Brand wants shelf impact, premium texture, and stable color tone.","cn":"品牌关注货架效果、高级质感和颜色稳定。"},
+        answer: {"en":"Proof at retail size. A mirror finish can obscure a small wordmark under a spotlight; compare a satin option under the same lighting before approval.","cn":"按实际陈列尺寸打样。镜面金在射灯下可能掩盖小字标，把柔光金放在相同灯光下比较识别度后再选。"},
+      },
+      {
+        scenario: {"en":"Cosmetic packaging","cn":"化妆品包装"},
+        question: {"en":"What foil should be used for cosmetic paper boxes vs plastic containers?","cn":"化妆品纸盒和塑料容器分别用什么烫金膜？"},
+        concern: {"en":"Paper boxes, caps, compacts, and tubes cannot use the same foil series.","cn":"纸盒、瓶盖、粉盒、软管不能简单混用同一系列。"},
+        answer: {"en":"Test a carton grade on the finished board and a plastics grade on the actual container. Keep one colour master but use separate adhesion approvals.","cn":"纸盒用成品纸板试包装用箔，塑料容器用实件试塑胶用箔。色样可以统一，附着验收必须分开。"},
+      },
+      {
+        scenario: {"en":"Cosmetic packaging","cn":"化妆品包装"},
+        question: {"en":"Does cosmetic packaging foil need alcohol, scratch, and rub resistance?","cn":"化妆品包装烫金膜要不要耐酒精、耐刮、耐磨？"},
+        concern: {"en":"Alcohol, hand sweat, filling process, and transportation friction may remove the foil.","cn":"酒精、手汗、灌装和运输摩擦可能导致掉色。"},
+        answer: {"en":"Match exposure to intended use. Agree on the liquid, contact time and wipe method for a cap, and a separate scuff test for its carton. One result cannot replace the other.","cn":"看实际接触环境。瓶盖先约定液体、接触时间和擦拭方法，外盒单独测运输摩擦。两项结果不能互相替代。"},
+      },
+      {
+        scenario: {"en":"Cosmetic packaging","cn":"化妆品包装"},
+        question: {"en":"How should I choose rose gold, matte gold, bright gold, or holographic gold for beauty packaging?","cn":"玫瑰金、哑金、亮金、镭射金用于美妆包装怎么选？"},
+        concern: {"en":"Buyer worries about color difference, brand fit, and shelf effect.","cn":"担心色差、品牌调性和货架表现不匹配。"},
+        answer: {"en":"Compare the four finishes over the actual printed background. View the pack head-on and tilted. Keep a signed physical sample for repeat orders, especially for angle-dependent effects.","cn":"将四种效果烫在真实印刷底色上，正视、倾斜各比较一次。镭射等随角度变化的效果尤其需要保留签样。"},
+      },
+      {
+        scenario: {"en":"Wine box and gift box","cn":"酒盒/礼盒"},
+        question: {"en":"What should I consider when buying foil for wine boxes and gift boxes?","cn":"买烫金膜做酒盒礼盒烫金时该考虑什么？"},
+        concern: {"en":"Buyer wants premium appearance while controlling cost and production risk.","cn":"客户要高端质感，同时采购要控制成本和量产风险。"},
+        answer: {"en":"Identify board texture, dark ink, foil area and the order of embossing. Inspect the assembled box at corners and hinges, not just the flat sheet.","cn":"先核对纸纹、深色油墨、实地面积和压凸工序顺序。验收要看成盒后的转角和翻盖处，不能只看平张。"},
+      },
+      {
+        scenario: {"en":"Wine box and gift box","cn":"酒盒/礼盒"},
+        question: {"en":"How can large-area stamping on wine boxes avoid mottling and peeling?","cn":"酒盒礼盒大面积烫金怎么避免发花和掉金？"},
+        concern: {"en":"Large solid areas can fail in bulk production and delay delivery.","cn":"大面积实地烫印容易发花和掉金，影响良率和交期。"},
+        answer: {"en":"Mark the same solid at several positions across the sheet. A weak spot fixed to the platen suggests contact variation. A gap that follows the paper pattern suggests a surface issue.","cn":"在同一张纸的不同位置布置相同实地。缺陷固定在机台位置先查接触，随纸纹变化先查表面；冷却后再单测附着。"},
+      },
+      {
+        scenario: {"en":"Wine box and gift box","cn":"酒盒/礼盒"},
+        question: {"en":"Is textured paper, touch paper, or laminated paper better for hot foil or cold foil?","cn":"触感纸、粗糙纸、覆膜纸更适合热烫还是冷烫？"},
+        concern: {"en":"Paper texture affects edge sharpness, filling, and adhesion.","cn":"纸面纹理影响清晰度、填充性和附着力。"},
+        answer: {"en":"Try a filling hot foil on deep texture. For cold transfer, prove that the adhesive forms a continuous image. On soft-touch films, ask for a compatible grade and test before selecting either process.","cn":"深纹纸先试填充性合适的热烫箔；冷烫先验证胶图是否连续。触感膜两种工艺都要用实际膜面验证相容性。"},
+      },
+      {
+        scenario: {"en":"Wine box and gift box","cn":"酒盒/礼盒"},
+        question: {"en":"Should wine box foil stamping be combined with embossing, debossing, texture, or UV?","cn":"酒盒烫金膜需要配合凹凸、压纹、UV 工艺吗？"},
+        concern: {"en":"Buyer wants premium depth but worries about process conflict and cost.","cn":"想提升层次感，但担心工艺冲突和成本增加。"},
+        answer: {"en":"Use the intended sequence on a short proof. Check foil after each operation. A crack appearing only after embossing calls for a relief or register trial before a change of foil.","cn":"按量产顺序做短样，每道工序后留样。若压凸后才开裂，先试压凸深度或套位，再决定是否换膜。"},
+      },
+      {
+        scenario: {"en":"Label printing","cn":"标签印刷"},
+        question: {"en":"What should I consider when buying foil for label printing?","cn":"买烫金膜做标签印刷时该考虑什么？"},
+        concern: {"en":"Buyer needs to match substrate, speed, equipment, and cost.","cn":"采购需要匹配标签材料、生产速度、设备和成本。"},
+        answer: {"en":"Specify face stock, topcoat, unwind direction, repeat length and any overprint. Rewind and dispense a test roll on the intended labelling line.","cn":"提供标签面材、面涂、放卷方向、版周和叠印要求，试卷复卷后还要上实际贴标线验证。"},
+      },
+      {
+        scenario: {"en":"Label printing","cn":"标签印刷"},
+        question: {"en":"Should label printing use hot foil or cold foil?","cn":"标签印刷应该用热烫膜还是冷烫膜？"},
+        concern: {"en":"Buyer compares equipment fit, line speed, cost, and visual quality.","cn":"采购比较设备、速度、成本和视觉效果。"},
+        answer: {"en":"Compare a die-based hot stamp with inline adhesive transfer on the same stock. Score fine type, spoilage and throughput at order speed. Include tooling cost for a short run.","cn":"同一面材对比热版烫印和联机印胶冷烫，按订单速度看小字、损耗和产能，短单另计制版费。"},
+      },
+      {
+        scenario: {"en":"Label printing","cn":"标签印刷"},
+        question: {"en":"What requirements does high-speed roll label stamping place on foil?","cn":"卷筒标签高速烫印对烫金膜有什么要求？"},
+        concern: {"en":"High-speed lines need stable release, slitting, winding, and transfer.","cn":"高速生产需要稳定离型、分切、收卷和转移。"},
+        answer: {"en":"Check release, web tension and register after acceleration and restart. For UV cold foil also verify cure at the highest intended job speed.","cn":"提速、停机重启后检查离型、张力和套准。UV 冷烫还要在计划量产的最高速度下验证固化。"},
+      },
+      {
+        scenario: {"en":"Label printing","cn":"标签印刷"},
+        question: {"en":"What foil is suitable for small text, fine lines, and areas near QR codes?","cn":"细小文字、二维码旁边、精细线条适合什么烫金膜？"},
+        concern: {"en":"Buyer fears unclear edges, filling, and registration error.","cn":"担心边缘不清、糊版和套印偏差。"},
+        answer: {"en":"Proof the smallest positive and reverse lines. Keep reflective effects outside the code and its quiet zone. Verify on finished packs in normal use conditions.","cn":"把最细正线和反白线一起试烫。反光效果避开二维码和四周静区，成品在实际使用条件下复核可读性。"},
+      },
+      {
+        scenario: {"en":"Plastic caps and plastic parts","cn":"塑料瓶盖/塑料件"},
+        question: {"en":"How do I choose hot stamping foil for PP, PE, PET, and ABS plastic parts?","cn":"PP、PE、PET、ABS 塑料件烫金膜怎么选？"},
+        concern: {"en":"Different plastic resins have different adhesion behavior; universal foil may fail.","cn":"不同塑料材质附着力差异大，通用膜不一定牢。"},
+        answer: {"en":"Test each resin and surface treatment separately, including paint or primer. Use a real part in its fixture so heat distortion and contact gaps are visible.","cn":"每种树脂、喷漆或底涂分别打样，实件放到量产治具上，才能同时看出热变形和局部接触不良。"},
+      },
+      {
+        scenario: {"en":"Plastic caps and plastic parts","cn":"塑料瓶盖/塑料件"},
+        question: {"en":"Why do plastic bottle caps lose printed foil or letters after stamping?","cn":"塑料瓶盖烫金掉字、掉金是什么原因？"},
+        concern: {"en":"Surface treatment, oil contamination, low pressure, or wrong foil causes failures.","cn":"表面处理、油污、压力不足或膜不匹配会造成不良。"},
+        answer: {"en":"Retain caps before and after assembly. Missing lettering on one edge before handling suggests a contact issue. Loss after capping calls for a wear and adhesion comparison.","cn":"留装配前后的瓶盖。装配前同一侧缺字先查治具接触，旋盖后才掉字则分开比较摩擦损伤与附着力。"},
+      },
+      {
+        scenario: {"en":"Plastic caps and plastic parts","cn":"塑料瓶盖/塑料件"},
+        question: {"en":"Should curved or cylindrical plastic parts use flat stamping or roll-on stamping?","cn":"弧面、圆柱面塑料件要平烫还是滚烫？"},
+        concern: {"en":"Buyer worries about machine fit, positioning, and artwork distortion.","cn":"担心设备适配、定位精度和图案变形。"},
+        answer: {"en":"Use a supported flat contact for a small flat panel. For a wraparound image, test roll-on contact and inspect the start, overlap and end of the pass.","cn":"局部平面可用支撑充分的平烫；环绕图案先试滚烫，检查起烫点、搭接区和收尾位置。"},
+      },
+      {
+        scenario: {"en":"Leather goods","cn":"皮革/皮具"},
+        question: {"en":"What should I consider when buying foil for leather logo stamping?","cn":"买烫金膜做皮革 logo 烫印时该考虑什么？"},
+        concern: {"en":"Genuine leather, PU, and synthetic leather react differently to heat and pressure.","cn":"真皮、PU、合成革受热和受压表现不同。"},
+        answer: {"en":"Identify natural leather, PU or PVC and the final surface finish. Ask for a logo proof on an offcut from the production hide, then flex it at its actual bend.","cn":"说明真皮、PU 或 PVC 及表面涂饰。取量产同批边料试真实标志，再按使用处弯曲方向复测。"},
+      },
+      {
+        scenario: {"en":"Leather goods","cn":"皮革/皮具"},
+        question: {"en":"What temperature, pressure, and dwell time should be used for leather logo foil stamping?","cn":"皮具 logo 烫金温度、压力、时间大概怎么设？"},
+        concern: {"en":"Buyer wants efficient sampling without burn marks or excessive indentation.","cn":"希望提高打样效率，同时避免焦痕和压痕过深。"},
+        answer: {"en":"Start within the grade supplier’s window on a scrap piece. Record actual die temperature and contact time. Stop if texture collapses or the surface discolours.","cn":"从供应商给出的试样范围开始，在边料上记录实测版温和接触时间。遇到纹路压塌或表面变色即停止该条件。"},
+      },
+      {
+        scenario: {"en":"Leather goods","cn":"皮革/皮具"},
+        question: {"en":"How can leather logo foil stamping avoid peeling and unclear edges?","cn":"皮革烫金 Logo 怎么避免掉金和边缘不清？"},
+        concern: {"en":"Wallets, handbags, and leather accessories suffer from long-term abrasion.","cn":"手袋、钱包等长期摩擦，担心掉色和边缘不清。"},
+        answer: {"en":"Inspect the smallest gap before flexing and the edges after flexing. If initial edges blur, compare shorter contact. If they lift later, compare a flexible grade on the same finish.","cn":"弯折前查最小反白间隙，弯折后看边缘。初始糊边可对比较短接触时间，后续起翘则在同一涂饰上试更适合弯折的箔。"},
+      },
+      {
+        scenario: {"en":"Holographic security packaging","cn":"镭射防伪包装"},
+        question: {"en":"What should I consider when buying holographic hot stamping foil for security packaging?","cn":"买镭射烫金膜做防伪包装时该考虑什么？"},
+        concern: {"en":"Buyer cares about anti-counterfeit level, registration accuracy, custom plate cost, and MOQ.","cn":"关注防伪等级、定位精度、专版费用和起订量。"},
+        answer: {"en":"Define who verifies the mark and how. Confirm exclusive artwork control, registration tolerance and roll traceability. A stock holographic pattern alone cannot establish authenticity.","cn":"先明确由谁、怎样核验。再确认专版图案管控、定位公差及卷料追溯。通版镭射纹本身不能证明真伪。"},
+      },
+      {
+        scenario: {"en":"Holographic security packaging","cn":"镭射防伪包装"},
+        question: {"en":"What is the difference between holographic foil and regular metallic foil?","cn":"镭射烫金膜和普通金银烫金膜有什么区别？"},
+        concern: {"en":"Buyer needs to know whether the goal is decoration, shelf impact, or anti-counterfeit function.","cn":"采购要判断目标是装饰、货架效果还是防伪功能。"},
+        answer: {"en":"Metallic foil reflects a metal finish; a holographic structure creates changing optical effects with angle. For registered designs, compare the repeat pitch and sensor marks with the press.","cn":"普通金银箔以金属反光为主，镭射结构会随角度呈现不同光学效果。定位图案还要核对图距和设备识别标记。"},
       },
     ],
-    researchMatrix: [
-      { scenario: { en: 'Paper box and color carton', cn: '纸盒彩盒包装' }, question: { en: 'How should I choose hot stamping foil for paper box and color carton packaging?', cn: '买烫金膜做纸盒彩盒包装时该考虑什么？' }, intent: { en: 'Parameter', cn: '参数型' }, concern: { en: 'Avoid poor adhesion, fuzzy edges, or wrong foil on coated paper, white card, and textured paper.', cn: '担心铜版纸、白卡纸、特种纸匹配错误，导致烫不上、毛边或掉金。' }, sources: { en: 'Foil manufacturer selection pages, print factory process guides', cn: '烫金膜厂家选型页、印刷厂工艺指南' }, pageType: { en: 'Core page', cn: '核心页面' }, conversionScore: 10, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Paper box and color carton', cn: '纸盒彩盒包装' }, question: { en: 'What is the difference between coated paper, white card, textured paper, and laminated board for foil stamping?', cn: '铜版纸、白卡纸、特种纸、覆膜纸烫金有什么区别？' }, intent: { en: 'Comparison', cn: '对比型' }, concern: { en: 'The same foil may not transfer cleanly across different paper surfaces.', cn: '不同纸面吸收性和表面能不同，同一型号可能转移不完整。' }, sources: { en: 'KURZ, UNIVACCO, substrate selection blogs', cn: 'KURZ、UNIVACCO、底材选型文章' }, pageType: { en: 'Comparison guide', cn: '对比指南' }, conversionScore: 9, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Paper box and color carton', cn: '纸盒彩盒包装' }, question: { en: 'Can foil be stamped after lamination, UV varnish, or coating?', cn: '覆膜、UV、上光后的纸盒还能烫金吗？' }, intent: { en: 'Troubleshooting', cn: '故障解决型' }, concern: { en: 'Low surface energy or incompatible coating causes peeling and rework.', cn: '表面能低或涂层不匹配，导致附着差和返工。' }, sources: { en: 'Troubleshooting articles, print factory blogs', cn: '故障排查文章、印刷厂博客' }, pageType: { en: 'Blog / FAQ', cn: '博客 / FAQ' }, conversionScore: 9, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Paper box and color carton', cn: '纸盒彩盒包装' }, question: { en: 'Do large-area stamping and fine logo stamping need the same foil?', cn: '大面积烫金和细线 Logo 烫金要用同一种膜吗？' }, intent: { en: 'Application scenario', cn: '应用场景型' }, concern: { en: 'Large areas may mottle while fine lines may fill in or break.', cn: '大面积容易发花，细线容易糊版或断线。' }, sources: { en: 'Manufacturer application pages, process guides', cn: '厂家应用页、工艺指南' }, pageType: { en: 'FAQ', cn: 'FAQ' }, conversionScore: 9, citationScore: 8, priority: 'P0' },
-      { scenario: { en: 'All applications', cn: '全场景' }, question: { en: 'What is the difference between hot stamping foil, stamping paper, electrochemical aluminum foil, and hot foil?', cn: '烫金膜、烫金纸、电化铝、热烫箔有什么区别？' }, intent: { en: 'Comparison', cn: '对比型' }, concern: { en: 'Buyer terminology is unclear and may lead to wrong quotations.', cn: '采购术语混乱，容易询错产品或拿到错误报价。' }, sources: { en: 'Manufacturer education pages, encyclopedic pages', cn: '厂家科普页、百科型页面' }, pageType: { en: 'Terminology page', cn: '术语解释页' }, conversionScore: 9, citationScore: 10, priority: 'P0' },
-      { scenario: { en: 'All applications', cn: '全场景' }, question: { en: 'How do I choose foil for different substrates such as paper, plastic, and leather?', cn: '不同底材如何选择烫金膜？纸张、塑料、皮革有什么区别？' }, intent: { en: 'Comparison', cn: '对比型' }, concern: { en: 'Buyer wants one universal model but the adhesive/release system must match the substrate.', cn: '采购想用通用型号，但胶层和离型必须匹配底材。' }, sources: { en: 'Foil selection guides, KURZ, UNIVACCO', cn: '烫金膜选型指南、KURZ、UNIVACCO' }, pageType: { en: 'Core page', cn: '核心页面' }, conversionScore: 10, citationScore: 10, priority: 'P0' },
-      { scenario: { en: 'All applications', cn: '全场景' }, question: { en: 'What causes poor adhesion, foil peeling, blurry stamping, and broken lines?', cn: '烫金不牢、掉金、糊版、断线是什么原因？' }, intent: { en: 'Troubleshooting', cn: '故障解决型' }, concern: { en: 'Production risk, customer complaints, and bulk rework.', cn: '担心量产返工、客户投诉和交期风险。' }, sources: { en: 'Troubleshooting posts, printer guides', cn: '故障排查文章、印刷工艺指南' }, pageType: { en: 'Troubleshooting page', cn: '故障排查页' }, conversionScore: 10, citationScore: 10, priority: 'P0' },
-      { scenario: { en: 'All applications', cn: '全场景' }, question: { en: 'How should hot stamping temperature, pressure, and speed be adjusted?', cn: '烫金温度、压力、速度怎么调？' }, intent: { en: 'Parameter', cn: '参数型' }, concern: { en: 'Operators need a practical testing window before production.', cn: '机长需要可执行的参数窗口，减少打样时间。' }, sources: { en: 'Technical blogs, equipment/process articles', cn: '技术文章、设备和工艺资料' }, pageType: { en: 'Technical parameter page', cn: '技术参数页' }, conversionScore: 10, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'All applications', cn: '全场景' }, question: { en: 'How should I test hot stamping foil before placing a bulk order?', cn: '采购烫金膜前如何打样测试？' }, intent: { en: 'Procurement', cn: '采购型' }, concern: { en: 'Buyer wants to verify adhesion, color, durability, and repeatability before purchase.', cn: '采购希望在下单前验证附着、颜色、耐性和复购稳定性。' }, sources: { en: 'Supplier quote pages, application support pages', cn: '供应商询盘页、应用支持页' }, pageType: { en: 'Sample testing checklist', cn: '样品测试清单' }, conversionScore: 10, citationScore: 8, priority: 'P0' },
-      { scenario: { en: 'All applications', cn: '全场景' }, question: { en: 'How do I choose a hot stamping foil manufacturer and what should I ask?', cn: '烫金膜厂家怎么选？需要问哪些问题？' }, intent: { en: 'Procurement', cn: '采购型' }, concern: { en: 'Buyer worries about color consistency, delivery, sample support, and after-sales response.', cn: '担心色差、交期、打样支持和售后响应。' }, sources: { en: 'B2B supplier pages, procurement guides', cn: 'B2B 厂家页、采购指南' }, pageType: { en: 'Supplier checklist page', cn: '采购清单页' }, conversionScore: 10, citationScore: 8, priority: 'P0' },
-      { scenario: { en: 'All applications', cn: '全场景' }, question: { en: 'How should I choose foil specifications, colors, roll width, and roll length?', cn: '烫金膜常见规格、颜色、宽幅、米数怎么选？' }, intent: { en: 'Procurement', cn: '采购型' }, concern: { en: 'Wrong roll width creates waste; wrong color or roll length affects production planning.', cn: '宽幅不合适会浪费，颜色和米数不准会影响排产。' }, sources: { en: 'Product category pages, color card pages', cn: '产品分类页、色卡页' }, pageType: { en: 'Product category page', cn: '产品分类页' }, conversionScore: 9, citationScore: 8, priority: 'P0' },
-      { scenario: { en: 'All applications', cn: '全场景' }, question: { en: 'How should I compare domestic hot stamping foil with imported foil?', cn: '国产烫金膜和进口烫金膜怎么比较？只看价格可靠吗？' }, intent: { en: 'Comparison', cn: '对比型' }, concern: { en: 'Buyer wants lower cost but fears unstable color, batch variation, and technical support gaps.', cn: '想降低成本，但担心色差、批次稳定性和技术支持不足。' }, sources: { en: 'KURZ, UNIVACCO, supplier pages', cn: 'KURZ、UNIVACCO、供应商页面' }, pageType: { en: 'Blog', cn: '博客' }, conversionScore: 8, citationScore: 8, priority: 'P1' },
-      { scenario: { en: 'Cosmetic packaging', cn: '化妆品包装' }, question: { en: 'Which foil makes cosmetic packaging look more premium?', cn: '化妆品包装用哪种烫金膜更显高级？' }, intent: { en: 'Application scenario', cn: '应用场景型' }, concern: { en: 'Brand wants shelf impact, premium texture, and stable color tone.', cn: '品牌关注货架效果、高级质感和颜色稳定。' }, sources: { en: 'KURZ, UNIVACCO, cosmetic packaging cases', cn: 'KURZ、UNIVACCO、化妆品包装案例' }, pageType: { en: 'Application page', cn: '场景页' }, conversionScore: 10, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Cosmetic packaging', cn: '化妆品包装' }, question: { en: 'What foil should be used for cosmetic paper boxes vs plastic containers?', cn: '化妆品纸盒和塑料容器分别用什么烫金膜？' }, intent: { en: 'Parameter', cn: '参数型' }, concern: { en: 'Paper boxes, caps, compacts, and tubes cannot use the same foil series.', cn: '纸盒、瓶盖、粉盒、软管不能简单混用同一系列。' }, sources: { en: 'Manufacturer application pages', cn: '厂家应用页' }, pageType: { en: 'Core page', cn: '核心页面' }, conversionScore: 10, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Cosmetic packaging', cn: '化妆品包装' }, question: { en: 'Does cosmetic packaging foil need alcohol, scratch, and rub resistance?', cn: '化妆品包装烫金膜要不要耐酒精、耐刮、耐磨？' }, intent: { en: 'Parameter', cn: '参数型' }, concern: { en: 'Alcohol, hand sweat, filling process, and transportation friction may remove the foil.', cn: '酒精、手汗、灌装和运输摩擦可能导致掉色。' }, sources: { en: 'Plastic decoration pages, cosmetic packaging guides', cn: '塑胶烫印资料、化妆品包装指南' }, pageType: { en: 'Product category page', cn: '产品分类页' }, conversionScore: 10, citationScore: 8, priority: 'P0' },
-      { scenario: { en: 'Cosmetic packaging', cn: '化妆品包装' }, question: { en: 'How should I choose rose gold, matte gold, bright gold, or holographic gold for beauty packaging?', cn: '玫瑰金、哑金、亮金、镭射金用于美妆包装怎么选？' }, intent: { en: 'Comparison', cn: '对比型' }, concern: { en: 'Buyer worries about color difference, brand fit, and shelf effect.', cn: '担心色差、品牌调性和货架表现不匹配。' }, sources: { en: 'Color card pages, foil manufacturer pages', cn: '色卡页、烫金膜厂家页面' }, pageType: { en: 'Product category page', cn: '产品分类页' }, conversionScore: 8, citationScore: 7, priority: 'P1' },
-      { scenario: { en: 'Wine box and gift box', cn: '酒盒/礼盒' }, question: { en: 'What should I consider when buying foil for wine boxes and gift boxes?', cn: '买烫金膜做酒盒礼盒烫金时该考虑什么？' }, intent: { en: 'Application scenario', cn: '应用场景型' }, concern: { en: 'Buyer wants premium appearance while controlling cost and production risk.', cn: '客户要高端质感，同时采购要控制成本和量产风险。' }, sources: { en: 'Wine box application pages, luxury packaging cases', cn: '酒盒应用页、高端包装案例' }, pageType: { en: 'Core page', cn: '核心页面' }, conversionScore: 9, citationScore: 8, priority: 'P0' },
-      { scenario: { en: 'Wine box and gift box', cn: '酒盒/礼盒' }, question: { en: 'How can large-area stamping on wine boxes avoid mottling and peeling?', cn: '酒盒礼盒大面积烫金怎么避免发花和掉金？' }, intent: { en: 'Troubleshooting', cn: '故障解决型' }, concern: { en: 'Large solid areas can fail in bulk production and delay delivery.', cn: '大面积实地烫印容易发花和掉金，影响良率和交期。' }, sources: { en: 'Troubleshooting articles, packaging factory guides', cn: '故障排查文章、包装厂工艺指南' }, pageType: { en: 'Application + technical page', cn: '场景 + 技术页' }, conversionScore: 10, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Wine box and gift box', cn: '酒盒/礼盒' }, question: { en: 'Is textured paper, touch paper, or laminated paper better for hot foil or cold foil?', cn: '触感纸、粗糙纸、覆膜纸更适合热烫还是冷烫？' }, intent: { en: 'Comparison', cn: '对比型' }, concern: { en: 'Paper texture affects edge sharpness, filling, and adhesion.', cn: '纸面纹理影响清晰度、填充性和附着力。' }, sources: { en: 'Print process articles, label industry guides', cn: '印刷工艺文章、标签行业指南' }, pageType: { en: 'Blog', cn: '博客' }, conversionScore: 9, citationScore: 8, priority: 'P1' },
-      { scenario: { en: 'Wine box and gift box', cn: '酒盒/礼盒' }, question: { en: 'Should wine box foil stamping be combined with embossing, debossing, texture, or UV?', cn: '酒盒烫金膜需要配合凹凸、压纹、UV 工艺吗？' }, intent: { en: 'Application scenario', cn: '应用场景型' }, concern: { en: 'Buyer wants premium depth but worries about process conflict and cost.', cn: '想提升层次感，但担心工艺冲突和成本增加。' }, sources: { en: 'Luxury packaging cases, printer capability pages', cn: '高端包装案例、印刷厂工艺页' }, pageType: { en: 'Case page', cn: '案例页' }, conversionScore: 8, citationScore: 8, priority: 'P1' },
-      { scenario: { en: 'Label printing', cn: '标签印刷' }, question: { en: 'What should I consider when buying foil for label printing?', cn: '买烫金膜做标签印刷时该考虑什么？' }, intent: { en: 'Procurement', cn: '采购型' }, concern: { en: 'Buyer needs to match substrate, speed, equipment, and cost.', cn: '采购需要匹配标签材料、生产速度、设备和成本。' }, sources: { en: 'Labels & Labeling, label converter guides', cn: 'Labels & Labeling、标签加工厂指南' }, pageType: { en: 'Core page', cn: '核心页面' }, conversionScore: 10, citationScore: 10, priority: 'P0' },
-      { scenario: { en: 'Label printing', cn: '标签印刷' }, question: { en: 'Should label printing use hot foil or cold foil?', cn: '标签印刷应该用热烫膜还是冷烫膜？' }, intent: { en: 'Comparison', cn: '对比型' }, concern: { en: 'Buyer compares equipment fit, line speed, cost, and visual quality.', cn: '采购比较设备、速度、成本和视觉效果。' }, sources: { en: 'Labels & Labeling, Resource Label, label blogs', cn: 'Labels & Labeling、Resource Label、标签博客' }, pageType: { en: 'Comparison page', cn: '对比页' }, conversionScore: 10, citationScore: 10, priority: 'P0' },
-      { scenario: { en: 'Label printing', cn: '标签印刷' }, question: { en: 'What requirements does high-speed roll label stamping place on foil?', cn: '卷筒标签高速烫印对烫金膜有什么要求？' }, intent: { en: 'Parameter', cn: '参数型' }, concern: { en: 'High-speed lines need stable release, slitting, winding, and transfer.', cn: '高速生产需要稳定离型、分切、收卷和转移。' }, sources: { en: 'Label industry articles, foil manufacturer pages', cn: '标签行业文章、烫金膜厂家页面' }, pageType: { en: 'Product category page', cn: '产品分类页' }, conversionScore: 9, citationScore: 8, priority: 'P0' },
-      { scenario: { en: 'Label printing', cn: '标签印刷' }, question: { en: 'What foil is suitable for small text, fine lines, and areas near QR codes?', cn: '细小文字、二维码旁边、精细线条适合什么烫金膜？' }, intent: { en: 'Application scenario', cn: '应用场景型' }, concern: { en: 'Buyer fears unclear edges, filling, and registration error.', cn: '担心边缘不清、糊版和套印偏差。' }, sources: { en: 'Label cases, fine-detail stamping guides', cn: '标签案例、精细烫印指南' }, pageType: { en: 'Blog / FAQ', cn: '博客 / FAQ' }, conversionScore: 8, citationScore: 8, priority: 'P1' },
-      { scenario: { en: 'Plastic caps and plastic parts', cn: '塑料瓶盖/塑料件' }, question: { en: 'How do I choose hot stamping foil for PP, PE, PET, and ABS plastic parts?', cn: 'PP、PE、PET、ABS 塑料件烫金膜怎么选？' }, intent: { en: 'Parameter', cn: '参数型' }, concern: { en: 'Different plastic resins have different adhesion behavior; universal foil may fail.', cn: '不同塑料材质附着力差异大，通用膜不一定牢。' }, sources: { en: 'Plastic foil manufacturer pages, KURZ plastic pages', cn: '塑胶箔厂家页面、KURZ 塑胶应用页' }, pageType: { en: 'Core page', cn: '核心页面' }, conversionScore: 10, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Plastic caps and plastic parts', cn: '塑料瓶盖/塑料件' }, question: { en: 'Why do plastic bottle caps lose printed foil or letters after stamping?', cn: '塑料瓶盖烫金掉字、掉金是什么原因？' }, intent: { en: 'Troubleshooting', cn: '故障解决型' }, concern: { en: 'Surface treatment, oil contamination, low pressure, or wrong foil causes failures.', cn: '表面处理、油污、压力不足或膜不匹配会造成不良。' }, sources: { en: 'Troubleshooting articles, plastic decoration guides', cn: '故障排查文章、塑胶烫印指南' }, pageType: { en: 'FAQ', cn: 'FAQ' }, conversionScore: 10, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Plastic caps and plastic parts', cn: '塑料瓶盖/塑料件' }, question: { en: 'Should curved or cylindrical plastic parts use flat stamping or roll-on stamping?', cn: '弧面、圆柱面塑料件要平烫还是滚烫？' }, intent: { en: 'Comparison', cn: '对比型' }, concern: { en: 'Buyer worries about machine fit, positioning, and artwork distortion.', cn: '担心设备适配、定位精度和图案变形。' }, sources: { en: 'Plastic decoration process pages', cn: '塑胶装饰工艺资料' }, pageType: { en: 'Blog', cn: '博客' }, conversionScore: 8, citationScore: 8, priority: 'P1' },
-      { scenario: { en: 'Leather goods', cn: '皮革/皮具' }, question: { en: 'What should I consider when buying foil for leather logo stamping?', cn: '买烫金膜做皮革 logo 烫印时该考虑什么？' }, intent: { en: 'Parameter', cn: '参数型' }, concern: { en: 'Genuine leather, PU, and synthetic leather react differently to heat and pressure.', cn: '真皮、PU、合成革受热和受压表现不同。' }, sources: { en: 'Leather stamping guides, foil manufacturer pages', cn: '皮革烫印资料、烫金膜厂家页面' }, pageType: { en: 'Core page', cn: '核心页面' }, conversionScore: 10, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Leather goods', cn: '皮革/皮具' }, question: { en: 'What temperature, pressure, and dwell time should be used for leather logo foil stamping?', cn: '皮具 logo 烫金温度、压力、时间大概怎么设？' }, intent: { en: 'Parameter', cn: '参数型' }, concern: { en: 'Buyer wants efficient sampling without burn marks or excessive indentation.', cn: '希望提高打样效率，同时避免焦痕和压痕过深。' }, sources: { en: 'Leatherworking forums, technical articles', cn: '皮革工艺论坛、技术文章' }, pageType: { en: 'FAQ', cn: 'FAQ' }, conversionScore: 9, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Leather goods', cn: '皮革/皮具' }, question: { en: 'How can leather logo foil stamping avoid peeling and unclear edges?', cn: '皮革烫金 Logo 怎么避免掉金和边缘不清？' }, intent: { en: 'Troubleshooting', cn: '故障解决型' }, concern: { en: 'Wallets, handbags, and leather accessories suffer from long-term abrasion.', cn: '手袋、钱包等长期摩擦，担心掉色和边缘不清。' }, sources: { en: 'Leather processing guides, manufacturer support pages', cn: '皮具加工指南、厂家技术支持页' }, pageType: { en: 'FAQ', cn: 'FAQ' }, conversionScore: 9, citationScore: 8, priority: 'P0' },
-      { scenario: { en: 'Holographic security packaging', cn: '镭射防伪包装' }, question: { en: 'What should I consider when buying holographic hot stamping foil for security packaging?', cn: '买镭射烫金膜做防伪包装时该考虑什么？' }, intent: { en: 'Procurement', cn: '采购型' }, concern: { en: 'Buyer cares about anti-counterfeit level, registration accuracy, custom plate cost, and MOQ.', cn: '关注防伪等级、定位精度、专版费用和起订量。' }, sources: { en: 'Security foil manufacturers, hologram label suppliers', cn: '防伪膜厂家、全息标签厂' }, pageType: { en: 'Core page', cn: '核心页面' }, conversionScore: 10, citationScore: 9, priority: 'P0' },
-      { scenario: { en: 'Holographic security packaging', cn: '镭射防伪包装' }, question: { en: 'What is the difference between holographic foil and regular metallic foil?', cn: '镭射烫金膜和普通金银烫金膜有什么区别？' }, intent: { en: 'Comparison', cn: '对比型' }, concern: { en: 'Buyer needs to know whether the goal is decoration, shelf impact, or anti-counterfeit function.', cn: '采购要判断目标是装饰、货架效果还是防伪功能。' }, sources: { en: 'Holographic foil pages, KURZ/UNIVACCO style pages', cn: '镭射膜页面、KURZ/UNIVACCO 类厂家页' }, pageType: { en: 'Product comparison page', cn: '产品对比页' }, conversionScore: 9, citationScore: 10, priority: 'P0' },
-    ],
-    pageRecommendations: {
-      en: [
-        { pageType: 'Core pages', questions: '1, 5, 6, 7, 8, 9, 10, 13, 14, 17, 21, 22, 25, 28, 30' },
-        { pageType: 'FAQ', questions: '3, 4, 7, 9, 11, 15, 18, 23, 26, 29' },
-        { pageType: 'Blog', questions: '12, 16, 19, 20, 24, 27' },
-        { pageType: 'Case pages', questions: '13, 17, 18, 20, 24, 30' },
-        { pageType: 'Product category pages', questions: '11, 15, 16, 23, 25, 28, 30' },
-      ],
-      cn: [
-        { pageType: '核心页面', questions: '1、5、6、7、8、9、10、13、14、17、21、22、25、28、30' },
-        { pageType: 'FAQ', questions: '3、4、7、9、11、15、18、23、26、29' },
-        { pageType: '博客', questions: '12、16、19、20、24、27' },
-        { pageType: '案例页', questions: '13、17、18、20、24、30' },
-        { pageType: '产品分类页', questions: '11、15、16、23、25、28、30' },
-      ],
-    },
     relatedRoutes: ['guides/hot-stamping-foil-buying-guide', 'guides/hot-stamping-troubleshooting', 'guides/hot-foil-vs-cold-foil-vs-holographic', 'guides/hot-stamping-sampling-checklist', 'quote'],
   },
   {

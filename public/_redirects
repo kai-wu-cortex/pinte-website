@@ -1,19 +1,34 @@
-# Cloudflare Pages routing - SEO redirects only
-
-# 301 redirects for root paths to /cn/ version
-/about  /cn/about 301
-/products  /cn/products 301
-/culture  /cn/culture 301
-/pintefoils  /cn/pintefoils 301
-/quote  /cn/quote 301
-/tour  /cn/tour 301
-/blog  /cn/blog 301
-/privacy  /cn/privacy 301
-/terms  /cn/terms 301
-/solutions/:splat  /cn/solutions/$splat 301
-/products/:splat  /cn/products/$splat 301
-/blog/:splat  /cn/blog/$splat 301
+# Old unprefixed links use the default Chinese edition. Match either slash style.
 /  /cn/ 301
-
-# SPA routing handled by functions/_middleware.js
-# This avoids infinite loop detection in _redirects
+/about  /cn/about/ 301
+/about/  /cn/about/ 301
+/products  /cn/products/ 301
+/products/  /cn/products/ 301
+/products/foils  /cn/products/foils/ 301
+/products/foils/  /cn/products/foils/ 301
+/culture  /cn/culture/ 301
+/culture/  /cn/culture/ 301
+/pintefoils  /cn/pintefoils/ 301
+/pintefoils/  /cn/pintefoils/ 301
+/quote  /cn/quote/ 301
+/quote/  /cn/quote/ 301
+/tour  /cn/tour/ 301
+/tour/  /cn/tour/ 301
+/guides  /cn/guides/ 301
+/guides/  /cn/guides/ 301
+/blog  /cn/blog/ 301
+/blog/  /cn/blog/ 301
+/privacy  /cn/privacy/ 301
+/privacy/  /cn/privacy/ 301
+/terms  /cn/terms/ 301
+/terms/  /cn/terms/ 301
+/solutions/:id  /cn/solutions/:id/ 301
+/solutions/:id/  /cn/solutions/:id/ 301
+/products/category/:id  /cn/products/category/:id/ 301
+/products/category/:id/  /cn/products/category/:id/ 301
+/products/item/:id  /cn/products/item/:id/ 301
+/products/item/:id/  /cn/products/item/:id/ 301
+/guides/:slug  /cn/guides/:slug/ 301
+/guides/:slug/  /cn/guides/:slug/ 301
+/blog/:slug  /cn/blog/:slug/ 301
+/blog/:slug/  /cn/blog/:slug/ 301

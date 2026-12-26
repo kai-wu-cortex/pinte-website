@@ -1,0 +1,6221 @@
+// Reviewed website copy, keyed by the original post ID and source revision.
+// Imported by the build only. Changes in Notion take precedence.
+export const reading = {
+  kurz: ["KURZ","Cold transfer for packaging and labels","包装与标签的冷转印","https://www.kurz-graphics.com/en/cold-transfer/"],
+  offset: ["HEIDELBERG","FoilStar applications and metallic effects","FoilStar 单张纸冷烫应用","https://www.heidelberg.com/global/en/print_and_packaging/industries_and_applications/label_production/label_news/expert_talk_foilstar/expert_talk_foilstar_jochen_pecht.jsp"],
+  label: ["UNIVACCO","Narrow-web cold foil process notes","窄幅冷烫应用说明","https://www.univacco.com/narrow-web-cold-foil.htm"],
+  sheet: ["UNIVACCO","Sheet-fed offset cold foil","单张纸胶印冷烫","https://www.univacco.com/sheet-fed-offset-cold-foil.htm"],
+  inks: ["INX International","Hot and cold foil processes","热烫与冷烫的工艺区别","https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques"],
+  flexo: ["K Laser Technology","Flexo cold foil troubleshooting","柔印冷烫故障排查","https://coldfoil.com/2026/04/13/cold-foil-troubleshooting-for-flexo-printers/"],
+  varnish: ["Coatings","UV LED varnish on cold foil","冷烫表面涂布 UV LED 光油的研究","https://doi.org/10.3390/coatings14050604"],
+  rub: ["ASTM D5264-98 (2019)","Printed material rub testing","印刷品摩擦测试方法","https://store.astm.org/d5264-98r19.html"],
+  mgi: ["MGI","JETvarnish 3DS and foil finishing","JETvarnish 3DS 与烫印模块","https://mgi-fr.com/en/uncategorized/jetvarnish-3ds/"],
+  scodix: ["Scodix","How the Scodix foil process works","Scodix 数码烫印流程","https://scodix.com/scodix-foil-breakdown/"],
+  toner: ["Duplo USA","DFL-200 toner foiling","DFL-200 碳粉烫印设备示例","https://www.duplousa.com/product/dfl-200-xpress-foil/"],
+  gs1: ["GS1","2D barcode implementation in retail","零售二维条码实施指南","https://ref.gs1.org/guidelines/2d-in-retail/1.2.0/"],
+  barcode: ["GS1","Linear barcode verification","一维条码质量验证","https://mocdn.gs1.org/docs/barcodes/GS1_Bar_Code_Verification.pdf"],
+  food: ["EuPIA","Risk assessment and migration for printing inks","印刷油墨风险评估与迁移","https://www.eupia.org/key-topics/food-contact-materials/risk-assessment/"],
+  paper: ["4evergreen","Circularity by Design for fibre-based packaging","纤维基包装循环设计指南","https://4evergreenforum.eu/wp-content/uploads/2026/02/4evergreen-Circularity-by-Design-Version-4-February-2026.pdf"],
+  cast: ["Breit Technologies","Cast and Cure film patterns","模压转移膜效果","https://breit-tech.com/cast-and-cure-sample-films/"],
+  shrink: ["UNIVACCO","Beverage shrink sleeve example","饮料收缩套标实例","https://www.univacco.com/news/Univacco-Shrink-Sleeve-Cold-Foil-Beverage1.html"],
+  plastic: ["Plastics Decorating","Foils, dies and machines for molded parts","塑料件的烫印材料、模具与机台","https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/"],
+  fine: ["Foilco","Fine detail foiling","精细图文烫印","https://www.foilco.com/fine-detail-foiling/"],
+  academy: ["Labels & Labeling","Foil stamping processes","标签烫印工艺","https://www.labelsandlabeling.com/label-academy/article/embellishments-foil-stamping-processes"],
+  dragon: ["Dragon Foils","Cold versus hot foil","冷烫与热烫的区别","https://cn.dragonfoils.com/article/how-does-cold-foil-differ-from-hot-foil-stamping.html"],
+  primer: ["WhatTheyThink","Print embellishment primer","印刷增效概览","https://whattheythink.com/articles/129323-categorically-embellished-embellishment-primer/"],
+  book: ["r/bookbinding","Reader discussion about book stamping","书籍烫印讨论","https://www.reddit.com/r/bookbinding/comments/8etr72/diy_hot_foil_stamping/"],
+  matte: ["PrintPlanet","Reader discussion about foil and coatings","烫印与涂层讨论","https://printplanet.com/threads/hot-foil-stamping.76/"],
+  craft: ["r/printmaking","Reader experiment with a handmade stamp","手工印章实验讨论","https://www.reddit.com/r/printmaking/comments/16nkpfp/made_my_own_hot_foil_stamp_using_aluminium_foil/"],
+  print: ["r/Printing","Reader discussion of commercial cold foil runs","商业冷烫订单讨论","https://www.reddit.com/r/Printing/comments/1losklz/can_anyone_share_their_experience_with_cold_foil/"],
+  leather: ["r/Leathercraft","Reader discussion about stamping leather","皮革烫印讨论","https://www.reddit.com/r/Leathercraft/comments/1373gxw/advice_for_hot_foil_stamping/"],
+  art: ["Graphic Design Stack Exchange","Foil and embossing file discussion","烫印与压凸文件讨论","https://graphicdesign.stackexchange.com/questions/67697/indesign-proper-file-set-up-for-foil-stamping-and-embossing"],
+  volume: ["Leatherworker.net","Reader discussion of production presses","批量压印设备讨论","https://leatherworker.net/forum/topic/103468-hot-foil-vs-hydraulic-press-for-volume-stamping/"],
+  vintage: ["Briar Press","Letterpress community discussion","凸版印刷社群讨论","https://www.briarpress.org/31922"],
+  structure: ["Foilco","Structure of foil","烫印箔的层结构","https://www.foilco.com/structure-of-foil/"],
+  bindery: ["PostPress","Metallic finishes and binding","金属效果与装订","https://postpressmag.com/articles/2012/metallic-finishes-and-bindery-challenges/"],
+  stocks: ["PostPress","Troubleshooting paper stocks and coatings","纸张与涂层加工难题","https://postpressmag.com/articles/2021/working-through-challenges-with-todays-paper-stocks-and-coatings/"],
+  grain: ["Foilco","Paper structure and transfer","纸面结构对烫印的影响","https://www.foilco.com/paper-structure/"],
+  setup: ["PostPress","Foil press setup and registration","烫印校机与套准","https://postpressmag.com/articles/2024/foil-set-up-and-makeready-on-a-clamshell-press/"],
+  prepress: ["PostPress","Prepress for print embellishment","印后整饰的印前设计","https://postpressmag.com/articles/2026/prepress-insights-optimizing-design-for-print-embellishments/"],
+  km: ["Konica Minolta","AccurioShine 3600 machine information","AccurioShine 3600 设备说明","https://www.konicaminolta.eu/eu-en/professional-printing/devices/spot-varnishing-foiling/accurioshine-3600"],
+  rohs: ["European Commission","Scope of the RoHS Directive","RoHS 指令适用范围","https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en"],
+  packaging: ["European Commission","EU packaging and packaging waste","欧盟包装与包装废弃物要求","https://environment.ec.europa.eu/topics/waste-and-recycling/packaging-waste_en"],
+  qms: ["ISO","ISO 9001 quality management systems","ISO 9001 质量管理体系","https://www.iso.org/standard/9001"],
+  vietnam: ["FUJIFILM Business Innovation Vietnam","Vietnam PrintPack 2026: metallic print applications","越南印刷包装展 2026：金属效果应用","https://www.fujifilm.com/fbvn/en/solutions/events/vietnam-printpack-exhibition-2026"],
+  trade: ["Vietnam Trade Information Portal","Vietnam trade procedures and tariff search","越南贸易手续与税则查询","https://www.vietnamtradeportal.gov.vn/"],
+  icc: ["International Chamber of Commerce","Incoterms rules and allocation of costs","贸易术语与费用分担","https://iccwbo.org/business-solutions/incoterms-rules/"],
+  matt: ["Foilco","Matt pigment foil","哑光颜料箔","https://www.foilco.com/matt-pigment-foil/"],
+  gloss: ["Foilco","Gloss pigment foil","亮光颜料箔","https://www.foilco.com/gloss-pigment-foil/"],
+  foil: ["KURZ","Hot stamping process and applications","热烫工艺与应用","https://www.kurz-graphics.com/en/hot-stamping/faq-hot-stamping/"],
+  holo: ["KURZ","Registered holographic effect example","定位全息效果实例","https://www.kurz-graphics.com/en/hot-stamping/trustseal-sfx/"],
+  storage: ["Profoil","Storage guidance for one foil grade (PDF)","特定型号的储存说明示例（PDF）","https://www.profoil.com/wp-content/uploads/2025/05/RP-CH-Foil-Spec-Sheet.pdf"],
+  keep: ["ITW","12GREDR foil storage conditions (PDF)","12GREDR 箔储存条件示例（PDF）","https://itwcer.com/wp-content/uploads/2023/04/Technical-Data-Sheet-12GREDR.pdf"],
+};
+
+export const editions = {
+  // Cold Foil for Tobacco and Fragrance Cartons
+  "3d5f8285a7fd81e587a5cf3477b977f8": {
+    revision: "55b6f3e29647d63b4cf1c447781b3308663dbce599bf90e7b7ba2a7c2218cf31",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["offset","sheet"],
+    en: [
+      "For fragrance and tobacco cartons, qualify the smallest reversed type beside the widest foil panel on the same production sheet.",
+      "Place the fine border on two sides of the carton crease and leave a narrow unvarnished witness strip outside the trim. Compare the first stable sheet with one from a full stack after folding.",
+      "## Which defect follows the fold?",
+      "If a border breaks only on the fold, change its clearance or the crease setup before changing foil. If letters fill in on both flat panels, inspect the adhesive image before the nip. Keep required markings outside the reflective field.",
+    ],
+    cn: [
+      "烟包和香氛彩盒要把最小反白字和最宽的金属实地放在同一张量产样上判断。",
+      "在压痕两侧各排一段细边，裁切线外留一条不罩光的对照片。首批稳定后留样，满垛后再取一张，分别折成盒。",
+      "## 缺陷是否跟着折线走？",
+      "只有折线位置断金，先改避让距离或压痕；平面两处反白字都堵住，则看压合前的胶图。法定标识应与反光装饰区分开。",
+    ],
+  },
+  // Cold Foil for Spirits Gift Boxes
+  "3d5f8285a7fd81ebb171d81390e3dba8": {
+    revision: "5f401152c84adc8093c30bf0c5effa61d8c7cdbde55317a8608dca36031f600f",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["offset"],
+    en: [
+      "Price a spirits gift box by usable foil lane width and accepted boxes, not the percentage of the artwork that looks metallic.",
+      "Impose two versions on the same board. Put the crest and neck band in one lane on A; spread them across the panel on B. Ask the converter to mark the actual foil paths, waste at startup and sheets lost when the box is wrapped.",
+      "## When smaller artwork saves nothing",
+      "A smaller logo saves nothing if it still requires the same roll width and advance. Compare cost per assembled box under the same light and reject the cheaper layout if a corner seam cuts through the crest.",
+    ],
+    cn: [
+      "酒盒礼盒的冷烫成本要按占用膜带宽度和合格盒数核算，不能只看图案的金色面积占比。",
+      "用同一张灰板裱纸做两版拼版。A 版把徽标和瓶颈装饰排在同一膜带，B 版分开放。请加工厂标出走膜路线、开机损耗和裱盒废张。",
+      "## 缩小标志为什么不一定省膜",
+      "如果幅宽和走膜长度没变，缩小徽标未必省膜。把成盒放到同一盏灯下比较单只合格成本；若包角接缝穿过徽标，就不能只选报价低的版。",
+    ],
+  },
+  // Cold Foil for Luxury Wine Labels
+  "3d5f8285a7fd81b8887bc01f26e74780": {
+    revision: "8208d6962726f1af17ab9a3a291cf19a79c05e0d39f263fc07e27dc9ab95642a",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label","rub"],
+    en: [
+      "A luxury wine label needs two approvals: how the foil sits on the paper texture and how the applied label looks after service.",
+      "Print the same vineyard crest on the specified stock and a smoother control. Keep the adhesive and foil fixed. Photograph the vine lines under side light, then label bottles and condition one set as the brand serves the wine.",
+      "## Read the flat and chilled samples separately",
+      "Gaps already aligned with deep fibres point to surface coverage. Lifting seen only on the curved bottle after chilling calls for a check of the whole label construction. Do not move a dry red-wine approval to an ice-bucket job.",
+    ],
+    cn: [
+      "高端酒标先要看金属层能否覆盖纸纹，再看贴瓶并经历实际使用环境后的外观。",
+      "在指定纸和较平滑的对照纸上印同一枚酒庄徽标，胶和膜不变。侧光拍下细藤线，贴上瓶，一组按品牌实际饮用环境放置。",
+      "## 平张和冷藏贴瓶样分开判",
+      "缺口一开始便沿深纸纹分布，先查表面覆盖。冷藏贴瓶后才翘起，要检查整套标签结构。常温红酒的签样不能代替冰桶使用的酒标测试。",
+    ],
+  },
+  // Cold Foil for Skincare Tube Decoration
+  "3d5f8285a7fd81fbb270e1bda20a194c": {
+    revision: "145cd0c1c6c23cd03f9974117177f0904fff47e18d9d8ad2164230887829c1eb",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label"],
+    en: [
+      "For a skincare tube, distinguish decoration on flat tube stock from decoration applied to an already formed tube.",
+      "Place a thin rule through the logo and a second rule clear of the squeeze zone. Retain an unformed sample. Inspect matching positions after forming, filling and the agreed squeeze test.",
+      "## Where does the mark first split?",
+      "A crack that appears at the shoulder only after forming is a different fault from missing dots on flat stock. Move a critical stroke away from that strain zone and repeat the tube trial before confirming the roll.",
+    ],
+    cn: [
+      "护肤软管先分清是在平片上冷烫再制管，还是对已成型的管身直接装饰。",
+      "做一条穿过标志的细线，再在不常弯折的位置放一条对照线。留一张未制管平片，制管、灌装和约定的挤压测试后分别查看相同位置。",
+      "## 标志从哪一步开始开裂？",
+      "只在制管后管肩开裂，与平片时就有针孔是两种问题。把关键笔画移出变形区，再用成品管复测，不能仅凭平片订卷。",
+    ],
+  },
+  // Cold Foil for Makeup Compact Packaging
+  "3d5f8285a7fd819ea3b8de9b40c6eb01": {
+    revision: "03c100ce8baf903b7cc7fdff950236dc75aa8f4d23cd3c0e622230f4e8afd307",
+    reviewed: "2026-12-26",
+    next: "plastic",
+    sources: ["plastic","sheet"],
+    en: [
+      "The printed sleeve around a makeup compact and the molded lid inside it need separate decoration trials.",
+      "For the carton, run cold foil on the final ink and coating, then fold the corners. For the lid, identify the resin and coating and ask which process the fixture can support. Use a flat coupon only as a colour reference.",
+      "## One colour, two approvals",
+      "If the rim misses while the centre is crisp, check contact on the real lid. For a heated die trial, request a plastic hot stamping grade separately; do not transfer a carton cold foil approval to the lid.",
+    ],
+    cn: [
+      "粉盒外面的印刷套盒与里面的注塑盒盖不是同一种烫印对象，要分别打样。",
+      "外盒按最终墨层和涂层试冷烫，再折角。盒盖先确认树脂、喷涂和治具能支持的工艺。平片能用来比颜色，却不能替代盒盖试样。",
+      "## 同一金色要签两份样",
+      "中心清楚、边缘漏印时，先看实际盒盖的接触情况。如果改用热烫模具，要单独试塑胶热烫型号，不能直接沿用纸盒冷烫的签样。",
+    ],
+  },
+  // Cold Foil for Perfume Box Logos
+  "3d5f8285a7fd81e38bedc5795ae13dab": {
+    revision: "346987fee5a51b205ed486fb55a3f19d36eca76b68e6af112ccbc6c8bc01c6d3",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["varnish","sheet"],
+    en: [
+      "A peeling perfume carton logo may be taking varnish, ink or paper coating with it. Identify what lifted before adjusting the foil.",
+      "Save a sample before topcoating, one after coating and one after creasing. Use the brand’s agreed adhesion check on matching portions of the logo, away from the fold first. Examine the removed material and the exposed patch together.",
+      "## Look at both sides of the failure",
+      "Colour or paper fibres on the lifted piece suggest failure below the foil. A clean metallic loss only where the lid flexes warrants a second dieline with the logo set back. Require both flat and assembled samples for sign-off.",
+    ],
+    cn: [
+      "香水盒标志掉金时，先看被带起的是金属层、光油、墨层，还是纸面涂层。",
+      "保留未罩光、罩光后、压痕后三个阶段的样张。先避开折线，按客户约定的方法检验标志同一位置，把脱离的材料和露出的底面放在一起看。",
+      "## 把脱落物和底面一起看",
+      "脱落物带墨色或纸纤维，要追查下层；只有盒盖屈折处整片金属脱落，可把标志往内退再试一版。签样要同时保留平张和成盒。",
+    ],
+  },
+  // Cold Foil for Premium Cosmetic Labels
+  "3d5f8285a7fd81f9b8c8d947fe3eb4ef": {
+    revision: "5f2cf3e6ea0d0668a50c2926283844794cdcec9c621bf93967fb455f4528f27f",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["label","rub"],
+    en: [
+      "Approve a cosmetic label on the filled pack. A swatch on its liner cannot show curvature, handling wear or contact with the product.",
+      "Keep one label on its liner as a colour master. Put the others on the smallest and largest intended diameters. Mark where a finger grips the bottle and where product can collect below the pump.",
+      "## Two checks for two kinds of wear",
+      "Compare dry handling and the specified product-contact check on separate samples. If wear is confined to one zone, trial a protective finish there and compare gloss before approving all pack sizes.",
+    ],
+    cn: [
+      "化妆品标签要贴到实际灌装包装上验收，离型纸上的色样看不出曲率、手持摩擦和料体接触的影响。",
+      "留一张未贴的作颜色基准，另外两组分别贴在最小和最大瓶径上。标出手指抓握区以及泵头下容易积料的位置。",
+      "## 分清摩擦与料体接触",
+      "干摩擦与约定的料体接触测试分开做。损伤若集中在一个区域，可先在那里试保护涂层，并复核光泽，再决定能否覆盖所有瓶型。",
+    ],
+  },
+  // Cold Foil for Toner-Based Digital Print Shops
+  "3d5f8285a7fd81049d0dc36890ee3248": {
+    revision: "ca599a7904bf94ec64d15324e0896a8513700710eb58bdde05ee2ad755339600",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["toner","scodix"],
+    en: [
+      "A toner press is not a UV cold foil unit. First identify which layer will receive the foil: toner, a jetted polymer or a printed adhesive.",
+      "Print the same artwork twice, once with an isolated black image and once over a coloured toner background. On a toner-activated finishing line, inspect whether unwanted background areas also pick up foil.",
+      "## Check unintended pickup",
+      "If the whole background attracts foil, ask the finisher about isolating the image or adding a separate embellishment pass. Compare that extra pass with outsourced digital finishing before buying a UV grade.",
+    ],
+    cn: [
+      "碳粉印刷机不是 UV 冷烫单元。先确认接收箔层的是碳粉、喷墨聚合物，还是另印的胶。",
+      "同一图稿出两张，一张只有独立黑色图文，另一张叠在彩色碳粉底上。若走碳粉烫印设备，检查背景是否也粘上金属层。",
+      "## 看背景是否误粘",
+      "若整个背景都粘箔，先问加工方能否隔离背景或增加独立增效工序。把增加一道工序的成本与外协数码增效比较，再决定是否购买 UV 工艺用膜。",
+    ],
+  },
+  // Cold Foil for UV Inkjet Enhancement Systems
+  "3d5f8285a7fd81b89590f81ae55239f8": {
+    revision: "c3536c7ce8993ca674c22e2ed78eb49b82b21c70304eb24f5df98f482136cb1e",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["scodix","mgi"],
+    en: [
+      "For UV inkjet embellishment, specify the polymer, foil module and relief profile together. A lamp type alone cannot identify the foil.",
+      "Build a test strip with the smallest positive text, its reversed twin, a flat patch and a raised patch. Use the equipment maker’s approved profiles. Compare the deposited image with the finished metal at the same magnification.",
+      "## Inspect the image before transfer",
+      "A gap already closed in the polymer cannot be recovered by changing foil release. If the image is open before transfer but bridges afterwards, compare the foil and finishing profile against a known working pair.",
+    ],
+    cn: [
+      "UV 喷墨增效选膜时，要同时写明聚合物型号、烫印单元和凸起轮廓，仅凭灯型无法确定膜。",
+      "测试条排最小阳字、同尺寸反白字、平面块和凸起块。按设备商允许的配置出样，在相同放大倍率下对照喷印图形和转移后的金属图形。",
+      "## 转印前先看图形",
+      "聚合物图形已封口，换离型不能救回空隙。若转印前间隙清楚、转印后才连成片，拿已验证过的膜和增效配置作对照。",
+    ],
+  },
+  // Cold Foil for Letterpress Label Lines
+  "3d5f8285a7fd812e9606dbc2606572be": {
+    revision: "0ed4be0b40cff8b102df0ad9f9a347071709647be7c3a3183415a3d0f195ab40",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label","flexo"],
+    en: [
+      "On a letterpress label line, isolate the adhesive print from the transfer nip. Increasing both impressions at once hides the source of edge growth.",
+      "Include a hollow circle and fine rules parallel and perpendicular to web travel. Obtain an adhesive-image proof using the approved inspection method, then compare the finished label at the same repeat.",
+      "## Follow the hollow circle",
+      "A flattened circle in the adhesive proof calls for a plate and impression check. A clean circle that gains a tail only after separation calls for a check of web tracking, peel geometry and repeat tension.",
+    ],
+    cn: [
+      "凸印标签线要把印胶压力和转移压合分开看，两边一起加压会掩盖糊边的来源。",
+      "测试版加空心圆和沿走纸、横走纸两组细线。按机台认可的检查方法取得胶图样，再对照同一版周的成品。",
+      "## 用空心圆追查糊边",
+      "胶图里的圆已压扁，查版材和印压；胶图完整、剥离后才拖尾，则查走料、剥离角度和版周内的张力波动。",
+    ],
+  },
+  // Cold Foil for Flexo Label Lines
+  "3d5f8285a7fd81339201e265324b553d": {
+    revision: "ad4386e267e93080d8e77064c8d8ecd1273ed67c0a96a1fe4802fc06239618ad",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["flexo","label"],
+    en: [
+      "On a flexo line, record adhesive delivery before comparing cold foil rolls. A change in anilox condition can look like a change in release.",
+      "Run the last approved roll and the candidate on the same facestock. Record the adhesive code, anilox ID and condition, web speed and cure setup. Save labels from the operator side, centre and drive side.",
+      "## Use a return-to-control run",
+      "If both rolls miss the same lane, check delivery and contact across the web. If only the candidate fails, reinstall the control roll and verify recovery before attributing the fault to the new lot.",
+    ],
+    cn: [
+      "柔印线比膜前先核对供胶。网纹辊状态的变化，看上去也像膜的离型变了。",
+      "同一面材先跑上次签样卷，再跑候选卷。记录胶型号、网纹辊编号和状态、速度、固化配置，分别留操作侧、中间和传动侧的标签。",
+      "## 换回基准卷再下结论",
+      "两卷都在同一排缺金，优先查横向供胶与接触。只有候选卷异常时，再换回对照卷确认能否恢复，之后再判断新批次。",
+    ],
+  },
+  // Cold Foil for Offset Printed Packaging
+  "3d5f8285a7fd81b487e3fef37bbeeb49": {
+    revision: "38568bb74b0fdbcaed7ecb6b553e049d5feabd6ccea0c8afb5ccc5028febd86c",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["offset","sheet"],
+    en: [
+      "Choose an offset cold foil route by working backwards from the last printed colour and the finishing units available on the press.",
+      "Draw a unit map for adhesive, transfer, overprint colours and coating. On the proof, leave a bare silver patch and a second patch with the final process tint. Mark where the sheet must leave and re-enter the press.",
+      "## Count the passes before costing",
+      "If a second pass is unavoidable, include extra makeready and register waste in the estimate. Where a raised crest is mandatory, price a separate embossing operation rather than expecting flat transfer to supply height.",
+    ],
+    cn: [
+      "胶印包装选冷烫路线，先从最后一道颜色和机台可用机组倒推。",
+      "依次写清印胶、转移、套色和上光占用的单元。样张保留一块裸银和一块最终套色，标出需要下机再上机的位置。",
+      "## 先数过机次数再报价",
+      "若必须二次上机，报价应计入二次校机和套准废纸。品牌若要求凸起徽标，须另算压凸，不能指望平面冷烫直接产生高度。",
+    ],
+  },
+  // Cold Foil for Embellishment After Digital Printing
+  "3d5f8285a7fd81d897d6e16db4e95b1b": {
+    revision: "282d396107734d3726cd2901f60a8e2cd12f97d909b243486f5289c387d4a2ef",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["toner","scodix"],
+    en: [
+      "After digital printing, qualify the exact printed surface. Toner, ink, primer and laminate can present very different bonding surfaces.",
+      "Keep unprinted stock, a solid printed panel and a panel with the production laminate. Run one narrow foil rule across the transition from print to bare stock. Save the files and note the delay between operations.",
+      "## Use a line that crosses the image",
+      "A break exactly on the transition makes the print stack the first variable to investigate. Compare an approved primer on a second set before changing the foil for the entire job.",
+    ],
+    cn: [
+      "数码印刷后增效，要认准冷烫实际接触的那一层，碳粉、墨层、底涂和覆膜不是同一种表面。",
+      "留白纸、实地印刷样和量产覆膜样，让一条窄金线跨过有墨与无墨分界。记录文件版本和印刷到增效之间的等待时间。",
+      "## 让测试线跨过墨层边界",
+      "断点正好落在墨层边界，优先验证印刷层的影响。另做一组设备商认可的底涂试样，再判断整单是否需要换膜。",
+    ],
+  },
+  // Cold Foil for Metallic Gradients and Patterns
+  "3d5f8285a7fd8196b64ee860781bfac6": {
+    revision: "f5da988b30cd1e01a7413fc6d0dcd4a477ea085c1cdb614316b5505894fdfaa6",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["offset","varnish"],
+    en: [
+      "For a metallic gradient, decide whether the amount of metal changes or whether colour fades over a continuous silver base.",
+      "Print two ramps side by side: a screened adhesive image and a solid transfer with a screened colour overprint. Include a neutral patch at each end. Tilt both versions under the intended display light.",
+      "## Colour fade or metal fade?",
+      "If the light end loses individual dots but the solid base is even, quote a tint-over-silver version. For a true fade to bare paper, mark the first stable dot on the production proof and adjust the artwork curve.",
+    ],
+    cn: [
+      "设计金属渐变时，先决定是金属覆盖率在变化，还是在连续银底上改变套印颜色。",
+      "并排放两条渐变：一条用网点胶图转移金属，另一条在满版银底上套印渐变色。两端留中性对照块，在实际陈列光线下转动样张。",
+      "## 退的是颜色还是金属？",
+      "浅端掉网而满银均匀，可另报银底套色方案。若必须渐变到露纸，在量产样标出第一个稳定网点，再回调文件曲线。",
+    ],
+  },
+  // Cold Foil Solid Area Metallic Coverage
+  "3d5f8285a7fd8145b223f797b3d6275f": {
+    revision: "15741a2f21ef83c8e87fc12392422e14542a2310830229cfcb354a2ed85c1877",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["sheet","flexo"],
+    en: [
+      "Map the dull areas across the sheet before changing the cold foil. A fixed stripe and a paper-shaped void rarely call for the same correction.",
+      "Place equal solids at the left, centre and right. Mark their sheet positions on the spent carrier. Compare the pattern across several repeats and run a known smooth stock without changing the image.",
+      "## Mark the lane on the spent carrier",
+      "A stripe fixed to a machine lane points first to coating or contact across that lane. Voids that disappear on the smooth control justify a surface or primer trial. Judge each after the intended overprint.",
+    ],
+    cn: [
+      "大实地冷烫发花，先画出暗区分布。固定条带与顺着纸纹出现的露底，排查方向不同。",
+      "左、中、右各排相同实地，在废膜上标出对应位置。连续对照多个版周，再保持图形不变，换已知平滑的纸样。",
+      "## 把排位标在废膜上",
+      "条带固定在机台某一列，先查该列上胶和压合。换平滑纸后露底消失，值得再试纸面或底涂。最后要套印实际颜色再判。",
+    ],
+  },
+  // Cold Foil Fine Halftone Metallic Effects
+  "3d5f8285a7fd81cf8971f72684e621bd": {
+    revision: "0156d082b1cc1c63ab2d815221ceacc4274826057be86fc8d397b87550df1f43",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label","flexo"],
+    en: [
+      "The smallest printable halftone in ink may not be the smallest repeatable metallic dot. Determine the cutoff on press.",
+      "Add a step wedge with isolated dots, a midtone and small reversed gaps in a heavy screen. Label each step in ordinary ink. Compare the adhesive image, transferred dots and carrier at production speed.",
+      "## Set two limits, not one",
+      "Record the first step that survives across all lanes and the last step whose reverse gaps stay open. Give both limits to prepress; one minimum percentage cannot describe shadow fill-in.",
+    ],
+    cn: [
+      "油墨能印出来的最小网点，不一定是金属层能稳定转移的最小网点。",
+      "在边料上排孤立点、中间调和深网小反白组成的阶梯，用普通墨标明档位。按量产速度对照胶图、成品网点和废膜。",
+      "## 浅端和深端各定界限",
+      "记录各排都能保住的第一档浅网，以及反白仍打开的最后一档深网。把两端界限交给印前，只给一个最小网点值不能约束暗部堵网。",
+    ],
+  },
+  // Cold Foil Nip Pressure and Roller Hardness
+  "3d5f8285a7fd81609a0cf71ce04597cd": {
+    revision: "58a35ed2eb5976c9c7dfede773c68971ba68c53fbdce1b8b5d50175f7de442b0",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["flexo","label"],
+    en: [
+      "Nip load and roller hardness affect contact together. A load setting from one roller is not a portable recipe for another.",
+      "Keep the authorised roller in place for the first trial. Use a solid, a reverse line and a thin border across the web. Record roller ID, condition and the specified contact check before varying load within the equipment limits.",
+      "## Do solids and gaps pass together?",
+      "If solids fill but gaps close, the apparent improvement trades coverage for detail. When evaluating another approved roller, return to its recommended baseline and repeat all three targets rather than comparing gauge readings.",
+    ],
+    cn: [
+      "压合负载和胶辊硬度一起影响接触，换辊后不能照抄旧辊的压力读数。",
+      "首轮保持原配胶辊不动，横向排实地、反白线和细边。记录辊号、表面状况和按设备要求检查的接触结果，再在允许范围内调整负载。",
+      "## 实地与反白能否同时合格？",
+      "实地补满但反白堵住，只是用细节换了覆盖。试另一支认可胶辊时，回到该辊推荐的基准条件，重测三种图形，别只对比压力表。",
+    ],
+  },
+  // Cold Foil UV Energy: Under-Cure vs Over-Cure
+  "3d5f8285a7fd8198bb66effc1692c84c": {
+    revision: "628672d37d3ec4a1f932719f1fcebc7c18aad295c9d2c056dfd91cdcbc4eeb00",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["inks","flexo"],
+    en: [
+      "A dull patch or weak bond alone cannot diagnose excessive UV exposure. Verify the adhesive, lamp spectrum and actual exposure first.",
+      "Record the specified curing sequence, web speed and measured energy using the line’s approved method. Compare a known good job with the suspect run. Keep the foil, adhesive deposit and separation point constant.",
+      "## What confirms the diagnosis?",
+      "If a measured shortfall is corrected and the bond recovers twice, document the result. If measured exposure is in range, investigate wetting and transfer timing with the adhesive supplier. An adhesion test is not proof of complete cure.",
+    ],
+    cn: [
+      "金属面发暗或附着力弱，不能单凭外观断定 UV 过量。先核对胶型、灯谱与实际曝光。",
+      "按机台认可的方法记录固化顺序、走料速度和实测能量。把正常工单和异常工单对照，保持膜、印胶量与剥离点一致。",
+      "## 什么结果才支持判断？",
+      "若测得曝光不足，恢复到规定条件后两次复测都改善，记录这组结果。若曝光在范围内，继续和胶厂核对润湿及转移时序。附着合格不等于固化完全。",
+    ],
+  },
+  // Cold Foil Varnish Thickness: Why More Is Not Always Better
+  "3d5f8285a7fd815ba205d4815435e762": {
+    revision: "4b082143db32ab3da29ae65ba9b49973fcc095e28ddfe3946f664e7c1948cbf8",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["varnish","scodix"],
+    en: [
+      "Separate the material that receives foil from the clear coat applied afterwards. A thicker deposit solves different problems at these two stages.",
+      "For the receiving layer, compare raised lettering and a narrow gap at two approved deposits. For the topcoat, divide an already transferred solid into coated and uncoated halves. Retain the same viewing angle.",
+      "## Which layer changed the reflection?",
+      "If edges spread before transfer, review the receiving image. If mirror clarity drops only after coating, compare topcoat chemistry and finish. Choose the thinnest approved construction that meets the intended relief and wear requirements.",
+    ],
+    cn: [
+      "先分清接收金属层的胶或聚合物与转移后的保护光油。两处加厚，影响不一样。",
+      "接收层试两个获准的涂布量，各放凸字与小间隙。保护层则把同一块已转移的实地分成罩光和不罩光两半，在相同角度下看。",
+      "## 哪一层改变了反光？",
+      "转移前边缘已铺开，应检查接收图形。罩光后镜面才变虚，改查保护层配方和表面效果。在满足高度与耐磨要求的已验证结构中选合适的涂量。",
+    ],
+  },
+  // Cold Foil Defect Log Template for QC Teams
+  "3d5f8285a7fd8121b893fa9d613a2742": {
+    revision: "365bcb9b446fdf88034620c4fb740d067e844c4bdc609d06ab9f138b7fdeb3c2",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["flexo"],
+    worksheet: true,
+    en: [
+      "A useful cold foil defect log links each failed label to its web lane, press setting and spent carrier, and records how many labels were checked.",
+      "Use one row per observation: job and roll lot | lane and repeat | speed | adhesive code | defect | failures / inspected | photo ID. Give the good label, bad label and used carrier the same reference number.",
+      "## Record the denominator",
+      "For example, three misses in 50 labels mean 6%, but three in 150 mean 2%. These are illustrative counts, not a tolerance. Keep the denominator and inspection rule comparable when checking a correction.",
+    ],
+    cn: [
+      "冷烫质检表要把异常标签与排位、机台条件和废膜对应起来，同时写清实际检查了多少枚。",
+      "每次观察填一行：工单与卷批、排位与版周、车速、胶型号、缺陷、不良数及检查总数、照片编号。好样、坏样和对应废膜用同一组编号。",
+      "## 不良数旁边一定写总数",
+      "例如 50 枚缺 3 枚是 6%，150 枚缺 3 枚是 2%。这是计算示例，不是验收门槛。复测时要让抽样范围与判定规则可比。",
+    ],
+  },
+  // Cold Foil Troubleshooting Flow for Press Operators
+  "3d5f8285a7fd8112bc06d0fcfa7511a2": {
+    revision: "ccd7e3a8f6e4c3425dcc8f3edd5357a73a1193b6ddd3c2e71d1efc35a1513368",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["flexo","label"],
+    en: [
+      "When a cold foil job starts failing, keep the first bad repeat and its carrier. Find the earliest stage at which the fault is visible.",
+      "Check the approved stock and foil side, then compare the adhesive image with the transferred label. Look for a fixed lane, a repeating interval or a defect that starts at a splice. Record one change and its time.",
+      "## Where to restart the trial",
+      "If the adhesive image was already broken, go upstream. If it was complete, compare contact, specified cure sequence and separation. Confirm recovery at normal speed and return to the original condition once when practicable.",
+    ],
+    cn: [
+      "冷烫突然异常，先留第一组坏样和对应废膜，找出缺陷最早出现在哪道工序。",
+      "先核对面材与膜的使用面，再看胶图和标签的对应位置。异常是固定排位、等距重复，还是接卷后才出现？记下每一次改动和时间。",
+      "## 下一步从哪里重试",
+      "胶图本身断开，就往印胶前段查；胶图完整，再比较压合、规定的固化顺序和剥离。恢复后在正常速度复测，条件允许时再回到原条件验证一次。",
+    ],
+  },
+  // Cold Foil for Malaysia and Singapore Premium Print
+  "3d5f8285a7fd81a38d9eee96e863a571": {
+    revision: "f180b389f059e6a691c697f30bf7eb1a7edc5c2e27c5feb84db37c853a667f42",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["offset"],
+    en: [
+      "For a print job split between Malaysia and Singapore, use a shared physical master and qualify the transfer on each production line.",
+      "If one plant prints and the other finishes, send a marked sheet before coating and a finished carton to both. Record the actual substrate, grain, foil direction and coating code. Compare under one agreed light source.",
+      "## Make approvals travel with the work",
+      "A match on flat silver but a mismatch after coating calls for a finish comparison, not a different gold. State which plant can release a colour change and how the replacement master is identified.",
+    ],
+    cn: [
+      "马来西亚和新加坡两地分工的印件，要共用一份实物签样，两地生产线分别确认转移效果。",
+      "若一地印刷、一地后加工，两边都留一张注明方向的未罩光样和一只成盒。记录纸张、纸纹、膜向与光油型号，在约定光源下比样。",
+      "## 让签样跟着工单走",
+      "裸银相同、罩光后不同，先比较表面处理，不要直接改金色。写明由哪家工厂批准变更，以及新签样如何编号替换。",
+    ],
+  },
+  // Cold Foil for Indonesia Food and Beverage Labels
+  "3d5f8285a7fd81d8bd1dde4135258ae0": {
+    revision: "072d47c2f7d1c40446df28d99a0f86f739eab83fab0da992787262f53eaa1bf2",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["food","label"],
+    en: [
+      "For an Indonesian beverage label RFQ, separate the filling and distribution conditions from the evidence required for the intended food packaging use.",
+      "Mark the foil position on a cross-section of the container and label. Ask the packer whether the label sees warm filling, cooling, condensation or returnable crates. Keep a labelled control bottle out of the exposure trial.",
+      "## Separate appearance from suitability",
+      "A clear logo after chilling establishes appearance only. Send the complete ink, adhesive and coating construction to the responsible packaging specialist for use-specific review before release. The country name alone does not define a foil grade.",
+    ],
+    cn: [
+      "印尼饮料标签询价时，把灌装与运输条件和食品包装所需的适用证据分开提交。",
+      "在容器和标签截面图上标出金属层位置。请灌装厂确认贴标先后、有无热灌装、降温、冷凝水或周转箱摩擦。另留一只不做环境测试的对照瓶。",
+      "## 外观和用途适用性分开判断",
+      "冷藏后标志清楚只说明外观。放行前要把油墨、胶和涂层的完整结构交由包装负责人按用途核查。不能只凭销售国家推荐膜型号。",
+    ],
+  },
+  // Cold Foil for Thailand Cosmetic Packaging
+  "3d5f8285a7fd81b3b1dafbd620f3a5d0": {
+    revision: "ea0ef7d1fece72abde49746c2cfb8533d99fa9800b8213743f9fb30f9d61eeac",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["label","varnish"],
+    en: [
+      "For a Thai cosmetics order, ask whether the metallic detail sits on a folding carton, a clear label or the molded component. One gold swatch cannot approve all three.",
+      "For a matching bottle and carton set, stick the label to a filled bottle and fold the carton. Place the two logos side by side at shelf height. Compare once without and once with the specified protective coating.",
+      "## When the same gold looks different",
+      "If only the bottle logo looks darker, compare the background and white underprint before requesting another foil shade. Give each component its own order code, reference photo and approved construction.",
+    ],
+    cn: [
+      "泰国美妆订单先问金属图案做在折叠盒、透明标还是注塑件上，一张金色色卡不能替三种结构签样。",
+      "做瓶盒配套时，把标签贴到灌装实瓶，纸盒折好。两枚标志并排放在正常陈列高度，分别比较不罩光和按要求罩光的版本。",
+      "## 同一金色出现色差时",
+      "如果只有瓶上标志较暗，先比瓶内背景和白墨衬底，再考虑换色。每个部件分别记录订货代码、照片和签样结构。",
+    ],
+  },
+  // Cold Foil for Vietnam Label Printers
+  "3d5f8285a7fd8186ab42c1f5a23bf7fa": {
+    revision: "846c41db53151f6a4fc5a550c23c5146f8a7197e95ccc442e76ac73195359464",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["label","flexo"],
+    en: [
+      "A Vietnam label converter comparing imported rolls should quote usable metres per approved lane and specify the unwind drawing.",
+      "Send the supplier the core inside diameter, maximum outside diameter, lane positions, adhesive code and a photo of the current roll label. Ask for a narrow trial cut from the proposed production grade.",
+      "## Compare output, not nominal roll length",
+      "Count startup metres and accepted labels at the target speed. A low price per nominal metre can lose its advantage after edge trim, splices and extra stops. Agree on lot identification for the first reorder.",
+    ],
+    cn: [
+      "越南标签厂比较进口冷烫卷料，要按合格排位的可用米数核价，并附放卷方向图。",
+      "给供应商卷芯内径、最大外径、各排位置、胶型号和在用卷标签照片。要求从拟量产型号分切一卷试料。",
+      "## 按产出而非标称卷长比较",
+      "按目标速度统计开机耗米与合格标签数。算入修边、接头和停机后，标称每米价格低未必便宜。首批返单前确认批次识别方式。",
+    ],
+  },
+  // Cold Foil for Southeast Asia Packaging Factories
+  "3d5f8285a7fd810bade0e5bc6850fe8a": {
+    revision: "5600749ccbc2f240b30b9773774e8234e93b0beaac0a6a78b9ab20168bc634aa",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["kurz","label"],
+    en: [
+      "A regional cold foil specification should list the approved machine and material combination at each factory, not a single roll code for every Southeast Asian plant.",
+      "Make one row per plant: press type, printable surface, adhesive, curing method, width, trial result and lead time. Include the receiving warehouse and the supplier’s conditioning instructions. Compare the same artwork at local operating speed.",
+      "## Keep a common target, not a forced substitution",
+      "If one line needs a different grade, retain a common appearance master and approve a separate material code. Test an alternate supply route before a delayed shipment forces an unqualified substitution.",
+    ],
+    cn: [
+      "东南亚多厂共用的采购规格，应分厂列出已验证的机台与材料组合，不宜只发一个通用卷料代码。",
+      "每家工厂一行：机型、实际印刷面、胶、固化方式、幅宽、试样结果和交期。补上收货仓及供应商的回温要求，用同一图稿在各厂正常速度试印。",
+      "## 统一外观，不强求同一型号",
+      "若某条线需要不同型号，可共用外观签样、分设材料代码。备用供货路线应事先试过，避免交货延迟时仓促代料。",
+    ],
+  },
+  // Cold Foil for Sustainable Packaging Claims
+  "3d5f8285a7fd8103b598ff622bf57d9c": {
+    revision: "c5a04b8d99ac23d18e70332881877754a6a067b92e8a4b90ba041d59366209a9",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["paper","kurz"],
+    en: [
+      "A metallic image transferred from a carrier is not the same construction as a fully laminated film. Neither description alone proves that the finished pack is recyclable.",
+      "Draw the layers left on the carton after stripping the carrier. Record metallic area, adhesive, overprint, protective coating and any window or liner. Keep carrier waste in a separate line of the manufacturing inventory.",
+      "## What evidence belongs with the claim?",
+      "Compare functionally equivalent packs using the destination recycling stream and a suitable assessment of the finished construction. Until there is evidence, describe the process and measured material use, not a blanket environmental benefit.",
+    ],
+    cn: [
+      "局部金属转印不同于整面复膜，但这两个名称都不足以证明成品包装可回收。",
+      "画出剥离载膜后仍留在纸盒上的各层，记录金属区、胶、叠印、保护涂层、开窗与内衬。生产过程中收走的废载膜另列。",
+      "## 环保说明要附什么依据？",
+      "按目的地实际回收路径，对同等用途的完整包装进行适用评估。证据不足时，只说明工艺和可核实的用量，不作笼统环保承诺。",
+    ],
+  },
+  // Cold Foil for QR Code Security Labels
+  "3d5f8285a7fd81c8ad83d3e2d3f95aca": {
+    revision: "a90bfbe4ef4110453ea60a96a123e013668dd10a6fe5b28dc27dbc7edffc741d",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["gs1"],
+    en: [
+      "Keep reflective cold foil outside the QR symbol and its quiet zone. Verify the final decorated pack, not an enlarged proof on a monitor.",
+      "Compare a nonmetallic control with the decorated label on the smallest intended container. Inspect at the worst permitted registration offset, after varnishing and after handling. Use the applicable verification method as well as representative phones.",
+      "## Readability and authenticity are different tests",
+      "If the control reads but the metallic version fails at an angle, increase separation or change the backing and repeat. A working scan verifies access to data, not the authenticity of the item; test the validation service separately.",
+    ],
+    cn: [
+      "冷烫反光图形应避开二维码和静区。验证对象是加工后的实物，不是屏幕上放大的文件。",
+      "用无金属对照标和装饰标贴在最小瓶径上，检查允许的最大套准偏差、罩光后及模拟使用后的状态。按适用方法做条码验证，另用有代表性的手机试扫。",
+      "## 识读与防伪是两项测试",
+      "普通标能读，金属标在某个角度失读，先加大避让或换衬底再测。扫码可读只能说明取到了数据，商品真伪还须单独验证后台核验流程。",
+    ],
+  },
+  // Cold Foil for Labels With Barcode and Small Text
+  "3d5f8285a7fd813592d6d864b377e736": {
+    revision: "39c673cc3fda52a487441194ba239962e4b9fcbf65fd900871f1b1cb88000118",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["barcode"],
+    en: [
+      "A barcode can look sharp to the eye but lose contrast at the scanner. Keep its bars, spaces and margins on a stable nonmetallic field.",
+      "Print a foil border at the proposed clearance and a second version set farther back. Take samples from both web edges and the centre. Inspect the smallest adjacent text independently under magnification.",
+      "## Approve the code and type separately",
+      "If only the border nearest the bars causes a low verification grade, move it before darkening the bars. Sign off a verifier report and a legibility sample; neither substitutes for the other.",
+    ],
+    cn: [
+      "条码肉眼清晰，不等于扫描器能读出足够反差。条、空和两侧静区都应放在稳定的非金属底上。",
+      "做两版烫边，一版按原设计，一版加大避让。从料带两边和中间取样，旁边最小文字另用放大镜检查。",
+      "## 条码和小字分别签认",
+      "若只有边框靠近条码时验证等级降低，先移边框而不是盲目加深油墨。条码验证报告与小字可读样分别签认，不能互相代替。",
+    ],
+  },
+  // Cold Foil Boiling Water and Heat Resistance Checks
+  "3d5f8285a7fd8115a099cbc0eee02921": {
+    revision: "594a7645d6d3af136e1ae499ed42cfdb6185dc03fac15dd548a9f150f51774f4",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label","shrink"],
+    en: [
+      "Request a heat or immersion test only when it represents the pack’s real use. Dry heat, steam and immersion are distinct exposures.",
+      "Ask the packer for the approved process profile, including whether the label is applied before or after treatment. Have the responsible test team retain untreated controls and inspect matched packs immediately after exposure and again after conditioning.",
+      "## What failed after exposure?",
+      "Note whether the metal cracks, the ink changes or the label itself lifts. A decorative layer surviving the agreed heat exposure is not evidence of food-contact suitability or pack integrity.",
+    ],
+    cn: [
+      "是否要做耐热或水浸测试，取决于包装实际经历的过程。干热、蒸汽和浸水不能互相替代。",
+      "向包装方索取已批准的工艺条件，先问清处理前还是处理后贴标。由负责测试的人员保留未处理样，并在规定暴露后及恢复到约定环境后分别检查。",
+      "## 受热后失效的是哪一层？",
+      "分清是金属开裂、墨色改变，还是整张标签翘起。装饰层通过约定的受热测试，不能证明食品接触适用性或包装密封性。",
+    ],
+  },
+  // Cold Foil Alcohol Wipe Test for Beauty Packaging
+  "3d5f8285a7fd8135b47deb5c8d0de234": {
+    revision: "5b169443ecc5783fa228ca98b8e08f33c9e899ec4db758154b82e7f905e540bd",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["varnish","rub"],
+    en: [
+      "An alcohol wipe result is meaningful only when the liquid, cloth, load, stroke count and time after printing are recorded together.",
+      "Agree on the exposure with the brand’s test team. Use three matched areas for an untouched reference, a dry rub and the specified wet wipe. Keep the actual printed stack, including any topcoat, identical.",
+      "## Did the colour or the metal come off?",
+      "Record colour on the cloth, loss of gloss and exposed substrate separately. A colour shift with intact metal suggests an overprint or coating issue; a clean lift calls for an interface check. A dry rub rating does not establish alcohol resistance.",
+    ],
+    cn: [
+      "美妆包装的酒精擦拭记录，必须同时写明试液、擦布、负载、往复定义以及印后放置时间。",
+      "请品牌测试人员确认实际接触条件。同批样品分别留原样、做干擦、按约定做湿擦。三组使用完整且相同的印刷结构，包括罩光层。",
+      "## 掉的是颜色还是金属层？",
+      "分开记录擦布沾色、失光和露底。金属仍在而颜色变了，应查看叠印墨或光油；整片脱离则排查界面。干摩擦结果不能代替耐酒精结论。",
+    ],
+  },
+  // Cold Foil Abrasion Testing for Shipping Damage
+  "3d5f8285a7fd810ebb63c1367e327a5d": {
+    revision: "faae01601952b51751df152f08810016c54951f7d2aa0c85c4839bba23ef6b90",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["rub"],
+    en: [
+      "Shipping scuff tests should reproduce what touches the foil in the carton: another print, a divider, a bag or a rough corrugated surface.",
+      "Mark the damaged position on a packing diagram. Compare matching specimens against the actual opposing material and a laboratory reference under documented rub conditions. Keep the direction of movement visible on both samples.",
+      "## When the divider is the first suspect",
+      "A clean reference with repeated marks only along the divider edge justifies a packing change trial. If both samples scuff, test the protective finish. Confirm the correction in the packed configuration, not just on a flat bench.",
+    ],
+    cn: [
+      "运输磨损先查金属图案实际碰到什么：另一只盒子、隔板、袋子还是粗糙瓦楞面。",
+      "在装箱图上圈出损伤位置。用实际接触材料和实验室对照材料，在记录好的摩擦条件下分别比样，并标明相对滑动方向。",
+      "## 什么时候先改隔板",
+      "实验室对照正常，只有隔板边反复磨出痕迹，可先试改装箱。两组都磨损再比较保护层。改善后仍需回到实际装箱状态复测。",
+    ],
+  },
+  // Cold Foil Tape Test and Cross-Cut Checks
+  "3d5f8285a7fd813a898bed87312d6dd9": {
+    revision: "3c2c911490e3d4dfda622ccdde3e1789c635a49d183ae03d47d3f2d7ecad832d",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label"],
+    en: [
+      "A tape pull and a cross-cut check ask different questions. Agree on the method and identify the layer that breaks before comparing suppliers.",
+      "On a retained panel record surface, conditioning time, tape reference, application method and removal direction. Keep an untouched foil patch beside the test. Use cuts only where the specified method and substrate allow them.",
+      "## Report the failure layer",
+      "Paper fibres on the tape can mean the base failed. A transparent film on the tape may be the topcoat. Photograph both surfaces and report the failure layer rather than marking every lifted patch as foil failure.",
+    ],
+    cn: [
+      "直接贴胶带与划格后测试不是同一方法。先约定测试方式并分清破坏层，再比较供应商。",
+      "在留样上记表面、放置时间、胶带型号、贴合方式和剥离方向，旁边保留一块未测试的金属面。只有约定方法与底材适合时才做划格。",
+      "## 记录破坏在哪一层",
+      "胶带带出纸纤维，可能是纸基层破坏；一层透明薄片可能是罩光层。拍下胶带和样张两面，记录实际破坏层，不能一概记为膜不牢。",
+    ],
+  },
+  // Cold Foil Acceptance Criteria for Brand Owners
+  "3d5f8285a7fd81558bede32e7c7f58d0": {
+    revision: "d99c14d40adf8d3a9f6d44f750ae1a77078ebaa051ef29305df010ae173f39b4",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub","gs1"],
+    en: [
+      "For brand approval, divide the pack into critical marks, display surfaces and concealed areas. One blanket defect limit can hide a broken character.",
+      "Attach accepted and rejected examples at actual size. Mark the inspection light, viewing position, sampling unit and treatment of repeated defects. List barcode verification separately from the visual metallic finish.",
+      "## Can two inspectors agree?",
+      "Ask two inspectors to grade the same shuffled set independently. If they disagree on a borderline pinhole, annotate that sample and repeat. A signed boundary sample is more useful on press than the word premium.",
+    ],
+    cn: [
+      "品牌签样先区分关键标识、主要展示面和遮挡区。只设一个全盒缺陷限度，可能漏掉断掉的关键笔画。",
+      "按实际大小附上可接受与不可接受的样例。写明光源、观察位置、抽样单位、连续缺陷如何处理。条码验证不要并入金属外观评分。",
+      "## 两名检验员能否判得一致？",
+      "让两位检验员独立判断同一叠打乱顺序的样。若对临界针孔有分歧，把争议位置标在实物上，再判一次。现场更需要一张限度签样，而不是一句高端品质。",
+    ],
+  },
+  // Cold Foil RFQ Template for Printers
+  "3d5f8285a7fd81248f53fb597deff1a5": {
+    revision: "52bac6571d92189f252e5e2ee96b965f306eec955f5e5a3c23d3585f96355b27",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["label","sheet"],
+    worksheet: true,
+    en: [
+      "A cold foil RFQ should tell the supplier what receives the adhesive, how transfer occurs and what the finished part must survive.",
+      "Example request: Please quote silver cold foil for a clear label on a narrow-web flexo press. Attached are the stock code, printed-side treatment, adhesive and lamp data, lane drawing, core size, target speed, annual volume and an approved label.",
+      "## What the quotation should return",
+      "Request a separate price for a trial roll and production rolls, with usable width, nominal length, splice policy, packing, dispatch date and freight basis. Ask which item would change if the varnish changed.",
+    ],
+    cn: [
+      "冷烫询价要说明哪一层接触胶、采用哪条转移路线，以及成品需要经受什么。",
+      "询价示例：透明不干胶标签，窄幅柔印线，需要银色冷烫膜。随附面材编号、印刷面处理、胶与灯的资料、排版图、卷芯、目标速度、预计年用量及签样标。",
+      "## 回报价里需要哪些答案",
+      "请分列样卷和量产价格，写清可用幅宽、标称长度、接头约定、包装、出货日和运费口径。再问一句：若更换光油，哪些项目要重试？",
+    ],
+  },
+  // Cold Foil MOQ and Sample Policy for Overseas Buyers
+  "3d5f8285a7fd8147b10bfcaeaabcdd4c": {
+    revision: "1f1e8f40c804dac674a91f71b32cadae6f59a3657613db00a348c38562df6b98",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["kurz"],
+    en: [
+      "Negotiate three quantities separately: a trial roll, a first controlled production run and the repeat-order minimum for the approved finish.",
+      "Ask whether the minimum applies to a master roll, a colour batch or each slit width. Request the production grade code on the trial label and confirm whether freight, cutting and unused parent material are included.",
+      "## Which minimum is binding?",
+      "If a stock silver roll qualifies the line but the job requires custom gold, reserve a separate colour approval. Record who holds the retained sample and when the lead time starts. A stock sample date is not a custom dispatch date.",
+    ],
+    cn: [
+      "样卷、首批受控量产、确认效果后的返单起订量，最好拆成三笔谈。",
+      "问清起订量是按母卷、颜色批次还是每个分切宽度计算。样卷标签要有量产型号，并确认运费、分切费和剩余母卷由谁承担。",
+      "## 到底是哪一种起订量？",
+      "常备银卷可以验证走机，但定制金色仍要另签色。写清留样由谁保管、交期从哪天起算，不能把现货样卷日期当成定制交货日。",
+    ],
+  },
+  // Cold Foil Costing for Labels and Cartons
+  "3d5f8285a7fd8166b342ef3431e0db4a": {
+    revision: "ee01ba83f0ce894f1d0c751642cc6f8e0333bb8ce7388c938faa5baf20119d98",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["offset","label"],
+    worksheet: true,
+    en: [
+      "Compare cold foil jobs by cost per thousand accepted labels or cartons, including the foil advanced during setup and rejected output.",
+      "Multiply actual slit width in metres by total advanced length. For example, a 0.25 m lane advancing 800 m consumes 200 square metres. If that produces 40,000 accepted labels, usage is 5 square metres per thousand.",
+      "## A worked example in square metres",
+      "Multiply by the quoted area price, then add adhesive, press time, finishing and scrap costs on the same output basis. These figures illustrate the formula, not a machine yield. Count shared sheet costs only once.",
+    ],
+    cn: [
+      "比较冷烫订单用每千枚合格标签或每千只合格盒的成本，不能漏算校机和废张占用的膜。",
+      "以米为单位，用实际分切宽度乘累计走膜长度。例如 0.25 米宽、走膜 800 米，共用 200 平方米。若产出 4 万枚合格标签，每千枚耗膜 5 平方米。",
+      "## 按平方米算一遍",
+      "再乘每平方米报价，把胶、机时、后道和废料成本按同一合格数分摊。数字只是算法示例，不是机台产能。共版费用不要重复计入。",
+    ],
+  },
+  // Cold Foil Waste Control for Production Runs
+  "3d5f8285a7fd8196968afc8a17217666": {
+    revision: "fb65e28a10e0a73057319639751ac6a4e8f4859b9ecb8a944e3ba8362f8a276c",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["offset","flexo"],
+    worksheet: true,
+    en: [
+      "Separate cold foil lost at startup, between images, at splices and in rejected finished work. Each loss has a different owner.",
+      "Record the metre counter at roll load, first saleable repeat, each restart and the final good repeat. Compare two jobs using the same repeat length. Mark the scrap that already carries foil but fails at die cutting.",
+      "## Identify the largest avoidable loss",
+      "If restarts dominate, trial a common setup record for the next shift. If empty lanes dominate, re-impose across the web and verify tracking margins. Report net foil per accepted unit so fewer stops cannot hide more rejects.",
+    ],
+    cn: [
+      "把冷烫损耗分成开机、图文间空走、接卷和成品报废四项，才知道该改哪一步。",
+      "记录上卷、首个合格版周、每次重启和最后一个合格版周的米数。选择版周相同的两单对比，另标出已经冷烫却在模切环节报废的数量。",
+      "## 找出最值得先改的损耗",
+      "重启占比高，先试交班共用调机记录；空走多，重新拼版并验证纠偏余量。最终看每件合格品实际耗膜，避免停机少了、废品反而多了。",
+    ],
+  },
+  // Cold Foil on Dark Printed Backgrounds
+  "3d5f8285a7fd81efbc80eb2b3d70ecdb": {
+    revision: "af0388537fabc8acc602e2a13b3f5d58da1c2d7e177651909e69d509a20927e8",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["sheet","varnish"],
+    en: [
+      "Cold foil that looks dark over black ink may have incomplete coverage or a changed reflection. Compare bare metal before adjusting the overprint.",
+      "Run one silver bar from bare stock across the black print. Leave half uncoated and apply the planned varnish to the other half. Compare under diffuse light, then tilt the sheet and inspect dark flecks with magnification.",
+      "## Is the black actually showing through?",
+      "Visible black pinpoints with matching residue on the carrier suggest transfer gaps. An intact bar that darkens only under the coating points to the optical stack. Keep the two defects on separate samples.",
+    ],
+    cn: [
+      "黑色底墨上冷烫发暗，可能是覆盖不足，也可能只是反射状态改变。调套印颜色前先看裸金属。",
+      "让一条银色实地从白纸跨到黑底，留一半不罩光，另一半上量产光油。先在漫射光下看，再转动纸张，放大检查暗点。",
+      "## 黑底真的露出来了吗？",
+      "能看见黑色针点、废膜对应位置还留金属，优先查转移空缺。裸银完整、只在罩光区发暗，就比较光学叠层。两种问题要分开留样。",
+    ],
+  },
+  // Cold Foil with White Ink on Clear Labels
+  "3d5f8285a7fd81b08e78ee83238e8e4b": {
+    revision: "878fe9a12e6c61905f4caaf15711ee5df54447ae5d83c927fcfc6144e4ea2927",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["label"],
+    en: [
+      "On clear labels, design the white ink mask and the metal mask independently. Check both against the colour of the filled container.",
+      "Print three adjoining swatches: colour over clear film, colour over white, and colour over transferred silver. Include a fine clear gap at the label edge. Apply them to empty and filled containers from the same lot.",
+      "## Which mask caused the halo?",
+      "If a white halo appears around the metal, inspect mask alignment before changing opacity. If the background changes only the transparent patch, adjust the white mask locally and preserve the intended clear window.",
+    ],
+    cn: [
+      "透明标签的白墨版与冷烫版要分开设计，并且放在灌装后的实瓶背景上核对。",
+      "相邻排三块：透明膜上套色、白墨上套色、转移银层上套色。边缘保留一条透明细缝，再分别贴到同批空瓶和灌装瓶上。",
+      "## 白边是哪一版引起的？",
+      "金属边缘有白边先查两版套准，不要急着加白墨。若背景只影响透明色块，就局部调整白墨版，保留设计需要的透明窗口。",
+    ],
+  },
+  // Cold Foil and Spot UV in One Packaging Workflow
+  "3d5f8285a7fd81db8ff5f16c21ee7d05": {
+    revision: "d1a3311c763beaa95070ccd8c30e402ca8d3e86df7a40c3617ead0b9ccdb3a36",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["varnish","inks"],
+    en: [
+      "Spot UV over foil changes both gloss and the apparent edge. Test the overlap itself, not just a foil swatch and a varnish swatch.",
+      "Lay out four patches: paper, foil, varnish and foil under varnish. Add a fine varnish line crossing the metal edge. Keep a sheet before coating to check whether the foil was already uneven.",
+      "## Watch the line at the boundary",
+      "If the clear line pulls back only on the metal, review topcoat wetting with the coating supplier. If it shifts equally across paper and foil, check register. Repeat after folding the display panel.",
+    ],
+    cn: [
+      "冷烫与局部 UV 叠加会改变光泽和视觉边界，打样要包含交叠区，不能只看两张独立色样。",
+      "同版排纸面、裸金属、光油、金属上罩光四块。加一条跨过金属边界的细光油线。罩光前留一张，检查冷烫是否原本就不平。",
+      "## 看细线过界时的变化",
+      "透明线只在金属面回缩，先向光油商核对润湿；纸面和金属面一起偏移，先查套准。展示面折好后再复测。",
+    ],
+  },
+  // Cold Foil Before or After Printing: Process Order
+  "3d5f8285a7fd8159a5d8c6fadf7f03e0": {
+    revision: "3d2a62e542ba42efe8b86edfcac5a0a2859caf1f9b38a739a3d35f4879742570",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["offset","sheet"],
+    en: [
+      "Transfer before colour when the metal should carry a printed tint. Transfer over an existing print only after proving the adhesive bonds to that surface.",
+      "Make a small sequence chart with a retained patch at each stop: bare stock, printed base, transfer, overprint and finish. Mark which elements must stay opaque and which should reflect.",
+      "## Plan the knockout with the colour",
+      "If a solid brand colour becomes metallic unintentionally, review the separation before changing the ink formula. Where the metallic accent must stay bright, leave a knockout and proof its register at full speed.",
+    ],
+    cn: [
+      "要用套色改变金属色相，可先冷烫再印色；若金属要放在已有印刷层上，须验证胶与印刷面的结合。",
+      "画一张工序顺序表，分别保留纸面、底印、转移、套色和表面处理后的对照块，标明哪些元素要遮盖，哪些要反光。",
+      "## 分色时一并确定镂空区",
+      "品牌实色意外泛金属光，先查分色而不是改墨。需要保留亮金属的区域应在套色版镂空，并在正常车速下确认套准。",
+    ],
+  },
+  // Cold Foil After Lamination: When It Fails
+  "3d5f8285a7fd811da88be1169c6cfda4": {
+    revision: "f3eae6d525bd603dcffa36570dac9df290092669af0d1845dbd2625010c68df0",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label","flexo"],
+    en: [
+      "After lamination the adhesive meets the film face, not the paper. Qualify the exact film side and finish used in production.",
+      "Keep the original printed sheet, a newly laminated sheet and a sheet from the production stack. Compare one adhesive image across the three. Record film ID, lamination date and the supplier’s printable-side designation.",
+      "## Use the unlaminated sheet as a control",
+      "If only laminated pieces fail, compare a known printable film or an approved primer. If every specimen fails, check adhesive delivery and release first. Recheck the winning combination after the normal storage interval.",
+    ],
+    cn: [
+      "覆膜后冷烫，胶接触的是膜面，不再是原纸。要验证实际膜面、正反面和表面处理。",
+      "保留覆膜前印张、新覆膜样和量产垛中的样张。用同一胶图对照三组，记下膜号、覆膜日期以及供应商标出的可印刷面。",
+      "## 留下覆膜前的对照张",
+      "只有覆膜样失败，可对照已验证可印的膜面或认可底涂。三组都失败，先回查供胶与离型。通过的组合还要按正常存放时长重测。",
+    ],
+  },
+  // Cold Foil Die-Cut Label Edge Problems
+  "3d5f8285a7fd8157b708cf6543ee5e1c": {
+    revision: "6abfef1c3eb69a7c9fe5bfda4ea849976e50fd9cbd6d723b6f4afc80313eb216",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label","flexo"],
+    en: [
+      "A clean label before cutting and a ragged metallic border after stripping point to converting, not necessarily poor cold foil release.",
+      "Collect consecutive samples before the die, after cutting but before stripping, and after matrix removal. Include a second border with more clearance from the knife. Mark web direction.",
+      "## Retain the waste matrix",
+      "Metal still attached to the removed matrix suggests the border crossed the cut or the layers did not separate cleanly. Compare the wider clearance and check die condition with the converting team before changing foil.",
+    ],
+    cn: [
+      "模切前边线完整，排废后才掉金，要先查后加工，不宜直接归咎于冷烫膜离型。",
+      "按顺序在进刀前、已切未排废、排废后三处取样。另排一条离刀线更远的装饰边，标好走料方向。",
+      "## 别丢掉排出的废边",
+      "废边带走金属，可能是烫边跨了刀线，也可能是材料没切断。先比较避让较大的对照边，再由模切人员复核刀况，之后再决定是否换膜。",
+    ],
+  },
+  // Cold Foil Registration Tolerance on Labels
+  "3d5f8285a7fd81efa107cb95acb06f63": {
+    revision: "770d9aaca66581f0a1c731866888341dadc61758730d7412f428a3643d0f927e",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["label"],
+    en: [
+      "Specify register as a measured displacement between named features. A single tolerance without a reference point cannot settle a dispute.",
+      "Mark reference crosses on the colour, metal and die-cut layers. Record machine-direction and cross-web offsets separately at startup and at stable speed. Ask for measurements at both edges of the web.",
+      "## Name the reference layer",
+      "If the foil matches the ink but both drift against the cut, review cut-to-print register. If only one side moves, check web alignment. Approve a worst-case sample showing what happens at the nearest border.",
+    ],
+    cn: [
+      "套准公差要写清哪两个图形之间的位移。只有一个数字而没有基准，出问题时很难判定。",
+      "在彩印、金属和模切层分别留十字标。开机和稳定速度时，纵向与横向偏差分别登记，卷料两边都要测。",
+      "## 写清以哪一层为准",
+      "金属和油墨对齐、两者一起偏离刀线，先查印刷与模切套准。只有一侧在偏，可看走料对齐。签样时保留最靠近边框的极限样。",
+    ],
+  },
+  // Cold Foil Holographic Patterns for Security Packaging
+  "3d5f8285a7fd81369d29f46ea68b5fc6": {
+    revision: "2de43947afc9c37e08181758332f058a1a38610e2d86ea2a44a7153980f169eb",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["kurz"],
+    en: [
+      "Decide whether the hologram is a decorative repeat or a registered feature that must land at a defined point on every carton.",
+      "Mark the viewing direction, image repeat, registration mark and cut line on a full-size proof. Compare the first, middle and last cartons in a continuous run under two agreed viewing angles.",
+      "## What must stay in register?",
+      "If the optical feature moves while the printed border remains steady, review repeat compatibility and register control. A stock rainbow pattern is a visual effect, not proof of authenticity; specify the actual verification step separately.",
+    ],
+    cn: [
+      "选镭射冷烫先分清是连续装饰纹，还是每只盒都要落在指定位置的定位图案。",
+      "实尺寸样上标明观察方向、图案重复长度、定位标和刀线。连续试印中抽首段、中段、尾段，在约定的两个角度比对。",
+      "## 必须定位的是哪一处？",
+      "印刷边框稳定而光学图案漂移，应核对重复长度和定位控制。普通彩虹纹只是视觉效果，不能独立证明真伪，验真方式要单独说明。",
+    ],
+  },
+  // Cold Foil Gold vs Silver Base for Overprint Colors
+  "3d5f8285a7fd81ff91fddf993b2c647e": {
+    revision: "567a6b07ade1e8e621aa0f182e85659e07b085fad7f4a4cf6323266bd693fd3c",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["offset","sheet"],
+    en: [
+      "Silver is often the easier base for several metallic colours because it contributes less yellow than a gold base. It is not automatically the best match for every gold.",
+      "Overprint the same warm and cool tints on both candidate foils. Include unprinted metal beside each tint and apply the final coating to half of every swatch.",
+      "## When a native gold is simpler",
+      "If the cool tint turns olive only on gold, compare the silver route. If the design needs an unprinted gold crest and little else, price the native gold against silver plus extra ink and register waste.",
+    ],
+    cn: [
+      "一张包装要印多种金属色时，银底通常比金底少一层黄色倾向，但不代表所有金色都应该用银底。",
+      "在两种候选底箔上套相同的暖色和冷色。每个套色块旁留裸金属，再给每块的一半上最终光油。",
+      "## 何时直接用金底更简单",
+      "冷色只在金底上偏橄榄色，就比较银底路线。如果只需一枚不套色的金色徽标，比较原金箔与银底加油墨、套准损耗后的实际成本。",
+    ],
+  },
+  // Cold Foil Color Matching for Brand Packaging
+  "3d5f8285a7fd81ce9eead22136eb8505": {
+    revision: "ef9ea43363d6af771610f6eeb28d43347f3b08cf139d53673e394aebf3126196",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["varnish","sheet"],
+    en: [
+      "Sign a physical metallic colour master on the finished stock. A screen image does not specify directional reflection or gloss.",
+      "Mark the machine direction on two masters and keep an uncoated strip. View sample and master side by side, rotate them together and record the lighting and viewing geometry. Compare multiple positions from the sheet.",
+      "## Is it hue or reflection?",
+      "If hue matches straight on but brightness changes at an angle, check foil orientation and surface texture before reformulating the tint. Store the agreed pair with foil lot and finish code for reorders.",
+    ],
+    cn: [
+      "金属色要在最终材料上签实物样。屏幕图片无法准确指定随角度变化的反射与光泽。",
+      "两份签样都标出走料方向，留一条未罩光边。样张与基准并排，同步转动，记录光源及观察角度，并比较一张纸上的多个位置。",
+      "## 色相不同还是反射不同？",
+      "正面色相一致、斜看亮度不同，先查膜向和表面纹理，之后再考虑调色。复单用的签样要附卷批和表面处理代码。",
+    ],
+  },
+  // Cold Foil Storage and Shelf Life for Stable Transfer
+  "3d5f8285a7fd815b9f21ff4dfcd92647": {
+    revision: "26ba7856e3919279a65c8fe073c74d2eee2eaad675b33e8f08ce962816b9889b",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["label"],
+    en: [
+      "Shelf life depends on the foil grade and storage conditions. Use the supplier’s lot instructions rather than a universal expiry period.",
+      "At receipt, record lot, manufacture or review date, packaging damage and storage location. Follow the supplier’s conditioning instructions before opening a roll moved between environments. Keep a reference from its first clean run.",
+      "## Check the edges separately",
+      "Before releasing a part-used roll, compare edge and centre transfer with a known good roll. Local damage near an exposed edge warrants different action from a full-width change. Quarantine uncertain lots for supplier review.",
+    ],
+    cn: [
+      "冷烫膜保质期跟型号和储存条件有关，应查看该批说明，而不是套用一个统一月数。",
+      "到货记下批号、生产或复验日期、外包装损伤和库位。跨温区移库后按供应商要求回温再开包。首次正常走机时保存一段基准样。",
+      "## 卷边和卷中分开检查",
+      "余卷再上机前，用正常卷对照边部和中心。只有外露卷边受损与全幅表现改变不能同样处理。状态存疑的批次先隔离，交供应商复核。",
+    ],
+  },
+  // Cold Foil Core Size and Roll Length Planning
+  "3d5f8285a7fd81a19376de9bcaf24352": {
+    revision: "c5f345b7c1e6c82233172e8c679a18dc7ab29dc7c45d1e1b2b1e5247a7f79896",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["offset"],
+    en: [
+      "Core diameter alone does not establish that a roll will fit. Confirm shaft, maximum outside diameter, weight, winding direction and usable length.",
+      "Send a drawing of the unwind path and the direction in which the transfer side faces the stock. Give the supplier both the length of the longest uninterrupted job and the press limits for a full roll.",
+      "## Why the longest roll may not fit",
+      "Compare two proposed roll lengths with the same accepted output. A longer roll can reduce changeovers but may exceed handling limits or leave unusable remnants on short orders. Confirm the actual roll drawing before dispatch.",
+    ],
+    cn: [
+      "卷芯内径合适不代表整卷能装机。还要确认气胀轴、最大外径、卷重、收卷方向和可用米数。",
+      "附放卷路径图，画出转移面如何朝向承印物。把最长连续工单需要的走膜长度和机台满卷限制一起给供应商。",
+      "## 最长的卷未必合适",
+      "按同一合格产出比较两种卷长。长卷可能少换卷，也可能超出搬运限制或让短单余卷更多。发货前核实实际成卷尺寸图。",
+    ],
+  },
+  // Cold Foil Roll Width and Slitting Guide
+  "3d5f8285a7fd812f8e12c2a6ecd07f11": {
+    revision: "970d157eecbb41c47790b872e89ff604bdcb662926b471e3ab08a8d33064d29e",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["offset","label"],
+    worksheet: true,
+    en: [
+      "Base slit width on the outermost metallic features in each lane, then add verified allowances for tracking and setup on both edges.",
+      "Example: a 62 mm image span with a locally verified 3 mm allowance on each side needs a 68 mm strip. These allowances are illustrative. Mark the lane centre relative to the shaft datum, not the paper edge alone.",
+      "## A width example with two margins",
+      "Check the strip against the most displaced acceptable sheet and a full-speed repeat. Compare one wide roll with independent strips only if the unwind permits them. Include unused parent-roll width in the quote.",
+    ],
+    cn: [
+      "分切宽度先量每条膜带最外侧金属图形的跨度，再加两边经试机确认的纠偏与调机余量。",
+      "算例：图形总跨度 62 毫米，假设现场已验证两侧各需 3 毫米余量，则试切 68 毫米。这不是通用余量。排位中心还要相对机轴基准标明，不能只量纸边。",
+      "## 两边余量如何计入",
+      "拿允许偏移最大的样张和全速样验证宽度。放卷允许多带时，才比较一条宽卷与分条的成本；母卷余宽也要计价。",
+    ],
+  },
+  // Cold Foil Supplier Questions Before Ordering
+  "3d5f8285a7fd81d9ac4fe68daba3c26e": {
+    revision: "55aa08d5aa36dc4beffd3b55d706cb28a262514afef097e3905b30a8eb4f1aa9",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["kurz","flexo"],
+    en: [
+      "Ask a supplier to name the tested pairing of stock, adhesive, foil and press, and to identify which parts of your job remain untested.",
+      "Use three questions: What exact grade and side are quoted? Can the trial and repeat order be traced to the same specification? What sample, carrier and operating record are needed if transfer fails?",
+      "## What counts as a useful answer?",
+      "Compare answers against one drawing and one agreed defect sample. A supplier who flags an untested varnish gives you an actionable trial; a general statement that the roll suits every press does not.",
+    ],
+    cn: [
+      "请供应商说明面材、胶、膜和机台中哪些搭配实际试过，哪些还没有在你的工单上验证。",
+      "重点问三句：报的是哪个型号和使用面？样卷与返单能否追溯到同一规格？若转移失败，需要提供哪些样张、废膜和机台记录？",
+      "## 什么回答能用于下单？",
+      "用同一份图纸和缺陷限度样比回答。明确指出某种光油尚未试过，才能安排下一步；一句所有机台都适用，无法作为验收依据。",
+    ],
+  },
+  // Cold Foil for Multi-SKU Brand Packaging
+  "3d5f8285a7fd81839b16ffd811cbfc4f": {
+    revision: "b373470c576328d1ca066aa5f2dfcaa88d0cbaea33fcdd02aea5546f1b7ebeed",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["offset","scodix"],
+    en: [
+      "Multi-SKU savings come from identifying what stays fixed across versions: foil lane, metallic mask, colour ink or digital file.",
+      "Overlay the dielines and foil separations for each variant. Highlight unchanged logos in one colour and changing names or stripes in another. Ask the printer which units can keep running during a change.",
+      "## Separate the fixed and variable layers",
+      "If only the overprint tint changes, a common silver image may avoid remaking the adhesive plate. If the metallic shape changes on every SKU, compare digital imaging with the total cost of new plates and makeready.",
+    ],
+    cn: [
+      "多款包装降低换版费，关键是找出各款共用的膜带、金属版、套色版和数码文件。",
+      "把每款刀线和金属分色叠在一起。固定标志用一种颜色标，变化的品名或色带用另一种。请印厂指出换款时哪些机组可以保持原状。",
+      "## 先拆开固定层和变化层",
+      "只有套印色变化，共用银底可能省下重制胶版的费用。每款金属形状都不同时，拿数码成像与制版加校机的总成本对比。",
+    ],
+  },
+  // Cold Foil for Packaging Prototypes
+  "3d5f8285a7fd81d2ae7ed7012a32b8c6": {
+    revision: "00d882776e1e2f3d7390b73a6b8e08e097e54ac9cd82f3032d5efeac88c038ce",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["scodix","offset"],
+    en: [
+      "Digital foil prototypes are useful for deciding artwork and placement. They do not automatically qualify an offset cold foil production run.",
+      "Prepare two prototypes on the production board with different logo sizes. Fold and photograph both in the display position. Mark any digital relief that the intended production line will not reproduce.",
+      "## What does the mock-up approve?",
+      "Once the brand selects a layout, make a transfer trial on the actual press using the approved foil and adhesive. Keep separate sign-offs for design intent and manufacturing approval to avoid a costly remake.",
+    ],
+    cn: [
+      "数码烫金样适合确定图案和位置，不代表胶印冷烫量产条件已经通过。",
+      "用量产纸板做两只标志尺寸不同的样盒，折好后按展示角度拍照。把数码样特有、量产线无法复制的凸起明确标注。",
+      "## 这只样盒确认了什么？",
+      "品牌选定排版后，再在实际机台用指定膜和胶试转移。设计确认与生产确认分开签字，避免把概念样当作量产标准。",
+    ],
+  },
+  // Cold Foil for Greeting Cards and Invitations
+  "3d5f8285a7fd81789278d5acb53a65f6": {
+    revision: "e5f7e0ddb05a7ee3c56f40113562cc689a92cf00ee625e5cc34431a5f2181a47",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["toner","scodix"],
+    en: [
+      "For invitations, price the repeated ornament separately from changing names. Variable text may not justify a plate for each version.",
+      "Build a proof with the longest name, the smallest punctuation and a large metallic border. Compare toner-based foiling, a digital polymer route and a plate-based run on the intended card.",
+      "## Try a one-card reprint",
+      "If the names change but the border does not, price a shared border pass plus a variable pass. Include extra alignment and spoiled personalised cards. Reprint a single record to test the recovery cost.",
+    ],
+    cn: [
+      "贺卡请柬先把固定花边和每张变化的姓名分开计价。变化文字不一定适合逐款制版。",
+      "用最长姓名、最小标点和大面积金属边框做测试文件。在指定卡纸上分别比较碳粉烫印、数码聚合物增效和有版工艺。",
+      "## 试补一张再决定",
+      "姓名变、边框不变，可核算共用边框加一次可变工序。别漏掉二次套准和个性化废卡，再单独补印一张，看看实际补单成本。",
+    ],
+  },
+  // Cold Foil for Book Covers and Print Covers
+  "3d5f8285a7fd813e8c01f71699ab6324": {
+    revision: "28646ab98b5d56a5581192646e443f36ab872fcb95430a33a6cba2ec207f5e2a",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["inks","fine"],
+    en: [
+      "Choose a book-cover process after checking hinge flex, cover texture and the need for an impression. A flat metallic sample misses the binding risk.",
+      "Put the title across an actual dummy book with the specified board, covering and spine width. Test a second layout with the thinnest stroke shifted off the hinge. Compare flat overprinted silver with a die-stamped title.",
+      "## Judge the bound copy",
+      "If both versions crack only while opening the book, revise the artwork boundary or binding construction. When a recessed mark is essential, confirm it separately on the die-stamped dummy.",
+    ],
+    cn: [
+      "书封选工艺要先看书槽弯折、封面纹理和是否需要压痕。只看平面金属样，无法判断装订风险。",
+      "按指定灰板、裱材和书脊宽度制作白样书。再做一版，把最细笔画移出书槽。对照银底套色与版烫书名的效果。",
+      "## 以装订成书后的效果为准",
+      "两种工艺都只在翻开时开裂，先改图文避让或装订结构。若必须有压入手感，要在版烫成书样上另行确认。",
+    ],
+  },
+  // Cold Foil for Premium Stickers and Seals
+  "3d5f8285a7fd81218e34e2d31ad47dd2": {
+    revision: "62e41ad1dd36fa0ed3f828498246d85cb34b6568d13a2f58142c1d6ba11c5c41",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label"],
+    en: [
+      "For a decorative sticker, the metal should survive peeling from the liner. For a tamper seal, first define what must break and what must remain readable.",
+      "Apply samples to the actual carton seam and a smooth reference panel. Mark foil crossing the cut, tear path or perforation. Compare the untouched seal, normal opening and reapplication attempt agreed with the pack owner.",
+      "## Define the opening result first",
+      "If a serial number becomes unreadable during normal opening, move it onto the retained section. Do not present a metallic sticker alone as a tamper-evident system; validate the complete seal design.",
+    ],
+    cn: [
+      "装饰贴纸从底纸揭下时要保持金属完整。封签则要先定义启封时哪里应破坏、哪些信息必须保留可读。",
+      "把样品贴在真实盒缝和光滑对照板上，标出跨刀口、撕裂线或打孔区的金属图案。按包装方约定，比较未开启、正常开封和重新贴合后的状态。",
+      "## 先定义打开后的样子",
+      "正常开启就看不清序列号，应移到保留部分。不能把一张金属贴纸直接当作防拆系统，要验证整套封签结构。",
+    ],
+  },
+  // Cold Foil for Food Packaging: Migration and Scuff Checks
+  "3d5f8285a7fd8181ac7bc6e8383849e4": {
+    revision: "516fc32a194360e003a5d804e40702e7cdaf3404d447c5bea080a00e17d5c78b",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["food","rub"],
+    en: [
+      "For food packaging, scuff resistance and suitability for the intended use are separate approvals. A foil swatch cannot establish either for a finished pack.",
+      "Map where the printed face may touch the opposite face in the stack or roll. Document the complete board or film, inks, adhesive, transfer and coating for the responsible packaging assessor. Separately rub the actual outer surfaces.",
+      "## What the rub result cannot tell you",
+      "Use a failed rub to investigate visible transfer or damage, not to estimate chemical migration. Release only against documented requirements for the intended food, time, temperature and market as assessed by qualified personnel.",
+    ],
+    cn: [
+      "食品包装的耐磨与特定用途适用性要分别确认。单独的冷烫色样不能替成品包装作这两项结论。",
+      "画出堆叠或复卷中印刷面可能碰到另一面的部位。把纸或膜、油墨、胶、转移层和光油完整资料交包装评估人员。外表面摩擦另做测试。",
+      "## 摩擦结果说明不了什么",
+      "摩擦失败可用于调查可见蹭色和破损，不能用来估算化学迁移。放行须由专业人员依据食品类型、接触时长、温度和目标市场的书面要求评估。",
+    ],
+  },
+  // Cold Foil for Pharmaceutical and Healthcare Labels
+  "3d5f8285a7fd812ba02bebf0aa3d4656": {
+    revision: "1ade784d1d464458770ac5d779b954e156d5ca66996eaaf27163fbbea7813347",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["gs1","rub"],
+    en: [
+      "For healthcare labels, keep metallic decoration separate from essential text, lot coding and machine-readable identifiers.",
+      "Have the pack owner designate protected areas on the artwork. Check a full production label after variable printing, application to the smallest container and the specified handling conditions. Retain an undecorated control.",
+      "## Protect the information layer",
+      "If the logo survives but an identifier becomes unreadable, the construction still needs review. Keep verification records with the sample and route approval through the customer’s quality team; appearance is not a regulatory clearance.",
+    ],
+    cn: [
+      "医药健康标签要把金属装饰与必要文字、批号和机器识读标识分开安排。",
+      "由包装负责人在文件上划定保护区。量产标签完成可变信息打印、贴到最小容器并经历规定的使用条件后再测，另留无装饰的对照标。",
+      "## 先保护信息层",
+      "标志完好但识别码失读，包装结构仍需复核。把验证记录与样标一起交客户质量部门审核，外观合格不代表法规认可。",
+    ],
+  },
+  // Cold Foil for In-Mold Labels
+  "3d5f8285a7fd81bdb72ed5a7d2ecd998": {
+    revision: "b8461eb2170f226824bf00bb834ded9bfc5e45482c120fab197e644e69dfff64",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["offset"],
+    en: [
+      "A flat in-mold label proof cannot establish how its metallic area will look after molding. Approve the finished part from the intended cavity.",
+      "Map the foil position against the gate, corners and high-curvature zones on the part drawing. Retain flat labels and ask the molding partner for matched parts identified by cavity and run sequence.",
+      "## Track the cavity, not just the roll",
+      "Compare each cavity with its own flat reference. A recurring mark near one corner needs a molding and placement review before a foil change. Confirm that the final label construction is approved by the molding partner.",
+    ],
+    cn: [
+      "模内标签平张样不能代替注塑成品，要按实际模腔确认成型后的金属图案。",
+      "在零件图上标出金属图案与浇口、转角和大曲率区域的位置。保留平标，请注塑厂提供标明模腔和生产顺序的对应成品。",
+      "## 除了卷批，还要记模腔",
+      "各模腔与自己的平标对照。固定一角反复出现异常，先查成型与放标位置，再考虑换膜。最终标签结构须由注塑方验证。",
+    ],
+  },
+  // Cold Foil for Shrink Sleeves and Curved Containers
+  "3d5f8285a7fd81a19a73e4187309dd62": {
+    revision: "81c76aa14a372a663d0a9580b785d420ade07c45027f4517899dcf7ed5fd415e",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["shrink","label"],
+    en: [
+      "A shrink sleeve can look perfect flat and split at the shoulder. Map the position of the metal on the final container before specifying the foil.",
+      "Print a reference grid beside the metal and mark the seam. Compare a straight-wall panel with the shoulder and neck using the converter’s qualified shrink process. Photograph each part of the grid before and after shrinking.",
+      "## Where does the grid distort most?",
+      "If cracks follow the most distorted grid cells, move a critical stroke or trial a grade documented for sleeves. Repeat on the same bottle and film. A pressure-sensitive label approval does not transfer to shrink sleeves.",
+    ],
+    cn: [
+      "收缩套标平张完好，套瓶后却可能在肩部开裂。选膜前先标出金属层在成品容器上的位置。",
+      "在金属图案旁加对照网格并标明合掌缝。按加工厂核准的收缩工艺，对照直筒、瓶肩和瓶颈，收缩前后分别拍下各处网格。",
+      "## 网格在哪一处变形最大？",
+      "裂纹若集中在网格变形最大的区域，可先移动关键笔画或试有套标应用资料的型号。用同一瓶型和膜材复测，不干胶的签样不能直接沿用。",
+    ],
+  },
+  // Cold Foil on BOPP Labels for Food Packaging
+  "3d5f8285a7fd817eafe5e3b91274eceb": {
+    revision: "47264e60328670ca1ff0df97a3619ebb6870898982991c1a737cf99d9cb7d6cc",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["label","food"],
+    en: [
+      "For a BOPP food label, identify the printable treatment or coating on the exact face receiving cold foil. The polymer name alone is insufficient.",
+      "Mark the treated face and compare the production roll with a retained approved lot using the same adhesive. Apply both labels to the intended container, then inspect edges and solids after the specified packing and distribution conditions.",
+      "## Keep the roll label with the proof",
+      "If only the new lot beads or transfers unevenly, confirm face treatment and coating with the label stock supplier. Handle suitability for the specific food packaging application as a separate assessment of the whole structure.",
+    ],
+    cn: [
+      "食品标签只写 BOPP 不够，须说明承接冷烫胶的实际印刷面做了何种处理或涂布。",
+      "标出处理面，用同一款胶对照量产卷和已签批次。贴到实际容器上，按约定包装和运输条件处理后，再看边缘与实地。",
+      "## 把卷标和打样放在一起",
+      "只有新批次缩胶或转移不均，先向面材商确认处理面和涂层。食品包装特定用途的适用性仍需对整套结构另作评估。",
+    ],
+  },
+  // Cold Foil on PVC Labels and Plastic Sheets
+  "3d5f8285a7fd819dad20ec8c8d588e7f": {
+    revision: "55b8ed542af31ad48e46d0fc26e58b6f5012e77c0d577f44362e5238e224c67e",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["label","plastic"],
+    en: [
+      "A flexible PVC label and a rigid PVC sheet can have different coatings and finishing demands. Specify each as a separate trial.",
+      "For the label, inspect a metal rule as the liner releases and the label wraps around the product. For sheet stock, examine the same rule after cutting and any intended forming. Retain flat controls for both.",
+      "## Flat, bent and aged samples",
+      "A change confined to bending is a reason to review flexibility and image location. A delayed surface change also warrants a compatibility review with the stock supplier. Do not extend one PVC grade approval to every formulation.",
+    ],
+    cn: [
+      "软 PVC 标签与硬 PVC 片材的涂层和后加工要求可能不同，应分开试样。",
+      "标签在离底和绕贴时检查金属线，硬片则在裁切及计划中的成型工序后观察同样的线。两种材料各留平样。",
+      "## 平样、弯折样与放置样",
+      "只有弯折时才异常，应复核柔韧性与图文位置；放置后表面才变化，还要请片材商核查相容性。一次 PVC 签样不能涵盖所有配方。",
+    ],
+  },
+  // Cold Foil on PE Film Labels: Surface Energy Checklist
+  "3d5f8285a7fd81a38d7af1ac655aa7f1": {
+    revision: "8c6e7a22a54d09cfcf818c6147cf0d6c1c3110167faf79b067d6f62f0d6af9cf",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label","flexo"],
+    en: [
+      "A surface energy reading on PE is a screening check, not a cold foil adhesion result. Match the tested face and time to the actual job.",
+      "Record the roll ID, treated side, treatment date if known and checks at several web positions using the stock supplier’s method. Use separate adjacent material for the press trial and compare adhesive wetting with an approved roll.",
+      "## When the readings agree but the labels do not",
+      "If readings are similar but the adhesive still retracts on one lot, investigate coating and contamination with the supplier. Confirm transfer again after application and squeezing; no universal dyne value covers every adhesive.",
+    ],
+    cn: [
+      "PE 表面能读数是筛查项，不是冷烫附着力结论。检测面和检测时间都要对应实际生产。",
+      "记卷号、处理面和已知的处理时间，按面材商方法检查横向多个位置。相邻未被检测液接触的材料用于上机，与已验证卷比较胶的铺展。",
+      "## 读数一样，结果为何不同",
+      "若读数接近但某批胶仍回缩，应与面材商排查涂层及污染。贴瓶挤压后再核对转移表现，不套用一个适合所有胶的达因值。",
+    ],
+  },
+  // Cold Foil on Rough or Textured Paper: Limits
+  "3d5f8285a7fd81f4958dc866e429f670": {
+    revision: "57fd4234d0dca520a4166cb5443362ff4652087f79b800fb2d5815cde748ac17",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["sheet","inks"],
+    en: [
+      "Rough paper can interrupt the adhesive image at the bottom of the texture. Test the roughest part of the design before promising a mirror finish.",
+      "Run the same solid and thin stroke on the actual stock, a smoother reference and, if permitted, a locally primed panel. Look at the gaps under raking light and compare their positions with the paper relief.",
+      "## Coverage versus paper texture",
+      "If only the primed panel covers, ask whether flattening the texture changes the design. Compare a smaller metallic accent or a hot die trial on the original stock before specifying an extra coating pass.",
+    ],
+    cn: [
+      "粗纹纸的纹谷可能接不到连续胶层。承诺镜面效果前，要在图案跨过最深纹路的位置打样。",
+      "实际纸、平滑对照纸和允许时的局部底涂纸，都试同一块实地和细线。用掠射光看露底位置是否与纸纹凹处重合。",
+      "## 覆盖与纸纹如何取舍",
+      "只有底涂样覆盖好，要问品牌是否接受纹理被填平。增加底涂工序前，也可在原纸试缩小金属面积或改走热烫。",
+    ],
+  },
+  // Cold Foil on Coated Paper for Cosmetics Packaging
+  "3d5f8285a7fd8147aaf1e158cd5571bf": {
+    revision: "8b25824b55631a944c9e2668e9c53c2cf5a855f45dea9b9a2c55d83b03abf782",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["sheet","offset"],
+    en: [
+      "For a coated cosmetic carton, compare the metallic face after printing, after finishing and after assembly. A smooth sheet alone cannot predict the folded result.",
+      "Place a metallic logo beside the smallest ingredient text and a narrow rule near the tuck flap. Check the actual front and back coatings if the design wraps inside. Retain a sheet with the planned colour overprint.",
+      "## Open the signed sample",
+      "If the front panel is bright but only the flap cracks, review grain, crease and edge distance before changing foil. Approve the open carton alongside the retail display face.",
+    ],
+    cn: [
+      "铜版纸化妆品盒的金属面要在印刷后、表面处理后和成盒后分别看，纸面平滑不代表折盒没问题。",
+      "在最小成分文字旁排金属标志，在插舌旁排窄金线。若图案翻到内面，正背两面涂层分别确认。留一张按计划套色的样。",
+      "## 把签样盒打开再看",
+      "正面明亮、只有插舌裂金，先看纸纹方向、压痕和避让距离，不急着换膜。签样同时检查展开后的插舌与陈列正面。",
+    ],
+  },
+  // Cold Foil on UV Varnished Paper: Compatibility Guide
+  "3d5f8285a7fd81b2b179ca738912e613": {
+    revision: "ec2decdbd7304fe18988423fea752cc08d7ab898934ceced200c20a04d6c4f80",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["varnish","flexo"],
+    en: [
+      "Cold foil over an existing UV varnish is a bonding question. UV varnish added on top of the metal is a different trial.",
+      "Start with matched sheets before and after the original varnish. Print a control stripe crossing the boundary. Record the coating batch and elapsed time before cold foil, then compare deposit continuity and adhesion.",
+      "## Which side of the metal is varnished?",
+      "A stripe that stops at the boundary points to the receiving surface. Trial an approved printable varnish or a knockout under the metallic image. Do not treat a change in gloss after topcoating as proof of the same fault.",
+    ],
+    cn: [
+      "在已有 UV 光油面上冷烫，重点是结合；在金属层上再罩 UV 光油，是另一组试验。",
+      "取原光油前后的配对样，让测试条跨过有无光油的边界。记录光油批次以及放置多久才冷烫，比较胶层连续性与附着。",
+      "## 光油在金属的哪一面？",
+      "若金属条在边界戛然而止，先查接收面。可试认可的可印光油，或在金属区避开原光油。罩光后亮度改变不能当作同一种故障。",
+    ],
+  },
+  // Cold Foil on Gloss Lamination for Premium Boxes
+  "3d5f8285a7fd81638f1eeda06608472a": {
+    revision: "0e4c68827bcd1c39a8c2cf6f689279bf4bbc1e912853058edf0abda7f68b9663",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["varnish","sheet"],
+    en: [
+      "A glossy carton film can make foil look brighter while masking weak bonding. Evaluate reflection and adhesion on separate specimens.",
+      "Place a bare film strip beside the metal and a printed grid opposite the reflection. Judge image sharpness under the same light. Use a matching second panel for the agreed adhesion and crease checks.",
+      "## A bright sample can still lift",
+      "A hazy reflected grid with complete transfer calls for an optical surface comparison. A sharp grid with metal lifted on the second panel calls for a film and adhesive review. Sign both results independently.",
+    ],
+    cn: [
+      "亮膜纸盒反光强，外观看起来很亮也可能附着不足。光泽和附着要分样判断。",
+      "金属旁留一条裸亮膜，让印好的网格映在表面，同一光线下看反射清晰度。另取相同样张检查附着与压痕。",
+      "## 亮度好不代表粘得牢",
+      "网格发虚但转移完整，应先比光学表面。倒影清楚、另一张却掉金，要查膜面与胶。两项结果分开签认。",
+    ],
+  },
+  // Cold Foil with Matte Lamination: Adhesion Risks
+  "3d5f8285a7fd8124bd00d3f7245b5b91": {
+    revision: "263233f998af57f74a0852b9f0ff7f505f29175e05d56b6db751b3cac86e86c9",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label","flexo"],
+    en: [
+      "Matte appearance does not identify the surface chemistry. Confirm whether the cold foil lands on film, a matte coating or a soft-touch layer.",
+      "Compare the production face with a known printable matte film and an unlaminated control. Use the same foil lot and adhesive. Inspect wetting before transfer and the failure surface after the agreed tape check.",
+      "## Which layer stayed on the carton?",
+      "If the entire matte layer comes off with the metal, changing release alone will not repair that interface. If the layer stays but the adhesive retracts, compare an approved primer or another printable finish.",
+    ],
+    cn: [
+      "哑光只是外观，要确认冷烫实际落在哑膜、消光涂层还是触感层上。",
+      "量产面、已知可印的哑膜和未覆膜纸作三组对照。保持膜批和胶不变，转印前看铺展，约定的胶带检查后看破坏面。",
+      "## 纸盒上留下了哪一层？",
+      "若消光层连同金属整层脱离，仅改离型解决不了层间问题。消光层还在而胶回缩，就比较认可的底涂或另一种可印表面。",
+    ],
+  },
+  // Cold Foil vs Cast and Cure Holographic Film
+  "3d5f8285a7fd81a089f0ca6e43c4fce7": {
+    revision: "d8768c2b19c66f598a83fffa823b36eef88ddab449d8ef2149c194436cee4900",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["cast","kurz"],
+    en: [
+      "Cold foil transfers a decorative layer. Cast and cure uses a patterned film to form a surface effect in a coating. A moving light band alone does not identify the process.",
+      "Ask the converter what remains after the web is removed: a transferred metallic layer, patterned clear coating, or both in sequence. View candidates over a dark panel and a transparent window.",
+      "## Ask what stays on the sheet",
+      "If the brief requires a clear window, confirm visibility through the finished effect. If it requires an opaque metal image, specify that separately. Compare construction, consumables and equipment before accepting a similar-looking swatch.",
+    ],
+    cn: [
+      "冷烫把装饰层转到印件上；模压光纹工艺则利用带纹膜在涂层上形成表面效果。仅凭光柱会移动，不能判断是哪种工艺。",
+      "请加工厂列明揭膜后留下的是转移金属层、带纹透明涂层，还是先后叠加的两层。把样品分别放在深色底和透明窗口上比较。",
+      "## 揭膜后纸上留下什么？",
+      "设计要求透明窗口，就检查效果完成后是否仍能透视。要求不透底的金属图案则另行注明。色样相似时，也要比较成品结构、耗材和设备。",
+    ],
+  },
+  // Cold Foil vs Toner Foil for Digital Printers
+  "3d5f8285a7fd81789a8fdf97ef7b399d": {
+    revision: "853e4ae417db17576c46492d0df36dc2467711ba818cf450ad7ee2113a02ea67",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["toner","inks"],
+    en: [
+      "Toner foiling uses a toner image and a compatible finishing system. UV cold foil uses a separately applied adhesive image. The rolls are not interchangeable by name.",
+      "Ask the operator to show the image immediately before the foil meets the sheet. Identify toner, clear polymer or printed adhesive. Then request the matching consumable list for that station and make a small reversed-text proof.",
+      "## Identify the receiving image",
+      "If a toner sample passes but a wet adhesive job does not transfer, it is not a valid grade comparison. Repeat each trial with its intended material, then compare accepted copies, waste and reprint time.",
+    ],
+    cn: [
+      "碳粉烫印靠碳粉图形和配套增效设备，UV 冷烫靠另印的胶图。两者不能因为都叫数码烫就混用卷料。",
+      "请机长指出膜接触印张前的图形是碳粉、透明聚合物还是印刷胶。再核对该工位的适用耗材，并打一组小反白字。",
+      "## 先认接收图形",
+      "碳粉样通过而胶印样没有转移，不能据此判断哪卷膜质量更好。两条路线分别配对耗材，再比合格件数、损耗和补印时间。",
+    ],
+  },
+  // Cold Foil for Short-Run Luxury Packaging ROI
+  "3d5f8285a7fd810e88cbc2844f1c261a": {
+    revision: "6a4eff4aac926457809ff100e0598a2be51e01907c827c663e66a97ced615f95",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["scodix","offset"],
+    worksheet: true,
+    en: [
+      "Short-run foil economics depend on fixed setup and variable cost per accepted pack. The cheapest setup need not be the cheapest repeat order.",
+      "Illustration in one currency: digital setup 80 plus 0.42 per box; an alternative setup 320 plus 0.18 per box. The difference in fixed cost is 240 and the saving per box is 0.24. The two quotes meet at 1,000 accepted boxes.",
+      "## Find the break-even quantity",
+      "These are example prices, not PINTE rates. Recalculate after adding plate reuse, version changes, spoilage and freight. For investment payback, also subtract ongoing service costs from the expected contribution.",
+    ],
+    cn: [
+      "短单要把固定开机费和每只合格包装的变动成本拆开。开机费最低的工艺，返单未必便宜。",
+      "同一币种举例：数码起机费 80，每盒 0.42；另一方案起机费 320，每盒 0.18。固定费相差 240，单盒相差 0.24，合格产量到 1,000 盒时两者成本相同。",
+      "## 求两种方案的成本平衡点",
+      "这是计算示例，不是品特报价。把复用版材、换款、损耗和运费计入后重算。若要估算设备回本，还要从预期贡献中扣掉持续服务费用。",
+    ],
+  },
+  // Cold Foil for Variable Data Packaging
+  "3d5f8285a7fd814291f3d92b5cfc19c5": {
+    revision: "6cfb00d650d326865b730573b5e1c16b55832724710958b8bc4b4afd68c7e632",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["scodix","gs1"],
+    en: [
+      "Digital foiling can change names or motifs without a new image plate, but an attractive sample does not prove that every record reached the right pack.",
+      "Use fictitious records including the longest name, a blank optional field and two adjacent similar codes. Print a visible nonmetallic job reference outside the final design. Simulate one rejected copy and its replacement.",
+      "## Test the rejected record too",
+      "Reconcile expected records with accepted output before packing. Check that replacement and original cannot both be shipped. Keep customer data out of supplier trial files; a dummy set can expose alignment and sequencing errors.",
+    ],
+    cn: [
+      "数码烫印可随文件更换姓名或图案，不必每款另制图文版。单张样好看，不代表每条数据都落在了正确包装上。",
+      "用虚构记录试最长姓名、可空字段和两条相近编号。成品区外用普通墨印工单索引，模拟一张被剔除后重新补印。",
+      "## 把补印也纳入试验",
+      "包装前按预期记录核对合格产出，确保原件和补件不会同时出货。供应商试机用模拟数据即可发现排位与顺序问题，不需要真实客户名单。",
+    ],
+  },
+  // Cold Foil for Fine Lines and Micro Text
+  "3d5f8285a7fd81c291b8c2701fc901d2": {
+    revision: "3f874d886f66f1b2e1cc9b104cd9320443d036bae52c64f8c0a472478e0acb9d",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["flexo","label"],
+    en: [
+      "When fine metal type breaks, compare positive strokes with reversed gaps at the same size. The two fail in opposite directions.",
+      "Place a stroke ladder along and across the web next to a filled dot and an open counter. Compare artwork, deposited adhesive and transferred foil under the same magnification. Mark the first point where each stroke disappears.",
+      "## Measure detail in both directions",
+      "If the line is absent in the adhesive image, correct imaging or delivery first. If coverage improves while counters fill in, the change is not acceptable. Report the smallest repeatable pair, not the best isolated line.",
+    ],
+    cn: [
+      "细字冷烫断线时，同一尺寸的阳线和反白间隙要一起看，两者的失效方向相反。",
+      "在走料方向和横向各放一组阶梯线，旁边排实点与空心字。以同一放大倍率看原稿、胶图和成品，标出每一笔从哪一步开始消失。",
+      "## 同时验证阳线与反白",
+      "胶图已断先改成像或供胶。若细线补上、字腔却堵死，仍不算合格。向印前反馈可重复的阳线与反白组合，而不是偶然印好的一条线。",
+    ],
+  },
+  // UV Cold Foil for Paper Boxes With Large Solid Areas
+  "3d5f8285a7fd81a288f4e22a20282599": {
+    revision: "dbf2eadb1a08c6f05d1e48d496cfcb84ea6e28ba1239647fbf0c3eaa8b353b6b",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["sheet","varnish"],
+    en: [
+      "For large UV cold foil panels on folding cartons, isolate variation across the sheet from a change caused by the final colour or coating.",
+      "Divide a retained solid into nine marked zones. Compare bare silver, overprinted and coated sheets from the same sequence. Score each zone for visible voids separately from changes in reflection.",
+      "## Keep the nine zones aligned",
+      "A pale band already visible in bare metal calls for a delivery and contact check in that lane. If a uniform metal sheet turns patchy only after coating, compare coating lay and application direction. Repeat on a folded carton.",
+    ],
+    cn: [
+      "纸盒大实地 UV 冷烫发花，要先分清是横向转移不均，还是套色或上光以后才出现。",
+      "在保留的实地样上划九个编号区，把同一批次的裸银、套色和罩光样对齐。每区分别记录露底与反射差异。",
+      "## 三张样的九个位置要对齐",
+      "裸金属已经有浅带，查该列供胶和压合；金属原本均一、罩光后才花，比较涂层铺展和上光方向。复测时要折成盒。",
+    ],
+  },
+  // Cold Foil for Tubes and Flexible Packaging
+  "3d5f8285a7fd8171afcef201bc7d858e": {
+    revision: "46eb8894aee87a28dc7fdb539ac2fd4d196f333553dc251350bd6b6aa758a58c",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label"],
+    en: [
+      "For flexible packaging, map how the pack bends in use and where seals or seams will be formed. A flat proof omits both stresses.",
+      "Keep a logo on a flat panel, repeat it across a normal flex zone and leave the required seal areas clear. Compare the printed web, converted empty pack and a filled sample under the customer’s use conditions.",
+      "## When did the failure start?",
+      "If damage appears at conversion, review process position and artwork clearance. If it appears only during flexing, compare narrower strokes or a qualified flexible construction. Verify seal performance separately with the pack maker.",
+    ],
+    cn: [
+      "软管与软包装要先画出使用时的弯折区和后道封合区。平张签样看不到这两种影响。",
+      "平面留一枚标志，在正常弯曲区另放一枚，按要求避开封合区。比较印刷卷料、制袋或制管后的空包装，以及按使用要求灌装的成品。",
+      "## 从哪道工序开始破损？",
+      "成型时就破损，先查工序位置和避让；只有反复弯折才破损，再比较窄化笔画或已验证的柔性结构。密封性能由包装方另行验证。",
+    ],
+  },
+  // Cold Foil for Plastic Caps and ABS Parts
+  "3d5f8285a7fd817883bdcd7015e7f773": {
+    revision: "d78462818dd8b06623a9a316605fbb65855e7c4b8ff4e075496108ef06cb19f5",
+    reviewed: "2026-12-26",
+    next: "plastic",
+    sources: ["plastic","label"],
+    en: [
+      "A cold foil label wrapped around a cap is not direct transfer to ABS. Identify which surface receives the decoration before ordering.",
+      "For a label, try the final stock and smallest bend radius. For a molded cap, supply the actual resin, coating, part drawing and an unprinted part. Ask the decorator how the machine supports and contacts the curved area.",
+      "## What equipment touches the cap?",
+      "If the machine uses a heated die and fixture, request a plastic hot stamping trial rather than a generic UV roll. For a proposed direct adhesive process, require an actual part trial including resistance to handling and product contact.",
+    ],
+    cn: [
+      "把冷烫标签贴在瓶盖上，与直接在 ABS 零件上转印是不同工艺。订膜前先分清金属层落在哪里。",
+      "贴标路线使用最终面材和最小弯曲半径；成型盖路线要提供树脂、表面喷涂、零件图和空白实件。请加工方说明设备怎样支撑和接触弧面。",
+      "## 接触瓶盖的是什么设备？",
+      "机台若是加热烫版和治具，应试塑料热烫膜，不直接订通用 UV 卷。若采用直接印胶路线，应拿实际零件验证手持磨损和料体接触。",
+    ],
+  },
+  // Cold Foil Alcohol Resistance for Perfume Packaging
+  "3d5f8285a7fd8118bbbfe84b21944eaf": {
+    revision: "7ad16da3996d8debf3380cd7e0d8a8356f3cff028e036f065b17e8d921e2a7fb",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["varnish","rub"],
+    en: [
+      "For perfume packs, test the decoration where fragrance can actually reach it. The neck label, cap and outer carton do not share one exposure.",
+      "Ask the brand laboratory to define a representative spill or wipe method and the actual formulation or approved simulant. Compare coated and uncoated transfers with an untouched colour reference. Record when each is inspected.",
+      "## Where was the fragrance applied?",
+      "A tinted ring without missing metal points to a different layer than a lifted logo. Note staining, gloss, colour and adhesion separately. Do not extend an alcohol-only result to every fragrance mixture.",
+    ],
+    cn: [
+      "香水包装要按香液可能接触的位置分别试验，颈标、瓶盖和外盒不能共用一个暴露条件。",
+      "由品牌实验室规定有代表性的沾液或擦拭方法，并确定实际配方或认可的模拟液。带保护层与不带保护层的样品分别和原色样比，记录观察时点。",
+      "## 香液接触了哪个位置？",
+      "只有一圈变色、金属还在，与整枚标志脱落不是同一种故障。把污痕、光泽、颜色和附着分别记录。单一酒精结果不能外推到所有香水配方。",
+    ],
+  },
+  // Cold Foil Rub Resistance for Cosmetic Labels
+  "3d5f8285a7fd814fa963df18526aaad4": {
+    revision: "9a6da15bddf1d364f861a63e8ab9e86bd7651c656a95843e906bbb473d86b585",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["rub","label"],
+    en: [
+      "Cosmetic label wear often concentrates at finger grips, seams and the edge of a pump. A centre-panel rub alone can miss these points.",
+      "Mark the actual grip points on an applied label. Compare a dry rub on flat stock with a handling trial on the intended bottle. Document the counterface, load, number of passes and whether the label was conditioned.",
+      "## Locate the contact point",
+      "If only the seam wears through, move the metal away from the raised edge or trial a protected overlap. Where flat stock also wears, compare finishes and inspect what transfers to the rubbing material.",
+    ],
+    cn: [
+      "美妆标签磨损常集中在手指抓握区、接缝和泵头边。只测标签中心可能漏掉关键部位。",
+      "在贴好的实瓶上标出抓握位置。把平张干摩擦与实际瓶身的手持试验分开，记录摩擦对材、负载、次数和样标放置条件。",
+      "## 找到实际摩擦点",
+      "仅接缝磨穿，可让金属图案避开凸边或尝试受保护的搭接。若平张也磨损，则比较罩光方案，检查摩擦对材上带走的是什么。",
+    ],
+  },
+  // Cold Foil Dull Gloss: Varnish and Pressure Diagnosis
+  "3d5f8285a7fd819c8f38f2edb527b6e2": {
+    revision: "4be34caf1e35801016ce69d50e806f91667c53f7666e5eb27571a1008b5699ae",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["varnish","flexo"],
+    en: [
+      "To separate nip and topcoat effects on gloss, compare each pressure condition both before and after coating.",
+      "Using two approved contact settings, make a pair of identical solids at each. Leave one of each pair bare and coat the other. View all four at the same angle with a reflected straight edge.",
+      "## Read the four swatches together",
+      "When both bare samples are sharp but both coated ones haze, test the finish first. When the bare samples differ, inspect contact and adhesive uniformity. A gloss gain that fills small type is not an acceptable correction.",
+    ],
+    cn: [
+      "判断冷烫失光是压合还是光油引起，要在每组压合条件下都保留罩光前后样。",
+      "在允许范围内选两组压合条件，各做两块相同实地。每组一块裸金属，一块罩光。把直线映在四块样上，以相同角度观察。",
+      "## 四块样一起比",
+      "两块裸金属都清晰、罩光后都发雾，先试面层。裸样本来就不同，排查压合与胶层均匀性。亮度提高却糊住小字也不算调好。",
+    ],
+  },
+  // Cold Foil Wrinkling and Foil Tension Control
+  "3d5f8285a7fd816cafa0c85abfb95fd6": {
+    revision: "494c4a39b80b4719bb9d52f1389f9736850e40810d0ea267b1a917efd16fee60",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["flexo","label"],
+    en: [
+      "Before raising foil tension, identify where the first wrinkle appears. A crease before the nip and a crease only on the waste rewind are different faults.",
+      "Using the machine’s safe observation points, mark the affected side, roll diameter, speed and whether the wrinkle starts at unwind, entry or separation. Keep a label and its matching carrier. Compare against a known straight roll.",
+      "## Did the wrinkle reach the image?",
+      "A diagonal mark that reaches the label calls for a check of alignment and tension history. If only spent film creases and the label is clean, investigate rewind separately. Use the equipment supplier’s operating limits for any change.",
+    ],
+    cn: [
+      "先定位第一道皱纹出现的位置，再决定是否改张力。压合前起皱和只有废膜收卷起皱，是不同的问题。",
+      "在机台规定的安全观察位置记录起皱侧、卷径、车速和首次出现的位置：放卷、入压还是剥离。保留标签和对应废膜，与已知端面正常的卷比较。",
+      "## 皱纹有没有传到图案？",
+      "斜皱已经压到标签上，查走料平行度和张力记录。只有废膜收卷起皱、标签正常，就单查收卷段。调整须遵守设备商允许范围。",
+    ],
+  },
+  // Cold Foil Blurry Edges on Fine Text
+  "3d5f8285a7fd812db902c4c6bb733cf6": {
+    revision: "c0a3bb13d2e4b0ddc8feae8a413653813b243db9eeecc0efb0889e8bc5fa132a",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["flexo","label"],
+    en: [
+      "A filled letter counter can originate in the adhesive image or during transfer. Compare an open letter and a solid stroke before reducing pressure.",
+      "Include the same small word in positive and reverse, oriented both along and across the web. Check where the counter of an e or the opening of a small character first loses definition. Retain the adhesive proof and finished label.",
+      "## Keep both positive and reversed type",
+      "If the opening is closed before transfer, review the plate or polymer image and deposit. If it closes only after contact, compare the approved nip setup and peel conditions. A clean counter with missing strokes is still a reject.",
+    ],
+    cn: [
+      "小字糊边可能发生在成胶图时，也可能在压合转移时。减压前先看空心字与实笔画。",
+      "把同样的小字做阳字和反白，各沿纵横方向排一组。看字腔或小开口在哪一步变窄，胶图样与成品标都留。",
+      "## 阳字与反白一起判",
+      "转移前已经封口，查版或聚合物成像和涂量。接触之后才堵，比较压合基准和剥离条件。字腔打开但笔画缺失同样不能放行。",
+    ],
+  },
+  // Cold Foil Pinholes and Speckling on Labels
+  "3d5f8285a7fd8180abb8d9d6f7366e29": {
+    revision: "d914c243434f7f47882966f0a310986e0f6e6563d5236edd21631697dd3f696c",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["flexo","label"],
+    en: [
+      "To trace pinholes, match individual bare dots on a label with the same positions on the used carrier and adhesive proof.",
+      "Mark three obvious holes and the direction of travel. Compare several repeats with the same magnification. A repeating cluster at one pitch deserves a different check from random specks following the stock texture.",
+      "## Plot the pattern before adjusting",
+      "For fixed repeats, inspect the matching image or coating component through the approved maintenance procedure. For random holes, compare stock cleanliness, wetting and a smooth control. Count holes in an equal area after each change.",
+    ],
+    cn: [
+      "冷烫针孔要逐点比对成品露底、废膜残留和印胶图形，不能只看整张的亮度。",
+      "圈出三个清楚的孔并标走料方向，在相同放大倍率下看连续几个版周。固定间距重复的孔群，要和顺着面材纹理随机出现的麻点分开查。",
+      "## 先标位置再调机",
+      "固定重复时按机台维护流程检查对应成像或涂布部位；随机麻点则对照材料清洁度、润湿和平滑面材。每次改动后在相同面积内重数孔。",
+    ],
+  },
+  // Incomplete Cold Foil Transfer: Causes and Fixes
+  "3d5f8285a7fd8180b318ed13500ac907": {
+    revision: "62b392a4c6a660b219acc7ce5b200032c51d85871f196a4d0614f8b081649a98",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["flexo","inks"],
+    en: [
+      "For incomplete cold foil transfer, check whether the missing metal stayed on the carrier and whether adhesive covered the same spot.",
+      "Retain one good and one bad repeat. Align both labels and their spent films by a registration mark. Compare the adhesive proof, transfer side and the specified point of separation before swapping rolls.",
+      "## Follow the missing piece",
+      "A gap in both adhesive and metal points upstream. Metal left on the carrier over an intact image warrants a controlled contact and cure check. If a fresh roll appears to solve it, repeat with the original roll to test the conclusion.",
+    ],
+    cn: [
+      "冷烫缺金先问两件事：对应金属是否还在废膜上？缺口处原本有没有胶？",
+      "保留一组好样、一组坏样，用套准标对齐标签与废膜。先查胶图、转移面和规定的剥离位置，再决定是否换卷。",
+      "## 追踪缺掉的那一块",
+      "胶图和金属同时缺，问题在前段。胶图完整、金属留在废膜，需对照压合与固化。若换新卷好转，再换回原卷验证判断。",
+    ],
+  },
+  // Why Cold Foil Has Poor Adhesion After UV Curing
+  "3d5f8285a7fd81dd8a41c8da9c4a9e08": {
+    revision: "8738a9a77f6279ce8d6377464fb1b4405742ed7f04923d0490066feacccb85d0",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["inks","flexo"],
+    en: [
+      "When cold foil lifts after UV curing, locate the failed interface and check the specified cure sequence. A higher lamp setting is not a diagnosis.",
+      "Compare an approved stock and the suspect stock using the same foil and adhesive. Record the light source, measured exposure, actual speed and delay before the agreed adhesion check. Keep one uncoated sample from each.",
+      "## Inspect what lifted with the foil",
+      "If paper or ink comes away with the metal, investigate the lower layer. If both stocks fail after a speed change, compare measured exposure with the adhesive specification. Confirm curing separately; passing a tape pull is insufficient.",
+    ],
+    cn: [
+      "UV 固化后掉金，先认破坏界面，再核对胶型要求的固化顺序。把灯调高不等于找到原因。",
+      "同一膜、同一胶，比较已认可面材和异常面材。记下光源、实测曝光、实际速度、到附着检查之间的时间，每组留一张未罩光样。",
+      "## 看金属层带起了什么",
+      "金属带纸屑或油墨脱落，应查下层。若两种材料都在提速后失败，对照胶厂规格核查实际曝光。固化状态要另行验证，不能只凭胶带不掉判断。",
+    ],
+  },
+  // Cold Foil Sampling Checklist Before Bulk Orders
+  "3d5f8285a7fd81a6a421d24a140f6150": {
+    revision: "413dbd3b45bb95480eb241313187a1fa615d724839f2edfea19d27b374ffd6a4",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["label","sheet"],
+    en: [
+      "A cold foil trial roll should prove the proposed production combination, not just whether metal can transfer at a slow speed.",
+      "Send final printed stock, the adhesive or polymer code, press model, roll drawing and a file containing the hardest detail. Include an approved job or a failure sample. Ask the supplier to mark the trial grade and lot.",
+      "## Which sample authorises production?",
+      "Retain samples at startup, stable target speed and after the last finishing operation. Confirm which one is the order master and record any unresolved test. Do not turn a colour approval into a bulk release.",
+    ],
+    cn: [
+      "冷烫样卷要验证量产组合，不只是证明慢速时能把金属层转上去。",
+      "寄最终印刷材料、胶或聚合物型号、机型、卷料图和最难图案的文件。附已通过的样品或问题样，并要求标明试样型号和批次。",
+      "## 哪一张样能批准量产？",
+      "分别留开机、目标稳速和最后一道后加工样。标明哪一张是订单基准，哪些测试未完成。颜色签样不能直接当作批量放行。",
+    ],
+  },
+  // Cold Foil Overprinting: CMYK Metallic Color Planning
+  "3d5f8285a7fd81bd8a85ede106e089e3": {
+    revision: "b6d4229c765a088187be4479cb227f4f191c43332d24af39229d7d9ed7c0ce6b",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["offset","sheet"],
+    en: [
+      "Treat the metal image as its own separation. Decide which CMYK areas should tint the silver and which must reproduce as ordinary opaque print.",
+      "Build a proof with bare silver, colour on paper, the same colour over silver and a coated version. Add a register cross outside the design. Keep the brand’s opaque reference next to the intended metallic shade.",
+      "## Is it a tint error or an exposed edge?",
+      "If a neutral tint turns muddy only over silver, evaluate the ink film and separation on that base. If a silver rim appears, correct register or trapping before changing the colour recipe.",
+    ],
+    cn: [
+      "把金属图形当作独立分色。先确定哪些 CMYK 区域要让银底透出来，哪些应保持普通印刷效果。",
+      "打样保留裸银、纸上套色、银底同色和罩光后四种色块。图文区外加套准十字，把品牌普通实色样与金属目标色并排放。",
+      "## 是色相问题还是露银边？",
+      "中性色只在银底上发脏，先查该底上的墨层与分色。若露一圈银边，先改套准或陷印，不要急着动颜色配方。",
+    ],
+  },
+  // Cold Foil for Holographic Anti-Counterfeit Labels
+  "3d5f8285a7fd81e98ea1c56d2cb6c384": {
+    revision: "9a39578e01ceac8e9274df972b6ed4b48de9ab6a2075b6d2c304bd93d9b256bc",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["kurz","gs1"],
+    en: [
+      "For a holographic security label, separate the visible optical cue from the identifier and the method used to validate it.",
+      "Ask who checks the label and under what light. Put the expected viewing motion and image direction on the reference sample. Keep any printed code on a separate, readable field and test it on the final pack.",
+      "## Who recognises the feature?",
+      "A vivid pattern that hides the code or cannot be distinguished by the intended checker fails the brief. Keep a controlled master and agree with the brand how mismatches are handled. Stock foil alone does not verify an item.",
+    ],
+    cn: [
+      "镭射防伪标签要分开定义可见光学特征、身份标识，以及核验标识的方法。",
+      "先确定由谁在什么光线下检查。签样上注明观察动作和图案方向。若配有印刷码，单独保留清楚的识读区，并在成品上验证。",
+      "## 哪位使用者能辨认特征？",
+      "图案再鲜艳，遮住识别码或核验人员分不出指定特征，就不符合要求。保留受控签样，和品牌约好异常处理方式。通用镭射膜不能独立验真。",
+    ],
+  },
+  // Scodix Compatible Digital Foil for Premium Packaging
+  "3d5f8285a7fd815485e1d0bcdcfa0426": {
+    revision: "51d7de9e066c3c34c75427b808120f38b2508ade12fef9f8b84ebaeba5b391d1",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["scodix"],
+    en: [
+      "For a Scodix trial, specify the press model, approved polymer and foil station. Compatibility with one setup is not a blanket machine approval.",
+      "Create one file with a narrow reverse, a fine signature, a broad panel and the height variations required by the design. Retain a polymer-only proof if the operator can provide one. Compare edge definition at each profile.",
+      "## Check the polymer-only proof",
+      "Raised areas that lose definition before the foil station require an imaging review. A crisp polymer shape with missing metal calls for a matched foil trial. Confirm the approved combination in writing before reordering.",
+    ],
+    cn: [
+      "Scodix 试样须列机型、认可的聚合物和烫印模块。一个配置试过，并不代表整个设备系列都适用。",
+      "同一文件放窄反白、签名字样、宽实地和设计需要的高低层次。机台允许时留一张只有聚合物的样，逐种轮廓检查边界。",
+      "## 先看聚合物样",
+      "进烫印单元前凸起已模糊，先校核成像。聚合物图形清楚却缺金，再做配套膜对比。复购前书面确认通过的整套组合。",
+    ],
+  },
+  // MGI Compatible Digital Foil: What Buyers Should Test
+  "3d5f8285a7fd81589747ec87aafb477a": {
+    revision: "15746fd673d946ab7d162abb09706ce84e7c14c1964505779247afc57055cc91",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["mgi"],
+    en: [
+      "For an MGI job, ask which JETvarnish and foil module are installed and how that unit activates transfer. Do not buy solely by the term digital cold foil.",
+      "Submit the printed stock and a file with fine serifs and a raised solid. Compare the varnished image before foil with the final sample. Keep the approved equipment profile and any heat or speed setting with the run sheet.",
+      "## Match the module, not the label",
+      "A heated finishing module is not equivalent to a wet UV adhesive nip. Request a trial matched to the installed unit and check foil pickup off image, edges and fold resistance before a purchase order.",
+    ],
+    cn: [
+      "MGI 工单要先确认 JETvarnish 机型、所配烫印模块及转移方式，不能只按数码冷烫这个叫法订货。",
+      "提交印好的材料和含细衬线字、凸起实地的文件。比较烫印前的光油图形与成品，把已批准的机台配置以及适用的温度、速度记录在工单上。",
+      "## 按实际模块配膜",
+      "采用加热转移的增效模块与湿式 UV 胶压合并非同一路线。请按所装模块配样，下单前检查图文外误粘、边界和折弯耐受。",
+    ],
+  },
+  // Cold Foil for Luxury Business Cards and Cards
+  "3d5f8285a7fd81d5be1cf4d4017f5f3a": {
+    revision: "3605587865a90ae6be75541cfcdc7ded45edd677471122c47f11869e155703e8",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["scodix","sheet"],
+    en: [
+      "A card with a large metallic panel and a fine signature needs a proof containing both at final size. Separate swatches can hide incompatible settings.",
+      "Repeat the design at the centre and corners of the sheet. Leave an unbroken rule beside the largest panel and an open counter in the smallest lettering. Inspect after trimming and stacking.",
+      "## Can one pass hold both?",
+      "If the setting that fills the solid closes the lettering, compare a heavier signature or a separate finishing pass. Include split-pass register and trimming waste when comparing quotes.",
+    ],
+    cn: [
+      "名片既有整块金属又有细签名，必须按实际尺寸同版试，两张分开的色样会掩盖条件冲突。",
+      "在纸张中央和四角重复同一设计。大实地旁留一条连续细线，最小文字保留开口，裁切堆叠后再看。",
+      "## 一道工序能否兼顾？",
+      "若补满实地就堵住小字，另比较略加粗签名或分两道加工的方案。核价时把二次套准和裁切损耗加进去。",
+    ],
+  },
+  // Cold Foil for Gift Box Packaging Without Metal Dies
+  "3d5f8285a7fd8163b824dfe819b6fb02": {
+    revision: "36c44342275fa904e60d5bfc9cb8c93ebfe97fbcc94cc275f45fca4f8a3b8099",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["offset","scodix"],
+    en: [
+      "A gift box can carry metallic flat artwork without a heated metal die. Conventional cold transfer may still need a plate to print the adhesive.",
+      "Ask which part of the design changes. For repeated patterns on the wrap sheet, compare adhesive printing and transfer before wrapping. For personalised names, price a digital image on the same stock.",
+      "## What tooling is still required?",
+      "Fold and wrap the approved image around an actual corner. If the buyer also expects a deep impression, quote that operation separately. No metal die does not necessarily mean no setup or no plate cost.",
+    ],
+    cn: [
+      "礼盒的平面金属图案可以不用加热金属烫版，但传统冷烫仍可能需要印胶版。",
+      "先问每款变的是哪一部分。裱纸上的固定纹样可比较先印胶转移再裱盒的路线。可变姓名则在同一材料上另询数码成像。",
+      "## 还剩哪些制版与准备费用？",
+      "将签样按实盒包角。客户若还要深压痕，须另报该工序。免金属烫版不等于免校机或没有任何制版费用。",
+    ],
+  },
+  // Cold Foil on PET Labels for High-Gloss Metallic Effects
+  "3d5f8285a7fd8114a256d3eac2b775ba": {
+    revision: "da1f1616cb1b9c1e34b3ffa5ad167afd39367a74790c6f6bbe0d656ace4e6ff1",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["label","varnish"],
+    en: [
+      "For a clear PET label, examine the transfer itself before judging gloss through the bottle, overprint or topcoat.",
+      "Leave a bare metal window next to the coated design and a clear patch with no metal. Compare all three over black, white and the filled bottle. Check the printed face against the stock specification.",
+      "## Keep a clear window in the proof",
+      "If bare metal is sharp but only the coated area looks cloudy, compare the finish. If clear PET is hazy too, review the film and label adhesive before rejecting a bright foil roll.",
+    ],
+    cn: [
+      "透明 PET 标签要先看金属转移本身，再看瓶身、套印和光油共同作用后的光泽。",
+      "罩光图案旁留一块裸金属和一块无金属透明区。三块依次放在黑底、白底和灌装瓶上比较，同时核对面材指定印刷面。",
+      "## 留一块透明区域作对照",
+      "裸金属清楚、罩光后发雾，先比面层。若无金属的透明 PET 区也雾蒙蒙，先查膜材与标签背胶，再决定是否退卷。",
+    ],
+  },
+  // Cold Foil on PP Film Labels: Surface Treatment Risks
+  "3d5f8285a7fd81d49551ea31e4b06aa6": {
+    revision: "88693c8b32cf50b53c547311b37c9a1a692b9c24ff9ca39706802a52005e1a9c",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["label","flexo"],
+    en: [
+      "Two PP label rolls can present different receiving faces even when thickness and colour match. Verify the treatment or topcoat on the roll being printed.",
+      "Match the roll direction to the supplier’s face marking. Compare a short length from the suspect roll with approved stock on the same line. Retain the adhesive image before separation and the finished label after application.",
+      "## When to stop blaming the film",
+      "When the adhesive beads only on one roll, check treatment history, coating changes and handling. If both rolls wet uniformly but fail in one lane, shift the investigation to delivery and contact across the web.",
+    ],
+    cn: [
+      "两卷 PP 标签即使厚度和颜色相同，接收胶的表面也可能不同。先确认上机这一卷的处理面或顶涂。",
+      "核对卷向和面材商的正面标识，取异常卷一段，与已签面材在同一条线上比较。留剥离前的胶图记录和贴好后的成品。",
+      "## 何时把排查重点移回机台",
+      "只有某卷胶液成珠，查处理历史、涂层变化和搬运。若两卷都铺展均匀，却都在同一排缺金，转查横向供胶和压合。",
+    ],
+  },
+  // Sheet-Fed Offset Cold Foil for Folding Cartons
+  "3d5f8285a7fd81bf80bcdf10a105c4c6": {
+    revision: "51fa10073a15d3996a9fbb93018576b02cb72dd6e88f309978069491a1c0597b",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["offset","sheet"],
+    en: [
+      "For sheet-fed cold foil on folding cartons, inspect the gripper edge, tail and both sides separately. A single centre sample misses sheet travel errors.",
+      "Place register marks and a metallic rule around the imposition. Collect sheets after transfer, overprint and cutting. Compare foil-to-ink displacement with ink-to-cut displacement at the same four positions.",
+      "## Do not discard the sheet edges",
+      "A change increasing toward the tail suggests sheet behaviour or register needs investigation. If only cutting creates the error, review the converting stage. Approve a folded carton from the least favourable position.",
+    ],
+    cn: [
+      "单张纸胶印冷烫要分别看叼口、拖梢和两侧。只抽中间一盒，可能漏掉走纸偏差。",
+      "在拼版四周排套准标和金属线。转移、套印、模切后各留整张，以相同的四个位置分别量金属对印刷、印刷对刀线的偏差。",
+      "## 先别裁掉四周的标记",
+      "偏差向拖梢逐步扩大，优先查纸张状态和套准。只有模切后错位，就回查模切环节。要用偏差最明显的位置折一只盒签样。",
+    ],
+  },
+  // Narrow-Web Cold Foil for Wine and Beverage Labels
+  "3d5f8285a7fd8167bfa9c7399e7e0175": {
+    revision: "233806695e3194ffae1fa53b6a0829688b1321b4cf6745ddb440b971ce91a607",
+    reviewed: "2026-12-26",
+    next: "grade",
+    sources: ["label","flexo"],
+    en: [
+      "A narrow-web beverage label needs repeatable transfer in every lane and a second check after application. A single glossy label proves neither.",
+      "Collect one full repeat from each side of a splice and another at steady speed. Mark each lane. Apply samples from the weakest and strongest positions to the production bottle and follow the packer’s specified chilling cycle where relevant.",
+      "## Track lanes through to packing",
+      "If one lane consistently fails before application, inspect adhesive delivery across the press. If all lanes pass dry but scuff in the crate, compare protective finish and bottle contact instead.",
+    ],
+    cn: [
+      "窄幅饮料标签要逐排稳定转移，贴瓶后还要再验。单张漂亮样标不能代表这两项表现。",
+      "接卷前后各留完整一版，稳速时再取一版，逐排编号。把表现最好和最差的排位都贴到量产瓶上，需要冷藏的按灌装方指定流程处理。",
+      "## 把排位追踪到装箱",
+      "有一排贴瓶前始终失败，先查横向供胶。各排干样都正常、进周转箱才磨损，则比较保护层和瓶身之间的接触。",
+    ],
+  },
+  // Cold Foil vs Hot Foil for Packaging Buyers
+  "3d5f8285a7fd8132b7aed0ceba246bac": {
+    revision: "6773f8e52d1002b209b668ef2229a7664ece20a1acf1fe92114b80bef9ac58e1",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["inks","offset"],
+    en: [
+      "Choose hot foil when a die impression or defined stamped accent is essential. Compare cold transfer when the design depends on printed metallic colours or inline coverage.",
+      "Give both suppliers the same final board, dieline, run length and retained reference. Ask for a solid patch, a fine logo and the most difficult fold. Include tooling, print units, setup waste and the next reorder in the comparison.",
+      "## Start with the non-negotiable finish",
+      "Reject any route that fails the required finish first. Then compare cost per accepted pack at the actual volume. A universal order-size threshold ignores spare press capacity and repeat tooling.",
+    ],
+    cn: [
+      "设计依赖压入手感或明确的版烫局部效果时，优先试热烫。若依赖金属套色或连线覆盖，则比较冷烫。",
+      "给两条路线同样的成品纸板、刀线、数量和实物目标。要求在一套样上做实地、细标志和最难折线。比较版费、机组、校机损耗及下次返单。",
+      "## 先明确哪种效果不能让步",
+      "先淘汰达不到必要效果的路线，再按实际产量算每只合格包装的成本。固定起订分界点无法反映机台余量和复用烫版的价值。",
+    ],
+  },
+  // UV Cold Foil Adhesive Selection for Label Printing
+  "3d5f8285a7fd810f8277de46d5d6ae06": {
+    revision: "20687617af69430369a3fbae6b84982d3368d731fa55bca08f530b41c4911d66",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["inks","label"],
+    en: [
+      "Select a UV cold foil adhesive against the actual printable surface, delivery system, lamp and separation sequence, not just the word UV on a container.",
+      "Send the adhesive supplier the stock coating, print unit, transfer film, lamp specification and normal speed range. Ask for the supported process order and test window. Compare a narrow rule and a solid using the same foil lot.",
+      "## Match the adhesive to the line",
+      "If the solid transfers but small gaps fill, review delivery before changing lamp settings. If the image is clean but adhesion varies with speed, have actual cure conditions checked against the supplier specification.",
+    ],
+    cn: [
+      "标签 UV 冷烫胶要按实际印刷面、供胶方式、灯源和剥离顺序选，不能只看包装上的 UV 字样。",
+      "给胶厂面材顶涂、印刷单元、转移膜、灯源规格和常用速度范围。确认适用的工艺先后和试机窗口。用同一批膜对照细线和实地。",
+      "## 确认胶与产线如何配合",
+      "实地完整、小空隙堵住，先检查供胶再考虑调灯。图形清楚而牢度随速度变化，则按供应商要求核实实际固化条件。",
+    ],
+  },
+  // Screen Printing Cold Foil for Thick Spot UV Effects
+  "3d5f8285a7fd8159966ce440b61b6eee": {
+    revision: "18f80bac8ff94d7df72dde72ae04adb3fe88d1603057f6f72b0e61c33b0e3a09",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["inks","varnish"],
+    en: [
+      "For a raised screen-printed effect, confirm which layer creates the relief and which bonds the foil. A general spot varnish is not automatically a transfer adhesive.",
+      "Put a raised island beside a narrow reverse and a long straight edge. Compare two supplier-approved deposits. Keep the stencil specification and inspect the printed image before foil, after separation and after any clear topcoat.",
+      "## Watch the shoulder, not only the top",
+      "If the island widens before foil, resolve stencil and deposit control first. If the top transfers but the shoulder breaks, compare relief geometry and contact on a second proof before ordering a different roll.",
+    ],
+    cn: [
+      "丝印厚感效果先分清哪一层负责凸起、哪一层负责转移。普通局部光油不能直接当冷烫胶。",
+      "凸起色块旁排窄反白与长直边，比较两档供应商认可的涂量。记下网版规格，分别看上膜前、剥离后和最终罩光后的轮廓。",
+      "## 除了凸顶，还要看斜肩",
+      "未上膜时色块就摊宽，优先查网版和涂量。顶部有金、斜肩断开，先再做一版比较凸起轮廓与接触，再决定是否换卷。",
+    ],
+  },
+  // Digital Cold Foil for Short-Run Cosmetic Boxes
+  "3d5f8285a7fd8195912ff5a217e4c37e": {
+    revision: "e05cf7ac16014e80753d86e0597c6c758457229d20393f12f7d55383257174c8",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["scodix","mgi"],
+    en: [
+      "For short-run cosmetic boxes, test the smallest logo and the largest raised area on the exact digitally printed and finished sheet.",
+      "Create a proof with one fixed logo, two changing shade names and a foil accent close to a crease. Ask the operator to record the digital press, polymer, finishing module and sequence. Retain one sheet before folding.",
+      "## Price one correction as well as the run",
+      "Verify that both names are correctly matched, the small counters stay open and the accent survives folding. Compare the cost of a single corrected version as well as the initial run before choosing the route.",
+    ],
+    cn: [
+      "短单化妆品盒，应在实际数码印刷并完成指定表面处理的纸张上，同时试最小标志和最大凸起区。",
+      "在打样文件里放一枚固定标志、两个变化的色号名称，以及靠近压痕的一段金属装饰。记录数码机、聚合物、增效模块和先后顺序，折盒前留一张。",
+      "## 把单款补印也报进去",
+      "确认两个色号没有错配，细字开口清楚，压痕旁装饰折后完整。除了首批报价，也比一款单独改稿补印的成本，再选生产路线。",
+    ],
+  },
+  // No-Flaking Hot Stamping Foil: How to Choose
+  "3b3f8285a7fd81119246d361c8560f8e": {
+    revision: "14a9741999ae6d3df0f83ecc8237e4ece544c56b28bef8608dcb9cfab88c4351",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["structure","rub"],
+    titles: ["Choosing Hot Foil That Resists Flaking on Paper","纸面烫金怎样选不易掉片的膜？"],
+    en: [
+      "Ask to see the exposed paper as well as the flake. A metal fragment carrying paper fibres points to a different problem from a clean separation at the adhesive.",
+      "Stamp a narrow line and a solid on the actual printed board. Retain the used carrier. Check whether the edges were complete before any rubbing and keep a specimen that has not been touched.",
+      "## When to compare a second adhesive grade",
+      "If only the metallic image comes away and the base is intact, trial a grade for that coating. When the sheet itself tears, compare board strength and finishing conditions before rejecting both rolls.",
+    ],
+    cn: [
+      "选不易掉片的膜，要把掉下来的碎片和露出的纸面一起看。带纸纤维的碎片与胶层整片分离，成因不同。",
+      "在实际印刷纸板上烫一条细线和一块实地，保存废膜。摩擦前先确认边界本来是否完整，并留一张未动过的对照样。",
+      "## 何时对比另一种胶层",
+      "只有图文脱落、纸面完好，可试针对该涂层的型号。如果纸面本身被带起，先检查纸面强度和后加工条件，别急着把两卷膜都判退。",
+    ],
+  },
+  // 高端包装用耐磨烫金箔
+  "3b3f8285a7fd8119bb55fb242d7184f1": {
+    revision: "c25b9d40e3a542c76effa235d0f3cb0e19ad8991dc4db1af1c27bf28af83b9b9",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Metallic Wear on Luxury Packaging: Where to Inspect First","高端包装耐磨烫金：三个优先检查的位置"],
+    en: [
+      "The largest metallic panel may not wear first. Raised corners, drawer edges and closures touch the next surface every time the pack moves.",
+      "Insert a clean, unprinted sheet between the lid and tray and slide them as a customer would. Identify where the sheet catches. Inspect the corresponding foil on a second box after repeated opening.",
+      "## Choose a change that preserves the finish",
+      "When damage follows the rim, try adjusting clearance or moving a narrow rule inward. If the whole face dulls, compare a protective finish and an abrasion-resistant foil on the same wrap paper.",
+    ],
+    cn: [
+      "高端包装最先磨损的不一定是最大金属面。每次抽拉时，凸角、抽屉边和闭合位置都可能先接触。",
+      "在盒盖与内托之间放干净白纸，按正常使用方式抽拉，找出白纸受阻的位置。另拿一只样盒反复开合，观察对应区域的金属面。",
+      "## 保留质感的改法",
+      "只有盒口一圈磨损，试调间隙或把窄金线内移。整个展示面发暗，则在同一裱纸上对比保护层和耐磨箔。",
+    ],
+  },
+  // Scuff-Resistant Metallic Foil for Paper Boxes
+  "3b3f8285a7fd812983fbf2a683b7b334": {
+    revision: "4324f95cd3217039b7fae613625ea4f5e6fd523b5704bea28673277914811abf",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub"],
+    titles: ["Paper Box Scuffing: Rub Marks or Scratches?","纸盒金属箔磨花了，怎样区分擦伤和划伤？"],
+    en: [
+      "A broad haze suggests repeated rubbing. A single narrow groove can come from a sharp edge or trapped particle. Do not evaluate both with one rub count.",
+      "Trace the direction of each mark on the closed carton. Check adjacent boxes, divider edges and cutting debris. Reproduce normal sliding against the actual opposing material with an undamaged comparison sample.",
+      "## Which sample should go back to the supplier?",
+      "Send the matching opposing surface with the damaged box. A new foil grade that survives face-to-face rubbing still needs a packaging correction if the same sharp corner cuts it again.",
+    ],
+    cn: [
+      "一片发雾常见于反复摩擦，一道细沟可能来自尖边或夹入颗粒。不能只用一个摩擦次数评价两者。",
+      "在成盒上标出痕迹方向，检查相邻盒、隔板边和模切碎屑。用无损样与实际接触材料重现正常滑动。",
+      "## 退回供应商的是哪张样？",
+      "把接触面材料与损伤盒一起寄回。新型号即使通过面对面摩擦，若还会被同一尖角划破，装箱结构仍然要改。",
+    ],
+  },
+  // Abrasion-Resistant Hot Stamping Foil: A Practical Guide
+  "3b3f8285a7fd812cbb95c990b8cfda06": {
+    revision: "b5cddbf6aac2d1cd44007100d41aac22e15274080f0753410a9b8f6accbb605f",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub","fine"],
+    titles: ["A Two-Stage Trial for Abrasion-Resistant Hot Foil","耐磨烫金纸怎样分两轮筛选？"],
+    en: [
+      "First check transfer on the production sheet. Only compare wear between samples whose original coverage and edges are equally good.",
+      "In the first round, mark fixed locations on the approval proof and reject missing strokes or voids. In the second, reserve paired copies for dry rub and finished-pack handling and identify them by roll lot.",
+      "## What belongs in the comparison?",
+      "Record fresh transfer defects separately from areas lost during rubbing. A candidate that wears slowly but needs twice as many setup sheets may still cost more per accepted box.",
+    ],
+    cn: [
+      "先检查量产印张上的初始转移，只有覆盖和边界本来就相近的样品，才适合比较耐磨。",
+      "第一轮在签样上固定检查位置，排除缺笔和漏底。第二轮每批留两份，分别做干摩擦和成品搬运检查，标上卷批。",
+      "## 怎样判定哪一款更合适？",
+      "把原有转移缺陷与摩擦后新增损伤分开记录。耐磨较好但校机耗纸成倍增加的型号，算到每只合格盒上未必更便宜。",
+    ],
+  },
+  // Hot Stamping Foil for Soft-Touch Film
+  "3b3f8285a7fd813e8938cb5845a4b953": {
+    revision: "19879cbf2746c48b0e365aa2149fbe4d2f4389a7db8f59cbdf89d364951a1993",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["matte","fine"],
+    titles: ["Hot Foil for Soft-Touch Film: Check the Surface First","软触感膜热烫选型先确认表面"],
+    en: [
+      "Identify the side that will meet the foil adhesive. A material sold as soft touch may have a coated face unlike the reverse or a previous delivery.",
+      "Take a printed carton before lamination and another afterwards. Stamp the same line at the same position, then compare the exposed film and the decoration after conditioning. Keep the laminate roll label.",
+      "## Read the outline outside the foil",
+      "A shiny halo on the surrounding matte face is a surface change, even if the foil stays attached. Verify a different approved operating condition on a fresh sheet before signing the tactile finish.",
+    ],
+    cn: [
+      "确认哪一面接触热烫胶层。同样叫触感膜，涂饰面可能和背面不同，也可能与上批来料不同。",
+      "保留一张覆膜前的印张和一张覆膜后的印张。在相同位置烫同一条线，按约定放置后比较裸膜和装饰区，留下覆膜卷标。",
+      "## 看金属区外的压印轮廓",
+      "周围哑面出现亮圈，即使金属没有掉也表示表面发生变化。另用新样验证其他允许的机台条件，再签触感。",
+    ],
+  },
+  // 触感膜用烫金纸选择指南
+  "3b3f8285a7fd814ab93af6c9a6908560": {
+    revision: "f14e49700395b73fe51cda90c3ddbd29d5cdf75fa1247fa1687cf2ee992f5901",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["matte"],
+    titles: ["Approving a Foil Grade for Repeat Soft-Touch Film Orders","触感膜返单，怎样确认沿用原烫金纸？"],
+    en: [
+      "A matching laminate name does not establish repeatability. Retain the first approved film and test it beside the new delivery.",
+      "Label four proofs by old or new laminate and old or new foil. Keep the same die and settings for this first comparison. Use the actual laminate face, not a paper drawdown.",
+      "## Which lot should be held?",
+      "If both foils fail only on the new laminate, investigate the lamination lot. If only a single pairing fails, record that pairing as unqualified; neither material has been ruled out on its own.",
+    ],
+    cn: [
+      "覆膜名称相同不等于返单能复现。把首单已通过的膜样留到新批来料再对照。",
+      "用新旧覆膜和新旧烫金纸交叉做四张样。首轮同一块版、相同设置，必须在实际膜面上试，不能只在纸上看色。",
+      "## 哪一批先暂缓使用？",
+      "两款箔只在新覆膜上失败，先追查覆膜批次。若只是一组组合失败，把这组列为未通过，不能据此单独否定某一材料。",
+    ],
+  },
+  // 如何选择不掉片烫金纸
+  "3b3f8285a7fd8157a859e09232d7fb2e": {
+    revision: "ec3eaa0fe35cf26cd6ac7eb95260f2fe2fda1af73310ec1af1d1807e2a428b75",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["Specifying Flake Resistance at a Foil Edge","怎样给烫金边缘掉片设验收条件？"],
+    en: [
+      "Define a loose flake separately from a chip at a cut edge and from colour rubbed off an intact metallic layer.",
+      "Use a sample with a narrow frame and an isolated dot. Examine the frame before cutting, immediately afterwards and once the box has been opened. Keep a clean contrasting sheet underneath during inspection.",
+      "## Specify what is counted",
+      "Photograph the retained dot and any loose fragments. Agree whether the decision counts affected boxes, damaged marks or loose particles. Never compare totals that use different units.",
+    ],
+    cn: [
+      "先把游离碎片、刀口崩边与金属层仍在的掉色分开定义，才好约定不掉片的验收条件。",
+      "样版放细边框和独立圆点，分别看裁切前、裁切后和开盒后。检查时下面垫一张颜色有反差的干净纸。",
+      "## 规定计数单位",
+      "拍下留在盒上的圆点和收集到的碎片。约定是按异常盒数、受损图案数还是游离碎片数判定，单位不同的总数不要直接比较。",
+    ],
+  },
+  // Wear-Resistant Foil for Luxury Packaging
+  "3b3f8285a7fd8159be9afb47dbed0648": {
+    revision: "b84f7d801fd39be3557c8139214dbb5c7c1f9ece70551da69be4fe804a11d8c0",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Foil Wear on Luxury Sleeves and Sliding Trays","高端抽屉盒与套筒的烫金磨损对照"],
+    en: [
+      "On a sliding pack, compare the inner lip of the sleeve with the path of the foil on the tray. Contact can be confined to the last part of closure.",
+      "Mark the fully closed position and photograph the tray at several opening distances. Compare an original sleeve with a trial sleeve that changes only the approved clearance.",
+      "## Does changing clearance remove the mark?",
+      "If both foils survive with the revised fit, retain a dimensional sample as well as the foil master. A later board or liner change can bring the rub line back.",
+    ],
+    cn: [
+      "抽拉包装要对照外套内唇与内盒烫金的运动轨迹。有时直到快合上时才碰到。",
+      "标出完全关闭的位置，在几个开合距离分别拍照。用原外套和仅改变装配间隙的试制外套对照。",
+      "## 改变配合间隙后还磨吗？",
+      "两种膜在新间隙下都不磨，除了色样还要保留结构尺寸样。以后灰板或内衬一变，原来那条磨痕可能又会出现。",
+    ],
+  },
+  // Rub-Resistant Hot Stamping Foil for Premium Packaging
+  "3b3f8285a7fd815c9146db9ef3f4e417": {
+    revision: "781f04c82bd1dc637b50b9043ad133945da0a4636e756788c7feedb7a7734ac2",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["rub"],
+    worksheet: true,
+    titles: ["Comparing Rub-Resistant Foil Quotes for Premium Boxes","高端包装耐磨烫金报价，怎样比到同一口径？"],
+    en: [
+      "A quote with a rub count is incomplete without the rubbing material, endpoint and specimen. Request the same test panel from both bidders.",
+      "Send one signed printed sheet and define a visible failure such as lost detail in the crest. Obtain the proposed roll dimensions, setup waste and the treatment required after stamping.",
+      "## Compare cost after acceptance",
+      "A lower roll price can be offset by an additional protective pass. Compare cost per thousand approved cartons, with any extra coating, freight and retesting included exactly once.",
+    ],
+    cn: [
+      "报价写了耐磨次数仍不够，还要看对磨材料、终点和样品。两家应使用同一块测试图。",
+      "提供同一版已签印张，明确如徽标细节损失这类可见失效。索取卷材尺寸、校机损耗和烫印后需要增加的处理。",
+      "## 按合格结果比成本",
+      "多一道保护工序可能抵消卷价优势。按每千只合格盒核价，把额外涂布、运费和复验各算一次。",
+    ],
+  },
+  // PINTE 新款耐磨烫金纸产品更新
+  "3b3f8285a7fd816aa3c4deaf51aae83a": {
+    revision: "20fc6be82d457814283fc9a704878483dc458d4cbfd0543082c9c0a3294257dc",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["rub"],
+    titles: ["Requesting the Current PINTE Wear-Resistant Foil Sample","品特耐磨烫金纸：如何申请当前批次的试样？"],
+    en: [
+      "For a PINTE wear-resistant sample, send the actual receiving surface and identify where finished boxes are rubbing. A colour number alone does not define the trial.",
+      "Include one unmarked carton, one damaged carton and the material touching the damaged spot. Mark the normal production speed and state whether printing, varnishing or lamination follows stamping.",
+      "## What to request with the roll",
+      "Ask for the sample grade, lot and test conditions on the label or paperwork. Treat any cycle count as an item to verify against your own construction, not as an acceptance promise.",
+    ],
+    cn: [
+      "申请品特耐磨样时，寄实际烫印面并标明成盒磨损位置。只报色号难以确定要验证的项目。",
+      "附一只无损盒、一只损伤盒和直接接触受损处的材料。标正常生产速度，注明烫印后还要不要印刷、罩光或覆膜。",
+      "## 样卷需附什么信息？",
+      "请在标签或随货单上注明样品型号、批次和试验条件。任何次数都须按本单结构验证，不能直接当成验收承诺。",
+    ],
+  },
+  // Anti-Rub Hot Stamping Foil Supplier from China
+  "3b3f8285a7fd81768c34f22e378a1b4f": {
+    revision: "25d08a5882d4a1cc0b1e95a9464f49a5556b10ecb6f001ec9d69d40227c40cd6",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["Buying Rub-Resistant Foil from China: Lot Traceability","从中国采购耐磨箔：如何追溯样卷和大货？"],
+    en: [
+      "Link the test panel to the sample roll and the sample roll to the proposed production specification. A photo of a passing panel is not enough.",
+      "Ask for a photograph of the label showing the grade, lot, width and winding direction. Put the same identifier on the retained substrate and rubbing receptor. Keep one set at each end of the shipment.",
+      "## Checking the first delivery",
+      "Inspect the incoming lot against the retained sample before mixing rolls into inventory. If a code changed, obtain the change record and requalify the affected condition.",
+    ],
+    cn: [
+      "测试样要能追溯到样卷，样卷再对应大货规格。只有合格照片还不够。",
+      "请对方拍下带型号、批号、宽度和卷向的卷标。承印物与摩擦对材也用相同编号，发货方和收货方各留一组。",
+      "## 首批到货怎么核对",
+      "第一批入库混卷前先与留样比较。代码有变化时索取变更记录，并复验受影响的条件。",
+    ],
+  },
+  // 4 lb Rub Test for Hot Stamping Foil Explained
+  "3b3f8285a7fd817eb5c0e9830eb881e8": {
+    revision: "d7db34fe553942487b8aeb9ca2d78e112e10345179ed83b0ae5cd4e2bcdc25c2",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["What Does a 4 lb Foil Rub Test Measure?","4 lb 砝码摩擦测试到底测什么？"],
+    en: [
+      "The 4 lb designation describes a test load. It does not describe contact area, travel, rubbing material or how much visible wear is acceptable.",
+      "Request the instrument, method revision, receptor, specimen preparation and cycle definition. Check whether the test is dry or wet. Two reports with the same weight can still use different contact materials.",
+      "## Read the result alongside the baseline",
+      "Compare a retained untested area with the tested area and the receptor. A procedure reference such as ASTM D5264 describes a method, not a PINTE product result or a universal passing grade.",
+    ],
+    cn: [
+      "4 lb 说明的是这项测试采用的负载，不包含接触面积、行程、摩擦对材或允许多大程度的外观损伤。",
+      "索取仪器、方法版本、对磨材料、样品制备和循环定义。确认干摩擦还是湿摩擦。标相同砝码的两份报告，对材也可能不同。",
+      "## 对照原样读结果",
+      "把未测区域、受测区域和对磨材料放在一起比。ASTM D5264 等方法文件不是品特产品的检测结果，也没有替这笔订单规定统一合格线。",
+    ],
+  },
+  // 耐磨烫金纸英文采购指南：适合哪些包装材料
+  "3b3f8285a7fd8187a389db3a30939f73": {
+    revision: "b9c1c2e3106b30c714efe87d4ce315a20f41d6b4dc8b9a3d1db66336b3718716",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["rub"],
+    titles: ["An English RFQ for Rub-Resistant Foil on Packaging Stock","耐磨箔英文询价：怎样说明实际烫印面？"],
+    en: [
+      "Name the surface the foil will contact, not just the paperboard beneath it. A sample request should identify the last coating before stamping.",
+      "Example: Please sample a satin gold for our matte-laminated folding carton. The attached sheet carries production ink and laminate. The logo rubs against a printed sleeve during opening.",
+      "## Ask for the matching evidence",
+      "Request a named grade and a proposed comparison using the same sleeve. Specify whether acceptance depends on colour retention, an intact edge or both. Attach the agreed sample number.",
+    ],
+    cn: [
+      "英文询价要写与箔接触的表面，不能只说下面的纸板。要说明烫印前最后一道涂层。",
+      "示例：Please sample a satin gold for our matte-laminated folding carton. 即请为哑膜折叠纸盒提供缎光金样品。接着注明所寄印张已有量产油墨与覆膜，开盒时标志会碰到印刷外套。",
+      "## 继续索取配套依据",
+      "请对方写明型号，建议使用同款外套做对比。明确验收是看保色、边缘完整还是两者都看，并附签样编号。",
+    ],
+  },
+  // 烫金纸 4 lb 摩擦测试详解
+  "3b3f8285a7fd8190b0d5ea609aa65277": {
+    revision: "680c5501bae0ee1a19bcf0db6b308ea510019550c9a93e6c5130b1b3f534ee2a",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Comparing Two 4 lb Rub Reports Without Mixing Methods","两份 4 lb 烫金摩擦报告可以直接比较吗？"],
+    en: [
+      "Equal test weight is only one matching field. Check what one cycle means and what surface moved against the foil before comparing counts.",
+      "Place the reports side by side. Highlight any difference in board, coating, conditioning, receptor, stroke direction or visual endpoint. Record whether the lab reported failure at a count or simply stopped there.",
+      "## A fair retest",
+      "If the methods differ, retest both lots on adjacent areas of one production sheet. Use a coded pair and the same comparison light. Do not convert one count to the other by a guessed multiplier.",
+    ],
+    cn: [
+      "相同砝码只是一个条件。先核对一次循环如何计数、什么材料与箔面摩擦，再比较次数。",
+      "两份报告并排，圈出纸板、涂层、放置条件、对材、行程方向和目视终点的差异。看清数字表示出现失效，还是测试到此停止。",
+      "## 怎么安排公平复测",
+      "若方法不同，在同一张量产纸上相邻取样，同时复测两批。样品盲编号，在一致光源下比对，不能随意乘一个系数换算。",
+    ],
+  },
+  // 触感纸用烫金纸选择指南
+  "3b3f8285a7fd81beab74dd9504291d9c": {
+    revision: "d1aafee28e359881a2a27136a519d567b087828a7c0604146b38c095805d83ab",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub"],
+    titles: ["Foil Selection on Soft-Touch Coated Paper","触感纸先看掉粉还是掉金？"],
+    en: [
+      "Check the unprinted paper as well as the foil. A powdery surface can lift beneath a sound metallic layer.",
+      "Keep adjacent pieces from a single sheet. Compare the untouched surface, a blind impression made under approved conditions and a foiled impression. Examine the debris on a contrasting background.",
+      "## When to ask the paper supplier",
+      "If the unfoiled area also sheds particles or changes texture, take the paired samples to the paper supplier. If only the metallic edge lifts, compare the adhesive grade and die contact.",
+    ],
+    cn: [
+      "触感纸先看未烫区域。纸面掉粉时，即使金属层本身完整，也可能被连底带走。",
+      "同一张纸相邻取样，分别保留原面、按认可条件素压的区域和烫印区域。把碎屑放在有反差的底色上观察。",
+      "## 什么时候找纸厂？",
+      "未烫区也掉粉或改变纹理，就把配对样交纸厂。只有金属边缘翘起，再比胶层型号与烫版接触。",
+    ],
+  },
+  // PINTE Wear-Resistant Hot Stamping Foil Product Update
+  "3b3f8285a7fd81cab7f7f800df63c73c": {
+    revision: "334bab75fa9480cd10af644a863ee9021e9f62f9d45f720da62ff59b5dd9a1aa",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["rub"],
+    titles: ["Changing to a PINTE Wear-Resistant Grade: What to Reapprove","换用品特耐磨系列，应重新确认哪些项目？"],
+    en: [
+      "A new wear-resistant grade can differ in colour, release and response to finishing. Keep the previous production roll as a control.",
+      "Run the old and candidate foils on the same layout. Check the finest serif, the widest solid and the first area to rub in the assembled pack. Record differences before changing the setup.",
+      "## Decide which settings move with the order",
+      "Retain the grade, settings and finished sample as a set. If the old colour reference no longer matches, ask the brand to sign the new shade separately from the durability result.",
+    ],
+    cn: [
+      "换耐磨型号可能同时改变颜色、离型和后加工表现。先保留上一批生产卷作对照。",
+      "新旧型号同版试。对照最细的字脚、最宽的实地和成盒最先发生摩擦的位置，在改变参数前记录差异。",
+      "## 哪些参数要随订单更新？",
+      "把型号、机台参数和成品样成套保存。若颜色不再匹配旧基准，请品牌把新色和耐磨结果分开签认。",
+    ],
+  },
+  // 高端包装用抗摩擦烫金纸采购指南
+  "3b3f8285a7fd81ccb40cedb27d1501c5": {
+    revision: "a7b21a3bcb6df65018f4d01fba2e335cde0ec32f7447f4ac2e0b9c34f0f1b7c9",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["A Buyer’s Checklist for Rub-Resistant Premium Packaging Foil","高端包装抗摩擦烫金纸采购清单"],
+    en: [
+      "Start with the customer’s rejection sample. Define whether the objection is lost colour, visible debris, a dull patch or a missing part of the logo.",
+      "Mark the affected spot on the dieline. Send the final stock, mating surface, foil shade, order quantity and finishing sequence. Request trial dimensions and a proposal for checking that particular damage.",
+      "## What goes into the order?",
+      "Reference the signed limit sample and report number. Include how to handle changed materials and who approves a substitute lot. A broad promise of no wear is not a measurable acceptance rule.",
+    ],
+    cn: [
+      "从客户判退的实物开始，明确投诉的是掉色、碎屑、暗斑还是标志缺失。",
+      "在刀线上圈出异常处，提供最终材料、接触面、色号、数量和后道顺序。要求报试样尺寸，并针对这种损伤提出验证方法。",
+      "## 采购单应保留什么？",
+      "引用限度签样和报告编号，约定材料变化怎么办、替代批次由谁批准。笼统说不磨损不能作为可测量的验收规则。",
+    ],
+  },
+  // 纸盒用耐刮金属烫金箔怎么选
+  "3b3f8285a7fd81d3b644e0ac00988695": {
+    revision: "e63de19d3582f17d075535a55730e5bcf4753fd9f7386629a6942118f4b3d136",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub"],
+    titles: ["Scratch-Resistant Metallic Foil for Cartons with Sharp Dividers","带隔板纸盒怎样选耐刮金属箔？"],
+    en: [
+      "Look for a narrow line at the same height on several cartons. It may line up with the cut edge of an insert rather than ordinary face rubbing.",
+      "Overlay the damaged area on the carton layout. Pack a control with the same foil but a revised insert edge, leaving the carton position unchanged. Compare against the standard pack after the same handling cycle.",
+      "## When to test another foil",
+      "If the revised divider removes the line, approve the construction first. For marks that remain, compare surface protection using the actual counterface and an agreed scratch assessment distinct from the rub test.",
+    ],
+    cn: [
+      "多只盒子同一高度出现细痕，要看它是否和内隔板切边对齐，不一定是普通平面摩擦。",
+      "把受损位置标在展开图上。保持盒子位置和箔材不变，另试改过边缘的内隔板。两组经历相同搬运动作后比较。",
+      "## 什么时候值得换箔？",
+      "改隔板就不再出线，先固定结构。仍有痕迹，再用实际接触面比较保护层，并另定划伤评价，不能只提交摩擦次数。",
+    ],
+  },
+  // Hot Stamping Foil for Soft-Touch Paper
+  "3b3f8285a7fd81dfb519cc8f9439e77d": {
+    revision: "c1a8522c2459fcb6d5533160d091f28110eb0e733dec8b1fadaf4abd77b44a28",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Soft-Touch Paper: Preserving the Feel Around a Foil Mark","触感纸烫金怎样保住标志周围的手感？"],
+    en: [
+      "The metallic logo can pass a rub test while the surrounding soft-touch coating is visibly polished. Inspect the unfoiled margin separately.",
+      "Leave a strip of untouched paper next to the image. Tilt it beside the stamped panel and trace the location of any halo. Ask the brand to assess both the appearance and feel before and after handling.",
+      "## Approve two surfaces",
+      "Compare a second approved die setup on fresh stock. Keep the original texture as a reference next to the selected foil, so a repeat order cannot gain metal coverage by sacrificing the tactile finish.",
+    ],
+    cn: [
+      "金属标志可能通过摩擦检查，但周边触感涂层已经被压亮。未烫的边缘也要单独看。",
+      "在图形旁留一条未经处理的纸。与烫印区一起斜看，标出亮圈位置。请品牌在模拟手持前后分别评估外观和手感。",
+      "## 签样时保留两种表面",
+      "另取新纸按另一组获准条件试烫。签样同时保留原始触感区和选定金属区，防止返单以牺牲手感换取覆盖。",
+    ],
+  },
+  // 中国抗摩擦烫金纸供应商选择指南
+  "3b3f8285a7fd81efa885c80e50d849ad": {
+    revision: "0ad148ae6dc26cac514ac1fa107663aeb9232b047511eb9c5b7e822c93b8b286",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["Checking a Chinese Foil Supplier’s Technical Response","中国耐磨烫金纸供应商怎样比技术响应？"],
+    en: [
+      "Give each candidate the same failed carton and ask for the first comparison they would run, the evidence needed and a retest date.",
+      "Include a marked photograph plus an untested specimen and a damaged one with consistent IDs. Ask for replies that separate observations from proposed causes and identify the next sample quantity.",
+      "## How to compare the replies",
+      "Prefer a proposal that can distinguish foil wear from coating loss with one controlled trial. Record the proposed support after shipment as well as the quoted lead time and price.",
+    ],
+    cn: [
+      "给候选供应商同一份异常盒，问对方第一轮怎样比、需要哪些证据、什么时候能复测。",
+      "提供标注位置的照片、未测样和损伤样，编号保持一致。请对方分开写观察结果与原因假设，列明下一轮需要多少样料。",
+      "## 如何看回复质量",
+      "优先考虑能通过一次对照区分箔面磨损和底涂脱落的方案。除价格和交期，也记录发货后的复验支持。",
+    ],
+  },
+  // 烫金纸耐磨等级怎么判断
+  "3b3f8285a7fd810890acf16c1449e495": {
+    revision: "8100bdf4f96b6660d92ca5a4b18312c2d26906c6a16339266bb2e7e6258ca4f3",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["How to Define Wear Grades for Foil Inspection","怎样用限度样定义烫金纸耐磨等级？"],
+    en: [
+      "A useful wear grade has a physical example and an agreed action. Numbers on different suppliers’ scales may describe different damage.",
+      "Assemble an untouched master, a borderline sample and a reject. Circle the first change that matters to the buyer: a broken letter, colour transfer or exposed base. Record lighting and distance.",
+      "## Check that graders agree",
+      "Shuffle coded samples and compare decisions without revealing the supplier. When two people disagree, revise the marked limit sample instead of averaging their grades.",
+    ],
+    cn: [
+      "可用的耐磨等级应配实物样和处理方式。不同厂家的等级数字可能指不同种类的损伤。",
+      "准备原始样、临界样和判退样，圈出买方最在意的变化，如断字、沾色、露底，记下观察光源和距离。",
+      "## 检查检验员判定是否一致",
+      "打乱编号样，不显示供应商，让两位检验员独立判定。意见不同时修改限度样标注，而不是把等级取平均。",
+    ],
+  },
+  // What Does “200 Rub Cycles Without Flaking” Actually Mean?
+  "3b3f8285a7fd81198516d6ac7c20f2bf": {
+    revision: "6e683fc2a49ac61e725fb77730c5a67707bc0b4be756252c6afad881dd1e2a67",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["What Does “200 Rub Cycles Without Flaking” Actually Mean?","“200 次摩擦不掉金”包含哪些前提？"],
+    en: [
+      "A specimen still intact at a stated stop count is not proof that every carton will survive that count. Ask whether the test ran to failure.",
+      "For a statement such as 200 cycles, request the report showing the load, counterface, conditioning, inspection interval and definition of flaking. A cycle may not mean the same thing as a single stroke on another instrument.",
+      "## A test endpoint is not a guarantee",
+      "Without a matched report, use 200 as a question for the supplier rather than a verified product rating. Compare the same construction under a documented protocol before printing any performance claim.",
+    ],
+    cn: [
+      "某张试样在设定停止次数时仍完整，不等于每只纸盒都能达到这个次数。先问试验是否做到失效。",
+      "看到 200 次这类说法，应索取报告核对负载、对材、放置条件、检查间隔及掉片定义。一台仪器的一次循环与另一台的一次单程未必相同。",
+      "## 停止点不是承诺值",
+      "没有匹配报告时，200 次只是向供应商核实的问题，并非已证实的产品等级。对同一包装结构按书面方法验证，再决定能否对外说明。",
+    ],
+  },
+  // “200 次摩擦不掉金”到底是什么意思
+  "3b3f8285a7fd811da6e3f88224b34a15": {
+    revision: "b2418a5082c9d3da1ae022661627912d9b6db7ed66f8eaa6b9db96b28db582c3",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["How to Record a 200-Cycle Trial Without Overstating It","怎样记录 200 次摩擦后的掉色和掉金？"],
+    en: [
+      "For a trial planned to stop at 200 cycles, mark the observation points in advance. Distinguish the first visible change from the final inspection.",
+      "Keep a photograph before testing. At each agreed interval compare the image, receptor and metallic edge under the same light. Record the first interval with visible tint transfer even if the metal remains in place.",
+      "## Write what was observed",
+      "If there was colour change but no flake, report those findings separately. An agreed stop at 200 is a proposed test design here, not a published result for any PINTE grade.",
+    ],
+    cn: [
+      "若计划在 200 次停止，先标明中间观察点。第一次可见变化与最后一次检查不是一件事。",
+      "开始前拍照，每到约定检查点，用相同光源对比图案、摩擦对材和金属边。哪一次先发生沾色就记录哪一次，即使金属还在。",
+      "## 按观察结果写结论",
+      "若颜色改变但没有掉片，就分项描述。本例的 200 次是拟定试验的停止点，不代表品特任一型号已有该项成绩。",
+    ],
+  },
+  // Questions to Ask a Supplier About Foil Abrasion Resistance
+  "3b3f8285a7fd813684fac332f29af219": {
+    revision: "d249b165f7e7174771085d80b570e5180aa067fc6265b19ba9c296e22e53cf3a",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["Five Questions About a Foil Supplier’s Abrasion Report","拿到烫金纸耐磨报告，先问这五个问题"],
+    en: [
+      "Ask what was tested, what moved against it, how it moved, what counted as damage and which delivery the specimen represents.",
+      "Check the substrate and coating against your purchase sheet. Look for a specimen ID in the before and after photographs. Ask whether the direction of travel crossed the edge of the logo or only its centre.",
+      "## A missing answer changes the next step",
+      "A different rubbing material calls for a paired retest. An unidentified lot calls for traceability records. A missing acceptance description calls for a marked boundary sample from the buyer.",
+    ],
+    cn: [
+      "先问五件事：测的是什么、用什么对磨、怎样运动、如何判损伤、试样对应哪批货。",
+      "对照采购单查底材和涂层。检查试验前后照片有没有同一试样编号。再问摩擦方向有没有跨过标志边缘，还是只测了中心。",
+      "## 缺哪项，就补哪项",
+      "对磨材料不同，补配对测试；批次不明，补追溯记录；缺少验收描述，就由买方补一份带标记的限度样。",
+    ],
+  },
+  // 耐磨烫金纸样品测试报告怎么写
+  "3b3f8285a7fd814d8e78d1338b813218": {
+    revision: "e0d99ee70e504a015498f39d4bdd2d963b6bdb51e56ef6a1356a95f1d459b932",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Writing an Abrasion Report for a Stamped Sample","烫金纸耐磨测试报告怎样写到能复验？"],
+    en: [
+      "A repeatable report ties an exact piece of foil and board to the method, photographs and decision. An isolated pass mark cannot be audited.",
+      "Use a specimen ID on the job sheet and each photo. Record board side, print and coating, foil grade, die, actual settings, test equipment, load, counterface, elapsed time and cycle definition.",
+      "## A usable result line",
+      "Use a line such as: sample ID, inspection point, location, visible change, receptor mark, photo ID and decision against the signed sample. State which condition must be checked again if the material changes.",
+    ],
+    cn: [
+      "能复验的报告应把具体箔材、纸板、方法、照片和判定连起来。单独写合格无法复核。",
+      "给工单和照片写同一试样编号。记录纸板面、油墨与涂层、膜型号、版、实际参数、测试设备、负载、对材、放置时长和循环定义。",
+      "## 一条可复核的结果记录",
+      "每个观察点写一行：样号、检查次数、部位、外观变化、对材痕迹、照片号、与签样比对后的结论。另注明换材料时哪些条件需要复验。",
+    ],
+  },
+  // 耐磨烫金纸打样失败的常见原因
+  "3b3f8285a7fd8154897ac83a36dbbb11": {
+    revision: "265e05cbb062afc6967a3096cbc4adc2d659a771907f7602d7801729b89edbf6",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub"],
+    titles: ["When a Wear-Resistant Foil Trial Fails Before Rubbing","耐磨烫金纸打样失败，先看摩擦前的印张"],
+    en: [
+      "Missing strokes before a rub test are transfer defects. Repeating the abrasion test cannot explain how they appeared.",
+      "Photograph the panel immediately after stamping. Mark voids on a clear overlay and keep the used carrier. Compare the same coordinates after folding and after the planned rub check.",
+      "## Reset the starting condition",
+      "If the same void is present from the start, compare contact and grade on a fresh proof. Grade wear only on initially complete areas, while reporting the original transfer loss separately.",
+    ],
+    cn: [
+      "还没摩擦就缺笔，属于初始转移问题。反复做摩擦试验也找不到缺笔从哪一步开始。",
+      "刚烫完先拍照，在透明片上圈出缺口并保留对应废膜。折盒后、摩擦后分别对照同一坐标。",
+      "## 先恢复可比的起点",
+      "缺口从第一张就存在，另取新样比较接触条件和型号。耐磨只在起初完整的区域评价，原有转移损失单独记录。",
+    ],
+  },
+  // Common Reasons Abrasion-Resistant Foil Sampling Fails
+  "3b3f8285a7fd81598615c9777d99710a": {
+    revision: "3f6ffbf212c385101e384fe68494ec0545b416bb5dab320127b192d7ee74e03f",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Why a Supplier’s Rub Sample Passes but a Production Carton Fails","供应商样张耐磨，为什么量产盒却掉金？"],
+    en: [
+      "Check what changed between the supplier proof and the delivered pack. A different varnish or shorter conditioning time can invalidate the comparison.",
+      "Ask for untested pieces from each run. Retest both in the same session with a shared counterface specification and retain an uncoated production sheet. Compare the results with the original supplier photographs.",
+      "## Separate method drift from material drift",
+      "If the supplier sample now fails too, reconcile the methods before changing stock. If the difference follows one production finish, reproduce that finish on a fresh control.",
+    ],
+    cn: [
+      "把供应商打样与成品交付之间变化的项目列出来。光油不同或放置时间缩短，都可能让两份结果不可比。",
+      "两次生产各取未测样，在同一次试验中用同规格对材复测。另留未罩光量产样，再与供应商原始照片比较。",
+      "## 分清方法变了还是材料变了",
+      "若供应商样也失败，先把测试方法对齐。若差异只随某一量产面层出现，就在新对照样上重现该面层。",
+    ],
+  },
+  // How to Evaluate Hot Stamping Foil Abrasion Resistance
+  "3b3f8285a7fd815bab7cf4938779b46c": {
+    revision: "ea6c538e3e43a1b2735db4cc7afd0749e6b876ffd14bf8e75ed5e19b1e3e48db",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["Evaluating Foil Abrasion Beyond the Cycle Count","除了摩擦次数，耐磨结果还要看哪些变化？"],
+    en: [
+      "Two panels can reach the same count with different visible damage. Score colour, metal coverage and edge continuity separately.",
+      "Mask an original strip for comparison. Photograph the tested zone and rubbing receptor under fixed lighting. Use the same reference points on a fine word and a solid field for each supplier.",
+      "## A line of type can matter more than area",
+      "A small loss that changes a character may be unacceptable even when overall coverage is high. Have the buyer classify critical marks before ranking the candidates.",
+    ],
+    cn: [
+      "两张样做到同样次数，外观损伤可能完全不同。颜色、金属覆盖和轮廓连续性应分开评价。",
+      "遮留一条原始对照区，在固定光线下拍受测区和摩擦对材。每家样品都选相同小字和实地位置。",
+      "## 小字损伤为何要单看",
+      "缺失面积很小也可能改变一个字的读法。比较候选型号前，先请买方划出关键文字和不能破坏的位置。",
+    ],
+  },
+  // 烫金温度、压力、速度如何影响耐磨性
+  "3b3f8285a7fd81678c4ee67dd69eb235": {
+    revision: "c0a31da81d809b1d37971857e943ebd2171971af9461a4b28517949c28309e30",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub"],
+    titles: ["Testing Temperature Effects on Foil Wear Without Changing Speed","烫金温度改变后，怎样判断耐磨性是否改善？"],
+    en: [
+      "Keep pressure, speed and dwell fixed during the first temperature comparison. Check the die face after the line stabilises, not only the controller setting.",
+      "Use the approved operating range for the grade. Keep marked proofs at the baseline, after the change and on return to the baseline. Compare initial detail first, then rub matched samples after equal conditioning.",
+      "## A stronger bond may still fail the job",
+      "Reject an apparent wear gain if fine gaps close or the coating outside the logo shines. Where returning to baseline does not restore the first result, investigate drift before setting a new window.",
+    ],
+    cn: [
+      "第一轮温度对比保持压力、车速和停留时间不变。机台稳定后核对实际版温，不能只抄控制器读数。",
+      "在该型号允许的工艺范围内，保留基准、改变后和回到基准的样张。先检查初始细节，放置相同时长后再对磨。",
+      "## 粘得牢为什么仍可能判退",
+      "细间隙堵住或标志外涂层压亮，耐磨变好也不能直接采用。回到基准却不能重现首样，先查漂移再定新窗口。",
+    ],
+  },
+  // 包装后加工会影响烫金耐磨性吗
+  "3b3f8285a7fd816983aac9bc07183540": {
+    revision: "c3794a87580eeb8b16b1190383ad7b58ac83ef53f56d7e6d0820dbe9102f94c3",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["bindery","rub"],
+    titles: ["Which Finishing Step Introduced Foil Wear?","包装后加工哪一步开始磨金？"],
+    en: [
+      "Keep sequential samples through varnishing, cutting, folding and packing. The first damaged stage narrows the investigation more than a photograph of a finished reject.",
+      "Label consecutive sheets with the same location map. At each stop, compare exposed points, guide contact lines and folded edges against the previous specimen. Record elapsed time between operations.",
+      "## Use a bypass sample where practical",
+      "When the mark first appears after folding, keep one unfolded sheet from that stack. If it passes the same rub check, inspect contact in the folding path before ordering a new foil.",
+    ],
+    cn: [
+      "上光、模切、折盒、装箱逐段留样。找到第一道出现损伤的工序，比只有成品退货照片更容易定位。",
+      "同一批连续印张标明相同位置。每个节点对照上一张，看突出点、导向接触线和折边，并记工序间隔。",
+      "## 条件允许时保留跳步对照",
+      "折盒后第一次出现痕迹，就留同垛未折的样张。若按相同方法摩擦仍合格，先查折盒路线上的接触点，再谈换膜。",
+    ],
+  },
+  // How Temperature, Pressure and Speed Affect Foil Abrasion Resistance
+  "3b3f8285a7fd819e8a9acb8f55e7aabe": {
+    revision: "9bed80ab4e5b481138dbfea77fb9af7afc07ef02330fca3b7feb995ea9d7040f",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub"],
+    titles: ["Separating Speed, Dwell and Pressure in a Foil Wear Trial","耐磨试机如何拆分车速、停留与压力的影响？"],
+    en: [
+      "Start with the press controls that can actually vary independently. On a line where speed changes dwell, record the two as a linked condition.",
+      "Compare a normal-speed baseline with one approved speed change. Measure the die surface and note impression depth. Return to the baseline before beginning a separate pressure comparison.",
+      "## What can the run establish?",
+      "When only the speed and dwell pair changed, report a difference between operating conditions, not an isolated dwell effect. Repeat rubbing on equally conditioned proofs and retain the used carrier.",
+    ],
+    cn: [
+      "先确认机台哪些参数能独立改变。若车速与停留时间联动，应把它们作为同一组条件记录。",
+      "正常速度下先留基准，再在允许范围内改变一次速度。记录实际版温和压痕深浅，回到基准后再单独试压力。",
+      "## 这轮能下什么结论？",
+      "若改变的是速度和停留组合，只能说两组条件有差异，不能把效果单独归给停留时间。样品放置同样时长再摩擦，废膜也留好。",
+    ],
+  },
+  // 烫金牢度和耐磨性有什么区别
+  "3b3f8285a7fd81b1ba74d64dd261373f": {
+    revision: "58b291787856357bf491787489b8c7e6dd048a548ed00437d51bd8e07ab2e2ad",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub","structure"],
+    titles: ["Foil Adhesion and Surface Wear: Two Different Failures","烫金牢度和表面耐磨性有什么区别？"],
+    en: [
+      "Adhesion concerns where layers separate. Wear concerns how the exposed surface changes during rubbing. A good bond does not prevent every scuff.",
+      "Take adjacent specimens. Use the agreed adhesion check on the first and a documented rub check on the second. Keep an untreated section. Inspect both the transfer surface and the material removed.",
+      "## What does an intact silver patch mean?",
+      "If a gold tint wears away but the silver reflection remains, examine the decorative top layer. If the whole image lifts cleanly, investigate the bond beneath it. The corrective samples will be different.",
+    ],
+    cn: [
+      "附着力看哪一层从哪里分离，耐磨看表面受摩擦后怎样变化。粘得牢也可能磨花。",
+      "相邻取样，一份按约定做附着检查，另一份做有记录的摩擦检查。保留未测区，同时观察印件与被带走的材料。",
+      "## 留下银色说明什么？",
+      "金色磨淡但银色反射仍在，重点看表面色层。若整枚图形干净揭起，优先查下方结合。两种问题要送的对照样不同。",
+    ],
+  },
+  // 耐磨烫金纸常见问题 FAQ
+  "3b3f8285a7fd81b9b07cf816247e11bc": {
+    revision: "99983c3b7a81f9d1441fa6661a0995847b60c1868875c08178ce6e39e9fce4f1",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["Rub-Resistant Foil FAQ: Finish, Folding and Handling","耐磨烫金纸问答：亮度、折痕和手持"],
+    en: [
+      "A wear-resistant finish does not make metal immune to a sharp crease. Decide which damage the pack must withstand before choosing the proof.",
+      "Will a matte foil hide wear? Compare its rubbed and untouched halves at the same angle; polishing may show as a bright patch. Can a flat test approve a folding lid? Keep an assembled lid and inspect its hinge separately.",
+      "## Does a hand rub replace an instrument test?",
+      "A hand check can locate a weak area quickly. For a purchase dispute, record the chosen procedure, test material, load and limit on matching samples so both parties can repeat it.",
+    ],
+    cn: [
+      "耐磨表面不等于能承受任意压痕。先确定包装要承受哪种损伤，再选择打样项目。",
+      "哑金能遮住磨损吗？相同角度对照摩擦前后，抛亮可能形成亮斑。平张通过能否直接签翻盖？要留成型盒盖单看铰接处。",
+      "## 手擦可以代替仪器吗？",
+      "手擦可以快速定位弱区。涉及交货争议，双方应在配对样上写清方法、对材、负载和限度，才能重复判断。",
+    ],
+  },
+  // 不同纸张烫金耐磨测试如何进行
+  "3b3f8285a7fd81bb90a4d892cb2aecfb": {
+    revision: "64f95d69c0347a8e4f11c703f688e12639b6786b8b4f2628f9f82e565963ea22",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Comparing Foil Wear Across Paper Stocks","不同纸张的烫金耐磨怎样公平比较？"],
+    en: [
+      "Run a common-condition screen and a separate best-approved-condition trial. They answer whether papers share a setup and what each can achieve.",
+      "Use one die, one grade and the same printed patch for the first pass. Mark which stocks show missing areas before rubbing. For the second pass, note all permitted adjustments against each paper.",
+      "## Keep the two rankings separate",
+      "An embossed sheet may need different contact than a smooth one. Report initial coverage and later wear for each trial rather than treating a poor initial print as an abrasion loss.",
+    ],
+    cn: [
+      "先用共同条件筛一次，再按各纸张认可的条件分别试。前者看能否共用设置，后者看各自能做到什么。",
+      "第一轮同版、同型号、同一图案。把摩擦前已露底的纸张标出来。第二轮则按每种纸记录获准的参数变化。",
+      "## 两张结果表不要混排",
+      "压纹纸与平滑纸需要的接触条件可能不同。每轮分别记录初始覆盖和磨后损伤，不把最初没烫上的区域当成磨掉的。",
+    ],
+  },
+  // Can Post-Processing Affect Hot Stamping Foil Abrasion Resistance?
+  "3b3f8285a7fd81bd87e8e0d73f8594ef": {
+    revision: "fc84275fe061245163c79745feb672fc1f515dbc1507820f91b3f052f39b0897",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub","varnish"],
+    titles: ["Does a Protective Finish Improve Foil Wear After Printing?","烫金后增加保护涂层，真的更耐磨吗？"],
+    en: [
+      "A protective layer is worthwhile only if the finished box wears better and the approved reflection is preserved. Compare coated and bare foil together.",
+      "Split a consistent metallic panel into a coated half and a retained reference. After the specified conditioning, rub comparable areas in the same direction. Inspect the transition line for edge lifting.",
+      "## Trace what changed under the coating",
+      "When only the coated half hazes, compare an untouched coated specimen before attributing the change to wear. If an extra pass is necessary, include its yield loss in the quote.",
+    ],
+    cn: [
+      "是否加保护层，要同时看成盒磨损有没有改善、签样要求的反光是否还在。罩光与裸箔要同版对比。",
+      "将一块均匀金属面分成罩光与裸箔两半，按约定放置后同方向摩擦可比区域。检查两区交界有没有翘边。",
+      "## 分清是保护层变了还是箔层变了",
+      "只有罩光半面发雾，先检查未摩擦过的罩光样再判是否磨损。若必须增加一道工序，把该工序损耗计入报价。",
+    ],
+  },
+  // How to Test Foil Abrasion Resistance on Different Papers
+  "3b3f8285a7fd81c68f7ce2e8fbe823fa": {
+    revision: "641eff8fa45dda1d589afdb1b10eba9fdd99dca3df85ef4a4186c5e53b457aa7",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["A Rub Test Layout for Smooth and Textured Paper","平滑纸和纹路纸怎样布置烫金耐磨试样？"],
+    en: [
+      "A strip cut along a ridge can make a textured board look stronger than it is. Include the high points, valleys and both travel directions.",
+      "Print a solid patch across several repeats of the texture. Mark the machine direction on the back. Photograph the same area under fixed lighting before the test and place adjacent strips at right angles in separate trials. Keep the rubbing face and load identical.",
+      "## When to keep a separate limit",
+      "If only the ridges polish, report the change in appearance separately from newly exposed paper. Keep an untouched strip as a visual limit sample. Compare smooth stock using the same patch, not a small logo that changes the contact area.",
+    ],
+    cn: [
+      "沿着单道凸纹取样可能高估纸面的耐磨表现。试样要覆盖凸面、凹谷和两个摩擦方向。",
+      "让同一块金色实地横跨几个纹路周期，在背面标纸张丝向。固定光线拍下测试区，取相邻两条样，分别沿纹和横纹试，用相同的对磨面与载荷。",
+      "## 什么情况要分开判定",
+      "只在凸纹处变亮时，把光泽变化和新增露底分开记录，留未擦过的样作外观对照。平滑纸也用同一块实地，不能改用小标志，接触面积会不同。",
+    ],
+  },
+  // What Is the Difference Between Foil Adhesion and Abrasion Resistance?
+  "3b3f8285a7fd81dcaac9de6c7c64511b": {
+    revision: "01cbf8c9be6769cf599b04465ffe7c1e926d11bdb752f60b5ef64a7e98fc0c49",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub","structure"],
+    titles: ["Foil Adhesion or Wear? Read the Face That Came Away","烫金附着差还是表面不耐磨？先看脱落面"],
+    en: [
+      "A clean lift from a printed sheet and a dull streak on intact foil call for different investigations. Save both sides of the failed specimen.",
+      "On adjacent marks, run the agreed bond check on one and a rub comparison on the other. Keep a third mark untouched. Examine the underside of any lifted piece and the paper beneath it. Paper fibres or coloured coating are clues that the failure extends below the foil.",
+      "## Why the sequence matters",
+      "A bond check can start a tear that the rub then enlarges. If a buyer needs that sequence, label it as a combined test and retain the two independent results. A rub method alone does not measure bond strength.",
+    ],
+    cn: [
+      "整片离开印刷面和烫层还在但表面磨暗，排查路径不同。把失效位置和脱落物一起留下。",
+      "在相邻图案上分别做约定的附着检查和对磨，第三枚不动。观察脱落物背面和纸面。若带有纸纤维或底色涂层，破坏位置可能比烫层更深。",
+      "## 为什么不在同一枚标志上连做",
+      "附着检查可能先拉出裂口，后续摩擦又把裂口扩大。客户确实要求连做时，应单列组合试验，并保存两项独立结果。摩擦次数不能换算成黏结强度。",
+    ],
+  },
+  // Abrasion-Resistant Hot Stamping Foil FAQ
+  "3b3f8285a7fd81e49ddcd534761c7897": {
+    revision: "7a1c4d0c787fad01dce28932d0867895ece39e8e1d669b529d6cf6690906b483",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["Can Two Buyers Share a Foil Rub Test Report?","同一份烫金耐磨报告，另一款包装能沿用吗？"],
+    en: [
+      "Use an existing report to shortlist a foil, not to approve a different surface. Start by matching the finished layer that actually touches the foil.",
+      "Does a new paper weight invalidate everything? Check whether the coating, surface profile and backing have changed. Does a matching colour code prove the same durability? Ask whether the protective face and adhesive system are also the same. Can a dry result stand in for a wet wipe? Keep those exposures separate.",
+      "## A practical bridge between jobs",
+      "Stamp the approved and new materials side by side using one retained roll. Test the exact area that will touch the insert or sleeve. Attach this comparison to the original report and identify the order it covers.",
+    ],
+    cn: [
+      "旧报告可用来筛选型号。要判断能否沿用，先比对与烫层实际接触的最后一道表面。",
+      "换克重是否必须重测？先查涂层、表面轮廓和承托有没有变。同一色号能否说明耐磨相同？还要核对保护面和胶系。干摩擦能否代替湿擦？两项接触条件不同，应分别验证。",
+      "## 两张订单之间怎样补证",
+      "用同一保留卷并排烫旧材料和新材料，选与内托或套盒实际接触的位置试。把对比结果附在原报告后，注明适用的工单范围。",
+    ],
+  },
+  // 如何向供应商确认烫金纸耐磨性能
+  "3b3f8285a7fd81ea8b0ed13ce6e47faa": {
+    revision: "4de828c9b7432c1bb12d9c712087be67af2e1b68153b8cbb2f19281c6188cba1",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["rub"],
+    titles: ["Ask a Foil Supplier for the Failed Samples, Too","向烫金纸供应商确认耐磨性，为什么还要看不合格样？"],
+    en: [
+      "A polished approval sample shows the target. A borderline sample tells production where to stop accepting a change in gloss or colour.",
+      "Ask the vendor for a matched set from one job: an untreated reference, the last acceptable piece and the first rejected piece, if a failure was observed. Each should have a roll code, paper finish, contact material and inspection interval. If testing ended without failure, request that statement instead.",
+      "## Make the standard usable at receiving",
+      "Both parties should review these samples under agreed light and viewing angles. Photograph the label on the back as well as the visible face so the next delivery can be traced to the agreed comparison.",
+    ],
+    cn: [
+      "签样说明目标，临界样才告诉现场光泽或颜色变到什么程度需要停下来确认。",
+      "向供应商要同一工单的未测样、最后合格样和首次不合格样。每件注明卷号、纸面、对磨材料和检查间隔。如到规定次数还未失效，就让对方据实写明停止点，不要求编造失效样。",
+      "## 收货时怎么用",
+      "双方按约定光源、角度看样，正面和背面的编号一起归档。下一批到货，检验员就能找到双方认可的判定依据。",
+    ],
+  },
+  // How to Write a Hot Stamping Foil Abrasion Test Report
+  "3b3f8285a7fd81f4b159cd8a443c8cd4": {
+    revision: "218ade002854e47f6c71cda37d71eaa586386b82a210799762269428baf8bf84",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Writing a Foil Rub Report When the Failure Is Between Checks","烫金磨损发生在两次检查之间，报告怎么写？"],
+    en: [
+      "If a mark passes one inspection and fails the next, report an interval. The later count is the first observed failure, not necessarily the onset.",
+      "For example, suppose a border is intact at 100 cycles and broken at 125. Record both observations, the definition of a cycle and the inspection method. Do not calculate an average lifetime of 112.5 cycles from these two observations.",
+      "## How to tighten the interval",
+      "Use fresh matched specimens and shorter agreed inspection intervals near the transition. Keep the individual results, including any runs stopped before failure. Attach labelled before-and-after images and identify the exact area inspected.",
+    ],
+    cn: [
+      "上一次检查通过、下一次不通过，报告应写区间。后一个次数是首次观察到失效，不一定是磨损刚发生的时刻。",
+      "例如边线在 100 次检查时完整，到 125 次检查时断开。写明两次观察、一个循环的定义及观察方法。不能凭这两次观察写成平均寿命 112.5 次。",
+      "## 怎样缩小区间",
+      "另取同批新试样，在预计变化附近缩短约定检查间隔。保留各件结果，提前停机未失效的也要写。附带编号的前后照片，圈出具体检查区域。",
+    ],
+  },
+  // 茶叶盒烫金掉金怎么解决
+  "3b3f8285a7fd811596d4f500990b6663": {
+    revision: "e18ef757681f5acf9b5e0558bf174116d706a795675e697777f2839b0527c748",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["rub","food"],
+    titles: ["Gold Loss on a Tea Box: Does the Inner Tin Touch the Lid?","茶叶盒盖面掉金，内罐会顶到烫金位吗？"],
+    en: [
+      "A tea box that passes flat and scuffs only after packing needs a loaded-box check. Look for a raised spot above the tin or insert.",
+      "Compare one empty box and one with a production insert and a representative sealed pack. Photograph the lid edge-on. Lay a transparent outline of the tin positions over the marks on the face. Compare the location with contact from the next box in the stack.",
+      "## Which change should be tested first?",
+      "If damage tracks the rim, compare fit or clearance before swapping foil. If empty and filled lids both shed at untouched edges, return to the surface and transfer proof. A cosmetic check on the outside does not qualify packaging for food contact.",
+    ],
+    cn: [
+      "茶叶盒平张合格、装罐后才擦花，先看内罐或托盘是否让盖面局部隆起。",
+      "取空盒和装好量产内托、等效密封样罐的盒各一，侧拍盖面。用透明片描出罐位，叠在正面损伤照片上，再对照上层盒底实际接触处。",
+      "## 先试什么改变？",
+      "若伤痕沿罐口一圈，先试装配间隙；空盒和装罐盒在未接触的边缘都掉，则回查面纸和转移。外观合格不能替代食品接触适用性确认。",
+    ],
+  },
+  // No-Flaking Hot Foil Solutions for Perfume Boxes
+  "3b3f8285a7fd8129a80fc1b3a85e864e": {
+    revision: "d42788cf5097865bca6b043e4c2e24875c31d7bc7b58b11a38b38d7fa9d01648",
+    reviewed: "2026-12-26",
+    next: "cosmetic",
+    sources: ["rub"],
+    titles: ["Perfume Carton Foil: Trace Scratches from the Overwrap Seam","香水盒烫金出现直线划痕，如何核查外包膜接缝？"],
+    en: [
+      "A scratch that repeats at the overwrap overlap calls for a seam-position comparison. General rubbing across the logo may miss it.",
+      "Retain a carton before wrapping, one after wrapping and one after removal of the film. With the wrap still fitted, mark the seam position on a drawing. Check the same fine metallic stroke on all three pieces under raking light.",
+      "## Look through the film and then without it",
+      "A line visible only through the film can be optical. A scratch that stays on the foil and shifts with an approved change of seam position points to contact. Keep any fragrance exposure test separate from this dry check.",
+    ],
+    cn: [
+      "划痕总出现在透明外包膜搭接处，要对照接缝位置。只对整个标志做往复摩擦可能复现不了。",
+      "留包膜前、包膜后和拆膜后三个状态。未拆前把接缝标在刀模图上。用侧光对照三件样品同一笔金色细线。",
+      "## 隔膜和拆膜要各看一次",
+      "只有隔膜看才出现的线可能是光学效果。若拆膜后伤痕还在，且随获准改变的接缝位置移动，先查接触。香精接触另做，不与这项干态检查混判。",
+    ],
+  },
+  // 书封和画册封面耐磨烫金方案
+  "3b3f8285a7fd812fb012d76d0161c5c2": {
+    revision: "2d666ef970c109e351511bbd311a7b550bf8c86bc2534c1e2590467344989462",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["bindery","rub"],
+    worksheet: true,
+    titles: ["Book Cover Foil Wear: The Hinge, Spine and Fore Edge","书封和画册烫金耐磨，书槽、书脊和切口怎样留样？"],
+    en: [
+      "Use an actual bound copy. Wear at the fore edge comes from different contact than a crack running along the hinge.",
+      "Keep a flat proof, a bound copy before use and a second copy for opening trials. Mark where foil crosses the joint. Compare the outer corners after handling and inspect the spine from the same angle before and after opening.",
+      "## Separate reading from shelf contact",
+      "If cracks follow the joint on opening, compare an inset border with the original artwork. For marks confined to shelf-facing edges, repeat the pull against the actual slipcase. Count acceptable bound copies when comparing costs.",
+    ],
+    cn: [
+      "用装订成册的样书检查。切口侧磨损和沿书槽的裂纹，接触方式不同。",
+      "保留一张平样、一本刚装订未翻阅样和一本开合样。在图上标出跨书槽的烫印。拿取后对比外角，翻开前后从同一角度看书脊。",
+      "## 翻阅和抽取分开测",
+      "裂纹沿开合线走，就把边线内收后与原稿对比。只有抽取边磨亮，换实际函套重复抽取。比成本按合格成书数算，不按平张印数。",
+    ],
+  },
+  // Why Wine Box Packaging Needs Abrasion-Resistant Hot Stamping Foil
+  "3b3f8285a7fd8133a02ce3ad030599e7": {
+    revision: "48f32032edf75154ffdc5f404de27ce96261db01ccb9d79702f1a63ca434d772",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["rub"],
+    titles: ["Wine Carton Scuffs: Check the Divider and Bottle Load","酒盒烫金擦伤，怎样分辨隔板和瓶重的影响？"],
+    en: [
+      "A vertical mark on a wine carton can follow a case divider rather than a defect in the foil roll. Map the shipping contacts first.",
+      "Pack representative weighted cartons into the normal case. Number the positions, identify which panels touch partitions and retain an unpacked carton. Compare the same foil area on an outside position and a centre position.",
+      "## Read the contact pattern",
+      "A narrow vertical stripe matching a board edge suggests testing a changed divider edge or orientation. An entire panel that loses metal on first handling warrants a bond check. Confirm the revised pack after another full packing cycle.",
+    ],
+    cn: [
+      "酒盒竖向磨痕可能来自运输隔板。先把实际装箱接触面画出来，再查箔卷。",
+      "按实际装箱方式放入等重量样盒，标上箱内位置与隔板接触面，另留未装箱样。对比靠箱壁和居中位置的相同烫印区域。",
+      "## 按磨痕分布决定复试",
+      "窄竖条与隔板边缘重合时，试改隔板边缘或朝向。刚拿起整面就掉，先查附着。修改后按完整装箱顺序再验，不能只在散盒上摸一次。",
+    ],
+  },
+  // How to Choose Abrasion-Resistant Foil for Cosmetic Boxes
+  "3b3f8285a7fd813b883ef14fd6ba3dba": {
+    revision: "33c055a6ee6f7766dafb4871806d0dec8596b36ee8f5c9adad1ed24a0cc6c2b6",
+    reviewed: "2026-12-26",
+    next: "cosmetic",
+    sources: ["rub","fine"],
+    titles: ["Choosing Foil for Cosmetic Cartons That Share a Retail Tray","同一陈列托盘里的化妆品盒，怎样选耐磨烫金？"],
+    en: [
+      "Compare foil against the neighbouring carton finish. A polished logo and a scratched adjacent box can fail the same retail brief.",
+      "Arrange finished cartons as stocked in the tray. Record whether a raised mark meets a matte panel, a varnished area or another metallic image. Retain both sides of each pair and repeat with a fresh pair for the alternative finish.",
+      "## Use two acceptance views",
+      "Read small type face-on for loss of detail. Tilt both cartons under the same light to compare polishing. Ask the buyer to approve both views and mark the contact zone, not simply a colour chip.",
+    ],
+    cn: [
+      "用相邻盒的真实表面对磨。标志本身完好，旁边的盒面被刮花，也可能不符合陈列要求。",
+      "按陈列方向摆好成盒，记录凸起烫印碰到的是哑面、上光面还是另一块烫金。每组保留两个接触面，换效果时另取新的一对。",
+      "## 把两个观察角度写进签样",
+      "正看小字有没有缺笔，再在同一光线下转动两只盒看有无局部抛亮。让采购确认两个角度和接触区，不能只签一片金色色样。",
+    ],
+  },
+  // 标签和吊牌用不掉金烫金纸
+  "3b3f8285a7fd8146b972f4f22add563a": {
+    revision: "47b9755e4ec944e24edfe72ca9ddacb065ea605204766d3125169a8d8220f945",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub","fine"],
+    titles: ["Hangtag Foil Loss Around the Eyelet and Cord","吊牌孔边掉金，冲孔还是穿绳造成的？"],
+    en: [
+      "Inspect one tag before punching, one after punching and one after threading. A finished tag alone cannot show when the edge fractured.",
+      "Keep the punch direction and foil face identified. Match a magnified view of the hole rim to the artwork. Look for a break on the exit side, a shiny path under the knot or a narrow split running into the metallic border.",
+      "## Test the clearance before a material change",
+      "If the defect exists before threading, compare hole clearance and punch condition. If it starts after tying, keep the hole and change only cord contact. Confirm both the tag and any surface the tag can rub in use.",
+    ],
+    cn: [
+      "分别留冲孔前、冲孔后、穿绳后三种样。只看成品很难知道在哪一步开裂。",
+      "标注冲孔方向和烫印面，放大孔沿与图稿对照。看出口侧有无崩边、绳结下方有无亮痕、裂口有没有延伸到金色边框。",
+      "## 先验证避让再换材料",
+      "穿绳前已有崩口，比较孔位留白和冲孔状态；打结后才出现，保留孔位，只改绳索接触。还要检查吊牌在使用中可能碰到的产品表面。",
+    ],
+  },
+  // 化妆品盒用耐磨烫金箔的选择方法
+  "3b3f8285a7fd814aa4cbfe84bb41ac2a": {
+    revision: "62c76bcf8ce9529dcdad4122c8e0028374d79eccab6f41ee81c9728bdf616690",
+    reviewed: "2026-12-26",
+    next: "cosmetic",
+    sources: ["rub"],
+    titles: ["A Foil Approval Card for Lipstick and Palette Cartons","口红盒与彩妆盘外盒，如何共用一张烫金签样卡？"],
+    en: [
+      "Use one colour reference but separate wear zones for each pack. A narrow lipstick carton and a broad palette box do not get picked up in the same place.",
+      "Mount a swatch from each finished board beside the master. Mark the lipstick end flap and the palette thumb opening on a die-line print. Inspect fine reversed type and the widest metallic area after the actual assembly sequence.",
+      "## Record what may be shared",
+      "A matching shade transfers the colour decision only. Keep a separate result for edge wear on the flap, polishing at the thumb cut and any wipe exposure required by the brand. Sign off by SKU and surface finish.",
+    ],
+    cn: [
+      "色泽可以共用一块参照，耐磨位置应分开。细长口红盒与宽彩妆盒的拿取位置不同。",
+      "将两款量产盒面样并排贴在标准色旁。在刀模图标出口红盒端盖和彩妆盒指扣。按实际装配顺序完成后，检查最小反白字和最大金色实地。",
+      "## 标注可以沿用的范围",
+      "颜色一致只能确认色泽。端盖边缘磨损、指扣抛亮以及品牌要求的擦拭接触分别记录。签样写明货号和表面处理。",
+    ],
+  },
+  // How to Fix Foil Flaking on Tea Boxes
+  "3b3f8285a7fd8158a374ca9dc7104abb": {
+    revision: "bbd1232b4213204dc736efec61948d84cf0b5c2990671ecd23a068519029c702",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["structure"],
+    titles: ["Why Tea Box Foil Lifts Only When the Seal Is Removed","茶盒撕封签才掉金，怎样复现？"],
+    en: [
+      "When the seal lifts a metallic border, compare the seal path with an unsealed control. Repeated rubbing does not reproduce a single peel.",
+      "Stamp one batch of wrapped lids. Retain an unsealed lid, one sealed across a plain panel and one across the foil. Keep seal stock, application time and storage conditions the same. Photograph both the removed seal and lid.",
+      "## What remains on the seal?",
+      "If the plain panel also loses its coating, start with the surface system and seal choice. If the problem is confined to the overlap, try moving the seal clear of the border. Recheck the intended seal function with the pack owner.",
+    ],
+    cn: [
+      "撕封签带起金边时，拿未贴封签样和实际粘贴路径比较。一次揭离与往复摩擦不是同一动作。",
+      "同批面纸做三件盒盖，分别不贴、贴在空白区、跨烫金区。封签批次、贴合时长和放置环境一致。揭开后把封签背面与盒盖一起拍照。",
+      "## 封签上留下了什么？",
+      "空白区也带起涂层，先查纸面与封签搭配。只在交叠处出现，就试把封签移出金边，同时请包装负责人复核原有封签功能。",
+    ],
+  },
+  // 礼品盒耐磨烫金纸应用指南
+  "3b3f8285a7fd815ea460f436a63080a9": {
+    revision: "4ea702db2532457fbd3a2c7874e805e8da86f7b0d9b878a95742953acfbe9abf",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["rub"],
+    titles: ["Rub Marks on Drawer Gift Boxes: Check Sleeve Clearance","抽屉礼盒的烫金拉痕，先查外套间隙"],
+    en: [
+      "A long scratch parallel to the drawer travel often has a matching contact inside the sleeve. Examine the empty sleeve before the next foil trial.",
+      "Mark the first point of resistance and measure its distance from the mouth. Compare it with the glue flap, turned edge and any raised foil. Run an undecorated dummy and a decorated drawer made to the same dimensions.",
+      "## Does the scratch follow the sleeve?",
+      "Cross-pair drawers and sleeves. If the scratch follows one sleeve, inspect the internal projection and fit. If it follows one drawer, compare its build and foil height. Verify the corrected pair with the final insert in place.",
+    ],
+    cn: [
+      "与抽拉方向平行的长划痕，要找外套内侧是否有对应接触处。再次换箔前先拆看空套。",
+      "标出第一次卡顿的位置和离套口的距离，与糊口、包边及浮凸烫金对照。用外形尺寸一致的白样抽屉和装饰后抽屉比较。",
+      "## 划痕跟着外套走吗？",
+      "互换两套外套和抽屉。划痕跟某只套走，查内侧突起和配合；跟某个抽屉走，查成型尺寸与烫凸高度。修正后带最终内托复查。",
+    ],
+  },
+  // Abrasion-Resistant Hot Stamping Foil for Paper Bags
+  "3b3f8285a7fd8166a241f2a98a9226b1": {
+    revision: "c57fa8cc5f5d89b36f8d45e1f7eabda7ca8c4c07bb8963724499bc03787a7016",
+    reviewed: "2026-12-26",
+    next: "bags",
+    sources: ["rub"],
+    titles: ["Foil on Paper Bags: Prevent Handle Rub in Flat Packs","手提纸袋平叠出货，怎样避免提绳擦伤烫金？"],
+    en: [
+      "Check the handle position once the bags are folded for shipment. A cord on the next bag may contact a logo that is clear when the bag hangs.",
+      "Lay out three consecutive bags as packed. Draw the outline of each knot, reinforcement and cord on a transparent overlay. Compare the unbundled control with a bundle packed using the regular fold and one with a revised handle tuck.",
+      "## Evaluate the opposite face as well",
+      "A shifted mark that follows the knot points to a packing change. Check that the new tuck does not move pressure onto the reverse print. Record bag count and bundle arrangement with the approved sample.",
+    ],
+    cn: [
+      "纸袋展开时标志旁边没有绳子，平叠后上一个袋子的提绳却可能正压在标志上。",
+      "按装箱方向连续摆三只纸袋，用透明片描出绳结、补强片和绳子的投影。以未打包样作对照，比较正常折法和改变收绳位置后的成包样。",
+      "## 另一面也要检查",
+      "痕迹随绳结移动，优先调整包装方式。新收法还要看是否把压力移到背面印刷。签样同时标明一捆数量和堆叠方向。",
+    ],
+  },
+  // Abrasion-Resistant Hot Stamping Foil for Gift Boxes
+  "3b3f8285a7fd81718288d3535d7fbf0d": {
+    revision: "a4b4ebd8edcb1ab26ea97ed6d8dd9f8e020c57385461f9241579a42e318adb68",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["rub"],
+    titles: ["Gift Box Lids: Match Foil Scuffs to the Corner Wrap","天地盖礼盒金边磨白，怎样核对包角？"],
+    en: [
+      "Corner wear that appears only after the lid is fitted may follow a thick overlap of turned-in paper.",
+      "Number the four corners of a lid and base. Take a flat proof and a wrapped proof, then fit the lid in both permitted orientations on a square box. Record where it binds and which foil edge changes.",
+      "## Use the corner numbers",
+      "Damage staying with one base corner suggests a local fit issue. Damage following a decorated corner even before fitting calls for a look at the wrap fold and artwork clearance. Confirm both empty and filled boxes.",
+    ],
+    cn: [
+      "盒盖装上后才出现的边角磨白，可能对应包边纸局部重叠。",
+      "给盖和底各四角编号，保留平张和裱好未套盖的样。方盒按允许的两个方向试套，记下卡顿位置和金边变化。",
+      "## 怎样读角号",
+      "伤痕总跟某个底角，先查局部配合。若烫金角在套盖前已经损伤，就看包边折位和图案避让。空盒和装货盒都要确认。",
+    ],
+  },
+  // 香水盒不掉金烫金解决方案
+  "3b3f8285a7fd817b8fc6cc675fc32a43": {
+    revision: "7b6422f9d5ebad854f857c19f140927acbb3801ab3525862767cee36f0eb665c",
+    reviewed: "2026-12-26",
+    next: "cosmetic",
+    sources: ["fine","rub"],
+    titles: ["Fine Gold Rules on Perfume Boxes: A Two-Width Proof","香水盒细金框断线，怎样做双线宽样？"],
+    en: [
+      "Put the original rule and a slightly wider approved alternative on the same sheet. Only compare wear after both lines have transferred completely.",
+      "Include a straight length, a tight corner and a gap beside small type. Photograph each before handling. Use identical backing and check the same points after converting. A fine gap filled at the start cannot be accepted just because its neighbour resisted rubbing.",
+      "## Decide with the designer",
+      "Show the two proofs at actual size as well as magnified. If the original line is clean on a flat but breaks only at a fold, test moving it away from the crease before changing the visual weight around the whole box.",
+    ],
+    cn: [
+      "同张纸上放原线宽与设计方许可的加宽版。两条线都转移完整后，再谈哪条耐磨。",
+      "试样含直线、小转角和小字旁的间隙。加工前逐处拍照，用相同承托，模切后复核原位置。原来就堵住的间隙不能因旁边的线耐磨而放行。",
+      "## 让设计方看到差别",
+      "同时展示原大和放大样。原线平张清楚、只在折位断，先试移出压痕，不必把整圈边框都加粗。",
+    ],
+  },
+  // 手提袋包装耐磨烫金解决方案
+  "3b3f8285a7fd81808c33dd04c18d565b": {
+    revision: "86b349cc5889a750ddd3ab3765588a422a015fde97cba2e755ea96977de0bb15",
+    reviewed: "2026-12-26",
+    next: "bags",
+    sources: ["bindery"],
+    titles: ["Foil Cracks at a Paper Bag Gusset: Where to Move the Logo","纸袋侧折位烫金开裂，标志怎么避让？"],
+    en: [
+      "The folding pattern of an actual bag can put a metallic stroke through two reverse bends. Mark the finished folds on a flat proof.",
+      "Flatten an unused converted bag and trace the outer edge, return fold and glue lap. Overlay the foil separation. Compare the original logo and a shifted version on the same board, opening each to the intended packed depth.",
+      "## A fold is not a rub test",
+      "A straight break on the return fold should be evaluated during opening. Scuffs on an unbent panel call for a stack contact test. Retain the unfolded master with the signed artwork for the next converting run.",
+    ],
+    cn: [
+      "成袋的侧风琴位可能让同一条金线经受两次反向弯折。需要把真实折线还原到平张上。",
+      "拆平一只成品空袋，描出外折、回折和搭口，再叠上烫金分色稿。用同纸对比原标志和移位版，展开至预期装货厚度。",
+      "## 折裂和磨花分开判",
+      "回折处的直裂纹按开合检查，未弯折大面上的擦伤另查堆叠接触。把展开实样和签字图稿一同留给下一次制袋。",
+    ],
+  },
+  // Abrasion-Resistant Foil for Book Covers and Catalogs
+  "3b3f8285a7fd8182b158fe47cf9d6aff": {
+    revision: "ee494b9e8cb5551bb04c0570478fae456277de8da4c747f219d8c6a055ecbb9e",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["bindery","rub"],
+    titles: ["Catalog Cover Foil Transfers to the Next Copy: A Stack Test","画册封面金色蹭到下一本，怎样做堆叠对照？"],
+    en: [
+      "Keep the facing back cover when a metallic impression appears between copies. A loose particle, a mirror image and a gloss mark point to different checks.",
+      "Mark consecutive covers from the same run. Pair front to back exactly as stacked after binding. Compare with a separate pair kept apart for the same interval. Photograph both sides before brushing or wiping either surface.",
+      "## When is a rub comparison useful?",
+      "If a mirror image forms without sliding, review the finish and stacking stage first. If damage appears only during separation by sliding, compare surface friction with the actual opposite stock. Record the wait between finishing and stacking.",
+    ],
+    cn: [
+      "画册相邻两本之间有金印时，背封也要保留。散落碎点、完整反印和单纯压亮需要分别检查。",
+      "把同一批连续几本编号，按装订后的朝向让封面和下一本封底接触。另留同样时间但分开放的样。刷拭前先拍两面。",
+      "## 什么时候再做耐磨对照？",
+      "未滑动便出现完整反印，先查面层与堆放时点。只有抽滑分开才有痕迹，就用真实对面纸张试摩擦。记录整饰到堆放之间的时间。",
+    ],
+  },
+  // 酒盒包装为什么需要耐磨烫金纸
+  "3b3f8285a7fd81949d35db1171e2defd": {
+    revision: "5e95c38c010ec5233969a738f1ceb945ee4e3f39956370bd3a90fa1d60f1c74c",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["rub","fine"],
+    titles: ["Wine Box Medallions: Testing the High Points of Embossed Foil","酒盒烫凸徽章，凸面和边肩怎么验耐磨？"],
+    en: [
+      "A raised crest may carry most of the contact when boxes touch. A flat foil swatch misses the crown and shoulder entirely.",
+      "Keep a flat impression and an embossed impression from matched material. Mark the crown, slope and surrounding flat area. Compare them immediately after forming and again after contact with a finished carton in its shipping orientation.",
+      "## Choose the next proof by location",
+      "Cracks already on the shoulder call for a forming comparison. A crown that dulls only after contact calls for a pack-spacing or relief-height comparison. Check the approved crest in side light so loss of relief is not mistaken for a shade change.",
+    ],
+    cn: [
+      "酒盒相碰时，突起的徽章可能最先受力。平面烫金色样无法代表凸顶和边肩。",
+      "同料保留平烫和烫凸样，标出顶部、斜肩和周围平面。成型后立即观察，再按实际装运方向与相邻成盒接触后复查。",
+      "## 按缺陷部位选下一轮样",
+      "斜肩成型后已有裂纹，先比成型。只有接触后顶部发暗，就试间距或浮凸高度。侧光看签样，避免把浮凸变平误当成色差。",
+    ],
+  },
+  // No-Flaking Hot Stamping Foil for Labels and Tags
+  "3b3f8285a7fd819fb0fbdae265e8fa8e": {
+    revision: "0dd863dbfc410e639a459eaf4558ecd959e74d57c84e4f2af0682e3264b8efa7",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["academy","barcode"],
+    titles: ["Foil Dust on Labels: Is It Coming from the Die Cut?","标签烫金边缘掉屑，怎样排查模切？"],
+    en: [
+      "Save the waste matrix. A sliver along the die line is different from metallic dust already present on the incoming web.",
+      "Compare labels at the same repeat before cutting, after cutting and after matrix removal. Observe the gap from decoration to cut on each lane and photograph the waste edge. Keep a strip from a plain section of the same stock.",
+      "## Follow the stage that creates debris",
+      "A clean printed web that sheds only at stripping calls for a registration and clearance review. If a code is nearby, verify the final label on the pack; a single successful phone scan is not print quality verification.",
+    ],
+    cn: [
+      "保留排废边。刀线旁出现的细金条和进模切前卷面已有的金粉，要分开判断。",
+      "分别取模切前、模切后、排废后同版位的样。逐列核对金边到刀线的实际距离，拍下废边，另取同材料无烫金处。",
+      "## 按首次掉屑工序追查",
+      "进料干净、排废时才有屑，先看套准和避让。附近有条码时，要在实际贴标后做质量验证，不能把手机偶尔扫通当成检验通过。",
+    ],
+  },
+  // A Complete Rub-Resistant Foil Strategy for Premium Paper Packaging
+  "3b3f8285a7fd81a7a904d9989962d009": {
+    revision: "bcdb9068ea6d4ac3a6a70cb71e2b5c155beaa543ee7587fc1cddf13ef0f9b783",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["bindery","rub"],
+    titles: ["How to Set a Foil Wear Budget Across Finishing Steps","高端纸包装烫金磨损，怎样分工序追踪？"],
+    en: [
+      "Ask each station to keep one matched reference. A final-box inspection can show loss but cannot identify which process introduced it.",
+      "Choose a repeat and mark three zones: the fine name, a solid patch and a fold. Retain labelled samples after stamping, cutting, folding and packing. Compare each with the preceding sample, using one unchanged specimen to check the viewing setup.",
+      "## Which station should act?",
+      "If the first change appears at cutting, follow the board through that step before changing foil. Never add rub counts from separate specimens as though they were a single lifetime. Confirm the revised route with a complete finished pack.",
+    ],
+    cn: [
+      "每道工序留可互相对照的样。只检成盒能看到损失，却不易判断从哪一步开始。",
+      "选定同一版位，标出细字、实地和折位。在烫印、模切、折盒和包装后分别留编号样。相邻工序逐一比较，并用一件未动样核对观察条件。",
+      "## 先找哪道工序改？",
+      "变化从模切开始，就先追这道工序。不能把不同试样的摩擦次数相加，当成同一件的使用寿命。改后重新走完整流程。",
+    ],
+  },
+  // 精品盒包装用抗摩擦烫金纸
+  "3b3f8285a7fd81b0ad29dcb22092fce6": {
+    revision: "d12b545731be248f5a4a84cef5cb73db1447717938ca6527f4b1a40e44c5782f",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["rub"],
+    titles: ["Rigid Box Foil Scuffs Under a Ribbon or Magnetic Flap","精品盒丝带和磁吸翻盖下的金印为什么磨亮？"],
+    en: [
+      "Check moving trim before specifying a tougher foil. Ribbon edges and the tip of a closing flap can trace the same arc repeatedly.",
+      "Open a finished box slowly and mark the path on a transparent overlay. Compare one box with the normal trim and a matched proof without that contact, keeping the foil and wrap unchanged. Check both the metal and adjacent paper.",
+      "## Compare a displaced logo",
+      "Shift the logo outside the contact arc on a mock-up. If rubbing stops and the adjacent paper still polishes at the old position, review the contact point rather than paying for a different metallic grade.",
+    ],
+    cn: [
+      "先核对活动配件。丝带边和翻盖末端反复走同一条弧线，可能把金面磨亮。",
+      "慢慢打开成盒，在透明片画出运动轨迹。成品配件样和没有该接触点的对照样用同样的箔和裱纸，同时看金面和旁边纸面。",
+      "## 试一版错开位置的标志",
+      "用模型把标志移到弧线外。若金面不再磨花、原处纸张仍抛亮，说明要先改接触点，换高价箔未必能解决。",
+    ],
+  },
+  // 高端纸包装抗摩擦烫金方案总览
+  "3b3f8285a7fd81beaa56c55d8c9548d1": {
+    revision: "491254887f7d17be25446705f50e017415266c4cc8f7af7eae4b76cd439beaf9",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    worksheet: true,
+    titles: ["How Much Does Scuff Protection Cost per Accepted Carton?","高端纸盒多加一道防磨工序，每千只合格盒多花多少？"],
+    en: [
+      "Compare the complete finishing route per thousand accepted cartons. Include coating setup and rejects rather than comparing foil roll prices alone.",
+      "Divide total job cost by accepted cartons and multiply by 1,000. In a hypothetical run, a cost of 480 for 9,600 accepted boxes is 50 per thousand. A coated run costing 505 for 10,000 accepted boxes is 50.50 per thousand, in the same currency.",
+      "## What the extra 0.50 buys",
+      "The coated version does not win on the figures alone. Check whether it meets a specific rub limit the other cannot, and whether it changes brightness or fold performance. Use real cost and inspection records before ordering.",
+    ],
+    cn: [
+      "比较每千只合格纸盒的整条加工成本。把涂布准备和废品计入，不能只对比烫金纸卷价。",
+      "工单总成本除以合格盒数再乘 1,000。假设同一币种下，成本 480、合格 9,600 只，每千只为 50；增加保护后成本 505、合格 10,000 只，每千只为 50.50。",
+      "## 多出的 0.50 换来了什么？",
+      "单看数字，保护版没更便宜。还要看它是否满足另一版达不到的耐磨要求，有没有牺牲亮度和折位表现。下单前换成实际工单和验货数据。",
+    ],
+  },
+  // Rub-Resistant Hot Stamping Foil for Premium Rigid Boxes
+  "3b3f8285a7fd81dbaca9e87f9fadf6a4": {
+    revision: "dda310d880519ab3c27a2bca6808848ae60baa664eae40ffd380dbb1a0b76323",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["rub","stocks"],
+    titles: ["Wrapped Rigid Boxes: Does a Board Joint Show Through the Foil?","硬盒裱纸后金面出现直线，底板接缝还是表面磨损？"],
+    en: [
+      "A ridge under a metallic panel can catch the light before any foil has been removed. Check the bare board joint against the defect position.",
+      "Keep the printed wrap before mounting. Lay its outline over a board shell and mark seams, overlaps and adhesive edges. Inspect the mounted piece before stacking, then after normal handling, at two light angles.",
+      "## Relief or missing metal?",
+      "A stripe that reverses brightness when tilted without revealing the base suggests relief. New paper exposure along that ridge after contact points to wear as well. Compare a revised joint position without changing foil shade.",
+    ],
+    cn: [
+      "金面下面的接缝隆起会改变反光，即使金层没有脱落。先对照灰板接缝与直线的位置。",
+      "留裱前面纸，在盒胚上叠图标明接缝、重叠和胶边。裱好未堆放时及正常搬运后，各换两个光线角度看。",
+      "## 是起伏还是露底？",
+      "转动时明暗互换且无露底，先查起伏；接触后沿线又露纸，才要同时查磨损。试改接缝位置时保持箔色不变。",
+    ],
+  },
+  // 特种纸烫金不掉金解决方案
+  "3b3f8285a7fd810c80c9e23f69888fa0": {
+    revision: "5ab61e851f1c507c4a51defb281861d0a733b1f7cdd648a8196ec0b224cce5e1",
+    reviewed: "2026-12-26",
+    next: "paper",
+    sources: ["grain","stocks"],
+    titles: ["Specialty Paper Foil Loss: Check for Fibre Pick","特种纸一撕就掉金，先分辨拉毛和脱箔"],
+    en: [
+      "If fibres cling to the back of a lifted mark, evaluate the sheet surface alongside the foil. Stronger bonding alone may not correct it.",
+      "Keep a loose fragment against a contrasting background and inspect the corresponding depression. Compare an unfoiled part of the same printed sheet using the agreed test. Keep press settings and the paper lot recorded together.",
+      "## A sample for the paper supplier",
+      "Send marked plain and decorated areas, the fragment and a fresh sheet. If only recessed texture lacks metal from the start, ask for a coverage proof on that stock before investigating wear.",
+    ],
+    cn: [
+      "金层背面连着纤维时，要把纸面强度一起查。单纯提高黏结未必有效。",
+      "把脱落碎片放在反差背景上，看对应纸面有无凹坑。按约定方法对照同张纸没烫的位置，工艺设置和纸批号一起留。",
+      "## 给纸厂留什么样",
+      "寄明确标位的空白区、烫印区、碎片和一张原纸。若凹纹处一开始就没有金，先试该纸的覆盖效果，再谈耐磨。",
+    ],
+  },
+  // 纸张表面处理如何影响烫金耐磨性
+  "3b3f8285a7fd810f994eeaba257ba142": {
+    revision: "db563bac17c4bf202e7c013700844df875c1fc46c5083bfeea357ef9a852ccb2",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["stocks","rub"],
+    titles: ["Which Layer Is the Foil Actually Touching?","纸张表面处理改变后，烫金箔究竟接触哪层？"],
+    en: [
+      "Name the final layer at the logo, not just the board. Spot varnish can leave one half of a mark on ink and the other on coating.",
+      "Overlay the varnish and foil separations at actual size. Include one small test bar crossing the boundary, with identical bars wholly on either side. Mark the coating batch and the wait before stamping.",
+      "## Look for a change at the boundary",
+      "A sudden change exactly at the coating edge supports a surface comparison. A gradual change across all bars warrants checking pressure distribution. Test abrasion on intact bars after transfer has been confirmed.",
+    ],
+    cn: [
+      "写清标志处最后接触的表面。局部光油可能让同一个标志一半落在油墨上，一半落在光油上。",
+      "将光油版和烫金版按原大叠合。设计一条横跨边界的测试条，两侧单一表面各放相同条。注明涂层批号及烫前放置时间。",
+      "## 沿分界看差异",
+      "恰好在涂层边界突变，先比较表面；三条都沿同一方向渐变，先查压力分布。确认转移完整后，选完整试条测耐磨。",
+    ],
+  },
+  // Soft-Touch Film vs Matte-Laminated vs Coated Paper for Foil Stamping
+  "3b3f8285a7fd8127804bf26dedb89bef": {
+    revision: "76ab6c8cbf397fa1e1add5024a587ce2c66f7e6ca1916f77fa3882faab88efa1",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["stocks","structure"],
+    titles: ["Soft Touch, Matte Laminate or Coated Paper: Which Proof Comes First?","触感膜、哑膜、铜版纸打样，先做哪一项？"],
+    en: [
+      "Screen a small mark on each finished surface for clean release, adhesion and unwanted gloss. A shared base paper is not a shared stamping surface.",
+      "On soft touch, compare the border with untouched material by feel and angled light. On a matte laminate, inspect a halo outside the die. On coated paper, inspect the coating itself when checking a lift. Use matched areas of the same artwork.",
+      "## When to split the order",
+      "If no single approved setting gives all three a clean image, request separate grade trials. Keep the visual master common and attach the tested material code and operating window to each order line.",
+    ],
+    cn: [
+      "在三种成品表面各试小图，先看离型、附着和周围是否压亮。底纸相同不代表烫印面相同。",
+      "触感面要对比边框旁的手感和侧光；哑膜看版外亮圈；铜版纸揭离时看涂层自身。三者都用同图同位置。",
+      "## 什么时候分开选型？",
+      "若同一允许条件下三种表面不能同时通过，就分开试型号。保留共同外观标准，每个订单行另附实测材料代码与适用窗口。",
+    ],
+  },
+  // 触感膜、哑膜、铜版纸烫金效果对比
+  "3b3f8285a7fd81358a9fdc5f22075c63": {
+    revision: "f8767172865c4b17a325294d28fcbc1792565920a181c13ba6f4e8bb6fbbfe23",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["stocks","grain"],
+    titles: ["One Gold Shade on Three Surfaces: How to Judge a Colour Difference","同一个金色在触感膜、哑膜和铜版纸上看起来不同怎么办？"],
+    en: [
+      "Compare the same roll under fixed light first. Contrast from the surrounding finish can make identical foil look different even before wear.",
+      "Stamp a broad patch and the real logo on all three stocks. Use a neutral mask with an identical opening to hide the surroundings, compare the patches, then remove the mask and judge the complete pack. Keep viewing angle and direction constant.",
+      "## Approve appearance in context",
+      "If the difference disappears under the mask, agree on finished-package masters. If it persists, compare coverage and gloss at a second angle before ordering a new colour. Keep rubbed samples out of this initial colour decision.",
+    ],
+    cn: [
+      "先在固定光线下比较同一卷箔。周围表面反差不同，即使没磨损，金色看起来也可能不同。",
+      "三种材料上都烫实地和真实标志。用相同开窗的中性色遮片挡住周围，先看色块，再撤下看整盒。观察角度和纸张方向保持一致。",
+      "## 按实际观看方式签样",
+      "遮挡后差别消失，就按成盒外观分别签样。仍有差别，换角度查覆盖和光泽后再决定是否调色。首次判色不用已摩擦的样。",
+    ],
+  },
+  // 粗糙纸面如何提高烫金附着力
+  "3b3f8285a7fd8140ac59c76c137865dc": {
+    revision: "275f4da1595484370bf92d457ed51db8cd63619093fd5ea02de987f9a25f2d58",
+    reviewed: "2026-12-26",
+    next: "texture",
+    sources: ["grain","fine"],
+    titles: ["Getting Foil into the Valleys of Rough Paper","粗纹纸凹处不上金，怎样试覆盖型烫金箔？"],
+    en: [
+      "Pick a foil intended for the surface profile, then compare coverage and fine gaps together. Crushing the texture is not a successful transfer.",
+      "Stamp a solid square, a fine border and a reversed letter across the texture. Pair the current roll with a candidate such as PINTE PK using the same paper batch. Mark unfilled valleys before handling and check the back of the sheet for an unwanted impression.",
+      "## Set two finish limits",
+      "Agree on the maximum visible voids in the solid and the smallest gap that must stay open. If filling the texture closes the letters, test the two elements separately or simplify the fine artwork.",
+    ],
+    cn: [
+      "按纸面起伏筛选覆盖型箔，同时检查填谷能力和细间隙。把纸纹压平不能算转移成功。",
+      "实地块、细边和反白字横跨纸纹。现用卷与品特 PK 等候选型号使用同批纸试。拿取前标出未覆盖的凹处，同时检查背面有没有不希望出现的压痕。",
+      "## 定两条外观界限",
+      "约定实地允许的可见缺口和必须保留的最小间隙。填满纸纹却堵住字腔时，分开试实地与小字，或简化细节。",
+    ],
+  },
+  // 触感膜包装用什么烫金纸更稳定
+  "3b3f8285a7fd8145a616c0c0d67b3ca8": {
+    revision: "a8222cec74329acfd83597d90844872e7a926543e92b71f56cf454084acfa484",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["stocks"],
+    titles: ["Selecting a Foil for Repeat Orders on Soft-Touch Film","触感膜长期返单，怎样选更稳定的烫金纸？"],
+    en: [
+      "Use two approved lots of the laminate when comparing grades. A foil that works on one tightly tuned sheet may not suit repeat orders.",
+      "Build four combinations: existing and candidate foil on each laminate lot. Print the same logo at the intended speed. Record edge quality, lift and tactile change around the mark. Retain the laminate product code, not just the word velvet.",
+      "## How to choose between two good proofs",
+      "A candidate that needs a new setup on the second lot adds changeover risk. Ask for a further lot before committing if the ranking reverses. Record any permitted adjustment rather than hiding it in a pass mark.",
+    ],
+    cn: [
+      "比较型号时拿两批合格触感膜。只在一张纸上精调成功的型号，未必适合长期返单。",
+      "现用箔和候选箔分别配两批膜，共四组。目标速度下烫同一标志，逐组记边缘、揭离及周边手感。保留覆膜产品代码，不能只写绒感。",
+      "## 两种都好看时如何选",
+      "第二批膜就要大改设置的方案增加换批风险。两批优劣顺序相反，订货前补一批验证。允许调整的项目应明写，不能用通过二字带过。",
+    ],
+  },
+  // Why Does Foil Flake on Soft-Touch Film?
+  "3b3f8285a7fd814d8997f84f7f935864": {
+    revision: "1511eb0ced6c94945d9aa31dea710de8a829eeedccf902ca8517a278c4cd0ffc",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["stocks","structure"],
+    titles: ["Soft-Touch Film Peeling: Is the Foil or the Laminate Lifting?","触感膜掉金，脱开的是烫层还是整层覆膜？"],
+    en: [
+      "Inspect the edge of the peeled area. A transparent film lifting beyond the metal points to a different interface from metal lifting off an intact film.",
+      "Keep the lifted piece flat and note whether the tactile surface remains on the board. Compare a nearby unfoiled corner on the same lot. Photograph through a low side light to reveal the boundary, without scraping it wider.",
+      "## Send the right sample to the right supplier",
+      "If the laminate separates from the board, share the lamination record with the converter. If only the foil lifts, send the intact film, foil grade and stamped proof together. Both checks may be needed on a mixed failure.",
+    ],
+    cn: [
+      "观察脱落边界。透明膜连着金面一起掀起并超出图案，与只掉金而覆膜仍完整，失效位置不同。",
+      "把脱落片展平，确认纸板上是否还有触感面。对照同批邻近未烫区域。低角度侧光拍清边界，不要继续刮大。",
+      "## 怎样分发样品",
+      "覆膜与纸板分开，把覆膜工单交给加工厂；只有金层脱开，就把完整膜样、箔型号和烫样交给箔材供应商。混合破坏两边都要查。",
+    ],
+  },
+  // Using Abrasion-Resistant Hot Stamping Foil on Soft-Touch Paper Packaging
+  "3b3f8285a7fd815895a1cb25ba8baa81": {
+    revision: "1863a59838097db3cbaa343405359e8aaa75dbe2ceca6a4f10477b02cbb664f8",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["stocks","rub"],
+    titles: ["Keeping a Soft-Touch Carton Matte Around a Metallic Logo","触感纸盒烫金标志周围压亮，如何保留哑感？"],
+    en: [
+      "Judge the untouched area next to the mark as a second finish. A sharp logo can still fail if the adjacent velvet surface turns glossy.",
+      "Leave a clear margin around a solid patch and a thin outline. Compare the margin with stock that has never entered the press, then with a foil-free part of the same sheet. Use the same low viewing angle for each.",
+      "## Separate a press mark from wear",
+      "A halo present at delivery calls for a contact and setting review within the qualified range. A mark appearing only after bundling needs an interleaf or contact comparison. Photograph both before agreeing to a more protective finish.",
+    ],
+    cn: [
+      "把标志旁边原本不烫的区域作为第二个验收面。标志再清楚，周边绒面发亮也可能判退。",
+      "在实地块和细边外留空白。分别与未上机的原纸和同张未烫区域比较，每次都用同样的低角度观察。",
+      "## 压亮和后续磨亮怎么分？",
+      "收纸时就有亮圈，先在已确认范围内核查接触与设置。只在捆扎后出现，则比较隔纸和接触。决定是否增加保护层前，把两种状态拍全。",
+    ],
+  },
+  // Can Abrasion-Resistant Hot Stamping Foil Be Used on Soft-Touch Paper?
+  "3b3f8285a7fd815a8a76c4030aef354b": {
+    revision: "3da3e152569513bd3ad8193c2fb24d2e20b54712a1d7161ffdf3f09c21108cb5",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["stocks","structure"],
+    worksheet: true,
+    titles: ["Can a Rub-Resistant Foil Go on Soft-Touch Paper Without a Primer?","触感纸烫耐磨箔是否需要底涂？"],
+    en: [
+      "A primer is a separate finish, not an automatic requirement. Confirm the actual paper treatment and the supplier’s approved process before adding a layer.",
+      "Prepare matching areas of the same sheet with and without the proposed compatible primer, following the coating supplier’s instructions. Keep one unfoiled area of each. Compare initial transfer, the later bond check and the feel of the unprinted margin.",
+      "## What counts as an improvement?",
+      "A stronger bond that changes the visible matte area may not satisfy the brief. Compare the cost of the extra pass with a foil qualified directly for that surface. Approve the complete stack, not the adhesive in isolation.",
+    ],
+    cn: [
+      "底涂是多一道表面处理，不是所有触感纸都必须用。先问清纸面处理和双方认可的工艺路线。",
+      "在同张材料上分别做未加底涂和按涂层方要求处理的相容底涂样。两区各留未烫位置。比较刚烫的完整度、放置后附着和空白边手感。",
+      "## 什么才算改善？",
+      "附着更好却改变了可见哑面，仍可能不合要求。把加一道底涂的成本与直接适配的箔比较。签样应涵盖完整层次，不能只签胶层。",
+    ],
+  },
+  // Process Recommendations for Abrasion-Resistant Foil on Coated Paper
+  "3b3f8285a7fd815a9a50c0f99794b19e": {
+    revision: "de56424cd9f8e2bfa4770f8751ff3861fc69551164a9e4dfdfb956c1d5f7e66e",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["stocks","setup"],
+    titles: ["Coated Paper: A Start-Up Check for Foil Scuff Resistance","铜版纸开机时如何确认烫金耐磨性？"],
+    en: [
+      "Separate the first impression from stable production. Keep a reference at the agreed speed before judging a roll by its start-up sheets.",
+      "Choose a printed solid and a less heavily inked area with the same final coating. Mark feeder side, time, die reading and sheet position. Compare an early sample, a stable sample and a later pull after the next stack is fed.",
+      "## Check initial transfer before rubbing",
+      "Exclude pre-existing voids from the wear count but report them as transfer defects. If a new stack changes the result, compare coating batch and surface condition before changing all press settings.",
+    ],
+    cn: [
+      "开机首张和稳定生产样分开。用约定车速下的稳定样做基准，别只凭开机废张判断一卷箔。",
+      "选最终涂层相同的深色实地和浅墨区。标注进纸方向、时间、版温和版位。分别保留开机、稳定和换垛后的样张。",
+      "## 先看初始转移再对磨",
+      "原来已有的缺口记为转移不良，不算新增磨损。换垛后表现变化，先比涂层批次和纸面状态，不要马上把所有参数都调一遍。",
+    ],
+  },
+  // 耐磨烫金纸在触感纸包装上的应用
+  "3b3f8285a7fd816489c2fe43d6ff60ec": {
+    revision: "4b24cd0ac0aeef14a139cf963fe52e1e79c7d5123547adfa1f075be29dcb1498",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["rub","stocks"],
+    titles: ["Soft-Touch Gift Wrap: Testing Foil Beside a Thumb Notch","触感纸礼盒指扣旁边的烫金，怎样做拿取试验？"],
+    en: [
+      "Mark the thumb path on an assembled box. Contact at the notch can polish the paper around a metallic initial while leaving the letter intact.",
+      "Compare normal opening with an alternate opening that avoids the mark. Use matched boxes with the insert and contents fitted. Record the number of openings and whether the first visible change occurs on the paper, metallic face or edge.",
+      "## Decide where to move the mark",
+      "If the unfoiled paper shows the same change, move the small detail away from the grip and review the finish. Use a separate controlled rub comparison if the customer also requires a wear rating.",
+    ],
+    cn: [
+      "先在装好的盒上标明拇指路径。指扣处可能是字母四周触感纸被磨亮，字母本身仍完整。",
+      "对照正常开启与避开烫印位置的开启方式。两组都装好内托和等效内容物。记录开合次数，以及先变化的是纸面、金面还是边缘。",
+      "## 如何决定标志位置",
+      "未烫纸面同样发亮，就试把小图移出手指区并复核表面处理。客户另有耐磨指标时，再做独立受控摩擦比较。",
+    ],
+  },
+  // How to Improve Hot Foil Adhesion on Soft-Touch Film
+  "3b3f8285a7fd816f9a42ebcae3fb77b2": {
+    revision: "3b2fe382d51cde687f3248ebdde5ab544095c5cb65064d4572414939eab92fcb",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["stocks"],
+    titles: ["Improving Foil Adhesion on a Laminated Soft-Touch Sheet","软触膜烫金附着差，怎样安排工序间隔试验？"],
+    en: [
+      "Record the time from lamination to stamping and from stamping to inspection. Vary one interval at a time, within the supplier’s approved process.",
+      "Divide one laminated lot into marked sets. Stamp at the allowed intervals using the same foil and die. Check all samples at the same age after stamping and keep an unstamped reference for the surface condition.",
+      "## Avoid the overnight comparison trap",
+      "A morning check of yesterday’s job and a fresh afternoon pull confounds two waiting periods. If a timing effect repeats, record the acceptable sequence on the job ticket and verify it at production speed.",
+    ],
+    cn: [
+      "记录覆膜到烫印、烫印到检验两段时间。在供应商认可的工艺内，一次只改变一段。",
+      "同一批覆膜纸分组编号，按允许的不同间隔上同一卷箔和同一块版。各组在烫后相同时长检查，并留未烫样看表面。",
+      "## 不要拿隔夜样直接比刚下机样",
+      "昨天的工单今早测、今天的样一下机就测，会混进两段时间的差异。重复验证后把可接受的时间顺序写进工单，再按量产车速确认。",
+    ],
+  },
+  // How Paper Surface Treatment Affects Hot Stamping Foil Abrasion Resistance
+  "3b3f8285a7fd816fa342fe692dd16152": {
+    revision: "5b21212b34f6361f5c4ee54410daf062ab8ec2f2a35dc2a04a445494cdeef2b2",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["stocks","rub"],
+    titles: ["Water-Based Coating or UV Varnish: Which Surface Is Losing Foil?","水性涂层和 UV 光油上的烫金怎么比较？"],
+    en: [
+      "Compare the same printed board with each finished coating and a retained uncoated area. The generic word varnish is not a material specification.",
+      "Ask each supplier to identify the grade and confirm that it is suitable for subsequent stamping. Label drawdowns or production proofs separately. Use a common test image and document the approved drying or curing state of each before transfer.",
+      "## Where to investigate after scuffing",
+      "A coloured fragment beneath the metal may include the print or coating. Compare the exposed area with the unfoiled control. Do not transfer a rub rating to another varnish merely because both give the same gloss.",
+    ],
+    cn: [
+      "同一印刷纸板分别上两种面层，再留一处不上光。工单只写光油二字不足以确定材料。",
+      "分别确认型号和能否后烫，把涂布小样与量产上光样分开标。用相同试图，烫印前记录各自按要求达到的干燥或固化状态。",
+      "## 磨损后查哪层？",
+      "金层背面带色可能来自印墨或涂层，对比未烫对照区。两种光油外观同亮，也不能把一种的耐磨结果直接套给另一种。",
+    ],
+  },
+  // Which Hot Stamping Foil Is More Stable for Soft-Touch Film Packaging?
+  "3b3f8285a7fd817ebe31d474d4414268": {
+    revision: "1a284161561c7dcdf9d9c0df913ead9a0b029ead35bb24e3914ed85cb1da839f",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["stocks","setup"],
+    titles: ["How Wide Is the Stamping Window on Soft-Touch Film?","触感膜上哪款箔更好生产？看可用工艺窗口"],
+    en: [
+      "The more useful grade is often the one that keeps both clean type and adhesion across normal production variation.",
+      "Ask for an approved starting range. At fixed speed and pressure, test matched points within that range, allowing the press to stabilise. For each, score small counters, solid coverage, a gloss halo and the agreed bond check separately.",
+      "## Keep the overlap, not the best-looking point",
+      "Mark the conditions that pass every check. Verify the middle of the overlap again at production speed. A single passing setting beside several failing ones merits another trial before buying a large lot.",
+    ],
+    cn: [
+      "稳定生产时，更值得比较的是哪款箔能在正常波动内同时保住清晰度和附着。",
+      "先取得认可的起始区间。车速和压力固定，在范围内分点试，等机台稳定再取。每点分别记小字内孔、实地、亮圈和附着结果。",
+      "## 取交集，不只选最漂亮的一张",
+      "标出所有项目同时通过的条件。在交集内选中间点按量产速度复验。只有孤立一点通过且相邻都失败，采购大卷前要再验证。",
+    ],
+  },
+  // How to Reduce Foil Flaking on Specialty Paper
+  "3b3f8285a7fd818796c2f28d70272376": {
+    revision: "13773250acaa971f69a063fc1114fff8cf50601a268302ef2d18da708241fcab",
+    reviewed: "2026-12-26",
+    next: "paper",
+    sources: ["prepress","grain"],
+    titles: ["Specialty Paper Flaking After Cutting: Start With the Trim Edge","特种纸裁切后掉金，先查出血边"],
+    en: [
+      "A long foil rule that ends exactly on the trim can start lifting at the cut. A comparison set slightly inside the trim separates edge damage from a general bond issue.",
+      "Keep untrimmed sheets and cut samples from the top, middle and bottom of the stack. Mark knife direction and the first visible lift. Compare matching corners where the design does and does not reach the edge.",
+      "## Which proof should go back to prepress?",
+      "If the inset survives but the edge fails, send both with actual trim variation marked. Decide the clearance with the finisher; one fixed setback cannot cover every sheet movement or texture.",
+    ],
+    cn: [
+      "金线正好延伸到裁切边，可能从断口开始翘起。另试略内收的金线，便于与大面附着问题区分。",
+      "保留未裁大张及纸堆上、中、下层的裁样。标出落刀方向和最先起翘的位置，对照烫金到边与不到边的对应角位。",
+      "## 给印前反馈哪张样？",
+      "内收版完好而到边版失败，把两张连同实测裁切偏差交给印前。避让量与后道商量，不能对所有纸纹和走纸误差套同一个值。",
+    ],
+  },
+  // How to Improve Foil Adhesion on Rough Paper
+  "3b3f8285a7fd819a8bb9fc80d93cbe27": {
+    revision: "af812084405359413451fbeac5b370aab025b5007a64dbc6b50d0532e1d83beb",
+    reviewed: "2026-12-26",
+    next: "texture",
+    sources: ["grain","setup"],
+    titles: ["Rough Paper: Is the Missing Foil Following the Grain or the Press?","粗纹纸附着不良，怎么区分纸纹和机台方向？"],
+    en: [
+      "A missing strip that rotates with the sheet suggests a different cause from a strip that stays on one side of the press.",
+      "Prepare two square coupons from the same textured area, with the grain marked on the reverse. On a suitable proofing setup, compare the same patch parallel and perpendicular to the texture. Keep the image in the same press position and check that the feed remains appropriate.",
+      "## Read the pattern under side light",
+      "If voids trace the valleys in both orientations, compare coverage grades. If they stay at one die edge, examine the contact pattern on a smooth control sheet. A rotation test is a clue, not approval of a new production feed direction.",
+    ],
+    cn: [
+      "缺金带随纸张方向变化和始终停在机台同一侧，排查方向不同。",
+      "从同一纹路区取两块方样，背面标清纸纹。在允许转向的打样条件下，同一实地分别顺纹、横纹试。版位不变，确保进纸方式适用。",
+      "## 用侧光复核纹路",
+      "两个方向都沿凹纹缺，比较覆盖型箔；始终在版的一侧，就用平滑对照纸看接触。转向是定位方法，不能直接当作量产走纸方向的批准。",
+    ],
+  },
+  // 软触感膜烫金牢度如何提升
+  "3b3f8285a7fd81a0b6e6e6e338add19e": {
+    revision: "75ca9de19c2a6dafc583ad3e22d6a86d446af19f9dcfc12cff52eee496f06458",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["stocks"],
+    titles: ["Soft-Touch Laminate Adhesion: Compare the Two Faces Before Stamping","软触膜烫金牢度不稳，怎样核对覆膜方向与批号？"],
+    en: [
+      "The finish name is not enough to identify the decorated face. Trace the exposed side of the production sheet back to the roll label and lamination record.",
+      "Ask the laminator for a marked piece of the finished board and a short offcut identified by face. Check the actual layer at the logo against the technical sheet. Compare a retained approved sheet with the current one using the same foil and die.",
+      "## Where to record the answer",
+      "Put laminate maker, grade, lot, side and finishing date beside the foil code. If both stocks are identified correctly but only the new one fails, send paired proofs rather than a screenshot of the carton colour.",
+    ],
+    cn: [
+      "只看触感名称无法确认烫印面。应从成品外露面追到原膜卷标与覆膜记录。",
+      "让覆膜厂在成品纸上标面，另留标明正反的膜边。按资料核对标志处实际外层，再用同卷箔、同一块版比较旧签样纸和本批纸。",
+      "## 复单资料放在哪？",
+      "在烫金型号旁记下覆膜厂、膜种、批号、使用面和加工日期。两者身份都没错而新批失败，就寄两批对照烫样，不只给彩盒颜色截图。",
+    ],
+  },
+  // 触感膜烫金为什么容易掉金？
+  "3b3f8285a7fd81b59fb1ebbab4d8c7f2": {
+    revision: "f9132bed71ba0a60a939c35c361d845be3ba168cfaf2b11299f6abb52e236fd7",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["stocks"],
+    titles: ["Why Does Gold Lift Only Around Fingerprints on Soft-Touch Film?","触感膜烫金局部掉落与手印有关吗？"],
+    en: [
+      "Handling is one possibility when loss clusters at sheet edges. A clean-handling control is more informative than wiping the failed sheet and trying again.",
+      "From one unopened stack, mark a set handled at the non-image margin and a set following the normal production route. Do not introduce contamination deliberately. Keep time, orientation and stamp position identical. Compare the location of defects against the handling points.",
+      "## If the controlled set also fails",
+      "If both sets fail in the same lane, check contact and coating distribution first. If only the routinely handled set fails, trace transfer between stations and retest the revised handling route. Avoid unapproved cleaners on the soft finish.",
+    ],
+    cn: [
+      "损伤集中在纸张拿取边时，先安排减少接触的对照。擦过失败样再烫，难以判断原来发生了什么。",
+      "从同一未开垛取两组，一组只拿非图文边，另一组走正常生产流程。不刻意污染。放置时间、方向和版位一致，对照缺陷与拿取点。",
+      "## 少接触的一组也失败怎么办？",
+      "两组在同一条带都失败，先查接触和涂层分布。只有常规组失败，追工序间搬运并复试。不要在触感面随意使用未经确认的清洁剂。",
+    ],
+  },
+  // 触感纸上可以使用耐磨烫金纸吗？
+  "3b3f8285a7fd81d1a854ee3eb37e8ef6": {
+    revision: "7b8c7fa0da5ddb92ad341654e42a76a82179157c655f1db5e730c6e709d0bbe4",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["stocks","rub"],
+    titles: ["Soft-Touch Paper or Soft-Touch Film? Send the Right Foil Sample","触感纸能用耐磨烫金纸吗？先确认寄样结构"],
+    en: [
+      "An abrasion-resistant grade can be shortlisted, but a sample of the bare paper cannot qualify a box finished with a soft laminate.",
+      "Prepare three identified pieces where available: the incoming stock, the printed sheet before the tactile finish and the actual surface immediately before foiling. Mark whether the effect comes from the mill, applied coating or laminated film. Include a finished box if folding crosses the mark.",
+      "## Which result controls the order?",
+      "Use the finished surface to approve the grade. Earlier layers help identify where a change begins; their results cannot replace the final proof. Ask for both initial adhesion and wear after normal handling.",
+    ],
+    cn: [
+      "耐磨箔可列为候选。但若成盒最后覆了触感膜，只寄原纸不能验证成盒表现。",
+      "尽量备三件有编号的样：来料纸、加触感层前的印张、烫印前的实际表面。注明手感来自原纸、后涂还是覆膜。标志跨折位时附成盒。",
+      "## 以哪张为下单依据？",
+      "按成品接触面定型号。前几层可帮助查从哪步变差，不能代替最终签样。分别确认初始附着和日常拿取后的磨损。",
+    ],
+  },
+  // 铜版纸耐磨烫金工艺建议
+  "3b3f8285a7fd81d9814cd43f73dfa84b": {
+    revision: "1e44ae8534cc9ed6ce9508827639854bb850b859fe09ef524d47084e183f5a1a",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["stocks","structure"],
+    titles: ["Foiling Coated Art Paper After Printing: Compare Heavy Ink and Paper White","铜版纸印后烫金，深墨区与留白区怎样对照？"],
+    en: [
+      "A foil that holds on paper white but lifts on a dark solid deserves an ink-area comparison before a higher temperature is tried.",
+      "Add a continuous foil rule across paper white, a light tint and the darkest ink build. Specify which coating lies over each. Keep a printed copy without foil. At the agreed inspection time, look for a boundary that matches the ink image.",
+      "## Compare the colour under the lifted foil",
+      "If ink comes away with metal, involve the printer in the next comparison. If the ink stays and the top surface releases only the foil, screen for compatibility with that actual finish. Retain the final printed sequence on the proof.",
+    ],
+    cn: [
+      "铜版纸留白区烫得牢、深墨实地上脱落，先做墨区对比，再考虑调整温度。",
+      "让同一条金线穿过留白、浅网和最深叠墨区。注明每段上方的涂层。留一张只印未烫样，按约定时点观察变化是否与印墨边界对齐。",
+      "## 看揭下的金层背面",
+      "若金层连墨脱落，下轮请印刷方一起试；墨层完好、只是金面脱开，就按实际表层筛型号。把完整印刷顺序附在样张上。",
+    ],
+  },
+  // Abrasion-Resistant vs. Standard Hot Stamping Foil: Key Differences
+  "3b3f8285a7fd81189466d791b0089beb": {
+    revision: "15d85070aea1c5768ca692cae7861ed8d2cd313f42c51363b04887531f09b7da",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    worksheet: true,
+    titles: ["Standard vs Rub-Resistant Foil: Run a Blind Comparison","普通箔和耐磨箔如何做盲样对比？"],
+    en: [
+      "Hide the grade names and show matched impressions. Reviewers should agree on which change matters before seeing the prices.",
+      "Label each sample on the back with a random code. Include an untested impression from each roll to reveal any initial difference. Use the same contact material, direction and inspection schedule. Ask each reviewer to record missing metal, colour change and loss of readable detail separately.",
+      "## When a higher price is justified",
+      "Reveal the codes after scoring. If both clear the customer’s limit, compare setup time, scrap and delivered cost. Where only one passes, confirm it again on a second lot before writing the grade into a repeat order.",
+    ],
+    cn: [
+      "遮住型号，让评审先看配对样。没看到价格前，先定哪些外观变化影响交付。",
+      "背面随机编号，每卷另留未测样，便于看出原有差别。对磨材料、方向和检查时点一致。每位评审分别记录缺金、色变和影响阅读的细节损失。",
+      "## 何时值得多付钱？",
+      "评分后再揭晓编号。两款都通过，比较校机时间、损耗和到货成本。只有一款通过时，用第二批复核再写入返单要求。",
+    ],
+  },
+  // 耐磨烫金纸完整采购与应用指南：4 lb 砝码 200 次摩擦测试说明
+  "3b3f8285a7fd81239d07e09063134a8c": {
+    revision: "c38b4936ee6aca3e3a4b934dc9b776f253b20cdc6a4fc4b98b47f8d29b56a7bb",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["rub"],
+    titles: ["Buying Foil Against a 4 lb, 200-Cycle Requirement","采购单要求 4 lb、200 次耐磨，验收条款怎么写？"],
+    en: [
+      "Treat 4 lb and 200 cycles as proposed test conditions until the parties define the machine, contact face, counting rule and failure limit.",
+      "A request might read: use the signed carton panel and identified opposing material, document the specified weight assembly and travel, and inspect after the agreed 200 cycles. Attach the acceptable and unacceptable appearance samples. Define whether the count is a single stroke or a return pair.",
+      "## Keep the supplier response separate",
+      "Ask the supplier to return the report and actual observations for the submitted stock. A request for 200 cycles is not a statement that any PINTE roll has achieved it. Agree how to handle a test stopped early.",
+    ],
+    cn: [
+      "4 lb 和 200 次只能先当拟议条件。设备、对磨面、计数方式和判退依据确认后，才能写成能执行的验收条款。",
+      "询价可写：使用已签纸盒面板和指定对磨材料，注明砝码组件与行程，按双方定义的 200 个循环后检查。附可接受及不可接受外观样，明确单程还是往返算一次。",
+      "## 供应商回签另列",
+      "请供应商交回该材料的试验报告和实际观察。采购提出 200 次，并不表示某卷品特产品已经达到。提前停止如何判定也要约定。",
+    ],
+  },
+  // PINTE Abrasion-Resistant Hot Stamping Foil: 4 lb Rub Test and 200-Cycle Explanation
+  "3b3f8285a7fd81278f34c9d51a0e5fab": {
+    revision: "78a6d917d82952b70aa0a8b3a079ffc4233c5d66152aebe44c974c590a137faf",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Reading a PINTE Foil Test Sheet: What Does the 4 lb Label Identify?","品特耐磨烫金纸报告中 4 lb 指什么？"],
+    en: [
+      "A weight designation alone does not identify pressure at the foil face. Ask which test assembly, pad and contact footprint were used.",
+      "Check whether 4 lb is marked on the tester block or quoted as an added weight. Record the tester model, the surface under the weight and whether the sample was flat or mounted. Ask for an image of the identified assembly and the test record rather than converting the label to a press setting.",
+      "## Can two 200-cycle records be compared?",
+      "Only compare matched loading arrangements, contact materials, counts and endpoints. If the original setup cannot be reconstructed, ask for a paired run with a retained reference. There is no verified service life in the weight label.",
+    ],
+    cn: [
+      "砝码标识本身不能确定烫金面的接触压力。要确认试验组件、垫材和实际接触范围。",
+      "确认 4 lb 指仪器摩擦块标称值，还是另加砝码。记录机型、块下面的材料、样品平铺还是裱装。索取组件标识照片和记录，不把标称值换成烫印机压力。",
+      "## 两张 200 次记录能否比较？",
+      "载重方式、对磨材料、计数和终点一致才有可比性。原设置无法复原时，请拿保留样配对重做。砝码标识不能证明使用寿命。",
+    ],
+  },
+  // How to Test Hot Stamping Foil Abrasion Resistance and Adhesion
+  "3b3f8285a7fd812d983aeef503fbc84f": {
+    revision: "3f58bef52b06266745419de499b0205332fb9623b4ea732119a46371319d1357",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Testing Foil Adhesion Before and After Abrasion","如何判断摩擦是否削弱烫金附着？"],
+    en: [
+      "Use a control and separate matched specimens to distinguish a weak initial bond from a bond that changes after wear.",
+      "Set aside a reference and mark three adjacent patches. Check the first for initial lift, expose the second only to the agreed abrasion procedure and use the third for abrasion followed by the same lift check. Inspect in the same direction and at the same elapsed time.",
+      "## What if only the third patch fails?",
+      "Inspect where the lift started. Damage concentrated at an abraded edge may explain the change, but repeat the comparison before assigning a cause. Report the sequential result separately from the original rub test.",
+    ],
+    cn: [
+      "用独立配对样区分初始附着差与磨后附着变差。",
+      "留一件基准，再取三处相邻图。第一处只查初始揭离，第二处只做约定摩擦，第三处磨后再作同一揭离检查。保持方向和放置时间相同。",
+      "## 只有第三处失败说明什么？",
+      "先看从哪里揭起。若集中在磨伤的边缘，可能与边缘破坏有关，要重复对照再定原因。组合结果与原始摩擦结果分开报。",
+    ],
+  },
+  // Which Premium Packaging Applications Need Rub-Resistant Hot Stamping Foil?
+  "3b3f8285a7fd8135b154cd3179821683": {
+    revision: "00bcc1c5ced7bc3b8e25f7e5a31f50f8009978c3ab5c1e70c0fb736f60d36c09",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["rub"],
+    titles: ["Which Luxury Packs Need a Rub-Resistant Foil Trial First?","高端包装中，哪些部位值得优先试耐磨箔？"],
+    en: [
+      "Prioritise repeated contact with important artwork. An exposed sleeve logo may face more wear than the largest metallic panel hidden inside the lid.",
+      "Walk one finished pack through assembly, shipping, store display and opening. At each stage mark what touches the foil, whether it slides and whether the change is visible before purchase. Note any critical lettering separately.",
+      "## Choose the smallest useful trial",
+      "Compare an exposed high-contact mark with one protected area on the same pack. Use the real contact material first. If both remain acceptable, test a change in wrap or position before paying a premium across the entire range.",
+    ],
+    cn: [
+      "优先找反复接触且影响识别的部位。外套小标志可能比藏在盒盖里的大面积金面更容易磨损。",
+      "拿一套成品沿组装、运输、陈列、打开走一遍。逐步标记谁接触金面、是否滑动、购买前能否看到变化。关键文字另作标注。",
+      "## 怎样选第一组对照？",
+      "在同一包装上选一个高接触外露点和一个受保护点，先用实际对磨材料。两处都满足要求时，不必直接给全系列升级，先看包法和位置有无必要改。",
+    ],
+  },
+  // 烫金为什么会掉金？常见原因与解决方法
+  "3b3f8285a7fd81479361f5b4140bc967": {
+    revision: "d333ec51eeefb82873a70ed348d4339d13137483ee9c29168c7f49d7732dcec3",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub","structure"],
+    titles: ["Foil Flakes at Delivery: Find the First Bad Sample","客户收货说掉金，先找第一张坏样"],
+    en: [
+      "Ask for the damaged pack, a neighbouring pack and the corresponding retained factory sheet. Their differences help locate when metal was lost.",
+      "Check whether the factory proof already has the same gap. Compare the carrier if retained, then inspect folds, contact paths and loose particles inside the case. Record carton position and photograph each face before cleaning.",
+      "## Decide what to reproduce",
+      "A matching void before conversion calls for a transfer trial. A clean master and a mark mirrored on the opposing carton call for a packing comparison. Recreate the suspect stage on fresh material, keeping the original evidence untouched.",
+    ],
+    cn: [
+      "要回受损成盒、同箱相邻盒和厂内对应留样。对照三者，有助于判断在哪一步失去金层。",
+      "先看厂内留样原处是否缺金。有废膜就对照，再找折线、摩擦路径和运输箱内碎屑。记录箱位，清理前拍全各面。",
+      "## 下一步复现什么？",
+      "后道前就有同样缺口，复现转移；留样完整、邻盒却有对应金印，复现包装接触。用新材料试，原件保留作证。",
+    ],
+  },
+  // PINTE 新款耐磨烫金纸：4 lb 砝码 200 次摩擦测试说明
+  "3b3f8285a7fd814db729f39584d106a7": {
+    revision: "1bd1fb6fa463c8f2a811a400ce22b3afe248e13f211658956493187c8f6a8ea8",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["rub"],
+    titles: ["Checking a New PINTE Rub-Resistant Foil Against a Retained Roll","品特耐磨箔换新批次，怎样跟旧卷做交接？"],
+    en: [
+      "Use the last accepted roll as a control. A new roll with the same colour and a quoted 4 lb test still needs a comparison on the customer’s surface.",
+      "Keep the printed stock, image and equipment unchanged. Stamp old, new and old again after stabilisation. Verify first impressions, then compare matched specimens using the customer’s agreed method. Record roll numbers and the positions along the web.",
+      "## Do not copy a previous count",
+      "If the return control changes, check the process before judging the lot. A 200-cycle entry belongs to the specimen and conditions named in its report, not automatically to a new delivery.",
+    ],
+    cn: [
+      "用最后一次合格的卷料作对照。同色号的新卷即便附有 4 lb 测试描述，也需要在实际客户表面比较。",
+      "固定印张、图稿和机台，稳定后依次烫旧卷、新卷、旧卷。先看初始烫印，再按客户约定方法比较配对样。记卷号和卷内取样位置。",
+      "## 别把旧卷次数抄给新卷",
+      "返测旧卷也变差，先查工艺。报告中 200 次只对应所写试样和条件，不能自动移到另一批货上。",
+    ],
+  },
+  // 抗摩擦烫金箔适合哪些高端包装应用
+  "3b3f8285a7fd814ebe6dd77693e611f0": {
+    revision: "654d55b82a1f859823fc3b5ca7ecb8db899f3544895363163c0c739c546b179d",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    worksheet: true,
+    titles: ["Which Premium Carton Should Get the More Expensive Foil?","精品包装预算有限，哪些盒型值得升级耐磨箔？"],
+    en: [
+      "Rank jobs by the cost of a rejected finished pack and the contact that caused the rejection, not by gold area alone.",
+      "For each SKU, count rejected units with confirmed surface wear separately from misregistration, fold splits and transfer gaps. Estimate the extra cost of the candidate route over the same production quantity. Compare that premium only with avoidable losses.",
+      "## A simple break-even check",
+      "For illustration, an extra 60 per batch needs 30 avoided rejects if each would cost 2 in the same currency. If only ten rejects are linked to wear, test packing contact first. Use the buyer’s actual rework cost, not the retail price.",
+    ],
+    cn: [
+      "按损失一件成品的代价和退货对应的接触原因排优先级，不能只看烫金面积。",
+      "每个货号把确认磨损的废品从套偏、折裂和初始缺金中分开。按同一生产数量算候选方案多花多少钱，再与可能避免的损失比较。",
+      "## 一个简单的回本判断",
+      "假设每批多花 60，每避免一件损失能省 2，同币种下要少废 30 件才抵平。若确认磨损只有 10 件，先试包装接触。按实际返工损失算，不用商品零售价。",
+    ],
+  },
+  // How to Choose No-Flaking Hot Stamping Foil: A Packaging Buyer’s Guide
+  "3b3f8285a7fd814f8051d8df058435df": {
+    revision: "9661342de90fab0c239d5192a6286d40d7ca73d291615869da52880c23dff091",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["Replacing a “No Flaking” Promise With a Verifiable Foil Order","买“不掉金”烫金纸，怎样把口头承诺变成可验收订单？"],
+    en: [
+      "Describe the damage the buyer will reject and identify a physical comparison sample. No flaking by itself leaves both parties guessing.",
+      "List the printed stock, surface treatment, final pack and critical areas. Agree how many pieces to inspect, where they are drawn from and when to examine them. State whether a dulled reflection, a broken stroke and exposed board are judged alike.",
+      "## Who keeps the reference?",
+      "Prepare duplicate signed specimens with the foil code and date. Give one to incoming inspection and one to the supplier. When the print finish or contact material changes, add a dated comparison instead of relying on an old photograph.",
+    ],
+    cn: [
+      "写清客户拒收哪种损伤，指定一件实物对照样。只写不掉金，收货双方难以统一判断。",
+      "列出印刷纸张、表面处理、成品形态和关键位置。约定抽几件、从哪里抽、何时看。反光变暗、缺笔和露纸是否同等处置也要写。",
+      "## 签样放在哪里？",
+      "制作两份有时间和箔号的签字样，来料检验和供应商各一份。油墨面层或对磨材料变了，附新日期的对照，不能只靠旧照片。",
+    ],
+  },
+  // The Complete Guide to Abrasion-Resistant Hot Stamping Foil: 4 lb, 200-Cycle Rub Test
+  "3b3f8285a7fd815c935dccdb0db0d826": {
+    revision: "ac9143a02608107efe45b7195f7a2278d4d4157158ac31e493caf684454917b4",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["A 4 lb, 200-Cycle Foil Trial: From Sample to Release Decision","4 lb、200 次烫金耐磨试验，怎样从取样走到放行？"],
+    en: [
+      "A usable report connects the specified load and cycle count to a finished surface, a contact material and a decision rule. The two numbers alone do not indicate a pass.",
+      "Suppose a buyer requests a nominal 4 lb assembly and 200 cycles. Confirm the instrument, travel, cycle definition, speed and contact face. Take matched impressions from identified sheet locations. Photograph initial voids and hold back one untouched control. Agree the inspection stages and what ends a test before starting.",
+      "## Three different outcomes at the same count",
+      "A sample still within the limit at the planned stop has met that test condition only. A sample first seen outside the limit at the last check has failed by then; its exact onset may be unknown. A sample that shifted in the holder needs a documented exception and a repeat. None of these observations authorises a general PINTE performance claim. Attach the raw observations to the batch decision.",
+    ],
+    cn: [
+      "能判定的报告要把载荷、次数与成品表面、对磨材料和判定规则连起来。只给两个数看不出是否合格。",
+      "假设买方提出标称 4 lb 组件和 200 个循环。双方先对设备、行程、计数、速度和对磨面。按标清版位的样张配对，拍下原有缺口，留一件不动。开测前约定检查节点和终止规则。",
+      "## 相同次数下的三种结论",
+      "到计划停止点仍在限度内，只说明通过该项条件。末次检查首次超限，说明届时已失败，起点未必明确。试样在夹具里移位，则要写明异常并复试。这些情况都不能推广为品特全系列承诺。批次放行时附上原始观察。",
+    ],
+  },
+  // What Is Abrasion-Resistant Hot Stamping Foil? Suitable Packaging Materials
+  "3b3f8285a7fd815eb5a2de1a62d5aaf2": {
+    revision: "ac054ae481ff25fecedb0921f883c9a9de7503115de3a1805ffa1e4499a01050",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["structure","rub"],
+    titles: ["Rub-Resistant Foil: What Stays on the Package After Transfer?","耐磨烫金箔转印后，包装表面到底留下什么？"],
+    en: [
+      "The carrier peels away after transfer. The exposed decorative face, its bond and the packaging surface must therefore be considered separately.",
+      "On a metallic proof, compare a bright untouched mark, a dulled mark that still covers the board and a patch that shows bare board. The first change may concern the appearance of the exposed face. The second requires locating which layers came away.",
+      "## What about film and paper?",
+      "Request a bond trial on the actual top surface, whether coated paper, laminate or a tactile finish. Once that image is sound, compare wear against the contact expected in the pack. Carrier thickness alone is not a durability rating.",
+    ],
+    cn: [
+      "转印后载膜会剥离。真正留在包装上的装饰面、黏结位置和包装表层要分别判断。",
+      "在金属色样上并列完整亮面、变暗但仍覆盖纸面的样、已经露底的样。前一种变化可能是外表光泽，后一种要查哪些层一起脱开。",
+      "## 覆膜与原纸怎样选？",
+      "无论铜版纸、覆膜还是触感处理，都先在真正的最外层试附着。图文完整后再用实际包装对材试磨。载膜厚度本身不是耐磨等级。",
+    ],
+  },
+  // Why Scuff-Resistant Hot Stamping Foil Works for Cosmetic Packaging
+  "3b3f8285a7fd8160ae9fce10a9e0d96b": {
+    revision: "486557adfea784224675613af1a6bebb5a8f00085c8f1a90051c31a7c04892cc",
+    reviewed: "2026-12-26",
+    next: "cosmetic",
+    sources: ["rub","stocks"],
+    titles: ["Cosmetic Carton Foil: Dry Scuffing or Product Contact?","化妆品盒金面变暗，怎么区分干擦和内容物接触？"],
+    en: [
+      "A dry rub trial and a product-contact check answer different questions. Do not qualify a cosmetic pack with a single dry result.",
+      "Agree the relevant exposure with the brand and its testing team. Keep untreated, dry-contact and approved exposure specimens separate. Document when the mark changes, whether the coating outside the foil changes as well and whether the colour returns after the specified assessment period.",
+      "## Which supplier should see the proof?",
+      "A halo extending into the surrounding print calls for a full finish review. A mark confined to the metallic patch calls for a foil and topcoat comparison. Give each supplier the same exposure specification, not a verbal request for chemical resistance.",
+    ],
+    cn: [
+      "干摩擦和内容物接触回答不同问题。不能只看干擦结果就判化妆品包装适用。",
+      "让品牌及检测方确定要模拟的接触。未处理、干接触和约定介质接触分别留样。记录变化时点、烫印以外涂层是否也受影响，以及到指定判读时点是否恢复。",
+      "## 给哪一方看样？",
+      "变化扩散到旁边印刷区，要查整套表面处理；只有金面变化，则对比箔及罩面。各方拿到相同接触要求，不笼统说要耐化学品。",
+    ],
+  },
+  // Why Does Hot Stamping Foil Flake Off? Common Causes and Fixes
+  "3b3f8285a7fd8189b56ad38650fde729": {
+    revision: "8533a02b0da2550d211a1d9316974014209cb35a4e8a0e41e2f729ee14297aa9",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["fine","structure"],
+    titles: ["Loose Gold Flakes After Stamping: Compare the Carrier and the Sheet","热烫后有散金，怎样对齐废膜和纸面排查？"],
+    en: [
+      "Look for a matching gap in the printed image before calling loose gold an adhesion failure. Some debris starts outside the intended mark.",
+      "Retain the carrier from the affected repeat and the matching sheet. Mark the feed direction on both. Compare the image edge, the blank outside it and the next impression. Check for a hard bridge across a narrow gap or a missing section inside a solid.",
+      "## Choose the next inspection",
+      "An extra fringe outside an intact mark suggests a release or artwork clearance check. A full image that later sheds fragments needs an adhesion comparison on the finished stock. Do not brush away the evidence before taking the first photograph.",
+    ],
+    cn: [
+      "先看成品图文是否有对应缺口。散落金粉可能来自图文以外，未必是附着失败。",
+      "把对应版周的废膜和印张一起留，标明走向。比较图边、周围留白及下一版。看狭窄间隙是否连桥，实地里面是否缺失。",
+      "## 下一步看哪里？",
+      "完整图文外带毛边，先核对离型和图案间隙。刚烫完整、后来脱片，才转向成品纸附着测试。拍首张照片前不要把碎屑扫掉。",
+    ],
+  },
+  // What to Confirm Before Sampling Abrasion-Resistant Hot Stamping Foil
+  "3b3f8285a7fd819a9330cda35451beb2": {
+    revision: "abd4340cc7a4ff98091c967105915bbf8f933193fa0dbd15c1b9bf7fd5caa0dc",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["rub","fine"],
+    titles: ["What to Send for an Abrasion-Resistant Foil Trial","寄样试耐磨烫金箔，包裹里要放什么？"],
+    en: [
+      "Send the mating material as well as the foil target. A swatch of the carton alone cannot show which surface rubs against it in shipment.",
+      "Label the approved colour, a fresh production sheet, a damaged unit and a mating sample such as a divider or sleeve. Mark the direction of movement with an arrow on a separate drawing. Include the press type, artwork at actual size and the rejection condition.",
+      "## If the brand artwork is confidential",
+      "Use a cleared surrogate with the same line widths, solid size, coating boundary and contact position. Describe which geometry has been preserved. Ask the supplier to confirm sample quantity before cutting the last retained sheet.",
+    ],
+    cn: [
+      "除了烫印目标面，还要寄接触它的那一面。只给纸盒面纸，看不出装运时谁在磨它。",
+      "给认可色样、量产新纸、受损成品和隔板或套盒等对材分别编号。在单独图纸上画出摩擦方向，附机型、原大图稿和拒收条件。",
+      "## 客户图稿不能外传怎么办？",
+      "使用获准的替代图，保留线宽、实地尺寸、涂层边界和接触位置。注明保留了哪些特征。裁最后一张保留样前，先向对方确认需要多少材料。",
+    ],
+  },
+  // 如何测试烫金纸的耐磨性和附着力
+  "3b3f8285a7fd81a5b115c1c08719318e": {
+    revision: "4ecd55509637370949cf53e2304d4a9cff9bb19afaada479434bc07ae96e2d33",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub"],
+    titles: ["Foil Adhesion and Rub Tests: Resolving Two Labs’ Different Results","两家实验室测出的烫金附着和耐磨结果不同怎么办？"],
+    en: [
+      "Start with a split sample and a shared inspection rule. Repeating separate tests on different batches rarely resolves a disagreement.",
+      "Send adjacent numbered specimens plus one common visual reference. Exchange details of the bond check, conditioning time, rubbing surface, motion, count and load. Ask both labs to return the tested face and the opposing material with their raw observations.",
+      "## Distinguish observation from judgement",
+      "Have each lab score the other lab’s specimens without seeing the original verdict. If the samples look alike but the verdict changes, align the visual limit. If the samples differ, compare fixtures and procedures before repeating.",
+    ],
+    cn: [
+      "先把同一批样分给两家，共用判定依据。双方各自换批再做一遍，往往无法解释分歧。",
+      "分发相邻编号样和同一套外观参照。对照附着检查方法、放置时间、对磨面、运动方式、计数和载荷。请双方退回试面、对材及原始观察。",
+      "## 是测出来不同还是判得不同？",
+      "先隐去原结论，双方互判对方试样。样品相似但结论不同，先统一外观限度；样品本身不同，再对设备组件和步骤后复验。",
+    ],
+  },
+  // 什么是耐磨烫金纸？适合哪些包装材料
+  "3b3f8285a7fd81b294a7de017ac83180": {
+    revision: "5df79b1678bed3e8eb3d71edb37a88e41f3cb7a0ba746e10f3e21549832dff12",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["plastic","stocks"],
+    titles: ["Which Packaging Surfaces Need Separate Foil Wear Approval?","耐磨烫金纸可以跨哪些包装材料共用签样？"],
+    en: [
+      "Group orders by exposed finish and contact conditions. Paperboard, a laminated label and a moulded cap cannot be approved by one flat paper test.",
+      "For board, record coating, ink coverage and folds. For a label, include the container shape, application and nearby contact. For a cap, name the resin, any coating and fixture used. Identify the part of the artwork most likely to be touched in each case.",
+      "## What may be carried over?",
+      "Share a colour master where the brand agrees. Keep bonding and wear results tied to the tested construction. A change from uncoated plastic to a sprayed cap needs a fresh surface comparison even when the mould is unchanged.",
+    ],
+    cn: [
+      "按外露面和接触方式分组。纸板、覆膜标签与成型瓶盖不能仅凭一张平纸样一起签。",
+      "纸板记涂层、墨区和折位；标签记录贴附容器形状、贴标方式与旁边接触物；盖子标树脂、面漆及承托。每款指出最容易被碰的图案位置。",
+      "## 哪些可以沿用？",
+      "品牌认可时可以共用标准色。附着和耐磨结果绑定实测结构。原色塑料换喷涂盖，即使模具没换，也要重做表面对照。",
+    ],
+  },
+  // 不掉金烫金纸如何选择？包装厂采购指南
+  "3b3f8285a7fd81c781d3e82e19ad5d69": {
+    revision: "5a1cdf584765a41ea312a2c86a011068d06eef3da42155635528eab6ec37cfe1",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rub"],
+    titles: ["Incoming Inspection for a New Roll of No-Flaking Foil","采购不掉金烫金纸，到货怎样抽卷复验？"],
+    en: [
+      "Agree on a lot-based sampling plan before delivery. A good roll top is not proof of consistency across a shipment.",
+      "Map roll labels to the packing list. Select rolls by the agreed plan and compare the same image on retained production stock. Mark the slit position when known and the point in the run. Keep suspect rolls identified separately until a decision is made.",
+      "## What to send with a complaint",
+      "Include one accepted control, one failure and both roll codes. Describe the first stage where the difference appears. If sampling only covers the start of a roll, say so and agree further in-run checks instead of reporting full-roll approval.",
+    ],
+    cn: [
+      "发货前约定按批抽样的办法。卷头表现好，不能代表整批都稳定。",
+      "将卷标与装箱单逐项对应。按约定方案抽卷，在保留的生产纸上烫同一图。能查到母卷分切位置时一起写明，记录卷内取样点。待判断的卷料单独标识。",
+      "## 客诉要附什么？",
+      "附合格对照、失败样和两张卷标。说明从哪道工序开始不同。只抽到卷头就明写，并约定上机后续检，不写成全卷确认。",
+    ],
+  },
+  // 耐刮烫金纸为什么适合化妆品包装
+  "3b3f8285a7fd81cda3e0cc6c542b4746": {
+    revision: "e9dcd7c3c87683becb60df4af2356f2615f5bb3bffab7cf8ad6c1997c7e0bd22",
+    reviewed: "2026-12-26",
+    next: "cosmetic",
+    sources: ["rub"],
+    titles: ["Scratch or Scuff on a Cosmetic Box? Choose the Right Comparison","化妆品盒耐刮和耐磨，怎样区分尖划与面擦？"],
+    en: [
+      "A narrow groove and a broad dull patch are different defects. Record their width, direction and position before selecting the exposure.",
+      "Compare the groove with tray edges, retail fixtures and neighbouring carton corners. Compare the dull patch with areas that slide against another panel. Save the opposing surface and inspect it for transferred colour. Use the customer’s designated scratch method if a scratch result is required.",
+      "## Avoid a misleading material upgrade",
+      "A wider-area rub comparison cannot establish a sharp-contact rating. If the groove follows a cut edge, try changing its clearance while keeping the foil unchanged. Confirm the repair on packed units.",
+    ],
+    cn: [
+      "窄沟状划痕与大片磨暗不是同一类缺陷。选测试前先记伤痕宽度、方向和位置。",
+      "窄沟对照托盘边、陈列架和邻盒尖角；暗斑对照两块面板相互滑动处。保留对面材料看有没有带色。若要求耐刮结论，用客户指定的划痕方法。",
+      "## 为什么耐磨升级后仍被划伤？",
+      "面摩擦对照不能证明尖点接触的耐受能力。若窄沟和切边重合，先不换箔，改避让关系，装好成品再确认。",
+    ],
+  },
+  // 耐磨烫金纸打样前需要确认哪些参数
+  "3b3f8285a7fd81d7bff2f8898a810f4f": {
+    revision: "b2fc4036c1856679b5779d2d04abb183787a68b306a6bd501de45d975ef55aa0",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["rub","setup"],
+    titles: ["Foil Trial Parameters: What to Fix and What to Vary","耐磨箔打样前，固定哪些参数、改变哪些参数？"],
+    en: [
+      "Separate the press setup sheet from the wear test sheet. The load on a rub tester is not the stamping pressure.",
+      "On the press ticket record die, actual temperature, impression setting, dwell, speed and paper finish. On the test ticket record sample age, rubbing face, travel, load, counts and endpoint. Use one specimen code across both records.",
+      "## One question per comparison",
+      "To compare two stamping temperatures, hold the wear procedure constant. To compare two contact materials, cut matching pieces from the same stable run. Changing both prevents a useful decision about either.",
+    ],
+    cn: [
+      "把烫印机工单和耐磨试验单分开。摩擦仪的负载不是烫印机压力。",
+      "机台单写版材、实际版温、压印设定、停留时间、速度及纸面。测试单写放置时间、对磨面、行程、负载、次数和终点。两单共用同一试样编号。",
+      "## 一次对照只回答一个问题",
+      "比较两档版温时耐磨方法不变；比较两种对磨材料时，从同一稳定批次取配对样。两边一起换，结果就无法解释。",
+    ],
+  },
+  // 耐磨烫金纸和普通烫金纸有什么区别
+  "3b3f8285a7fd81f39842d2b69823c30d": {
+    revision: "adb33e6a2d82f281afac3d066ae617ab5409011d18ca5d29514e0f2d92b4e5ee",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["rub"],
+    worksheet: true,
+    titles: ["When Standard Foil Is Enough for a Short Packaging Run","短单包装什么情况下用普通烫金纸就够了？"],
+    en: [
+      "If standard foil passes the agreed finished-pack test and the customer accepts the appearance, an upgraded grade needs a separate economic reason.",
+      "Compare setup length, available slit widths, minimum order and usable remainder. A short job may consume a small part of a specialist roll. Record whether the balance can be used on a confirmed repeat order and how the supplier specifies its storage.",
+      "## Do not trade away a mandatory test",
+      "If standard foil fails the agreed limit, compare an approved alternative and a packaging change, then retest. If both pass, report a cost range with and without verified reuse of the leftover roll.",
+    ],
+    cn: [
+      "普通箔通过约定的成盒测试、外观获客户认可后，换更高等级还要有实际经济依据。",
+      "比较校机耗长、能供的分切宽度、起订量和可用余卷。短单可能只用专用卷的一小段。写明余料能否用于已确认的返单，并核对供应商储存要求。",
+      "## 硬性指标不能用成本抵消",
+      "普通箔没通过硬指标，就比较认可的备选方案和包装结构调整后复验。两者都过，再分别核算余卷可复用与不可复用的成本区间。",
+    ],
+  },
+  // 技术长评｜皮革 logo 烫金用什么膜？
+  "38cf8285a7fd81118ba5ed167f0f87a1": {
+    revision: "e725ab71be1b871e26a35a67c7f0d7076cc443d58d48dc3e0895277d835b132b",
+    reviewed: "2026-12-26",
+    next: "leather",
+    sources: ["structure","fine"],
+    titles: ["Leather Logo Foil: Match the Top Finish Before Choosing Gold","皮革标志烫金怎么选？先看真皮与 PU 的表面处理"],
+    en: [
+      "Trial a logo on offcuts from the actual hide or PU lot. Match the top finish, grain, support and flexing of the finished item.",
+      "A tan hide, a coated split and a PU cover can look similar in a swatch book. They may respond very differently under a heated die. Ask the maker which top finish is present and whether the mark will cross a fold or a padded area. Set aside adjacent offcuts from both smooth and pronounced grain.",
+      "Make the first proof with the production support behind the leather. Include the smallest opening in the lettering and a solid part of the logo. Check for darkening, a permanent outline outside the image, thinning at the high points and a gap in the valleys.",
+      "## When transfer and appearance disagree",
+      "If a lower setting leaves the logo incomplete but the next approved trial deforms the surface, look for a grade with a better activation and release window for that finish. More pressure may remove the very grain the designer chose.",
+      "Keep an unstamped control and inspect a finished sample after flexing in its intended direction. Document the lot and top finish on the approval sample. A new colour or coating deserves a fresh comparison even if the logo and die are unchanged.",
+    ],
+    cn: [
+      "皮革标志烫金先看实际表层、纹路与弯折位置。用同批真皮或 PU 边料试，避免用普通纸样替代。",
+    ],
+  },
+  // 技术长评｜热烫膜和冷烫膜怎么选？
+  "38cf8285a7fd811fa28fcbdf43407923": {
+    revision: "e38dd706bc99fdf530359b247fa681e1b2082e80172b604cde1d032f976f782a",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["inks","offset"],
+    worksheet: true,
+    titles: ["Hot or Cold Foil? A Press-Based Decision for Printers","热烫膜和冷烫膜怎么选？先核对生产线与图稿"],
+    en: [
+      "Choose the transfer route your press actually supports. Compare the finished graphic, not just two metallic rolls held under the same light.",
+      "A heated die applies a shaped image using pressure and heat. For a short title, a recessed brand mark or a project combining foil and relief, ask a finisher for a die proof and include tooling and setup in the estimate.",
+      "A common cold foil route prints an adhesive image, brings it into contact with a donor foil, cures the adhesive in the specified sequence and removes the carrier. The printed adhesive defines the decoration. A suitable line can add colour over the metallic base. Ask for the adhesive, curing arrangement and whether overprinting is part of the trial.",
+      "## Build two quotes for one finished job",
+      "Use the same sheet, smallest type, largest solid, registration targets and finishing route for both bids. Include waste from getting into register, the usable width and any extra varnish. Compare cost per accepted thousand, not cost per linear metre.",
+      "A customer may choose a tactile crest on one panel and a printed metallic field elsewhere. In that case, compare the order of operations and registration tolerance before specifying two passes. A digital embellishment line needs its own compatibility check.",
+    ],
+    cn: [
+      "热烫和冷烫分别需要什么设备？先看生产线和图稿，再按成品的反光、细节、套印与加工成本比较。",
+    ],
+  },
+  // 技术长评｜采购烫金膜前应该怎么打样？
+  "38cf8285a7fd81639b2cfd8d3966951b": {
+    revision: "ee91504c9ed3d129cb8a2fd45dbc579ae75a3e39e96872da8c9d69df9649068c",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["fine","setup","rub"],
+    titles: ["How to Proof Hot Stamping Foil Before a Bulk Order","批量采购烫金膜前怎么打样和留样？"],
+    en: [
+      "A colour book selects a shade. A production trial checks transfer on the final surface, readability at line speed and durability after conversion.",
+      "Send a sheet exactly as it reaches the stamping station, including ink, coating or laminate. If buying for a part, leather cover or textured wrap, use the actual surface with the intended backing. Keep a blank control.",
+      "Combine the original logo with the smallest positive and reversed letters, a fine border and the largest uninterrupted metallic area. Compare a stable impression at the trial setting with one at the intended production speed. Mark the feed edge so that another operator can find the same spot.",
+      "## What belongs in the approval envelope?",
+      "Keep an accepted sheet, a borderline sheet and the finished item after the normal folding, cutting, coating or assembly sequence. Check the agreed adhesion, rubbing and bending requirements on separate marked areas. Record when each check was made.",
+      "Include the roll and substrate lots, shade, machine, die, measured operating conditions, speed, dwell and the name of each finishing step. Specify what a replacement lot has to reproduce. A signed photograph alone cannot reveal a faint edge lift or a change in feel.",
+    ],
+    cn: [
+      "色卡用于选色，量产打样要验证实际纸面、目标速度、最小细节和后道耐受。签样时把样张与机台记录一同保存。",
+    ],
+  },
+  // 技术长评｜烫金文件怎么设计才不容易出问题？
+  "38cf8285a7fd81879a5efef0db357185": {
+    revision: "591131b55c8bf6aadee52a11450d2b359f4d40a8c09569221be528b065c34ec7",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["prepress","fine"],
+    titles: ["Foil Artwork Preflight: Type, Knockouts, Trim and Creases","烫金文件怎么交付？专色版、反白字、折位与裁切"],
+    en: [
+      "Supply a separate vector separation for foil, a composite proof and a marked die line. Agree minimum gaps with the pressroom before making the die.",
+      "Name the foil separation unambiguously and check it on its own. A metallic effect in a composite preview can conceal a missing stroke or an unintended tint. Ask the finisher how the spot separation and any overprint settings should be supplied for the selected production route.",
+      "Review positive strokes and reversed openings separately. A line that survives the transfer can still fill the opening next to it. Inspect narrow counters, small dots, sharp joins and borders over areas of heavy ink. The acceptable minimum depends on the die and the actual sheet.",
+      "## Where small register errors matter most",
+      "Overlay the cutting, crease and glue positions at final size. Show the intended register allowance, especially around an opening or a border parallel to a fold. Ask the converter to flag areas where normal movement could carry the foil onto the wrong surface.",
+      "Send the approved composite and the exact production separation together with a version number. Include a short test strip with fine detail and a solid area. Use it for the first proof so a file change is not mistaken for a material problem.",
+    ],
+    cn: [
+      "烫金区域单独做专色矢量版，同时交合成预览和刀模图。制版前确认反白、小字、折线和裁切避让。",
+    ],
+  },
+  // 技术长评｜MGI、Scodix、AccurioShine 能不能用普通冷烫膜？
+  "38cf8285a7fd8187b15dc5db4391b0e6": {
+    revision: "8b11f927ca5914f92cd930d3f8ff66f3d767853c7db35a286868bbcf493078ff",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["mgi","scodix","km"],
+    titles: ["Can MGI, Scodix or AccurioShine Use Standard Cold Foil?","MGI、Scodix 和 AccurioShine 能用普通冷烫膜吗？"],
+    en: [
+      "Do not assume interchangeability. Confirm the exact foil module, image-forming material, release route and consumables approved for the installed machine.",
+      "A UV flexo job may print adhesive and transfer metal in line. A digital enhancement press can build an image with a deposited polymer or varnish before a separate foil unit transfers the finish. The way the carrier releases and the way pressure or heat is applied can differ across configurations.",
+      "Confirm whether the named press actually has a foiling module. Send the manufacturer, exact model, module name, approved consumable guide, roll width, core, winding direction and the type of raised or flat decoration. A brand name by itself cannot identify the required foil.",
+      "## A trial that can rule out an unsuitable roll",
+      "Within the approved setup, include fine script, a solid area, a reversed detail and a blank zone. Record the image build, run speed, transfer settings and peel behaviour. Inspect both the carrier and the decorated sheet.",
+      "A roll that fills a solid but leaves specks between letters has not passed a fine logo order. A good low-speed pull also needs to survive normal throughput. Do not infer AccurioShine compatibility from documentation for another brand; ask the equipment supplier to confirm the configured line.",
+    ],
+    cn: [
+      "不能只凭数码烫金或冷烫名称互换卷材。先核对具体机型、烫印单元、成像材料、剥离路线和获准耗材。",
+    ],
+  },
+  // 技术长评｜书封、书脊、装帧封面烫金怎么选膜？
+  "38cf8285a7fd81e5bbddcc71d92dbef3": {
+    revision: "b5d71d32111758594afe92f9e44a101a040bdaa545f3fd5be11cc264635d03cf",
+    reviewed: "2026-12-26",
+    next: "paper",
+    sources: ["bindery","grain"],
+    titles: ["Foiling Book Covers, Cloth Cases and Narrow Spines","书封与书脊烫金选膜：纸面、布面和装帧折位"],
+    en: [
+      "Choose the grade on the actual cover material and approve a bound copy. Flat samples miss the stress at the spine, hinge and turned corners.",
+      "On coated paper, check clean edges and the later fold. With book cloth, make a solid patch wide enough to cross several repeats of the weave and check where the yarn rises. With a PU cover, look for a change in the surrounding grain or gloss. Keep the backing identical to the final case.",
+      "Proof the largest cover lettering beside the thinnest spine rule. A foil that covers cloth well can obscure a small counter. Ask whether the title and the fine spine detail need different preparation or separate proofing.",
+      "## Inspect the book as a reader would",
+      "Wrap and bind a production dummy. Read the spine upright at shelf distance, open the book and inspect the joint under side light. If it is supplied in a slipcase, check where the raised decoration slides against the lining.",
+      "Record the exact covering stock, foil code, die and binding sequence. Keep a flat and a bound sample with the same reference number. These distinguish a transfer defect from a change introduced while casing in.",
+    ],
+    cn: [
+      "书封、书脊和布面装帧先按实际表面选料。除了书名，还要检查小字、书槽、包角和装订后的开合。",
+    ],
+  },
+  // 技术长评｜为什么边缘发毛、糊边、线条变粗？
+  "38cf8285a7fd81008148f68578641aed": {
+    revision: "ca0dae8aac377d4a86f7c0065db47ad913d6600ceb0c1ee53b68ca73c43a0cb3",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["fine","setup"],
+    titles: ["Feathered Edges and Heavy Lines in Hot Stamping","烫金边缘发毛、糊边和线条变粗，先调哪里？"],
+    en: [
+      "If the solid fills but fine lines spread, compare the die edge and the actual image before raising the temperature or changing the foil.",
+      "Take a clean impression on the intended stock. Overlay a full-size copy of the approved separation and inspect where the foil extends into a blank. Is it a uniform heavy line, a ragged fringe or a bridge across a reversed letter? Keep these three observations separate.",
+      "At a stable setting, compare the same feature at both sides of the sheet. If the problem is tied to one side, review contact and support. If it follows the same worn corner on every impression, inspect the die against the production file.",
+      "## When a solid and a fine detail need different settings",
+      "Within the qualified range, make one small change at a time. Keep a reference at the original setting. Check both the positive line and the opening next to it. A cleaner edge is not a success if the solid starts to break up.",
+      "If no condition suits both, compare a fine-detail release grade and a separate solid-area proof. Ask the designer whether the smallest reverse can be opened slightly. Record the smallest accepted feature on the signed master.",
+    ],
+    cn: [
+      "同版实地饱满、小字却越来越粗，先比较版边、实际线宽和反白间隙，再分开检查温度、压力、时间及离型。",
+    ],
+  },
+  // 技术长评｜为什么局部不上金、缺金、转移不完整？
+  "38cf8285a7fd81078321e03cde57e7ce": {
+    revision: "0d682e0802623969ac7c780c255b505673df1b612535074b8e13de6649a04390",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["setup","grain"],
+    titles: ["Partial Hot Foil Transfer: Diagnose a Blank Spot by Its Shape","局部不上金、缺金、转移不完整，怎样按形状排查？"],
+    en: [
+      "Map the missing area on the sheet, die and carrier. A repeating empty strip and isolated pinholes in a solid do not call for the same adjustment.",
+      "Compare several consecutive impressions. A void that returns at the same edge of the die warrants a check of contact, make-ready and the die face. A scattered pattern following the valleys of rough paper calls for a surface trial. Compare the corresponding area of the used carrier to see where transfer was incomplete.",
+      "For a complex mark, add a clean solid patch and an isolated fine stroke next to it. Keep the actual printed surface, including any varnish or laminate. A proof on smooth white stock is a control, not a replacement for that surface.",
+      "## What to change on the second pull",
+      "If the solid fills and only thin ends fail, review the engraved detail, release and actual contact time. If a broad area misses, compare support and the stock profile before increasing heat. Defects that wander across the sheet also merit a check of foil advance and roll handling.",
+      "Label every pull with the single change made. Repeat the original condition at the end. A problem that disappears without a matching change may have been a transient start-up defect.",
+    ],
+    cn: [
+      "把缺口标在印张、烫版和废膜上。整条缺金、实地砂眼和小字断笔，排查起点并不一样。",
+    ],
+  },
+  // 技术长评｜为什么烫金一擦就掉？
+  "38cf8285a7fd811692d0e9b6fa7a1af6": {
+    revision: "2f316b17b3479e567cfcc3f452766f03fe0165b9c6eff86bb8673b28fc93c9b9",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["structure","stocks","rub"],
+    titles: ["The Foil Looks Complete but Rubs Off: Finding the Weak Layer","烫金图案完整，为什么一擦就掉？"],
+    en: [
+      "A complete image at the press is evidence of transfer, not proof of a durable bond. Compare the exposed surface and whatever came off.",
+      "Retain a fresh mark before any handling. Check another at the agreed time using the customer’s approved method. Look for exposed film, colour, paper fibres or a metallic layer that remains in place but has lost its shade. These observations separate possible interfaces; they are not interchangeable test results.",
+      "Run the same roll on an approved comparison stock and the actual order. Ask what the foil touches at the logo: bare board, an ink film, varnish, a laminate, a plastic topcoat or a leather finish.",
+      "## Separate activation from compatibility",
+      "At an approved starting point, compare a short series of impressions while changing one condition. Log the real die temperature, contact time, pressure setting and speed. Check the smallest type as well as the bond. Stronger adhesion with a filled-in letter is not an acceptable solution.",
+      "If the reference is sound and only the order surface fails, send the printed and unprinted stocks plus the removed material to the supplier. Request a grade for that specific finish and repeat after the normal converting sequence.",
+    ],
+    cn: [
+      "烫印完整只说明完成了转移。擦后露出的表面和脱落物背面，能帮助定位是胶层、涂层还是纸面问题。",
+    ],
+  },
+  // 技术长评｜小字、细线、logo 烫金为什么断线？
+  "38cf8285a7fd8126ae55c70937f95735": {
+    revision: "3f574a362988f40aa96b9f55b9e696619c81ca94599d9d74b7ce02737c96ac9d",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["fine","prepress"],
+    titles: ["Thin Strokes Break in a Foil Logo: Build a Detail Ladder","小字、细线和标志烫金断线，如何用阶梯图判断？"],
+    en: [
+      "A test strip with stepped line widths and reversed gaps can separate release problems from a detail too fine for the selected die and sheet.",
+      "Place the actual logo beside a short series of lines in both directions, reversed gaps, dots and a solid patch. Discuss the range with the die maker. Widths such as 0.1 to 0.3 mm can be exploratory test features, not promised production limits. Check the actual die before blaming the roll.",
+      "Print across the same treated surface that will be used on the order. If every line breaks on one side, compare contact. If only the narrowest strokes fail while the solid is complete, compare grades selected for fine release.",
+      "## Approve the smallest repeatable detail",
+      "Keep more than the best impression. Check a sequence at normal throughput for both missing positive lines and filled negative openings. A change that solves one can cause the other.",
+      "Mark the result on the artwork with the material and die used. A change to book cloth, a textured wrap or an embossed area needs another proof before reusing the same minimum line specification.",
+    ],
+    cn: [
+      "用多档线宽、反白间隙和实地组成试条。先看哪一档开始断，再判断版面、离型和接触条件。",
+    ],
+  },
+  // 技术长评｜酒盒、礼盒大面积烫金为什么发花、有砂眼？
+  "38cf8285a7fd81d6a53fc8b4ffd10f7f": {
+    revision: "128b6911f87856f54f4339bccc8e3403f360d5979c812d2ac387d274df6d3cfb",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["grain","setup","rub"],
+    titles: ["Mottling and Pinholes in Large Gold Panels on Wine and Gift Boxes","酒盒礼盒大面积烫金发花、有砂眼怎么解决？"],
+    en: [
+      "Map the panel before adjusting the press. A pale corner, repeated stripe and scattered voids across an embossed wrap point to different checks.",
+      "Include a large uninterrupted patch close to the intended coverage. Compare it with the small brand mark and inspect the corresponding used carrier. Label operator side, feed direction and the areas of heavy ink or varnish. View all specimens at the same angle so reflections do not masquerade as loss.",
+      "If a corner is consistently pale, examine die support and impression distribution. Random voids may follow surface texture or particles. Check the same area of unprinted stock, then the finished face, without changing the foil.",
+      "## Protect the parts that already print well",
+      "Compare an appropriate broad-area grade inside the approved working range. Keep the solid, narrow borders and reversed details on the same proof. If a fuller panel comes at the cost of closed letters or an obvious dent on the reverse, consider separating the elements.",
+      "Mount the wrap and assemble a real box. Check the fold, high spots and shipping contacts. A bright flat swatch does not show where adjacent packs will scuff.",
+    ],
+    cn: [
+      "先把大面积金面的缺陷按位置画出来。单角发淡、固定条带和纸纹凹处散点，排查顺序不同。",
+    ],
+  },
+  // 技术长评｜这种烫金膜能不能烫在纸盒、覆膜纸、PU皮、塑料件上？
+  "38cf8285a7fd81e0a181c62c48b8b28f": {
+    revision: "b794c7b62317987a8d911d2e7f4d024e10bcb91462431b2998b2a83d928061e6",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["stocks","plastic","structure"],
+    titles: ["Can One Hot Stamping Foil Work on Carton, Laminate, PU and Plastic?","纸盒、覆膜纸、PU 皮和塑料件能不能共用一款烫金膜？"],
+    en: [
+      "Identify the exposed finish and how it is supported. One shade may be specified across a product range while the bond and release grades differ.",
+      "Use the same logo and shade master but list each surface separately. For a carton, identify ink and varnish at the mark. For laminate, record the actual film grade. For PU, include the grain and finish. For a moulded part, record resin, topcoat, geometry and the support fixture.",
+      "First check the press and die on a known control. Then compare the actual materials, each within its approved settings. Finally, evaluate the assembled product after its normal handling or flexing cycle. A flat coupon is insufficient for a curved cap or a padded wallet.",
+      "## When to keep different roll codes",
+      "If paper passes but a laminate or coating lifts, confirm the surface and adhesive match before adding heat. If the PU loses grain or the part distorts, ask for a different transfer window rather than accepting a damaged substrate.",
+      "Keep the compatible foil, shade, machine and acceptance test on each order line. Consolidate inventory only when representative production proofs of every construction have passed.",
+    ],
+    cn: [
+      "先确认与烫金层接触的最后表面和承托方式。不同部件可以共用金色色样，实际胶系与离型型号却未必相同。",
+    ],
+  },
+  // Packaging Impressions｜包装增效工艺文章怎么写？
+  "38cf8285a7fd8103ba29c70856ea4792": {
+    revision: "f5286df401535fc540947b647f20b53c783da8eb76c34b6497e1e06d5c140087",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["primer","inks"],
+    titles: ["Where Should Foil Go on a Retail Carton?","包装盒哪些位置适合烫金？"],
+    en: [
+      "Spend the first foil trial on the feature the shopper needs to recognise: a brand, a variant or a guarantee mark. More reflective area can obscure the rest.",
+      "Make three dummies with the same print, one plain, one with a metallic name and one with a metallic background. Put them at normal shelf distance. Ask a reader to identify the brand and variant without prompting.",
+      "## How to compare a plain and a foiled pack",
+      "If the variant disappears against glare, reduce the metal behind the wording and repeat. Only then compare extra cost per finished carton and conversion losses. A visual preference alone is not evidence of a sales increase.",
+    ],
+    cn: [
+      "包装第一次打样，把金属效果用在顾客要辨认的品牌、款式或识别标记上。反光面积过大反而会遮掉其他信息。",
+      "保持印刷相同，分别做无金属、仅品名烫金、背景金属化三只样盒。在正常货架距离，请看样者直接辨认品牌和款式，不预先提示。",
+      "## 普通盒与烫金盒怎么比较",
+      "若款式信息被反光吞掉，先缩减文字背后的金属面积再比较。之后核算每只成盒增加的费用与损耗。视觉偏好不能直接当成销量提升。",
+    ],
+  },
+  // 知乎｜烫金是不是真金？电化铝是什么？
+  "38cf8285a7fd810984f6cf9b66b4fd64": {
+    revision: "58663e12b71845a37c3ec7f651a7c5332c86ec0dc9b1353503b6edc3dacb6868",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["structure","inks"],
+    titles: ["Is Gold Foil Stamping Real Gold?","烫金用的是真金吗？电化铝如何呈现金色"],
+    en: [
+      "A gold-looking logo is usually a decorative transfer, not gold leaf. Find out how the metallic reflection and colour are produced before describing the material.",
+      "In a typical metallised foil, a thin aluminium layer reflects light and a tinted coating changes its apparent colour. The carrier supports the layers through the press and is removed. A pigment foil may have a different structure.",
+      "## What should a purchase order say?",
+      "If a design brief explicitly asks for genuine gold, obtain the material declaration and agree on terminology before printing the pack. For an ordinary gold effect, send a physical colour target, surface sample and intended wear conditions.",
+    ],
+    cn: [
+      "常见金色烫印标志多为装饰层转印，不是真金箔。说明材质前先弄清反光层和颜色由什么形成。",
+      "典型电化铝用薄镀铝层反光，带色涂层改变视觉色调。载膜在机台上承载这些薄层，转印后揭走。颜料箔则可能采用不同的结构。",
+      "## 采购单应该写什么？",
+      "设计若明确要求真金，应先取得材质说明并核准包装用词。只需普通金色效果，提供实物色样、承印面和使用时的磨损条件即可。",
+    ],
+  },
+  // Facebook Letterpress Groups｜印刷群组里怎么回答热烫机和供应商问题？
+  "38cf8285a7fd817da389d571cc45d290": {
+    revision: "241dbd7592787e18fdc55bc58925993212863e1ade2369b9a6f8686b40b3f5eb",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["fine","vintage"],
+    titles: ["Buying a Hot Foil Press: What to Test at the Demonstration","买热烫机时，怎样用自己的材料验机？"],
+    en: [
+      "Before buying a hot foil press, ask for a run on your hardest stock with the smallest detail and the largest solid you actually sell.",
+      "Bring production-sized stock, the intended die area and a repeatable way to position the piece. Ask the demonstrated run to include setup, consecutive impressions and a restart, not just a hand-selected print.",
+      "## What to request in a demonstration",
+      "Compare accepted impressions per hour, setup waste, access to service and control of temperature and dwell. For older machines, obtain equipment-specific confirmation of suitability and safeguards from a qualified technician before use.",
+    ],
+    cn: [
+      "采购热烫机前，要求用最难的材料，试一次你实际接单中的最小细节和最大实地。",
+      "带实际尺寸的承印物、版面面积和工件定位要求。演示要包含校机、连续烫印和停机再启动，不能只看挑好的一张。",
+      "## 看机时带什么样？",
+      "比较每小时合格数、调机损耗、维修支持和温度、停留时间的控制能力。旧设备应由合格技术人员按机型确认适用性和防护条件。",
+    ],
+  },
+  // Labels & Labeling｜标签冷烫和热烫怎么选？
+  "38cf8285a7fd81839dd7fc7b04c6224a": {
+    revision: "f2ee1a70a30809770d6f3de2c83778378e74901473d631b9bec9cd1d0b9c841c",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["academy","label"],
+    titles: ["Hot Foil or Cold Foil for Self-Adhesive Labels?","不干胶标签该选热烫还是冷烫？"],
+    en: [
+      "For labels, compare die-stamped accents with inline cold transfer on the same facestock, then inspect both after die cutting and application.",
+      "Use the smallest production bottle and include a narrow border close to the cut. Check colour register, edge loss at stripping and whether the metal crosses the overlap seam. Save a full web repeat from each line.",
+      "## Approve after application",
+      "A label that needs a distinct impression may justify a die. Multiple metallic tints may favour an overprinted silver base. Compare the final applied label and total waste, not a flat swatch alone.",
+    ],
+    cn: [
+      "标签选热烫还是冷烫，应在同一面材上比较版烫局部效果与连线冷烫，再看模切、贴标后的成品。",
+      "选量产最小瓶径，在刀线附近留一条窄烫边。检查套色、排废时的边缘损伤，以及金属是否跨过搭接缝。两条线各留完整一版。",
+      "## 贴瓶后再签样",
+      "需要明确压痕的标签可优先比较版烫；多种金属色可试银底套印。以贴好后的实物和总损耗判断，不能只看平张亮度。",
+    ],
+  },
+  // 中文包装媒体｜冷烫和热烫有什么区别？
+  "38cf8285a7fd819a9da1d9095b57cf86": {
+    revision: "e1d3109acbed4b3fe7c75f6e71a5d6ab2bdab81bf523ef433b7b28a6aadfe526",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["dragon","inks"],
+    titles: ["Hot Foil vs Cold Transfer: What Forms the Metallic Image?","冷烫和热烫有什么区别？从图案的形成说起"],
+    en: [
+      "Hot foil uses a heated die to define the transferred image. In conventional cold transfer the printed adhesive defines where foil remains.",
+      "Ask the printer to identify the image-forming step, the receiving surface and how the carrier is removed. Some cold systems use UV-curable adhesive; others use a different sequence. The process name alone is not a press recipe.",
+      "## What changes in the purchase brief?",
+      "Compare a foil-only logo and a multicolour metallic panel on the same board. A visible die impression and inline colour overprint serve different design goals; specify which is required before requesting a quotation.",
+    ],
+    cn: [
+      "热烫由加热的烫版决定转移图形，常规冷烫由印出的胶图决定金属层留在哪里。",
+      "让印厂说明图形由哪一步形成，接收面是什么，载膜怎样剥离。有的冷烫采用 UV 固化胶，有的走其他工序。工艺名称不能直接换算为机台参数。",
+      "## 询价要求怎么变？",
+      "用同一块纸板分别试纯金属标志和多色金属面。版压手感与连线套色是不同的设计目标，询价前先写清楚哪一项不可缺。",
+    ],
+  },
+  // WhatTheyThink｜印刷增效趋势里如何讲烫金价值？
+  "38cf8285a7fd81b6a037f93fd58f7c88": {
+    revision: "5074576119cdc91346b9ddcdc7ce07be59da9a1bb96b5241a6c0273f13e2b3ac",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["primer","bindery"],
+    titles: ["Foil, Embossing or Spot UV: Which Detail Is Worth Paying For?","烫金、压凸、局部 UV，哪一步值得保留？"],
+    en: [
+      "Foil, embossing and spot varnish answer different display needs. Choose whether the viewer should notice a reflection, feel an edge or see a gloss contrast.",
+      "Make a set of small identical marks on one production sheet. Compare foil alone, emboss alone and their registered combination. Check the same marks on a finished sleeve or book, where seams and hinges change the way light falls.",
+      "## When does a second pass earn its cost?",
+      "Drop a second finishing pass if it adds no recognisable difference at the intended viewing distance. If it remains essential, include registration waste, extra handling and a retained alignment sample in the brief.",
+    ],
+    cn: [
+      "烫金、压凸和局部光油各自解决不同的展示需求。先决定要的是金属反光、边缘触感，还是光泽反差。",
+      "在量产纸上排尺寸相同的小标志，分别做单独烫金、单独压凸和两者套准组合。再看成品套盒或书封，接缝和折口会改变入射光。",
+      "## 第二道工序何时值得做？",
+      "在实际距离看不出第二道加工的差别，可以考虑省去。若不能省，则把套准废张、搬运工序和对位签样写进制作要求。",
+    ],
+  },
+  // FlexoTech｜柔印标签冷烫文章怎么回答？
+  "38cf8285a7fd81d386adf20196db876e": {
+    revision: "8d46fa8a1d21d614e1edef148dd279f66dce33f726e3cac830d5052e734190fb",
+    reviewed: "2026-12-26",
+    next: "cold",
+    sources: ["flexo","academy"],
+    titles: ["Flexo Cold Foil: Why Fine Gaps Close During a Label Run","柔印冷烫为什么越跑越糊边？"],
+    en: [
+      "When a flexo label line produces clean foil at startup and dirty gaps later, compare the adhesive image over time before changing roll grade.",
+      "Keep the same fine reverse mark at the start, after a stable production interval and after a normal stop. Record the adhesive supply condition, speed and anilox reference. Retain the carrier for each observation.",
+      "## Trace a changing defect",
+      "A closing gap already present in the adhesive moves the check to imaging and delivery. If only separation changes the edge, compare the transfer conditions at each time. Run a second interval to confirm the fix holds.",
+    ],
+    cn: [
+      "柔印标签开机时干净、跑一会儿反白粘连，先对比印胶图形随时间的变化，再考虑换卷。",
+      "开机、稳速运行一段时间以及正常停机重启后，分别留同一处反白细节。记录供胶状态、速度和网纹辊编号，三段都保留废膜。",
+      "## 追踪随时间变化的糊边",
+      "胶图里的间隙已经收窄，就查成像与供胶。仅剥离后边界变化，再对照各时段的转移条件。改善后至少再跑一段，验证能否保持。",
+    ],
+  },
+  // Reddit Bookbinding｜书封、书脊烫金斑驳怎么回答？
+  "38cf8285a7fd810eb024d41be4970a45": {
+    revision: "9306967591663ef48c06738bf40bee7c2d03076db5865c694bf5aaf8b9d683c2",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["book","bindery"],
+    titles: ["Patchy Foil on Book Covers and Spines: Is the Support Even?","书封与书脊烫金斑驳，如何判断承托是否均匀？"],
+    en: [
+      "A patchy spine title can be a support problem even when the covering material accepts foil on a flat board.",
+      "Compare the same short word on unused covering, a flat board wrapped with that covering and the bound spine. Mark the position of board edges, hinge and thick overlaps. Keep the foil and die unchanged.",
+      "## Compare the same word three times",
+      "If the gap appears only on the bound piece and follows its shape, review the support and placement with the binder. If the texture interrupts every sample, compare a grade for that covering or revise the stroke width.",
+    ],
+    cn: [
+      "书脊文字斑驳，有时是支撑问题。裱材在平板上能烫好，并不保证书脊也能均匀接触。",
+      "用同一词组分别试原裱材、裱好平板和装订后的书脊。标明板边、书槽和叠料加厚处，膜与版不变。",
+      "## 同一文字试三个状态",
+      "仅成书出现缺口且位置跟形状一致，与装订方检查承托和落版。若三组都沿纹理断线，再比较适用型号或调整笔画宽度。",
+    ],
+  },
+  // PrintPlanet｜印刷厂问烫金膜等级和哑膜纸不清晰怎么回答？
+  "38cf8285a7fd8122bf76e7d5f9fe0ad9": {
+    revision: "99a66b464cb32c1eba17c6bd09121535d1a9859c1624e05bdfefcd8d2ec25c47",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["matte","fine"],
+    titles: ["Matte Lamination: Separating Blurred Foil from Poor Adhesion","哑膜烫金不清楚还是不牢？两项分开测"],
+    en: [
+      "A matte-laminated sheet can give a sharp impression with poor bonding or a fuzzy impression with strong bonding. Grade those defects separately.",
+      "Stamp the same small type and solid on the printed board before and after lamination. Record the film identity and actual die temperature. Check edges first, then use a different specimen for the agreed adhesion test.",
+      "## Two scores on the proof",
+      "If only the coated surface lifts, examine the bond to that film. If both surfaces fill the small openings, compare release, dwell and impression one at a time. Do not accept a sharper image that wipes away.",
+    ],
+    cn: [
+      "哑膜纸可能边缘清楚却不牢，也可能粘得牢但图文发虚。要把这两种故障分开判。",
+      "覆膜前后分别烫同一组小字和实地。记录膜面种类和实际版温。先评边缘，另取一张按约定方法检验附着。",
+      "## 在签样上分两项记录",
+      "仅覆膜面脱落，查胶层与该膜面的结合；两面都堵小字，就逐项比离型、停留与印压。不能只因为字变清楚就接受一擦即掉的样。",
+    ],
+  },
+  // Reddit Printmaking｜DIY热烫和工业烫金膜怎么区分？
+  "38cf8285a7fd812c84b9fa2f54a646e0": {
+    revision: "cffe4eeba8b735aadc8a315df8fcddd4af0cf38f4f46cf7d99bd42793573a3c5",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["craft","toner"],
+    titles: ["From Craft Foiling to a Repeatable Production Proof","手工烫金样怎样转成量产签样？"],
+    en: [
+      "A hand-foiled craft proof can communicate a colour or motif, but it does not set an industrial press temperature or material grade.",
+      "Take the design, stock sample and desired visual result to a converter. Identify whether the original used toner, craft adhesive or a die. Ask for one production-size proof with the same smallest stroke and largest area.",
+      "## Which sample becomes the master?",
+      "Compare repeated impressions after cutting and folding. Keep the craft piece as design intent and the approved press sheet as the production master. Do not assume that a household material is a substitute for press foil.",
+    ],
+    cn: [
+      "手工烫印可以表达色调和图案想法，却不能直接确定量产机台温度或工业用膜型号。",
+      "把图稿、纸样、目标效果交给加工厂，说明原样靠碳粉、手工胶还是烫版成像。请加工方在量产尺寸上同时还原最细笔画和最大面积。",
+      "## 留哪一个作生产基准？",
+      "裁切折叠后比较连续多张的效果。手工作品作为设计参考，机台签样才是生产基准。不能把日常金属材料直接当成机用烫印箔。",
+    ],
+  },
+  // Commercial Printing｜冷烫、热烫、数字烫金怎么专业区分？
+  "38cf8285a7fd815c95f3cc10db863e76": {
+    revision: "3f5da1d4b37922f3636f34cf8331eabd9928709714538c848e0a620d0c138006",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["print","academy","scodix"],
+    titles: ["Hot, Cold and Digital Foil: How to Compare Three Print Quotes","热烫、冷烫和数码烫，三份报价怎么比较？"],
+    en: [
+      "To compare three foil quotes, identify how each makes the image: a heated die, a printed adhesive or a digitally imaged layer such as polymer or toner.",
+      "For a fixed crest, ask for an impression sample. For a metallic photograph, request a colour overprint proof. For personalised packaging, supply a small file with two variants and ask how a rejected copy is replaced.",
+      "## Three proofs for three jobs",
+      "Compare setup, accepted output per hour and the number of finishing passes on the same stock. Digital describes the imaging route, not a guarantee that the transfer stage is heat-free.",
+    ],
+    cn: [
+      "比较三份烫印报价，先分清图案由什么形成：加热烫版、印刷胶，还是数码成像的聚合物或碳粉。",
+      "固定徽标请看压印样，金属照片要看套印色样，个性化包装则提供两个版本的小文件，并问一张印坏了如何补。",
+      "## 三类订单分别要什么样？",
+      "按同一底材比较校机、每小时合格产出和过机次数。数码描述的是成像方式，不代表转移过程中一定不用热。",
+    ],
+  },
+  // Reddit Leathercraft｜皮革烫金不上金、压力不均怎么回答？
+  "38cf8285a7fd8160841fe96ab06233f7": {
+    revision: "bf6c0fb7edaa6ddfb77bc1fb2f2e95e3d7e0d6193a075c5c0abea93cb44e4eab",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["leather","volume"],
+    titles: ["Leather Logo Foiling: Why One Side Transfers and the Other Does Not","皮具标志烫金一边深一边浅怎么办？"],
+    en: [
+      "A leather logo that fades on one side needs a contact check before a temperature change. Compare the same die on a flat offcut and the assembled item.",
+      "Mark the shallow edge on the first proof. Compare a second offcut at another grain orientation and an assembled piece supported as it will be in production. Note seams, padding and surface finish.",
+      "## Does the defect follow the die or the hide?",
+      "A miss fixed to the same die edge suggests alignment or support. A miss travelling with the grain points to surface relief or finish. Flex the approved piece and check the lettering after normal handling.",
+    ],
+    cn: [
+      "皮具标志只有一侧浅，调温前先看接触。用同一块版比较平整边角料和缝制后的成品。",
+      "在第一张样圈出浅边。再用纹路方向不同的边角料以及按量产方式承托的成品比较，标注车缝线、夹棉和表面涂饰。",
+      "## 缺口跟着版还是跟着皮纹？",
+      "缺口始终对应版的同一边，先查平行与承托。缺口跟皮纹移动，再查纹理深浅和涂饰。通过的样要弯折并模拟正常拿取后再看字形。",
+    ],
+  },
+  // Graphic Design StackExchange｜烫金文件怎么设置才不出问题？
+  "38cf8285a7fd817485e6db27e89d686f": {
+    revision: "f9100286f998785e5bcaaebf19895c9f329b844daa4f4a905ba1c9394e8489e1",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["art","fine"],
+    titles: ["Preparing Artwork for Foil Stamping and Embossing","烫金和压凸文件如何分色、交付与检查？"],
+    en: [
+      "Deliver a named foil separation and a composite proof. The finisher needs to see the exact die image as well as its relationship to colour and folds.",
+      "Use a dedicated spot colour for the foil mask as agreed with the printer. Inspect separations at final size. Keep emboss and foil masks distinct when they do not coincide. Confirm overprint and knockout handling with prepress.",
+      "## What to check in separation preview",
+      "Check that the smallest reversed text remains open and that outlines have not doubled. Send a marked PDF showing the final trim, creases and which side receives foil. Sign off the separation rather than an RGB mock-up alone.",
+    ],
+    cn: [
+      "交付独立命名的烫金分色和合成示意图，让加工厂既能看到净烫版，也能核对它与彩印和折线的关系。",
+      "按印厂约定给烫金版设独立专色，按实尺寸逐版检查。压凸区与烫金区不一致时分别出图。叠印或镂空要与印前人员确认。",
+      "## 分色预览看什么？",
+      "检查最小反白字是否打开、轮廓有没有双线。标注裁切线、压痕和烫印面，交付 PDF。签认分色文件，不能只确认屏幕上的彩色效果图。",
+    ],
+  },
+  // Leatherworker｜皮具批量压印和热烫机选择怎么回答？
+  "38cf8285a7fd817f9fcee89ea5191220": {
+    revision: "77fae78e841a2df4044aff175ba9e03960b2b5bc4a33dd8ab93f30a9ce9772a6",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["volume","leather"],
+    titles: ["Choosing a Press for Repeated Leather Logo Stamping","皮具批量压印如何比较设备产能与合格率？"],
+    en: [
+      "For a leather production line, compare finished, correctly positioned logos per hour. Nominal press force alone says little about placement or recovery between cycles.",
+      "Time a short representative run that includes loading, alignment, pressing, unloading and foil advancement if used. Compare unassembled panels with the thickest finished item. Keep marked rejects rather than reporting only machine strokes.",
+      "## Separate debossing from foil transfer",
+      "For blind debossing, judge depth and surface damage. For metallic stamping, add transfer quality and heat control. Include fixture changes and operator handling in the cost per accepted part.",
+    ],
+    cn: [
+      "皮具批量压印要比每小时位置正确的合格标志数。标称吨位不能说明定位精度和每次压印之间的恢复情况。",
+      "计时一段完整生产过程，包括上件、对位、压印、取件和适用时的走膜。比较未缝制面片与最厚成品，把不合格件单独标记，不能只数冲次。",
+      "## 素压与烫金分别验收",
+      "素压重点看深度和表面损伤；金属烫印再看转移质量与温控。核算单件合格成本时加入治具切换和人工取放。",
+    ],
+  },
+  // Briar Press｜凸版与老机器热烫如何专业回复？
+  "38cf8285a7fd81fa9766ec54148cc7df": {
+    revision: "eec4a8afd9aa9e5b95495d5afa6c1af418152079bb15f0c7c7a6a18ce6e198fa",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["vintage","fine"],
+    titles: ["Can a Letterpress Produce Repeatable Hot Foil Work?","凸版机能否稳定热烫？连续样要看哪些位置？"],
+    en: [
+      "A letterpress impression does not by itself prove that a machine is suitable for hot foil. Confirm the specific equipment and tooling with a qualified specialist.",
+      "For an approved hot foil setup, request a test on the final stock. Put a fine rule on each side of a small solid and retain the first stable impression and later consecutive samples. Ask the operator to record actual die temperature.",
+      "## What a production proof should demonstrate",
+      "If only one edge fails repeatedly, have support and alignment checked. If detail drifts over time, compare temperature recovery and dwell. Refer equipment modifications and guarding to the manufacturer or a qualified technician.",
+    ],
+    cn: [
+      "能做凸版压印，不代表这台机器就适合热烫。应先请合格技术人员确认具体机型和配套工装。",
+      "在确认适合热烫的设备上，用最终纸样试一组小实地，两边各放细线。保存稳定后的首张和后续连续样，并请机长记录实测版温。",
+      "## 怎样判断连续样？",
+      "反复只有某一边缺印，应请专业人员检查承托和对位。若细节随时间变化，比较版温恢复和停留时间。设备改造与防护由原厂或合格技术人员处理。",
+    ],
+  },
+  // Why Metallic Foil Looks Dull After Stamping
+  "38cf8285a7fd811386b8e75815fb0a2d": {
+    revision: "92b5c8aa9190cdd775b09e81958fadef8891c7d54c98d27578605bf72a156cd3",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["grain","structure"],
+    titles: ["Why Metallic Foil Looks Dull After Stamping","金属箔烫完发暗，是箔色不对还是表面失光？"],
+    en: [
+      "Compare unused foil, a clean reference proof and the finished carton at the same angle. Locate the first step where gloss changes before changing shade.",
+    ],
+    cn: [
+      "金面发暗时，先分清整张颜色偏深，还是同一颜色的镜面反射变弱。用同一光源和观察角度对照首样、量产样和后道成盒。",
+      "## 先留哪三种样？",
+      "保留同卷未使用的箔、在已认可平滑纸上的试烫样，以及实际纸盒印张。未转印箔隔着载膜看，不能直接作为最终亮度标准；真正有用的是后两张转移样之间的差别。",
+      "成盒时才发现失光，就从上光前、上光后、模切堆放后三个时间点回找。小标志和大实地都要留下。",
+      "## 从发暗的分布找原因",
+      "凹纹位置发暗且有露底，先改善覆盖；某一侧整体发灰，核对版面接触和温度分布。若刚烫很亮，堆叠后才暗，就检查相邻面摩擦和罩光层。",
+      "同批材料只改变一个条件。角度一换就消失的亮暗变化也要给品牌看，约定成盒的观察方向，别急着换一卷更浅的金。",
+    ],
+  },
+  // How to Improve Overprint and Varnish Adhesion on Foil
+  "38cf8285a7fd813f9d73e219e40d0fe6": {
+    revision: "074a4a9d89a778407d9919d0a2f5ca754467a774eb2f6915ea8f7ec2322a2587",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["varnish","structure"],
+    titles: ["How to Improve Overprint and Varnish Adhesion on Foil","烫金上叠印或上光易掉色，先查哪一层？"],
+    en: [
+      "When overprint rubs off but the metallic layer remains, test ink or varnish compatibility with the foil surface before adjusting transfer.",
+    ],
+    cn: [
+      "烫金后印色一擦就掉，但银底还在，应先查叠印油墨或罩光与箔面的结合。整片金属一起脱开则要回到烫印与底材界面。",
+      "取同一批烫样分成三组：只烫印、烫后叠色、叠色后按生产工艺罩光。三组在约定放置时间后检查。保留脱落物，记录纸面还剩什么颜色。",
+      "## 重新试样要带上哪些材料？",
+      "提供实际箔号、油墨或光油型号、印刷顺序、干燥或固化配置及完成时间。向材料方确认所选箔是否允许后印。普通镜面色样不能证明可以叠印。",
+      "如果叠印样完整，罩光后才出问题，先做相同墨层的罩光对照。不要把改变箔、油墨和机速合在同一轮。",
+    ],
+  },
+  // How to Fix Blurry Edges and Thickened Foil Lines
+  "38cf8285a7fd815696fbf30b218b0ae7": {
+    revision: "5ceddf89db505a3859457ebbc7b6f2562d670ecd00d800a82f4a3edcf61eb89a",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["fine","setup"],
+    titles: ["How to Fix Blurry Edges and Thickened Foil Lines","烫金糊边、细线变粗，怎样保住反白字？"],
+    en: [
+      "Compare fine strokes and reverse gaps against the die and artwork. Check heat, pressure, dwell and release one variable at a time.",
+    ],
+    cn: [
+      "边缘向外扩、细线粘连和反白字堵塞，通常要从图稿、烫版和离型边界三处比对。并非温度越高越清晰。",
+      "将原大分色稿和成品放在一起，检查同一处转角、字腔和间隙。如果版面上已经没有足够空隙，调机不能恢复原图。版面正常，再查实地是否已转移完整，以及另一端小字有没有同样问题。",
+      "## 怎样判断是参数还是型号？",
+      "在设备和材料准许范围内，一次微调温度、压印或停留中的一项。每张样标出变动，在同一版周观察。若字腔打开而实地开始缺，说明两种图形的可用范围可能不重叠。",
+      "换一款适合细节的箔作对照。仍无法兼顾时，把最小间隙交给制版方调整，或将大面和细字分版。",
+    ],
+  },
+  // How to Prevent Foil Cracking After Folding and Creasing
+  "38cf8285a7fd8158be6dc52e19494f8c": {
+    revision: "2f4381b8947bc1fbdd416b015691bea8f2e79b171ff8e3cf5dac02c464429e33",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["bindery","prepress"],
+    titles: ["How to Prevent Foil Cracking After Folding and Creasing","纸盒烫金压痕后开裂，改版还是换箔？"],
+    en: [
+      "Compare a flat proof, a creased blank and a folded carton. Check which bend crosses the foil and how much clearance the artwork allows.",
+    ],
+    cn: [
+      "按平张、压痕后未折、成盒三个状态留样。先找到金线在哪一步断，才知道是改避让、压痕还是烫印材料。",
+      "把实际折线画在烫金稿上，标明折向、纸张丝向以及金线与折线的距离。对比横跨折线、与折线平行和完全离开折线的三段。仅在外弯顶部出现裂纹，和整条金线轻擦即脱落，不能合并判断。",
+      "## 做两张能比较的样",
+      "保留原版，另做一张向平面内侧移开金线的样。工艺不动先比开合。若移开就完整，优先讨论图稿和压痕余量；两者平张都起边，则先核对底材及胶层。",
+      "签样用真实盒型，附未折的平样，给复单保留检查基准。",
+    ],
+  },
+  // Hot Foil vs Cold Foil for Paper Box Packaging
+  "38cf8285a7fd815b9366c5a32ad8368e": {
+    revision: "3045d2edfaad0d5105bd2c52537f5b26b6801b5ee7d29db4ac4cb1d30a70e98f",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["inks","offset"],
+    worksheet: true,
+    titles: ["Hot Foil vs Cold Foil for Paper Box Packaging","纸盒彩盒选热烫还是冷烫？先拿同一版报价"],
+    en: [
+      "Compare die-based hot foil with an inline cold transfer route on one carton design, including setup, overprint, registration and accepted yield.",
+    ],
+    cn: [
+      "同一个彩盒，烫凸标志和大面积彩色金属底不一定用同一路线。先把成品目标交给两家按同一图稿试样和报价。",
+      "热烫通过加热版和压力转移装饰层，需确认版费、校版及与压凸配合的要求。冷烫常用印刷胶图定义金属区域，在匹配的设备上压合、按胶系要求固化和剥离，可结合叠色。不能只换卷材就互换两种工艺。",
+      "## 怎么把两张报价放在一起看？",
+      "列出单次制版费用、起机废张、有效用幅、叠印与罩光次数、机速和合格件。用同一交付数量算每千只成品成本，再把最小字、转角和压痕后外观放在同一标准下签。",
+      "短单不当然选热烫，长单也不一定选冷烫。设备是否具备相应工位和实际开机损耗，往往先决定可行性。",
+    ],
+  },
+  // How to Prevent Dirty Background and Flying Foil
+  "38cf8285a7fd81748bf3e9ef857431f0": {
+    revision: "fe8e9f1cd4558f3549265f4e9b6050d8a34e415c6555500573dd4c31e07fc501",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["fine","setup"],
+    titles: ["How to Prevent Dirty Background and Flying Foil","烫金飞金、带脏和背景粘箔怎么排查？"],
+    en: [
+      "Compare specks in blank areas with the used carrier, image boundary and next sheet to distinguish excess release from loose debris.",
+    ],
+    cn: [
+      "留白处出现金粉时，先分辨固定图案边的多余转移与随机散落碎屑。两者需要检查的部位不同。",
+      "连续保留几张印样，标明走纸和走膜方向。用放大镜看金点是否总出现在同一条边或某个反白孔位，并把相应位置的废膜一起装袋。未清理前拍照，避免失去位置线索。",
+      "## 固定毛边和随机金点分别查",
+      "固定毛边先对照版面清洁、图文间隙及离型是否适合小字。若实地已满，试样时不要继续盲目加热。留白处金粉位置漂移，则优先看膜边、断裂碎片、表面浮尘与输送过程。",
+      "复验时留一块大空白和一组细线，既检查背景是否干净，又要确认原本完整的图文没有因调整而缺失。",
+    ],
+  },
+  // Pinholes and Missing Spots in Solid Foil Areas
+  "38cf8285a7fd817d8aa7d643b5925d03": {
+    revision: "82b13c73d39ea3654a938e6f908c0dfa8811c1e7801e32583a090cd7124711ad",
+    reviewed: "2026-12-26",
+    next: "texture",
+    sources: ["grain","setup"],
+    titles: ["Pinholes and Missing Spots in Solid Foil Areas","大面积烫金有针孔和砂眼，为什么小标志却正常？"],
+    en: [
+      "Use a solid test patch large enough to reveal the paper texture. Compare the pattern of voids on raw, printed and finished stock.",
+    ],
+    cn: [
+      "小标志刚好避开了凹纹或接触不均处，大实地却会把细小空点集中显露出来。先做一块接近成品尺寸的实地样。",
+      "在同批原纸、印后纸和最后上光或覆膜样上标相同位置。侧光看砂眼是否落在纹路谷底；变换同版位置看缺口是否跟着机台的一边；必要时把对应废膜和实地一起拍。",
+      "## 怎样筛第二款箔？",
+      "只有粗纸出现沿纹空点，就请供应商按覆盖能力推荐候选箔。实地边缘加一段最细反白，确保填谷的同时没有把字腔封住。若不同纸上固定一角都发淡，先看烫版、垫版与压力分布。",
+      "按同样面积和放大倍数比较空点，原来就没转移的部位要和摩擦后新增的缺口分开记录。",
+    ],
+  },
+  // How to Reduce Registration Shift in Foil Stamping
+  "38cf8285a7fd81be8c85c5d68bfc209f": {
+    revision: "f6a6cbc2e2960df75cd87b794ca217e39af90fd4cc189fec7cfb38f95316b21d",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["setup","prepress"],
+    titles: ["How to Reduce Registration Shift in Foil Stamping","烫金套位偏移，怎样分清整张偏和越走越偏？"],
+    en: [
+      "Measure register at several corners and across consecutive sheets. A constant offset, rotation and changing drift need different corrections.",
+    ],
+    cn: [
+      "在印张四角和连续几张的相同位置量套准。整张同向偏、一头准一头歪、越印越偏，不能只用一次移版解决。",
+      "在咬口和拖梢各留参照线，标好侧规方向。把烫金对印刷、烫金对模切两种偏差分开记录。图案绕边框时，左右空隙差比单独看中心位置更容易发现旋转。",
+      "## 按偏移方式安排复试",
+      "若四角同向且尺寸接近，先核对版位和基准；若偏差从一端逐渐放大，检查走纸方向、定位和纸张尺寸变化。连续样无规律跳动，则看输纸与定位稳定性。",
+      "保留稳定运行后的样。和印前确认实际允许的套差，把最危险的边框、反白和折线邻近图形单独签样。",
+    ],
+  },
+  // How to Control Foil Color Consistency
+  "38cf8285a7fd81c398dee1d064c49915": {
+    revision: "449478e83ee290154f04b68ad7c37e85f3095798a956a68c36a59dedc95530fc",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["structure","stocks"],
+    titles: ["How to Control Foil Color Consistency","烫金膜不同批次有色差，如何制定签样标准？"],
+    en: [
+      "Approve the transferred colour on the real packaging surface. Track roll lots, viewing angle and finishing sequence across repeat orders.",
+    ],
+    cn: [
+      "金色批次对比要用同一纸面、相同转印工艺和观察角度。色卡只能筛方向，最终依据应是实际烫印的签字样。",
+      "把旧签样、保留卷新烫样和新卷试样并排放好。先从正面看颜色，再改变角度看光泽。旧签样与旧卷新烫样已不同，就先检查保管和本次烫印条件。",
+      "## 哪些内容写入返单？",
+      "保存色号、批号、纸张与表面处理、烫印方向、机台与版温记录。成品还要上光或覆膜，就在后道完成后再确认。照片仅作定位，不能代替金属实样。",
+      "同一订单尽量标清各卷对应的盒号范围。发生偏色时，能按卷号追到同组产品，避免整批盲目返工。",
+    ],
+  },
+  // Supplier Questions to Ask Before Buying Hot Stamping Foil
+  "38cf8285a7fd81eb96a2eb8917ff4ddd": {
+    revision: "89adc0f40101220801ff65edb3cdec6160c9d56b0c2efb497fb7a5ba235fe4c2",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["setup","stocks"],
+    worksheet: true,
+    titles: ["Supplier Questions to Ask Before Buying Hot Stamping Foil","采购烫金膜前，给供应商的询价单要写什么？"],
+    en: [
+      "Ask for a trial grade, roll format and repeat-order terms linked to a specific paper, coating, press and artwork rather than a colour alone.",
+    ],
+    cn: [
+      "把底材、最后表层、机型、实地尺寸和最小细节写在报价单前面，再问色号、样卷、分切、交期及起订量。",
+      "供应商需要知道纸面是否覆膜或上光、图案是细字还是大面积、后续是否压痕和叠印。能提供实样时，附一张已认可效果和一张出现过的问题样，说明希望排除什么。",
+      "## 怎样拿到能直接比较的报价？",
+      "请对方列出建议型号、适用范围、实际卷宽卷长、卷芯内径、卷向、接头与分切公差。把现货和定制色的起订量、样品费用、量产周期分开确认。",
+      "最后约定打样通过依据、批号追踪和补单色差处理。没有明确单位的卷价，先换算可用面积和预计合格件，再比较成本。",
+    ],
+  },
+  // Hot Stamping Foil for Gloss Laminated Paper
+  "38cf8285a7fd8100b6a8ed28ad1cbe58": {
+    revision: "bfa6a1944a70c8bf9acc76e66578c66976562fce2cb67f8dfcc18b2db70ea831",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["stocks","setup"],
+    titles: ["Hot Stamping Foil for Gloss Laminated Paper","亮膜纸烫金，如何减少标志周围压痕和反光圈？"],
+    en: [
+      "Check foil bonding and the gloss immediately outside the image on the actual laminated sheet. A bright transfer can still leave a visible halo.",
+    ],
+    cn: [
+      "亮膜面烫金要同时检查附着和图案外的反光变化。金面虽亮，周围被压出一圈也可能影响整盒外观。",
+      "取同批亮膜印张，留一件未烫对照。设置实地、小字和空白边，分别正看、侧看，在印张背面记录可见压痕。若效果只在转动时出现，仍需给客户看实样。",
+      "## 先调什么？",
+      "在供应商确认的范围内一次改变一个压印条件。每轮检查反白孔位、印痕和附着。温度或压力降下来后反光圈减轻，但图案又轻擦即起，则比较更适配该膜面的胶系。",
+      "返单要带上覆膜品牌及具体面层，不只写亮膜。",
+    ],
+  },
+  // How to Fix Incomplete Foil Transfer on Paper Boxes
+  "38cf8285a7fd8102a441e93c85005a55": {
+    revision: "a6e34c0dc5e81367ccb77e2e47046fb063f36807a22b210ceb61dc19bce87004",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["setup","stocks"],
+    titles: ["How to Fix Incomplete Foil Transfer on Paper Boxes","纸盒烫金转移不完整：从版温到纸面逐步排查"],
+    en: [
+      "Compare the measured die condition, pressure balance and actual paper finish before changing foil. Mark whether the fault follows the sheet or the die.",
+    ],
+    cn: [
+      "纸盒缺金先核实连续生产时的实际版温、各版位接触和烫印处的表层，再决定是否换箔。",
+      "开机样、稳定车速样和停机再启动样分别编号。若开机能烫满、连续生产变差，核对工作状态和接触时间。若只有固定一边缺，先比较同版两侧的垫版和压力分布。",
+      "## 什么时候该换型号？",
+      "把同一卷箔分别试在已认可标准纸和订单实际表面。只在某种覆膜、局部光油或压纹处出问题，优先核对表面相容性和填谷能力。不同纸张都在同一版位缺，就回到版面和接触。",
+      "给供应商寄带缺陷位置、废膜对应图和设置记录的样，注明哪一件是正常基准。",
+    ],
+  },
+  // Hot Stamping Pressure Guide for Paper Packaging
+  "38cf8285a7fd811eb6a5ca5c2b9b304e": {
+    revision: "17264dd4b82f2d7df8b293d0708886c01986e699fa7f6cea115f764f0aea46e5",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["setup","fine"],
+    titles: ["Hot Stamping Pressure Guide for Paper Packaging","纸包装烫金压力怎么调？先看四角、细字和纸背"],
+    en: [
+      "Compare the four corners, fine counters and reverse-side impressions before increasing press force. More pressure can hide one defect and create another.",
+    ],
+    cn: [
+      "判断压力不能只盯着金色实地。对比四角、细字、反白间隙及纸背压印，才能看清是全版不足还是局部接触不同。",
+      "在同张纸的几个位置放相同小图，保持版温和车速稳定，按机台允许范围逐档试。每档保留整张，不要只剪下最完整的一个标志。",
+      "## 如何判断已经过压？",
+      "在实地已满的情况下，字腔开始堵、细线外扩、纸背出现不能接受的凹凸，原先的增加就可能得不偿失。若一端压深、另一端仍缺，应先核对版面平衡及承托。",
+      "不同设备显示单位和受力面积不同。复单保留机型、版尺寸和当地机台设置，不把另一台的数值直接照搬。",
+    ],
+  },
+  // Hot Stamping Foil for Metallic Paperboard
+  "38cf8285a7fd812ba679e93e22e4a36f": {
+    revision: "cf4a4c008edbc45eddb16015b185ecc42fbf11508d4168ef2b27770ff4e82971",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["structure","stocks"],
+    titles: ["Hot Stamping Foil for Metallic Paperboard","金银卡纸再烫金，怎样保留金属底上的标志对比？"],
+    en: [
+      "Compare shade, reflection and surface compatibility on the actual metallic board. A colour chip cannot show when a foil logo disappears into the background.",
+    ],
+    cn: [
+      "金银卡纸本身反光，标志的可见度取决于色相、反射差异和表层相容性。先把真实图案烫在实际卡纸上。",
+      "用相同字号排两个备选金色和一个不同光泽的版本。把标志放在印墨区和裸露金属色区分别比较，按货架正视与侧看两个角度观察。若转到某个角度字就消失，颜色接近不一定合适。",
+      "## 外观通过还要测什么？",
+      "金银卡表面可能另有涂层或印刷层，确认烫印当时真正接触的材料。单独做附着和压痕后检查，尤其留意反白、细边和转角。用成盒签样，避免只确认金色色卡。",
+    ],
+  },
+  // Why Foil Peels Off After Stamping
+  "38cf8285a7fd812dadf2ceddff0c1cfd": {
+    revision: "3e6379a11a1a7f3bd2ec77dcb9f6e5a94aaafc97e4602b8d299a7b419b779d46",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["stocks","structure"],
+    titles: ["Why Foil Peels Off After Stamping","烫金后金层整片揭起，怎样定位薄弱界面？"],
+    en: [
+      "Inspect what stays on the sheet and what comes away. Check the foil bond, print layer and laminate separately before changing release grades.",
+    ],
+    cn: [
+      "整片金层掀起时先保留两面，观察露出的是纸、覆膜还是印墨。不同界面失效，对应的复试材料并不一样。",
+      "先拍刚烫的完整图案，再按客户认可的附着方法检查另一枚。若金层背面带油墨或纸粉，说明下层也受到破坏；若只剩完整光滑的覆膜面，优先检查型号是否适配。",
+      "## 如何做最小的一组对照？",
+      "同卷箔在参考纸和实际纸上试，再用已认可卷在实际纸上试，确保放置时间一致。只有特定组合失败时，把对应样和表面型号一起交给材料方。若平张好、折后差，则转向成型压力和折位避让。",
+    ],
+  },
+  // Dwell Time and Machine Speed in Hot Stamping
+  "38cf8285a7fd813db0e5c7cb09b884b8": {
+    revision: "96ac692591008275329d5a8d59afe9c79612e618834232dd7d3cff4e25936419",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["fine","inks"],
+    titles: ["Dwell Time and Machine Speed in Hot Stamping","烫金打样合格，提速就掉金？排查接触时间与车速"],
+    en: [
+      "If fine type breaks up at production speed, check actual die contact time before changing foil grades. Compare a slow pull, a line-speed pull and a repeat of the first.",
+    ],
+    cn: [
+      "慢速打样清晰，量产一提速就断线，先核对烫版实际接触时间。对比慢速、量产速度和回到慢速后的样张，再决定是否换膜。",
+      "## 接触时间为什么重要？\n\n在烫版、烫金膜和纸面接触的这段时间里，热量和压力共同促成转移。接触过短，胶层可能没有充分活化，表现为缺金、附着偏弱或细线断开。接触过久，图文也可能向外扩，反白空隙变窄，金属光泽发暗。",
+      "## 提高车速后，机台上什么变了？\n\n有的机台提速会缩短有效接触时间，有的机台则可单独控制停留时间。先确认机型，再看烫版实际温度是否随连续运转而变化。面板上两个相同的温度设定值，不能证明慢车和快车时的版面状态相同。",
+      "## 怎样做一组能比较的试烫？\n\n用同一批纸、同一卷膜和同一块版，先慢车，再到量产速度，最后回到慢车。每段稳定后从同一位置留样，分别圈出小字、细线、标志和实地。记下膜型号、纸面涂层、版温、车速、接触时间和异常位置。",
+      "如果回慢车后细线恢复，重点检查提速对接触时间和供热的影响。若依然缺金，要查版面、纸张和胶层匹配。需要调整时，在供应商和设备允许的范围内一次只动一个变量。",
+      "### 车越慢越好吗？",
+      "不是。已经出现糊边时再延长停留时间，反而可能让小字更难辨认。",
+      "### 寄样时带什么资料？",
+      "请把慢车与量产样张同时寄出，标明机型、目标速度和烫印面积。比起单独寄一张最好的样品，这组对照更有助于确定下一次试机条件。",
+    ],
+  },
+  // Hot Stamping Foil for Embossed Rigid Boxes
+  "38cf8285a7fd815b9eb6de01559564cb": {
+    revision: "ba7117061c0c60b822a71fb45b40b55ecc862fa42bbe71714d331e9af39ec404",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["prepress","bindery"],
+    titles: ["Hot Stamping Foil for Embossed Rigid Boxes","硬盒烫凸标志怎么选膜？先试凸顶、边肩和转角"],
+    en: [
+      "Proof raised logos on the final wrap and support. Inspect the crown, shoulder and tight corners after forming, not just the flat metallic colour.",
+    ],
+    cn: [
+      "硬盒烫凸要分开检查凸顶的亮度、斜肩延展和细角完整度。平张好看，不代表裱到盒胚上也不会开裂。",
+      "用同一块图稿保留平烫对照和实际浮凸样。在凸顶、肩部、小字和锐角分别标位。若生产采用先烫后凸，要留一道烫后未凸的样；一次烫凸则和制版方核对配套压版。",
+      "## 什么情况下该改变图稿？",
+      "金面在凸顶完整、沿肩线整齐开裂，先比不同转角或浮凸幅度。若小字原本就不完整，先看离型和承托。最终要装盒，在相邻盒面真实接触位置试擦，并核对立体感没有被压平。",
+    ],
+  },
+  // Hot Stamping Temperature Guide for Paper Boxes
+  "38cf8285a7fd816cad6eeb8f5d194718": {
+    revision: "fb9b3de326674b12ef0db9db6d67377a4a4d1fdb87a8ae7ea3e7310a6b62b9db",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["setup","stocks"],
+    titles: ["Hot Stamping Temperature Guide for Paper Boxes","纸盒烫金温度怎么找？从转移不足到糊边的试机窗口"],
+    en: [
+      "Use the grade supplier’s range to test a lower, middle and higher approved setting. Check actual die conditions at line speed and after restarting.",
+    ],
+    cn: [
+      "先从所选型号和纸面对应的建议范围试起。比较稳定运行时的版温、速度和接触时间，不能直接套用一组通用温度。",
+      "温度偏低或接触时间不足，可能出现转移不全、细角缺口、附着弱。继续加热却出现糊边、反白变窄、纸面压亮，就不能只追求实地更满。两种问题也可能来自压力与离型。",
+      "## 如何留住一个能返单的范围？",
+      "固定版材、纸张、压力和速度，在获准范围内分点打样。每次稳定后取同版位，实地、小字和空白边都合格才算可用点。用实际车速复跑，加一次停机再启动比较。",
+      "把机台设定与实测条件分栏，附上样张标签。换膜批、覆膜或机台，先复核再沿用。",
+    ],
+  },
+  // Foil Release Behavior: Fine Details vs Solid Areas
+  "38cf8285a7fd81bf83eac08a5d7804c3": {
+    revision: "49163291d511f189d0f653c99f9a78890a1b248b4ffb55beabb6001efa37c20e",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["fine","grain"],
+    titles: ["Foil Release Behavior: Fine Details vs Solid Areas","离型轻重怎么选？小字清楚和大实地烫满如何兼顾"],
+    en: [
+      "Compare a solid block, fine strokes and reverse gaps on one proof. Release that fills a broad panel can leave extra foil between letters.",
+    ],
+    cn: [
+      "离型表现要放在图案里看。同一张样上放最小字、细线、反白孔位和大实地，才能知道一种箔能否兼顾。",
+      "细字需要干净分离，离型不合适可能出现笔画末端缺失或毛边。大面除了释放，还要看纸纹、压力分布和实际附着。只看一块色板无法判断复杂图案的边缘。",
+      "## 怎样向供应商描述？",
+      "把最窄空隙和最大实地尺寸标出来，并说明当前是小字断笔、背景粘金还是大面缺。用细节型和覆盖型候选在同版打样，按目标机速比较。",
+      "若改善实地总会堵住小字，先与制版方讨论分两次烫或修改最小留白，避免量产只能靠不断调机。",
+    ],
+  },
+  // How to Test Hot Stamping Foil Before Bulk Orders
+  "38cf8285a7fd81db9ccae5de0826b7e1": {
+    revision: "f7e380139bc9e533aa11f05581ad16c9aba683633ef92155bc0ad4ba33e6b90a",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["setup","rub"],
+    titles: ["How to Test Hot Stamping Foil Before Bulk Orders","订大货前怎样测试烫金膜？从色样到签字样卷"],
+    en: [
+      "Start with the production substrate and a test form that includes the hardest artwork. Confirm the converted sample and roll details before ordering.",
+    ],
+    cn: [
+      "批量下单前要走完真实底材、图案试烫、后道复核和卷材规格确认。色卡只能确认候选颜色，不能替代上机。",
+      "先寄实际印张、覆膜纸或部件，说明客户想要的亮度和纹路。用最细文字、最小反白、实地和客户图案组成试版。正常车速下连续留样，不能只选第一张好样。",
+      "## 签样信封里应有哪些东西？",
+      "一件无损原样、一件通过约定附着和耐磨测试的样、一件折盒或装配后的样，另附设置与批号。记录任何成型后变化，明确哪些可以接受。",
+      "下单前再确认色号、型号、可用宽度、米数、卷芯、卷向、接头和交期。将签字样和采购单编号关联，补单遇到偏差更容易查证。",
+    ],
+  },
+  // Hot Stamping Foil Buying Guide for Paper Box Packaging
+  "38cf8285a7fd8100bb3ee645edb1f515": {
+    revision: "33ea5a2f35dbd90bf78f43e6d1634d6278e27343c63eb16fe224f21ba8293930",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["stocks","prepress","rub"],
+    worksheet: true,
+    titles: ["How to Brief a Foil Supplier on Paper Carton Stock and Cost","纸盒包装烫金膜采购指南：从底材、图案到量产成本"],
+    en: [
+      "Choose carton foil by its final print surface, artwork and finishing route. Compare usable width, testing and cost per accepted carton on actual proofs.",
+    ],
+    cn: [
+      "采购纸盒用烫金膜，先确定烫在什么面、最难的图案是什么、成盒后怎么验。颜色、宽度和价格应放在同一套量产条件下谈。",
+      "## 先确认底材，而不是只报纸张克重",
+      "白卡、铜版、金银卡、牛皮和压纹纸的表面差异很大。同一款白卡，覆哑膜、上局部光油或在深墨区烫印，接触的都不是原来的白纸。把烫印前最后一道工序写进询价单，寄实际纸面。",
+      "## 大面和细字怎样一起试？",
+      "让候选箔在同一块版上完成标志、最小反白、细边和最大实地。在生产车速下保留连续几张，比较覆盖、背景、边缘和光泽。按约定时间做附着及耐磨，再看压痕、模切、糊盒和运输中可能接触的面。",
+      "## 问清分切、用量和返单条件",
+      "先画出走膜方向和有效烫印区，按实际可用宽度、步距、校机和接头损耗估算用卷。把版费、运费和后道废品计入同一工单，除以合格盒数。便宜的整卷如果不能利用边料，单盒可能反而更贵。",
+      "保留颜色签样、可接受缺陷样、卷芯与卷向、批号及提前期。对比报价时，让两家都注明样卷政策、最低订量和换批处理。对采购来说，提货后能否按相同要求复单，和本次试烫同样重要。",
+    ],
+  },
+  // What Is Hot Stamping Foil and How Does It Work?
+  "38cf8285a7fd81168098dc8d4c910537": {
+    revision: "2cb17b0a3a0f34b32e4cf2f40119350cb6a6f2193230df6370b2660ded0c3b8c",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["structure","inks"],
+    titles: ["What Is Hot Stamping Foil and How Does It Work?","什么是烫金膜？从五层结构看烫印如何转移"],
+    en: [
+      "Hot stamping transfers a thin decorative coating from a carrier to packaging with a heated die and pressure. The carrier peels away; the metallic design stays.",
+    ],
+    cn: [
+      "烫金膜借助烫版的热量和压力，把载膜上的装饰层转移到纸盒等承印物上。揭走的是载膜，留在包装上的是薄薄的图文，并非一整片金属。",
+      "## 一卷金属烫金膜里有什么？",
+      "常见金属箔可按五层理解。PET 基膜负责在放卷和烫印前承载涂层；离型层控制图文何时脱离基膜；色层或保护涂层决定色调、光泽及表面表现；镀铝层提供金属反射；胶层使图文附着在纸面。颜料箔等其他类型的构造会有不同。",
+      "## 图案如何留在纸盒上？",
+      "烫版凸起的图文把膜压向纸面。在合适的接触条件下，受压区域的胶层与承印物结合，装饰层从基膜分离。检查废膜时，正常转移的区域会留下与图案对应的空位。小字断笔或实地露底时，保留这一段废膜有助于判断问题。",
+      "## 用在什么位置？",
+      "折叠纸盒、精品盒、香水盒、酒盒、礼盒和标签常把烫印用于商标、品名或边框。除了亮金亮银，也可试玫瑰金、哑金属、彩色颜料、镭射纹理和拉丝效果。",
+      "## 为什么同一种金色不能通用？",
+      "未涂布纸、铜版纸、UV 油墨、上光面和覆膜面接触胶层的材料不一样。订膜前最好寄最终印刷及覆膜后的样张，确认图案完整、边缘清晰，折盒和摩擦后仍满足客户的验收要求。",
+      "### 烫金用的是真金吗？",
+      "常规金色电化铝通常由镀铝层和色层共同呈现金色，与真金箔不同。",
+      "### 电化铝和烫金膜是同一种材料吗？",
+      "采购时两者常用来描述相近的转印材料，但仅凭名称不能确定型号。询价请说明底材、机台、工艺以及想要的效果，再选择金属箔、颜料箔或镭射箔试样。",
+    ],
+  },
+  // Hot Stamping Foil for Water-Based Varnished Paper
+  "38cf8285a7fd811fb414fdd68115140c": {
+    revision: "9908f4156317de7d229a155fcc2bb41d5a4a18caad82a4cb1181975ba7e1ccf6",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["stocks","structure"],
+    titles: ["Hot Stamping Foil for Water-Based Varnished Paper","水性光油纸面烫金不牢，打样要比较哪些条件？"],
+    en: [
+      "Check the exact water-based coating and drying history at the stamping area. Test printed, varnished and unvarnished proofs together.",
+    ],
+    cn: [
+      "报水性光油还不够。需要确认具体涂层、覆盖区域和干燥情况，并在同批印张上比较上光与未上光的表现。",
+      "拿原纸、只印刷样和最后上光样，按同一图案和位置烫印。若光油只做局部，另加一条跨光油边界的金线。记录每张样上光到烫印的实际时间，排除放置差异。",
+      "## 要不要改用另一种箔？",
+      "未上光和印刷面都好，上光后整片脱开，就让光油和箔材供应商一起核对能否后烫。揭离带走墨色或涂层，不能只换箔。若所有样都在同一侧缺，则检查接触分布。",
+      "换另一种水性光油或改了干燥流程，即使外观一样，也要再做相同试条。",
+    ],
+  },
+  // How Hot Stamping Foil Structure Affects Paper Box Results
+  "38cf8285a7fd813b9833d59622f50ee9": {
+    revision: "6de12d2ebfb06c250f61314634bf3cb442f8ef64f9cc5b1911265c5fabb34d0a",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["structure","fine"],
+    titles: ["How Hot Stamping Foil Structure Affects Paper Box Results","烫金膜每一层对纸盒效果有什么影响？"],
+    en: [
+      "Relate release, colour, reflective and adhesive layers to the defect on the box. The carrier is removed; not every foil has a metal layer.",
+    ],
+    cn: [
+      "以常见金属箔为例，载膜负责输送，离型影响分离边缘，着色和金属层影响外观，胶层决定与纸盒面层的结合。不同箔结构会有变化。",
+      "烫印时图文位置的装饰层从载膜分开并留在纸盒上，载膜随后被带走。金色金属箔的外观由反射和着色共同形成，不能用载膜厚度描述转移后金层的厚度。颜料箔也不一定有金属反射层。",
+      "## 怎样从缺陷倒推检查位置？",
+      "细字拖尾、背景散金，检查离型与图案边界；图文完整但光泽不均，先比底材平整度和外表变化；整片轻擦即起，检查胶系与覆膜、光油的组合。",
+      "这些现象只能帮助排序，不能单凭照片断定某层配方有问题。把对应废膜和异常纸张同批留样。",
+    ],
+  },
+  // Hot Stamping Foil for UV-Printed Paper Boxes
+  "38cf8285a7fd8169beaceb99bca21464": {
+    revision: "cafcd75fed52edf7827b80c8604f6685091f8bd97a290a2761bea66bcdadd1ba",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["stocks","structure"],
+    titles: ["Hot Stamping Foil for UV-Printed Paper Boxes","UV 印刷彩盒烫金，怎样区分油墨与光油的影响？"],
+    en: [
+      "Identify whether foil touches UV ink, a clear coating or a deliberately unprinted window. Compare those surfaces on one press trial.",
+    ],
+    cn: [
+      "彩盒写着 UV 印刷，不代表标志处直接接触 UV 油墨。先确认是墨面、UV 罩光还是留白窗口，再做分区烫样。",
+      "在同一张印品上安排跨墨区和清漆边界的小条，标明印刷顺序及按供应商要求确认的固化状态。拿未罩光的同批样作对照。图案既含小字又有宽面时，两种都要检查。",
+      "## 异常按哪条边界变化？",
+      "若只有清漆区提起金层，先核对清漆能否后烫及膜型适配；深墨区连颜色一起被带起，先和印刷方查印墨与底层的结合。没有明确材料信息时，不要靠升温把所有问题归为转移不足。",
+    ],
+  },
+  // How to Stamp Foil on Kraft Paper and Rough Paper
+  "38cf8285a7fd8178866ada2a2d8724b1": {
+    revision: "eb52ac3e6cb98ac447532fc2186683d9835bdfa6438bbda3074b2f98b75f4a2f",
+    reviewed: "2026-12-26",
+    next: "texture",
+    sources: ["grain","stocks"],
+    titles: ["How to Stamp Foil on Kraft Paper and Rough Paper","牛皮纸和粗纹纸怎么烫金？保留纹理还是追求镜面？"],
+    en: [
+      "Agree how much grain may show before selecting a coverage grade. Compare a broad mark and a fine rule on the actual kraft or rough sheet.",
+    ],
+    cn: [
+      "先让客户确认纸纹要不要透出来。追求自然纹理与要求整面镜亮，可能需要不同纸面、图稿和箔型。",
+      "同批牛皮纸试一块实地、一组细线和标志，把样张平视、侧视各看一次。若小凹点沿纸纹走，比较适合粗面的覆盖型号；若只有版面一端缺，先查承托。",
+      "## 怎样避免为了填谷压坏纸纹？",
+      "保留未烫和烫后纸背，比较有无过深压印。必要时调整图案面积或先选较平滑的纸面。大实地和细字都要过关，并请客户在原大样上签认允许看到的纹理程度。",
+    ],
+  },
+  // How to Choose Foil for Coated Art Paper Packaging
+  "38cf8285a7fd81b28ceaef9f34811831": {
+    revision: "7feaaa234777543a52b768d4b7bd7a1e7f9243ef4bf8b6124a7c40098c9faea7",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["stocks","fine"],
+    titles: ["How to Choose Foil for Coated Art Paper Packaging","铜版纸包装选哪款金属箔？亮度、细字和印墨要一起看"],
+    en: [
+      "Compare a high-gloss metallic finish and fine type on the actual coated art paper, including ink and any subsequent surface treatment.",
+    ],
+    cn: [
+      "铜版纸平整不代表每个印刷区域都容易烫印。要在实际墨区、光油区比较金属亮度、覆盖、细线和附着。",
+      "## 先看烫印发生在哪一步",
+      "原纸表面、深色印刷面和上光后的表面可能用同一纸张名称，但实际接触层不同。把纸批、墨色位置、表面处理和烫印顺序一并交给供应商。若后续还要上光，也要确认所选箔允许后加工。",
+      "## 亮度与图文清晰度怎样兼顾？",
+      "用同一块版排宽金带、品牌小字和反白孔。在同一照明下看实地是否均匀，再切换角度检查光泽。不能用一块无字色样替代细节。",
+      "## 量产前的最后一组样",
+      "从开机、稳定生产和换纸垛后各留完整印张。核对纸背压痕、细线、擦拭后色泽及压痕成盒后的折位。若标准纸好、印后样差，先比涂层而非换更亮的金色。",
+      "把实际合格成盒连同型号、批号和设置记录留档，明确复单时哪些换料必须再试。",
+    ],
+  },
+  // How to Choose Foil for White Card and SBS Paperboard
+  "38cf8285a7fd81c384bee97daadb8029": {
+    revision: "4598fd1116cc736628f9969e8d81dd3eac6ffba1cb01c3172ae9d65fe41a6e3b",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["stocks","bindery"],
+    titles: ["How to Choose Foil for White Card and SBS Paperboard","白卡和 SBS 纸板烫金，采购前要确认哪一面？"],
+    en: [
+      "Identify the printed and coated side of white card or SBS. Check solid coverage, fine detail, bond and crease performance on the converting stock.",
+    ],
+    cn: [
+      "白卡或 SBS 纸板不能只按克重选箔。要确认使用面、涂布、印刷和处理顺序，再用实际成盒验证。",
+      "## 给供应商的样要标方向",
+      "在背面标清正反、丝向、进纸边和批号。双面纸若两边都要烫，分别做样。表面经过水性光油、覆膜或局部 UV 时，按真正接触的那层说明材料。",
+      "## 为什么要同时试小标志和大实地？",
+      "纸面涂布和承托会影响实地反射均匀性；小字更容易出现糊边和断笔。在同一生产版上安排标志、实地、细边和折位，记录正常速度下的连续结果。",
+      "## 折成盒后再签字",
+      "比较平张和模切压痕后的金边。折线附近开裂时，先试不同避让距离和压痕条件；整片带起纸粉则要检查纸面强度。签样注明纸厂、纸种、涂层批和箔号，换纸时用旧样作对照。",
+    ],
+  },
+  // Hot Stamping Foil for Matte Laminated Paper
+  "38cf8285a7fd81ecbbb3d96a9672da57": {
+    revision: "c4a6cd1edb609392b782658642685cf3b8de4f9fbaa03359f60a908961862b9f",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["stocks","setup"],
+    titles: ["Hot Stamping Foil for Matte Laminated Paper","哑膜纸面烫金怎么避免亮圈、起边和附着差？"],
+    en: [
+      "Check a matte laminated sheet for gloss around the die, edge lift and fine detail after stamping. Use the exact film finish from the order.",
+    ],
+    cn: [
+      "哑膜纸面除了看金色，还要看图案外围是否压亮、边缘有没有翘起。用订单同款哑膜打样，不能以普通白卡替代。",
+      "将整块实地和细字安排在靠近位置，预留未受压空白边。先观察初始覆盖，再按约定放置后复查附着。侧光下比较空白处与图案外缘，记录任何发亮或压痕。",
+      "## 怎样选下一步？",
+      "只有外围亮、金层完整，先在认可范围内比较接触条件；边缘能整条掀起，确认实际哑膜表层和胶层相容性。若纸面连膜一起翘起，则把覆膜步骤纳入复核。三种结果不能用一个耐磨次数代替。",
+    ],
+  },
+  // Hot Stamping Foil for Textured Specialty Paper
+  "38cf8285a7fd81f69ef5cd61f2ee6cf5": {
+    revision: "0fd8804308aec95407fb1249abca1fcf63c51623ca7592aacc2622a75f7f4f99",
+    reviewed: "2026-12-26",
+    next: "paper",
+    sources: ["grain","fine"],
+    titles: ["Hot Stamping Foil for Textured Specialty Paper","压纹特种纸烫金怎么选型？沿纹和横纹都要试"],
+    en: [
+      "Rotate the test graphic across the texture. Set limits for visible grain, valley coverage and clean edges on the actual specialty paper.",
+    ],
+    cn: [
+      "特种纸烫印要顺纹、横纹分别看。版面上同时放凹谷容易漏的实地和容易糊掉的小空隙，先定保留多少纹理。",
+      "同批留未烫对照，把压纹方向标在背面。两组测试图只改变与纹路的相对方向，检查断线是否总在凹谷、细字有没有被填平、烫完纸纹是否变形。",
+      "## 何时需要调整图稿？",
+      "在已认可的范围内，实地稍满就堵反白，小字清楚又出现大量缺点，说明现有组合难兼顾。可试粗面覆盖型、放宽最窄间隙或把细节移到较平整位置。",
+      "与客户按实际阅读距离看整件，再用放大图标出允许的缺口。保留有方向标记的实样，纸纹方向改变需重验。",
+    ],
+  },
+  // 书封、书脊、装帧封面烫金膜怎么选？
+  "38cf8285a7fd813997f6ea240485a670": {
+    revision: "114f4a20a59d07447541905c0a6554d3fa99027c44d70ce483a0e3d502b19324",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["bindery"],
+    extract: true,
+    titles: ["Selecting Foil for Cloth, Paper and Leather Book Covers","书封、书脊、装帧封面烫金膜怎么选？"],
+    en: [
+      "Test the spine lettering on its actual covering. A solid title on smooth paper cannot qualify fine strokes on cloth, buckram or leather.",
+    ],
+    cn: [
+      "书封选膜要用实际裱材试书脊小字，平滑纸上的实地效果不能代表布面、装帧布或皮面。",
+    ],
+  },
+  // 烫金文件怎么设计才不容易出问题？
+  "38cf8285a7fd818681c3d0dcdb1edd5d": {
+    revision: "d830ed62f2db57a22eaa96835001e93a4c0725357782342d91236c68dfcd95ec",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["art","fine"],
+    extract: true,
+    titles: ["Foil Artwork Checklist Before Die Making","烫金文件怎么设计才不容易出问题？"],
+    en: [
+      "Proof positive lines, reversed gaps, fold clearance and registration on a dedicated foil separation before the die is made.",
+    ],
+    cn: [
+      "制版前单独检查烫印分色里的阳线、反白、折线避让和套准余量。",
+    ],
+  },
+  // 采购烫金膜前应该怎么打样？
+  "38cf8285a7fd819ca646ccdfa47b9f50": {
+    revision: "641e4e8865184708a07c5da62c69634a955eb586e1343903e4d0d10534eba953",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["structure"],
+    extract: true,
+    titles: ["Which Samples Should You Send Before a Foil Order?","采购烫金膜前应该怎么打样？"],
+    en: [
+      "Send the production surface, representative artwork and a difficult sample. Plan to check adhesion, rubbing and folds after finishing.",
+    ],
+    cn: [
+      "寄量产表面、代表图案和难点样，后加工完成后再查附着、耐磨与折痕。",
+    ],
+  },
+  // 皮革 Logo 烫金膜怎么选？
+  "38cf8285a7fd81c3ac5ccb6ecf100e1b": {
+    revision: "ff3502cce9c9f297bf97bbcacd46e2d1c58b11801c14f664bf8c4436f72cf7aa",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["leather"],
+    extract: true,
+    titles: ["Choosing Foil for a Leather Logo by Grain and Finish","皮革 Logo 烫金膜怎么选？"],
+    en: [
+      "Inspect grain, surface finish and flexibility before choosing a leather grade. Test the logo after bending as well as immediately after transfer.",
+    ],
+    cn: [
+      "皮革标志选膜前先看纹路、表面涂饰和柔韧性。刚烫完和弯折后都要检查图文。",
+    ],
+  },
+  // MGI/Scodix/AccurioShine 能不能用普通冷烫膜？
+  "38cf8285a7fd8112a281fb99ff8489d4": {
+    revision: "ec9d49fc11f945108520b189b9d6ab9da8b571af3130cb52693b1dd96e0b54d8",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["scodix","mgi"],
+    extract: true,
+    titles: ["Can Standard Cold Foil Run on MGI, Scodix or AccurioShine?","MGI/Scodix/AccurioShine 能不能用普通冷烫膜？"],
+    en: [
+      "Confirm the exact polymer and finishing module. Standard narrow-web foil is not a default substitute for a tested digital grade.",
+    ],
+    cn: [
+      "先确认聚合物和增效单元。普通窄幅冷烫膜不能默认替代已通过试机的数码膜。",
+    ],
+  },
+  // 小字、细线、Logo 烫金断线怎么办？
+  "38cf8285a7fd8187ad55ed487e1e6c7e": {
+    revision: "65c51d143b4895c22f2212e3888e57769ee9735c2b4f1de74ab43efecdb3c3eb",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["fine"],
+    extract: true,
+    titles: ["Broken Strokes in Hot Foil Lettering and Logos","小字、细线、Logo 烫金断线怎么办？"],
+    en: [
+      "Check whether the missing line exists on the die and whether its position changes with the stock. Do not use solid coverage to approve fine type.",
+    ],
+    cn: [
+      "先核对烫版上有没有这条线，再看缺口是否随底材移动。实地烫得好不能代替细字合格。",
+    ],
+  },
+  // 酒盒/礼盒大面积烫金发花、有砂眼怎么办？
+  "38cf8285a7fd818882b2c76c90369aaa": {
+    revision: "0fbd90fa923db3d20d8240dad315ea4f3cada8e2aefd00684513d6d23d9ea533",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["fine"],
+    extract: true,
+    titles: ["Pinholes in Solid Hot Foil Panels on Wine and Gift Boxes","酒盒/礼盒大面积烫金发花、有砂眼怎么办？"],
+    en: [
+      "Check paper texture and die contact across the entire panel. An isolated logo does not reproduce the demand of a broad solid.",
+    ],
+    cn: [
+      "酒盒和礼盒实地有砂眼，要看整块纸面纹理与烫版接触情况。小标志不能代表整块实地的转移。",
+    ],
+  },
+  // 热烫膜和冷烫膜怎么选？
+  "38cf8285a7fd81e8ad60e42ebc1e481d": {
+    revision: "ec89526b54ee34e7e7d068559bef0c868037fc08437bea401e9e3caed8696e3b",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["inks"],
+    extract: true,
+    titles: ["Hot Stamping or Cold Foil for Your Printing Line?","热烫膜和冷烫膜怎么选？"],
+    en: [
+      "Compare equipment, print sequence, substrate and desired relief first. Then cost the accepted output at the proposed quantity.",
+    ],
+    cn: [
+      "先比较设备、印刷顺序、底材与目标手感，再按拟订数量核算合格品成本。",
+    ],
+  },
+  // 烫金边缘发毛、糊边、线条变粗怎么办？
+  "38cf8285a7fd81749d44c1f79c3014c9": {
+    revision: "7068a1a91e88e4d5847ed070b205cd34947b7f29ed6e473e7b329f4fdcad8513",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["fine"],
+    extract: true,
+    titles: ["Why Hot Foil Spreads Beyond the Die Edge","烫金边缘发毛、糊边、线条变粗怎么办？"],
+    en: [
+      "If fine strokes grow and gaps close, check excess transfer before increasing temperature. Compare die condition, pressure and dwell separately.",
+    ],
+    cn: [
+      "细线变粗、反白堵住时先排查过度转移，分别核对烫版、压力和停留时间，不要继续盲目升温。",
+    ],
+  },
+  // 烫金局部不上金、缺金、转移不完整怎么办？
+  "38cf8285a7fd81b09558c1b153d24324": {
+    revision: "59b579dba0cec1f3cae29dfdb499b15dacecdb94d995cecea6cb1804bba53361",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["structure"],
+    extract: true,
+    titles: ["Diagnosing Incomplete Hot Foil Transfer by Image Shape","烫金局部不上金、缺金、转移不完整怎么办？"],
+    en: [
+      "Map missing foil against solids, fine text and textured areas. Determine whether the failure follows the die, the sheet or the substrate.",
+    ],
+    cn: [
+      "把缺金位置对应到实地、细字和纹理区，观察异常是跟版、跟纸张位置，还是跟表面材料移动。",
+    ],
+  },
+  // 烫金一擦就掉的原因与解决方法
+  "38cf8285a7fd81bca109e3f1dc2cbfe0": {
+    revision: "aa2b22d68b5ff5a4cad8b0e41b25860d3856d9cd0d09b59cfe7127199c27f77a",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["rub"],
+    extract: true,
+    titles: ["Why Does a Fresh Hot Foil Print Rub Off?","烫金一擦就掉的原因与解决方法"],
+    en: [
+      "Check whether the colour, metal or underlying coating comes away. Compare an untouched control with the agreed rub and adhesion checks.",
+    ],
+    cn: [
+      "先认清擦下的是色层、金属还是底下的涂层。用原样对照约定的摩擦与附着检查。",
+    ],
+  },
+  // 不同底材如何判断烫金膜是否适配？
+  "38cf8285a7fd81bcb571c089d34bfbde": {
+    revision: "d7e1bddcd8e95420d8e6532dd09653ba6dd48e40573f7287e8b810586d3f9912",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["plastic","structure"],
+    extract: true,
+    titles: ["Will One Hot Foil Work on Paper, Laminate, Plastic and PU?","不同底材如何判断烫金膜是否适配？"],
+    en: [
+      "Identify the actual receiving surface, including any ink, varnish or laminate. Trial the most difficult feature on each surface before sharing one grade.",
+    ],
+    cn: [
+      "认清与胶层接触的是纸张、油墨、光油还是覆膜。共用型号前，每种表面都要用最难图形试烫。",
+    ],
+  },
+  // 东南亚烫金箔市场发展趋势分析
+  "33bf8285a7fd811fb67dfbf6e08fcff6": {
+    revision: "242d0d34aff7a93979081575d6f1747dc6a3b9514403c5b890b93e0b3da01a52",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["vietnam","inks"],
+    titles: ["How Southeast Asian Printers Can Read Demand for Metallic Packaging","东南亚烫金箔市场怎么看？从金属效果询单判断备货"],
+    en: [
+      "Separate requests for a metallic appearance from orders that actually consume foil. Digital colour, hot stamping and cold transfer can compete for the same design.",
+      "FUJIFILM Business Innovation Vietnam’s Vietnam PrintPack 2026 programme highlighted alternatives for metallic packaging effects. That is evidence of a competing production route. It is not a measure of how many rolls a converter in Vietnam or elsewhere in Southeast Asia will buy.",
+      "## Turn a sample enquiry into a production category",
+      "Ask where the image is produced. A carton brand asking for a recessed crest may need a heated die. A label buyer asking for several metallic colours may be comparing overprinted cold foil with an alternative print process. A digital printer wanting a short run must identify the foil module before ordering a roll.",
+      "## Decide what to stock",
+      "For each market, count approved jobs separately from quotations. Group by press route, substrate, usable width and repeated shade. Calculate the metres consumed by those repeat jobs. Keep unproven colours as trial requests until the first artwork is approved. This avoids stocking a full roll for every sample enquiry.",
+    ],
+    cn: [
+      "先把要求金属效果的询单和真正消耗箔材的订单分开。同一张设计图，数码印色、热烫和冷烫都有可能参与报价。",
+      "富士胶片商业创新越南在 2026 年越南印刷包装展的介绍中，专门提到包装金属效果的替代工艺。这能说明印刷厂还有别的实现路线，却不能直接推算越南或整个东南亚的烫金箔销量。",
+      "## 从询样单里找出真正的耗箔需求",
+      "先问图案在哪道工序形成。纸盒客户要求凹凸徽章，可能需要热烫版；标签客户需要多种金属色，可能在比较冷烫后叠色和其他印法；数码短单要先确认机器是否装了烫印模块。",
+      "## 库存应该怎么备？",
+      "分市场统计已签工单，报价单另列。按机型、底材、有效用幅与重复色号归类，用返单实际米数估备货。尚未签样的新颜色先列作打样需求，避免每个问色的人都对应一卷库存。",
+    ],
+  },
+  // 从中国进口烫金箔需要注意什么？
+  "33bf8285a7fd81329043c291e61adc49": {
+    revision: "c768c0bf1c50f43f95b1ef1e1319cde426f2fc4099a33c340743573e76a8d16b",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["icc"],
+    titles: ["Importing Foil from China: What to Confirm Before Dispatch","从中国进口烫金箔，发货前要核对哪些资料？"],
+    en: [
+      "Align the approved roll, packing list and delivery terms before dispatch. Identify the destination and shipment responsibilities separately from the foil specification.",
+      "A purchase order saying gold foil, ten rolls leaves room for a costly disagreement. Match the signed sample with a shade and grade code. State width, usable length, core, winding direction, splice policy and the pack label required by receiving. Confirm that a sample from the order can be traced to the production lot.",
+      "## Put both quotations on the same basis",
+      "Specify the agreed Incoterms rule, edition and named location. Ask which party arranges each leg, handles documents and bears the listed costs. Compare freight and handling only after checking what the seller has already included. Use the local customs authority or a broker to confirm classification and current requirements for the particular shipment.",
+      "## Open one carton against the record",
+      "Check carton numbers, roll labels and core condition before putting material on the press. Retain the outer label, photographs of damage and a sample from a named roll. If a discrepancy appears, report the affected roll and inspection point instead of treating every carton as identical.",
+    ],
+    cn: [
+      "出货前把样卷、装箱单与交付条件对齐。型号规格和交付责任分开写，目的地落实到约定地点。",
+      "采购单只写金色烫金箔十卷，很容易在到货后出现分歧。将签样对应到色号和型号，注明宽度、可用米数、卷芯、卷向、接头约定及收货标签。确认订单样能追到生产批次。",
+      "## 先让两张报价处在同一交付点",
+      "写明双方选定的贸易术语、版本和指定地点。问清各段运输、单证和费用由谁承担，核对已含项目后再加运费与操作费。实际归类和当期要求应由目的地海关或报关人员按这批材料核实。",
+      "## 用收货记录完成闭环",
+      "上机前核对箱号、卷标和卷芯，保存外箱标签、受损照片及有卷号的留样。发现差异说明哪一卷、哪个检查点发生异常，避免对整批一概而论。",
+    ],
+  },
+  // 烫金箔生产工艺流程揭秘
+  "33bf8285a7fd8178be50f8f287965842": {
+    revision: "ce6f466ccd4264f14b5c1cd9b00f877c397e241d8700925a9d1c907ad6ae4cdf",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["structure","foil"],
+    titles: ["How Hot Stamping Foil Is Made: From Carrier to Slit Roll","烫金箔怎样生产？从载膜、涂布到成品分切"],
+    en: [
+      "Metallic stamping foil is built in thin functional layers on a temporary carrier. The printing customer receives a roll, but only the selected image transfers.",
+      "The order of manufacture can look backwards to a buyer. The layer close to the carrier becomes the exposed face after stamping, while the adhesive applied on the outer side meets the packaging. Inspect the roll and the transferred image separately.",
+      "## What the coating steps achieve",
+      "In a common construction, a carrier supports the release system and coloured or protective coating. A thin reflective layer is deposited for a metallic effect. A bonding layer is selected for the target surface. Pigment foils and specialised effects can use other constructions. The product name does not reveal a supplier’s exact formulation.",
+      "## What to check after slitting",
+      "A master roll is divided into widths suitable for the press. At receiving, confirm the cut edge, winding, usable width, core and lot. On the press, proof a fine line and a large patch at the intended speed. Clean edges on the roll do not guarantee clean release at a tiny letter.",
+    ],
+    cn: [
+      "常见金属烫金箔是在临时载膜上形成多层功能材料。印刷厂收到整卷，最终留在包装上的只是图文区域的转移层。",
+      "制造顺序与成品所见顺序容易混淆。靠近载膜的装饰表面在转移后露在外侧，卷材外侧的胶层反而面对包装。看卷料和看烫后图案不能混为一谈。",
+      "## 每一道工序解决什么问题？",
+      "一种常见结构是在载膜上形成离型层、着色或保护层，再沉积反射层取得金属效果，最后选择与目标表面相容的胶层。颜料箔及特殊效果可能使用不同结构。产品名称不能代替各厂具体配方。",
+      "## 分切后为什么还要上机？",
+      "母卷分切成设备可用的宽度。收货时确认边缘、卷绕、有效幅宽、卷芯与批号。上机再按目标速度试细线和大实地。卷边整齐，不等于细小字腔一定离型干净。",
+    ],
+  },
+  // 品特（PINTE）公司介绍：专业烫金箔生产厂家
+  "33bf8285a7fd8180b811c9876d7edbc0": {
+    revision: "ba80cbefd16164e222d59006d140a974e5d605361be0732b1677203a9ff92202",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["foil","inks"],
+    titles: ["PINTE Foil Manufacturing in Dongguan: Matching a Sample to a Press","东莞品特烫金箔厂家：从底材样品到型号和分切"],
+    en: [
+      "PINTE is the foil brand of Dongguan Best Craftwork Products Co., Ltd. in Guangdong, China. Start a sample request with the surface, artwork and machine.",
+      "Two printers may request the same gold. A rigid box maker needs coverage across textured wrap, while a cosmetic cap decorator needs a clean logo around a curve. A useful sample begins with those differences, not a promise that one roll suits both.",
+      "## Which range should a buyer review?",
+      "Start with PK for a rough paper proof, PC for a moulded plastic part and PL/PY for a solid pigment colour. For cold transfer or digital enhancement, identify the installed press module, adhesive or image system and winding format. These are starting points for a trial, not blanket claims of compatibility.",
+      "## What to include with an enquiry",
+      "Send the final substrate or a marked photograph, the smallest lettering and largest solid area, target finish, roll dimensions and a description of the acceptance check. Ask PINTE to confirm the available sample roll, slitting, minimum order and delivery time for the selected grade in writing.",
+    ],
+    cn: [
+      "品特（PINTE）位于广东东莞，提供包装、标签、塑料及皮革用烫印材料。询样时先说明烫印表面、图稿和所用设备。",
+      "同样询金色，礼盒厂关心粗纹面纸能否烫满，瓶盖厂关心弧面细标志是否干净。给两家寄相同颜色之前，要先分清这两个要求。",
+      "## 从哪个系列先看？",
+      "粗纹纸可先看 PK，成型塑料件可从 PC 开始，实色颜料效果可比较 PL/PY。冷烫与数码增效还要核实设备单元、胶或成像体系和卷向。系列只用于筛选，最后仍以实际工艺试样为准。",
+      "## 询样时附什么？",
+      "附最终底材或标明位置的照片、最小文字、最大实地、目标效果、收卷规格和验收方式。确认试样后，请按具体型号书面核对可供样卷、分切范围、起订量和交期。",
+    ],
+  },
+  // 东莞烫金箔厂家为什么深受东南亚客户信任？
+  "33bf8285a7fd81a4b70acf1514319462": {
+    revision: "844cafd0cc8e568e5e4f5817ac4887b549526dda29b64c7157a3572320a443d6",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["qms","icc"],
+    titles: ["How to Audit a Dongguan Foil Supplier from Overseas","东南亚采购怎样远程核对东莞烫金箔供应商？"],
+    en: [
+      "Ask the supplier to trace one labelled sample from slitting to the agreed print result. A short evidence trail tells you more than a factory montage.",
+      "Begin with a practical job, for example a gold border crossing a coated carton. Send a marked production sheet and the target shade. Agree which party will test on the production press and which results the supplier can reproduce on its own proofing equipment.",
+      "## Three records to request together",
+      "Request a photograph of the sample roll label, the press record for that trial and a numbered finished proof. Check that the grade and lot correspond. Ask how a complaint about one slit roll would be traced without disclosing another customer’s information.",
+      "## A small repeat order is a stronger check",
+      "Reorder the same specification from another production lot. Compare shade, edge release, running waste and the accuracy of the paperwork against the signed sample. A quick first shipment cannot by itself establish consistency or the timing of future orders.",
+    ],
+    cn: [
+      "让供应商围绕一卷有编号的样品，说明分切、上机与签样的对应关系。对远程采购，这比单看厂房视频更有用。",
+      "从一张实际工单开始，例如涂布纸盒上的金色边框。寄标好烫印面的印张和目标色样。提前确定谁在量产机上试，哪些结果可以由供应商在打样机上复现。",
+      "## 同时要哪三项记录？",
+      "要样卷标签、当次试机记录和有编号的实样。核对型号及批号是否对应。询问某一分切卷发生客诉时怎样追溯，不要求对方泄露其他客户资料。",
+      "## 用一次小返单核实稳定性",
+      "同规格换一批小量补单，对照签样比较颜色、边缘、开机损耗和资料准确度。首单发得快不能证明每批都稳定，也不能推定未来交期。",
+    ],
+  },
+  // 颜料烫金箔是什么？颜料烫金箔应用场景
+  "33bf8285a7fd8117b61acf784ce52cc7": {
+    revision: "9a13a7e80936b28b4dc7740065de81d16088c50e56e7e8cfd2d31640bab7c31e",
+    reviewed: "2026-12-26",
+    next: "pigment",
+    sources: ["matt","gloss"],
+    titles: ["What Is Pigment Foil? Solid Colour on Dark Paper and Covers","颜料烫金箔是什么？深色纸和封面如何做实色标志？"],
+    en: [
+      "Pigment foil transfers a coloured image without relying on a mirror-like metallic appearance. Compare opacity and surface gloss independently.",
+      "A white title on black board can look grey because the substrate shows through or because part of the image did not transfer. Use a solid patch on the actual printed black and another over a light area. Inspect the dark proof for small bare spots before judging its colour.",
+      "## Gloss or matte?",
+      "Gloss can give a strong reflection beside a matte cover. A matte surface can keep small letters legible under changing light. Compare both at reading distance and at the intended display angle. For a PINTE sample, identify PL or PY as a starting range and include the final paper or cover stock.",
+      "## Check more than the white square",
+      "Include the thinnest line, a reversed opening and a folding area where applicable. Compare the finished surface after binding or converting. A high-coverage grade that closes letter counters is unsuitable for that logo even if the solid looks perfect.",
+    ],
+    cn: [
+      "颜料箔用着色层形成实色图文，不以镜面金属反射为主要效果。选择时把遮盖力和表面光泽拆开比较。",
+      "黑卡上的白字发灰，可能是透底，也可能是局部未转移。让实地一半落在实际黑印区、一半在浅区。判断色泽之前先看深色区域有没有细小露底点。",
+      "## 亮光还是哑光？",
+      "哑面封皮旁的亮色反差明显；哑色小字在转动时也比较容易辨认。按阅读距离和陈列方向都看一次。向品特询样可从 PL 或 PY 范围筛选，并附最后成品的纸或封面材料。",
+      "## 白色块通过后还要看什么？",
+      "加最细线、反白孔和实际折位，装订或成盒后再对比。遮盖强却堵住字腔，即便实地很漂亮也不适合该标志。",
+    ],
+  },
+  // 烫金常见问题 troubleshooting：10种常见问题解决方法
+  "33bf8285a7fd812280bbf8f98e820c03": {
+    revision: "af7084082b17191e3c845bf1fbf1996afb60a377d164252f9a2986825cb69d61",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["setup","fine","rub"],
+    titles: ["10 Hot Stamping Defects and the First Check for Each","烫金常见问题十例：每种故障先检查哪里？"],
+    en: [
+      "Keep the print and matching carrier before changing the press. Start with where and when the defect appears, then choose just one comparison.",
+      "Mark the operator side, direction of travel and position of the affected artwork. Retain a good sheet if one exists. The ten checks below narrow down a cause; none is a diagnosis from appearance alone.",
+      "## Defects present at the press",
+      "1. A blank corner: compare contact at all four corners on a smooth control.",
+      "2. Pinholes: check whether the voids follow paper valleys.",
+      "3. Broken type: compare the smallest stroke with the die face.",
+      "4. Filled counters: inspect the reverse gaps before increasing heat.",
+      "5. Gold specks in blank areas: compare the used carrier and next repeat for loose fragments.",
+      "6. A displaced border: measure both leading and trailing edges to separate translation from rotation.",
+      "## Defects after transfer",
+      "7. Early lift: check the underside of the removed piece for ink or paper.",
+      "8. Dull reflection: compare the same angle before and after coating.",
+      "9. Cracking: compare the flat, creased and folded panels.",
+      "10. Scuffing in transit: retain the opposing carton or insert and mark the contact path.",
+      "Repeat the normal production route after the correction. Confirm that the original complaint has gone without sacrificing detail or yield.",
+    ],
+    cn: [
+      "调机前先保留印张和对应废膜。按缺陷发生位置与时间选第一项对照，每轮只改一个条件。",
+      "标清操作侧、运行方向和出问题的版位，有正常样也一起留。以下十项用于缩小范围，不是凭外观直接下结论。",
+      "## 收纸时就出现的六种问题",
+      "1. 单角缺金：用平滑对照纸比较四角接触。",
+      "2. 实地砂眼：看空点是否沿凹纹分布。",
+      "3. 小字断笔：对照烫版上的最窄笔画。",
+      "4. 字腔堵塞：检查反白空隙，不先加温。",
+      "5. 背景飞金：对比废膜与下一版，找散落的金屑。",
+      "6. 金框偏位：量咬口和拖梢，区分平移和旋转。",
+      "## 转移后才出现的四种问题",
+      "7. 轻擦即掉：看脱落物背面是否带墨或纸纤维。",
+      "8. 亮度变暗：固定角度对照上光前后。",
+      "9. 折位开裂：分别看平张、压痕和折后。",
+      "10. 运输磨损：保留相邻盒面或内托并标出接触路径。",
+      "改好后走一遍正常生产流程，复核原问题消失、细节和合格率没有被牺牲。",
+    ],
+  },
+  // 全息烫金箔：工艺原理及应用领域
+  "33bf8285a7fd816da977f806a8c3c440": {
+    revision: "fd304f18677dfda17a0231d6ded1c578a6c5bed390602d3f7a5b370982adc713",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["holo","gs1"],
+    titles: ["Holographic Foil: Stock Patterns, Registered Images and Authentication","全息烫金箔怎么选？通版纹、定位图与防伪的区别"],
+    en: [
+      "A repeating rainbow pattern gives a decorative effect. A registered motif adds placement requirements. Neither alone proves product authenticity.",
+      "A diffractive surface redirects light so the apparent colour or depth changes with viewing angle. A stock pattern can run through a border without a fixed image start. A logo or a single motif may need a defined repeat and a registration mark that the installed equipment can read.",
+      "## What to test with the finisher",
+      "Prepare a real-size window and define the allowed movement relative to print, trim and folds. Observe the sample upright, tilted and in its shelf orientation. Keep small type and codes readable against the changing reflection. Check register across a run rather than selecting a single centred impression.",
+      "## What to request for brand protection",
+      "Ask the brand owner to define the approved feature, verification method and control of authorised material. Document who approves artwork and sample retention. A generic decorative pattern should not be sold as an exclusive authentication programme.",
+    ],
+    cn: [
+      "连续彩虹纹主要用于装饰，定位图案还需要控制图像落点。肉眼看见镭射效果，不能直接证明商品真伪。",
+      "衍射结构让颜色或立体感随观看方向变化。连续底纹做边框时不一定需要固定图案起点；单独的徽章或标志则可能需要指定版距和设备可识别的定位标。",
+      "## 与烫印厂一起试什么？",
+      "按原大准备窗口，明确相对印刷、裁切与折位允许的移动量。正看、倾斜看，再按货架方向看。反光变化时小字和码仍应可辨。连续取样检查套位，不能只挑一张居中的。",
+      "## 若用于品牌保护还要问什么？",
+      "由品牌方明确认可的识别特征、验证方式和授权材料管理要求。图稿由谁批准、样品由谁保存要有记录。普通装饰纹不能当成专属防伪方案销售。",
+    ],
+  },
+  // 冷烫和热烫区别：什么时候用冷烫什么时候用热烫
+  "33bf8285a7fd81bc806df8ecc2801639": {
+    revision: "d392f7badc400911b05188debf999345486874b6e55108989929e5574f53ee0e",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["inks","offset","mgi"],
+    worksheet: true,
+    titles: ["When to Use Cold Foil Instead of Hot Foil on a Print Job","什么订单适合冷烫，什么时候选热烫？"],
+    en: [
+      "Decide how the image should be made. A die can define an individual stamped mark; a printed adhesive image can support inline transfer and overprinting.",
+      "Take a folding carton with a small raised seal and a metallic background in several colours. The seal needs defined relief and sharp edges. The background needs colour-to-metal register over a broad area. Ask which parts of the design genuinely need those effects before selecting one route for the whole job.",
+      "## Can the installed press make the image?",
+      "For heat transfer, check die, support, dwell and the largest solid. For conventional cold transfer, verify the adhesive printing unit, nip, specified curing process and carrier separation. An optional digital module is a third question, not an automatic substitute for either line.",
+      "## How to compare the first order",
+      "Ask for two matched production-size sheets, converted into the same carton. Compare reflection, small type, crease survival and accepted units per shift. Decide whether the tooling, setup, foil use and lost sheets are justified over the actual order quantity.",
+    ],
+    cn: [
+      "先确定图案如何形成。独立标志可评估热烫版，线上转移再叠色可评估印刷胶图的冷烫路线。",
+      "以带浮凸小印章和多彩金属底的折叠盒为例。印章需要清楚的起伏边缘，背景则要大面积金属与印色套准。先和设计师确认各部分真正要什么效果，再决定是否整版用同一工艺。",
+      "## 现有设备能不能做？",
+      "热烫要确认版材、承托、接触时间及最大实地。常规冷烫要核对印胶单元、压合、对应的固化方式和剥离。选配数码模块是另一项核对，不能直接替换前两种生产线。",
+      "## 首单怎样试？",
+      "两条路线用同尺寸生产纸，折成同一盒型。比较反光、小字、折位和每班合格量。把制版、校机、实际耗箔和损纸放进真实订单数量里核算。",
+    ],
+  },
+  // 为什么ROHS认证对烫金箔出口很重要？
+  "33bf8285a7fd81e28d2cf7c49b0f046f": {
+    revision: "4e072986e3d3e63799d72423bd2db04189f10b8227f85bbb3038c5eb64978030",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["rohs","packaging"],
+    titles: ["RoHS and Foil Exports: Which Product Is the Report For?","出口烫金箔要问 RoHS 吗？先分清包装和电气电子部件"],
+    en: [
+      "EU RoHS concerns electrical and electronic equipment. A request for a decorated component differs from one for the box it ships in. Identify the end use first.",
+      "A buyer may ask for a restricted-substance report as part of an internal purchasing specification. Record that request separately from a statement about the legal scope of a directive. Ask which product, destination market and material are being evaluated.",
+      "## Read the specimen description",
+      "A report for an entire roll, including the carrier, need not describe just the transferred decoration. Match the sample code, shade, tested layers, method, substances covered, dates and issuing laboratory to the intended order. Do not carry results over to a different formulation without a documented basis.",
+      "## A carton needs its own review",
+      "For packaging in the EU, consult the separate packaging requirements and the buyer’s specification. Ask the importer or qualified compliance team to confirm applicability and current evidence needed for the finished item. This checklist is not a certificate for any PINTE grade.",
+    ],
+    cn: [
+      "欧盟 RoHS 针对电气电子设备。用于设备部件的装饰层和用于外包装纸盒的烫金材料，不能直接用同一结论处理。",
+      "买家也可能把限用物质检测作为内部采购条件。先分清这是客户采购要求，还是对某项法规适用范围的判断。要问清最终产品、目的市场及被评估的材料。",
+      "## 先读报告的样品描述",
+      "含载膜的整卷样品，不一定代表转移后留在产品上的装饰层。核对样品编号、颜色、被测层次、方法、检测项目、日期和出具机构。没有依据，不能把一种配方的结果套到另一种上。",
+      "## 包装要单独核实",
+      "欧盟包装另有包装与包装废弃物要求，还要对照客户规格。由进口方或负责合规的专业人员确认成品适用范围和当期所需证据。这份核对表不代表任何品特型号已经获得某项认证。",
+    ],
+  },
+  // 越南烫金箔采购指南：从中国直接进口划算吗？
+  "33bf8285a7fd810e88c4e5d64771d3fc": {
+    revision: "fd451f04f5ab46faad260a2098d5bc8c2a7d535f2613fcb53dd2d7fb67ea77cd",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["trade","icc"],
+    worksheet: true,
+    titles: ["Vietnam Foil Buyers: Local Stock or Direct Import from China?","越南采购烫金箔，从中国直接进口一定划算吗？"],
+    en: [
+      "Compare delivery to the same plant, usable stock and cost per accepted unit. Direct import can lose its price advantage when minimum quantities exceed repeat demand.",
+      "A local supplier may quote a slit roll available tomorrow. A factory may quote a master width with a slitting commitment and a different delivery point. Ask both parties to price the same grade, width, usable length and delivery location. Confirm which charges are included.",
+      "## A small calculation changes the choice",
+      "Suppose a local purchase costs 240 delivered and produces 24,000 acceptable cartons. Its cost is 10 per thousand. An import lot costing 270 delivered would cost 9 per thousand at 30,000 acceptable cartons. If only 24,000 can be used and the balance has no other job, it is 11.25 per thousand. These are illustrative figures in one currency.",
+      "## Before committing to the larger lot",
+      "Validate a production-size slit roll, ask a local broker to check the specific classification and current charges, and plan a contingency for artwork changes. Allocate unused stock to future orders only when those orders are credible.",
+    ],
+    cn: [
+      "先把交货地点统一到同一家工厂，再比可用库存和每千件合格品成本。直采的最低数量超过实际返单需求，卷价优势可能被库存抵消。",
+      "当地渠道可能报一卷明天可用的分切现货，工厂可能报母卷宽度、另约分切，交货点也不同。让双方按相同型号、宽度、可用米数和收货地点报价，列明包含费用。",
+      "## 一个简单算例",
+      "假设本地采购到厂花 240，可做 24,000 只合格盒，每千只为 10。进口批次到厂花 270，做满 30,000 只则每千只为 9；若只用得上 24,000 只、余料另无用途，则为 11.25。数字为同币种示例，并非报价。",
+      "## 下大单前还要做什么？",
+      "先试量产分切规格，请当地报关人员查实际归类和当前费用，同时考虑改版风险。只有已确认能使用同规格卷料的后续订单，才适合分摊这批余料。",
+    ],
+  },
+  // 粗糙纸张为什么要用专门烫金箔？PK系列粗面烫金箔介绍
+  "33bf8285a7fd81428a09fd8c0df4d32a": {
+    revision: "ed107462c086bd7bbfcae3183247eb86a8d5e26e1f3e34e2f7ed1a9219cbb8b1",
+    reviewed: "2026-12-26",
+    next: "texture",
+    sources: ["grain","stocks"],
+    titles: ["PINTE PK Foil for Rough Paper: A Coverage Trial","粗糙纸烫金为什么要专门选箔？品特 PK 如何试样？"],
+    en: [
+      "Try PK on the actual rough stock and compare it with the current grade. Judge coverage in the low points without losing the texture or filling fine gaps.",
+      "Two papers with similar colour and weight may have very different relief and absorbency. A broad gold band can bridge the high points yet leave the valley unmarked. Raising pressure may also leave a visible mark on the back, particularly on soft stock.",
+      "## How to proof a coverage grade",
+      "Cut a test image with a solid area across the grain, a border along it and a small reverse opening. Keep the sheet lot, die and support unchanged for the comparison. Record the usable setting range for each foil and which condition retained the intended feel.",
+      "## Choose a finish, not a perfectly flat photograph",
+      "For a natural wrap, agree how much visible grain is part of the design. For a mirror-like crest, a smoother patch or another paper may be more effective than changing foil again. Test the selected combination after wrapping the actual box.",
+    ],
+    cn: [
+      "用实际粗面纸把品特 PK 和现用型号并排试。先看凹处能否覆盖，同时确认纸纹没有被压平、细字没有粘连。",
+      "颜色和克重相近，纸张起伏与吸收性可能不同。大块金带容易先接触高点，凹处仍留空。单纯加压还可能在柔软纸张背面留下明显印痕。",
+      "## 覆盖型箔怎样打样？",
+      "试版上安排横跨纹路的实地、顺纹的边线和一个小反白。固定纸批、烫版及承托，记录每款箔的可用范围，以及哪组保住了原有手感。",
+      "## 按成品效果签样",
+      "自然纹理礼盒要确认多少透纹属于设计意图。若徽章必须呈镜面，局部改平滑面或换纸可能比继续换箔更有效。最后在实际裱盒后复验。",
+    ],
+  },
+  // 皮革烫金箔选用技巧：如何获得最佳烫印效果
+  "33bf8285a7fd81aea445debeaad363fa": {
+    revision: "6ff1bafefbed8857e62085c1f1c975f6456a2ab91a1f7e21a1c52e6669c66fdc",
+    reviewed: "2026-12-26",
+    next: "leather",
+    sources: ["leather","foil"],
+    titles: ["Choosing Foil for Leather Logos: Test the Finish, Not Just the Hide","皮具标志用什么烫金箔？先试表面涂饰，再看皮种"],
+    en: [
+      "Send a finished offcut, not just a leather name. Compare grain coverage and heat marks before approving the foil for a bag or wallet.",
+      "A grainy wallet panel and a coated handle can come from the same hide and still need different settings. Ask whether the stamping face carries wax, oil, a colour coat or a clear finish. A smooth PU swatch cannot stand in for them.",
+      "## Read the surface before changing the foil",
+      "On a spare offcut try an impression without foil, following the press and material instructions. If a glossy halo or colour change is already present, review the impression conditions or finish first. A stronger adhesive will not undo that mark.",
+      "## Approve a logo at its final size",
+      "Include the smallest counter in the lettering and a wide stroke. Photograph the edge and the valleys separately. Bend the proof as the item will be used and check for lifting. Keep a labelled comparison for each colour and finish, even when the supplier code is identical.",
+    ],
+    cn: [
+      "给皮具标志选箔，请寄完成涂饰的边角料。在包袋或钱包上签样前，先分清皮纹漏烫和受热变色。",
+      "同一张皮做的钱包面板和手柄，表面处理不同，试烫条件就可能不一样。先问清烫印面有没有蜡、油、色层或罩光。不能用一块光面的 PU 样卡代替。",
+      "## 先看皮面，再决定是否换箔",
+      "按设备和材料要求，在边角料上先做一次无箔压印。如果压痕周围已经发亮或变色，优先检查压印条件与表面涂饰。更换附着力更强的箔并不能消除这圈痕迹。",
+      "## 按成品尺寸签标志",
+      "按成品大小放入字母里最小的留白和最粗的笔画。分开拍边缘与皮纹凹处，再按实际使用方式弯折，检查翘起。就算供应商编码一样，不同颜色和涂饰也分别保留签样。",
+    ],
+  },
+  // 化妆品包装烫金选用指南：耐酒精烫金箔推荐
+  "33bf8285a7fd81c48053dd9cc683c99e": {
+    revision: "8ddab8ed64089967740572ba1744403521e3d4b100efaa1c569af00da7ee816c",
+    reviewed: "2026-12-26",
+    next: "plastic",
+    sources: ["plastic","rub"],
+    titles: ["Alcohol-Resistant Foil for Cosmetics: What to Specify on the Test Request","化妆品耐酒精烫金箔：送测单要写哪些条件？"],
+    en: [
+      "A rub count alone cannot define alcohol resistance. Identify the part, contact liquid, load, applicator and acceptance limit before comparing two foils.",
+      "A perfume carton, a lacquered cap and a lipstick barrel have different exposures. The carton might suffer dry scuffing in transit while the cap meets product residue from a hand. A pass on one does not qualify the other.",
+      "## Write a repeatable protocol",
+      "Record the resin and topcoat, conditioning period, liquid and concentration, wetting schedule, pad, load and stroke length. Define whether a cycle is one stroke or a return pair. A flat printed-stock rub method should not be treated as a chemical resistance certificate for curved plastic.",
+      "## Compare two grades with a control",
+      "Trial PINTE PC-Alcohol beside the current grade on the same moulding lot. Keep an unfoiled cap to see whether the coating itself changes. Report colour loss, a lifted edge and exposed resin separately; they call for different follow-up checks.",
+    ],
+    cn: [
+      "耐酒精不能只报擦拭次数。比较两款烫金箔之前，先约定测试部件、液体、负荷、擦拭材料与判退标准。",
+      "香水纸盒、喷漆瓶盖和口红管的接触环境不同。纸盒运输时常见干摩擦，消费者手上的料液则可能沾到瓶盖。纸盒通过了测试，不等于瓶盖也合格。",
+      "## 把一次擦拭写清楚",
+      "记录树脂、面漆、放置时间、试液名称与浓度、补液间隔、擦拭头、负荷和行程。一次算单程还是往返，要写明。平面印刷品的摩擦测试不能当作曲面塑料的耐化学证明。",
+      "## 加一个未烫对照件",
+      "同批成型件上比较品特 PC-Alcohol 和现用型号，另留一只未烫瓶盖检查面漆本身有无变化。褪色、翘边和露出树脂要分项记录，对应的复查位置不同。",
+    ],
+  },
+  // 烫金箔储存正确方法指南
+  "33bf8285a7fd81e8a70fd85eee0d7fd2": {
+    revision: "4d5c4785de5ef8f92d7fcff237ba3c328ef5b84f6a4b503b102801f47579e606",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["storage","keep"],
+    titles: ["Foil Storage at the Press: How to Return an Open Roll","没用完的烫金箔如何退库？半卷保存与复用"],
+    en: [
+      "An opened roll needs its original lot number, a protected edge and a record of which job it last ran. Store it according to its own data sheet.",
+      "Before the roll leaves the press, photograph the label and record the grade, shade, remaining usable width and approximate length. Mark the winding direction on the wrapper, not on the transfer face. A handwritten colour name alone is easy to confuse on the next shift.",
+      "## Protect what the next operator will load",
+      "Check for crushed cores, loose edges and contamination. Repack using clean protection and the supplier’s recommended support. Keep questionable rolls separate from released stock. Do not assume the same shelf life or storage orientation for every foil family.",
+      "## Restart against a retained proof",
+      "After acclimatisation as directed, run a short strip on the intended stock. If one edge fails, identify which side and distance from the edge before slitting. Return the result and usable width to the stock record so the next estimate is realistic.",
+    ],
+    cn: [
+      "半卷烫金箔退库时，要留原批号、保护好卷边并记清上次用在哪张工单。存放条件按本型号说明执行。",
+      "卷材离机前先拍原标签，记录型号、色号、可用宽幅和剩余长度估算值。把放卷方向标在外包装上，别写在转移面。只写一个手写颜色，下一班很容易认错。",
+      "## 把卷边和卷芯一起保护好",
+      "检查卷芯受压、松边与污染，再用干净包装复原，按供应商说明承托。存疑卷和可用库存分区。不同系列不要套用相同保质期或摆放方向。",
+      "## 重新上机时拿签样比",
+      "按该型号要求回温后，在目标底材上试一小段。单边出问题，先记是哪一边、离边多远，再决定是否分切。把可用宽度和试样结果写回库存记录，下一单估料才准确。",
+    ],
+  },
+  // 包装行业常用烫金箔种类及选用指南
+  "33bf8285a7fd810f8242e7a026a9ab11": {
+    revision: "667a3a6b73f4d8f1573fbef2c1f8632f47980c0153c6a308c7055c7ac54dd488",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["foil","matt","holo"],
+    titles: ["Which Foil Finish Suits a Carton? Metallic, Pigment or Holographic","纸盒包装常用的烫金箔怎么选？金属、颜料与镭射效果"],
+    en: [
+      "Select the visual effect separately from the transfer method. Specify what a buyer should see on the shelf, then test how to reproduce it on the carton.",
+      "Suppose the artwork has a gold border, a white word on black and a seal that changes with the viewing angle. Ordering three colours of the same metallic foil is unlikely to reproduce the brief. Each element asks light to behave differently.",
+      "## Compare the finish on a folded carton",
+      "Proof the border in metallic foil for reflected highlights, the lettering in a solid pigment foil for contrast and the seal in a diffraction pattern. Under the display light turn the box a quarter turn. Check whether the mark disappears in reflection or a pattern changes direction at a corner.",
+      "## Count operations before pricing",
+      "Confirm which effects can share a pass, where register is critical and whether embossing is required. A simpler two-finish layout may retain the shelf cue with less setup. Compare finished samples before cutting an effect from the specification.",
+    ],
+    cn: [
+      "烫金效果和转移工艺要分开选。先说清顾客在货架上应该看到什么，再决定如何在这张纸盒上实现。",
+      "假设同一纸盒有一条金边、一行黑底白字，还有一个转动盒身会变色的印章。订同一系列金属箔的三种颜色，很难满足这份设计。三处图文需要的反光方式并不一样。",
+      "## 看折好的盒子，不只看平张",
+      "金边用金属箔看高光，白字用实色颜料箔看反差，印章用衍射纹样看角度变化。按陈列光源把盒子转四分之一圈，检查标志是否被反光吞掉，转角处纹路是否变向。",
+      "## 报价前先数工序",
+      "先确认哪些效果能同机完成，哪些要单独套准，需不需要压凸。改为两种效果也许能保住货架识别度、减少校机。删掉一种效果之前，先比较成盒样。",
+    ],
+  },
+  // 什么是烫金箔？烫金箔完整入门指南
+  "33bf8285a7fd81748679f75698345063": {
+    revision: "ceeeafc1377669e2c45777fee61b04c0c70e2a52f6dad1af2b9dcb1c3188ad49",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["structure","foil"],
+    titles: ["What Is Hot Stamping Foil? Read the Used Carrier to Understand Transfer","什么是烫金箔？从一段用过的底膜看懂转移"],
+    en: [
+      "Hot stamping foil supplies a thin decorative layer from a carrier. The heated die selects where it transfers. Inspect both the print and the spent film to see what moved.",
+      "Ask for three pieces from the same impression: a strip before stamping, the used carrier and the finished sheet. Line them up in the direction of travel. The original PET film is a transport layer; it normally leaves the machine on the waste reel rather than covering the whole box.",
+      "## Look for the missing letter",
+      "If a stroke is absent on the stock and still visible on the carrier, mark that location. Review contact, release and compatibility there. If material left the film but rubbed off the sheet later, investigate the receiving surface and bond instead. The comparison narrows the search without proving a cause.",
+      "## Keep one repeat for the supplier",
+      "Mark the travel direction, roll label and printed face on the wrapper. A photograph cropped down to a single shiny letter loses the surrounding evidence needed to distinguish a repeating press mark from a material defect.",
+    ],
+    cn: [
+      "烫金箔通过载膜输送薄薄的装饰层，加热烫版决定哪里转移。把烫好的纸和用过的底膜对照，就能看出哪些材料离开了载膜。",
+      "请机长留同一次压印的三件东西：烫前的一小段箔、烫后的底膜、成品纸。顺着走箔方向排好。原来的 PET 薄膜主要负责输送，通常收在废膜卷上，并不会整张覆在盒子上。",
+      "## 找一笔没烫上的字",
+      "如果纸上缺一笔，底膜同一处还留着图文，就把位置圈出来，检查接触、离型和材料适配。若当时已经转移，后来一擦就掉，则优先看承印面和结合情况。这个对照用于缩小范围，不能单凭它下结论。",
+      "## 给供应商留一个完整步距",
+      "在包装袋上写走箔方向、卷号和印刷面。只拍一个亮闪闪的字，周边信息全丢了，不利于区分周期性的机台压痕与材料缺陷。",
+    ],
+  },
+  // 烫金箔价格影响因素分析：如何采购性价比高的烫金箔
+  "33bf8285a7fd8179b01efb63f8684d48": {
+    revision: "77db4c28d360ceb4e45a451f8e86131ff47cec669c668c64b72232372bc266ff",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["setup","prepress"],
+    worksheet: true,
+    titles: ["How Much Does Hot Stamping Foil Cost? From Roll Price to Usable Yield","烫金箔价格怎么算？从单卷报价算到有效用量"],
+    en: [
+      "Compare foil on cost per accepted thousand, not the price per roll. Slit width, index length, setup and unused stock can reverse a quotation.",
+      "A supplier can reduce a roll price simply by quoting a shorter roll. Convert width to metres and multiply by usable length. A 640 mm roll with 120 usable metres contains 76.8 m² before any trim or setup. Compare that area with what can actually run.",
+      "## Where the cheaper square metre disappears",
+      "Suppose one job needs strips 150 mm wide and the machine permits four lanes. Four strips take 600 mm, leaving 40 mm before slitting allowances. If the remainder has no use, the job pays for it. Ask for a second quote on slit rolls and compare delivered cost at the same repeat length.",
+      "## Use the accepted count from finishing",
+      "Divide the cost of foil consumed, including setup waste, by accepted units and multiply by 1,000. Count rejects after cutting and folding. Add labour and machine time separately if comparing processes, so a material-only estimate is not mistaken for total conversion cost.",
+    ],
+    cn: [
+      "比较烫金箔价格，先算每千件合格品耗材成本。分切宽度、走箔步距、校机损耗和余料都能改变两家报价的顺序。",
+      "供应商只要把卷长报短，单卷价格就能变便宜。先把宽幅换算成米，再乘有效长度。以 640 毫米宽、120 米可用的卷为例，未计修边和校机前共有 76.8 平方米，接着要看真正能上机多少。",
+      "## 便宜的平方米单价去了哪里？",
+      "假设工单需要 150 毫米的条料，机器允许四路并排。四条合计 600 毫米，未计分切余量就剩 40 毫米。边料无处用时，成本仍由这单承担。让对方再报一次分切卷，按相同步距比较到厂成本。",
+      "## 用印后验收数量结算",
+      "把含校机损耗的用箔费用除以合格件数再乘一千。合格数以模切、折盒后的结果为准。若比较工艺，人工和机时另列，不能把材料费当成整单加工成本。",
+    ],
+  },
+  // 电化铝和烫金箔有什么区别？一文读懂
+  "33bf8285a7fd81839b6dcf093f3860b6": {
+    revision: "161f747ced300a1bb7c3173a7d1e32aceb6c3a4049037bbda2ab3132d8fb765f",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["structure","matt","inks"],
+    titles: ["Electroaluminium Foil or Hot Stamping Foil? How to Read a Chinese RFQ","电化铝和烫金箔有什么区别？中英文询价如何写"],
+    en: [
+      "In a Chinese print quotation, 电化铝 often means a metallised transfer foil. Hot stamping foil is broader and can also mean a non-metallic pigment grade.",
+      "A translation that says only aluminium foil may bring back an offer for sheet metal or wrapping material. The buyer needs a carrier-backed decoration, not a metal sheet that stays on the pack. Describe the transfer method and the final surface in the first line.",
+      "## Two orders that sound alike",
+      "For a reflective logo, ask for metallic gold hot stamping foil for gloss-laminated cartons. For a flat white mark, ask for opaque white pigment hot stamping foil for black board. Both jobs may use a heated die, but the intended reflection and coverage differ.",
+      "## Remove the last ambiguity",
+      "Send a colour reference with the artwork and ask which layers will transfer. If the line prints adhesive rather than using a hot die, specify cold foil and the adhesive system. A metallic appearance alone cannot settle compatibility.",
+    ],
+    cn: [
+      "印刷询价中的电化铝多指带金属镀层的转移箔。烫金箔的范围更宽，非金属效果的颜料箔也可以通过热烫转移。",
+      "把电化铝直译成 aluminium foil，可能收到金属薄片或包裹用铝箔的报价。这张工单需要的是带载膜的转印材料，并非整片留在包装上的铝箔。第一行就要说清转移方式和成品表面。",
+      "## 两个都叫烫金的订单",
+      "亮金标志可以写 metallic gold hot stamping foil for gloss-laminated cartons。黑卡实白图案则写 opaque white pigment hot stamping foil for black board。两单都可能用热烫版，要求的反光和遮盖却不同。",
+      "## 把最后一个歧义问清",
+      "连同图稿寄出颜色参照物，询问哪些层会转移。如果机台是先印胶而非使用热烫版，就要注明冷烫膜和胶水体系。金属外观相近，并不能证明工艺通用。",
+    ],
+  },
+  // 中国烫金箔厂家排名：2026年优质供应商推荐
+  "33bf8285a7fd81a49ec0c60a314b492e": {
+    revision: "f108ca58b7892885dccc2571e30e0520343fc0b968311f08bc2434a7517da4d7",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["qms","grain"],
+    worksheet: true,
+    titles: ["How to Compare Chinese Foil Manufacturers Without a Ranking List","中国烫金箔厂家怎么选？用同一张试样单比较"],
+    en: [
+      "A general supplier ranking cannot tell you which roll will adhere to your varnish. Shortlist manufacturers against one production job and compare anonymised samples.",
+      "Begin with a condition that cannot be negotiated. For example, a black rigid-box wrap must retain fine openings in the logo after wrapping. A candidate that cannot reproduce that mark is not made acceptable by a lower roll price or a larger factory.",
+      "## Give each mill a fair trial",
+      "Send identical stock from one batch, the same image and press constraints. Allow each supplier to state a starting range. Run both at a shared baseline and then within the recommended limits. Save acceptable impressions from a restart as well as a steady run. Have the reviewer compare codes before seeing prices.",
+      "## What settles a close result?",
+      "Request the batch record behind one sample and ask who can replace a rejected slit roll. Compare lead time to the same destination and material cost per accepted carton. Document why the selected supplier won this job, not a national league table.",
+    ],
+    cn: [
+      "通用的厂家排名回答不了哪一卷能在你的光油上烫牢。用一张量产工单筛选厂家，再给样卷匿名编号对比。",
+      "先定一条不可让步的条件。例如黑色硬盒面纸裱好后，标志里的反白必须留得住。若某款箔连这个效果都做不出，卷价再低、厂房再大也不能替代。",
+      "## 怎么安排公平的试烫？",
+      "同批纸分寄，各家拿到相同图稿和机台限制。请分别给出建议起点，先跑共同基准，再按各自推荐范围试。连续生产和停机重启各留一组样，验收人员先看编号，后看价格。",
+      "## 效果相近时怎样取舍？",
+      "让对方按样卷追溯一份批次记录，问清分切卷不合格由谁补货。比较到同一地点的交期和每个合格纸盒的材料费。写清谁更适合这一单，不把它说成全国排名。",
+    ],
+  },
+  // The Growth of Hot Stamping Foil Market in Southeast Asia
+  "33bf8285a7fd813092f4cafeec596bd9": {
+    revision: "ee6a2002efbdb48596dc8e5da807173f9b2bd81f8eaf3c5df8067ea96571e38f",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["vietnam","primer"],
+    titles: ["Metallic Print in Southeast Asia: Is Enquiry Growth Really Foil Demand?","东南亚金属效果询价变多，烫金箔需求就增长了吗？"],
+    en: [
+      "Metallic printing can use toner, foil or another finish. Count press-ready jobs separately before interpreting a rise in enquiries as growth in foil orders.",
+      "Vietnam PrintPack provides a useful example. FUJIFILM Business Innovation Vietnam presented metallic print applications at its 2026 event. That shows buyers can see alternative processes. It does not establish a regional growth rate, consumption volume or a preference for imported foil.",
+      "## Ask what is running now",
+      "Separate an agency asking for a mock-up from a label plant with a cold foil unit and a carton converter with a hot press. For each enquiry, record the surface, current route, repeat length and decision date. A new metallic brief is a foil opportunity only after the process is clarified.",
+      "## Use a conversion measure the warehouse can act on",
+      "Compare trial rolls accepted and reordered within the same time window by country and process. Record whether a lost trial moved to another finish or simply went on hold. Stock slit widths against repeat jobs, leaving exploratory shades on a sample basis.",
+    ],
+    cn: [
+      "金属效果可由碳粉、转移箔或其他整饰方式实现。判断烫金箔需求是否增长，先把有对应机台的工单单独统计。",
+      "以越南印刷包装展为例，富士胶片商业创新越南在 2026 年展示了金属效果印刷应用。这说明采购能接触不同工艺，不能据此得出整个地区的增速、用量或对进口箔的偏好。",
+      "## 先问现在怎么生产",
+      "设计公司做样稿、标签厂有冷烫单元、纸盒厂有热烫机，这三类询单分开记。每条填表面、现行工艺、步距和决定日期。询问金属效果不代表一定采购烫金箔。",
+      "## 给仓库一个能用的判断依据",
+      "分国家与工艺，用相同观察期统计试卷通过后实际复购的订单。未成单要区分改工艺和项目暂缓。常备宽幅按重复订单安排，探索性的色号先备样，不急于压库存。",
+    ],
+  },
+  // Top 5 Factors to Consider When Choosing a Hot Stamping Foil Supplier
+  "33bf8285a7fd8130b575f8c03d6f5c5a": {
+    revision: "288bb276c28cf5f1e2df309aee008b2b5c9093e5a99e39b7cbca54e135955428",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["qms","setup"],
+    titles: ["Five Things to Put in a Foil Supply Agreement Before Reordering","烫金箔复购前，供应约定里要写清哪五件事？"],
+    en: [
+      "Agree on grade identity, shade reference, roll geometry, change notice and rejection handling. Each protects a different part of the next production run.",
+      "The first sample has already passed. The risk now is that the second delivery looks identical in the box but behaves differently on the press. A useful agreement names the approved combination rather than promising consistent quality in general.",
+      "## Three identifiers for the purchase order",
+      "First, match grade and revision to the trial roll. Second, keep a dated physical shade master and the viewing condition. Third, specify usable width, core, winding direction and splices. A roll that needs rewinding to run on the assigned press has already changed the job cost.",
+      "## Two questions for a difficult delivery",
+      "Fourth, ask which material or process changes require notification and a fresh proof. Fifth, agree who isolates a disputed batch, how each side retains specimens and when a replacement decision is due. Walk through a hypothetical rejection with sales before the next release.",
+    ],
+    cn: [
+      "复购前把型号身份、颜色基准、装卷规格、变更通知和退换处理写清楚。这五项分别关系到下次生产能不能顺利衔接。",
+      "首卷已经通过，难点变成第二批到货外观一样，上机是否仍然合适。供应约定要能认出当初批准的是哪一组材料，不能只写一句品质稳定。",
+      "## 采购单上的三组标记",
+      "第一，写入试卷对应的型号和版本。第二，留带日期的实物颜色标准及观察条件。第三，注明有效宽幅、卷芯、收放方向和接头要求。若到货后要倒卷才能上指定设备，工单成本就已经变了。",
+      "## 遇到异常再问两件事",
+      "第四，约定哪些材料或工艺变化需通知和重新签样。第五，写明争议批由谁隔离，双方怎样留证，何时决定补货。下次放单前，让销售按一次假设的退货情形走完流程。",
+    ],
+  },
+  // Common Hot Stamping Foil Problems and How to Fix Them
+  "33bf8285a7fd8132a594c74eba0b0e62": {
+    revision: "76037e18bb715d7a9f81c9d51f509a5b4d2305777f36dc526494061f8ba5fdbc",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["setup","stocks"],
+    titles: ["Foil Was Fine on the First Sheet: When Did the Defect Appear?","第一张烫得好，后来为什么出问题？按时间找故障"],
+    en: [
+      "The moment a defect first appears can narrow the cause. Save sheets before a stop, just after restart, after a stable run and after finishing.",
+      "If the last approved sample came from the first ten sheets and the complaint came from a finished carton, almost every operation in between remains a suspect. Write the sheet sequence on the back and keep a record of stops, stock changes and roll changes.",
+      "## Only after a stop, or only at speed?",
+      "A short run of filled lettering after a pause suggests checking the restart procedure and heat recovery. If coverage drops every time speed rises, compare contact time and feed stability. Restore the earlier speed before changing another setting. A recovery is a useful clue, not a final diagnosis.",
+      "## Only after the box is made?",
+      "Compare an uncreased sheet, a creased blank and a folded carton from one position. A crack that first appears on the fold deserves a layout or creasing trial. Scuffs confined to the stack face call for a packing and contact check instead.",
+    ],
+    cn: [
+      "先找第一张异常出现的时点。停机前、重启后、稳定运行和印后加工各留样，比只拿一张不良品回去调机有效。",
+      "如果合格样取自开机前十张，不良样却来自装好的纸盒，两者之间的工序都有可能。先在样张背面写顺序，复核停机、换纸和换卷的时间。",
+      "## 只在重启时坏，还是一提速就坏？",
+      "暂停后几张小字发糊，先查重启步骤和温度恢复。每次提速都漏烫，则看接触时间与输送稳定性。调其他条件之前先回原速，恢复正常是线索，还不是定论。",
+      "## 成盒以后才出问题？",
+      "同一位置比较未压线平张、已压线盒坯和折好纸盒。裂纹只出现在折线，先试避让或压线调整。若擦花只发生在堆叠接触面，就去核对包装和接触材料。",
+    ],
+  },
+  // Sustainable Hot Stamping Foil: Eco-Friendly Trends for 2026
+  "33bf8285a7fd8143a05fe8eab81da8c1": {
+    revision: "73d374a5b432dc6f1700d851513c85c903b58f3732e47d5f25c1b8c362e986cc",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["paper","packaging"],
+    titles: ["Can a Foil-Stamped Carton Be Recycled? What to Ask the Converter","烫金纸盒能否回收？向包装厂索取哪些证据"],
+    en: [
+      "Assess the finished carton, including laminate, adhesive, coatings and decoration. A thin transferred layer alone cannot establish how the complete pack will be sorted or processed.",
+      "Two samples with the same gold front can have different constructions. One may be decorated directly on a coated board; another may have a continuous film laminate beneath the foil. List what remains on the box separately from film and liner waste removed at the factory.",
+      "## Design a comparison the mill can use",
+      "Ask which collection stream and assessment method the intended market uses. Submit the converted carton with a matched undecorated control. Where a design changes several layers at once, provide intermediate samples before assigning any difference to the foil.",
+      "## Keep the claim as narrow as the result",
+      "Record the named construction, test version, date and destination. A reduction in press waste is a separate achievement from recyclability. Report kilograms saved on that job, not an unsupported claim that the pack has no environmental impact.",
+    ],
+    cn: [
+      "判断烫金纸盒能不能回收，要看完整纸盒，包括覆膜、胶黏剂、涂层和装饰。只看转移层很薄，不能判断整盒如何分选或处理。",
+      "两个正面一样的金色纸盒，结构可能完全不同。一个直接烫在涂布卡纸上，另一个在烫金层下面还覆了一整层膜。先列清留在盒上的材料，把工厂已经收走的底膜、衬纸另记。",
+      "## 怎样准备回收评估样？",
+      "先问销售市场采用什么收集渠道与评估方法。提供加工完成的纸盒和同结构未装饰对照。若改版时一次动了几层，再补中间样，不能把差异都算到烫金箔上。",
+      "## 结论不要超出样品范围",
+      "记下样品结构、测试版本、日期和目的市场。机台减废和包装可回收是两件事。减少了多少废料，就按该订单的实际重量报告，不要扩大成包装对环境没有影响。",
+    ],
+  },
+  // How to Store Hot Stamping Foil Correctly for Best Results
+  "33bf8285a7fd8148ab50f180a3180ce6": {
+    revision: "e9411e27df80f9c99b860df0106c43e476cd97432b8445d3c5d800412c25352a",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["keep","storage"],
+    titles: ["Cold Delivery, Warm Pressroom: Receiving Hot Stamping Foil","烫金箔从冷库或冷车进车间，什么时候能拆包？"],
+    en: [
+      "Keep a cold shipment wrapped while it acclimatises as the supplier directs. Inspect the packaging before mist on the outside is mistaken for damage inside.",
+      "When a cold roll moves into warmer, humid air, moisture can collect on exposed surfaces. A universal waiting time ignores the temperature difference, pack size and wrapping. Ask for the storage and handling instructions for the delivered grade, not a sheet for a similar colour.",
+      "## Separate transit damage from a cold carton",
+      "Photograph wet corners, punctures and crushed ends with the lot label visible. Isolate affected cartons from dry ones. If moisture is suspected inside the wrap, do not heat the roll to rush it onto press. Ask the supplier how to inspect and release it.",
+      "## Plan the first strip before a rush job",
+      "Release an intact roll once conditions are suitable. Stamp a short repeat against a known dry reference on the same sheet lot. If the result differs, note position, handling history and time opened. This is much stronger evidence than a photograph taken after an entire shift.",
+    ],
+    cn: [
+      "低温运输的卷材，先按供应商要求保持包装回温。外包装起雾，不等于卷内已受潮，先查包装是否完整。",
+      "低温卷材进入温暖潮湿的车间，裸露表面可能凝露。统一规定等几个小时，忽略了温差、装箱数量和包装方式。找供应商索取本批型号的搬运储存说明，不要借用相似色号的参数。",
+      "## 先区分运输损坏与温差",
+      "拍下湿角、破口与端面挤压，照片里带上批号。异常箱与完好箱分开。怀疑内包装进水时，不要为了赶工直接加热卷材，应与供应商确认检查和放行办法。",
+      "## 急单先排一条试样",
+      "条件合适再把完好卷拆封。用同批纸短跑一段，跟已知正常的对照卷比较。出现差异要记录位置、搬运历史和开封时间，比一整个班次后再拍一张照片更有用。",
+    ],
+  },
+  // Understanding the Coating Process in Hot Stamping Foil Manufacturing
+  "33bf8285a7fd8118b95de75f838bb558": {
+    revision: "c0f4bc7f160016b1e68950bc8458baeeea97da074b31d36481308c9aaa2e33f6",
+    reviewed: "2026-12-26",
+    next: "hot",
+    sources: ["structure","setup"],
+    titles: ["How Coating Variation Can Show Up Across a Foil Roll","烫金膜涂布差异怎么查？从横向条带到分切记录"],
+    en: [
+      "A stripe that follows a slit roll is worth tracing, but it is not proof of a coating fault. Map its position on the web and on the press independently.",
+      "The release layer controls separation from the carrier. The decorative layers affect colour and reflection; the bonding layer meets the substrate. A bright line on the print and a strip that never transfers may therefore need different investigations.",
+      "## Draw two maps",
+      "On a retained strip mark the operator side, running direction and distance to the stripe from the roll edge. On the print mark the impression position relative to the die. If the press permits, compare a second slit roll in the same lane. Keep the spent carrier from each run.",
+      "## Ask a question the coating team can answer",
+      "Send the two lot numbers, slit widths and repeat distance. Ask whether the positions correspond to a shared area on the parent web. If the stripe stays at one machine position across lots, inspect contact and handling there before rejecting a parent roll.",
+    ],
+    cn: [
+      "条带缺陷跟着分切卷走，值得追溯，但不能立即判定是涂布问题。先把卷材上的位置和机台上的位置分开标记。",
+      "离型层关系到装饰层怎样脱离载膜，装饰层影响颜色与反射，结合层接触承印物。因此一条亮线和一条完全没转移的空白，不一定来自同一个环节。",
+      "## 画两张小图",
+      "在留样条上标操作侧、走向和条带距卷边的距离；在成品上标出相对烫版的位置。设备允许时，原通道再用另一支分切卷试，分别保留两次废膜。",
+      "## 给涂布端一个能查的问题",
+      "提交两卷批号、分切宽度及缺陷间距，请工厂对照母卷排刀记录，看能否对应到共同区域。换批次后条带仍固定在同一机台位置，则先检查该处接触和输送，再考虑退整支母卷。",
+    ],
+  },
+  // What is Pigment Foil and When Should You Use It?
+  "33bf8285a7fd814ca376f9419d421d07": {
+    revision: "44e7d4a07dc3a619676cedc75e6c67d5549f965280bbf977b5d804b398195c07",
+    reviewed: "2026-12-26",
+    next: "pigment",
+    sources: ["matt","gloss"],
+    titles: ["Matte vs Gloss Pigment Foil for a Writable Gift Box","哑面与亮面颜料箔怎么选？从礼盒手写区说起"],
+    en: [
+      "Choose a pigment foil for solid colour, then test the finish against the job. A matte appearance by itself does not promise ink will dry on it.",
+      "A gift box might need a glossy brand name and a quiet space for a handwritten message. It is tempting to specify the same white foil for both. Ask the store which pen staff will actually use and how soon the cover will close.",
+      "## Make a small writing proof",
+      "Place matte PY, glossy PL and bare board side by side on the printed sheet. Use the same pen on each. Record drying time, feathering and legibility. Close a sample against the lining at the normal packing interval and inspect for offset on both faces.",
+      "## Agree on a fallback before ordering",
+      "If both foil panels smear while the board stays clean, reserve the message area as unfoiled stock. Keep the chosen pigment finish for the logo. Approve the closed box and a written insert, not just a colour chip.",
+    ],
+    cn: [
+      "颜料箔提供实色效果，能否书写则要另试。表面看起来哑光，并不代表笔墨一定能干。",
+      "礼盒上的品牌名要亮，旁边的祝福语要便于手写。设计稿上都是白色，很容易下成同一种箔。先问门店实际用哪种笔，写完多久就会合盖。",
+      "## 做一张手写对样",
+      "在印样上并排放 PY 哑面、PL 亮面和未烫纸。用同一支笔书写，记录干燥时间、洇边和清晰度。按门店正常包装间隔合盖，再打开检查内衬和字迹两面。",
+      "## 下单前留一条退路",
+      "若两种颜料箔都蹭墨，而纸面干净，手写区就留空不烫，品牌名仍用选定的颜料箔。签样时同时保留合盖后的纸盒和写过字的样张，不能只签色卡。",
+    ],
+  },
+  // Understanding Holographic Hot Stamping Foil: Applications and Benefits
+  "33bf8285a7fd81679e04e2f0e0bba2f4": {
+    revision: "9df4f521040f9000cfccad4f6440b613bcdf929525d44c9a66ac316a13b2055d",
+    reviewed: "2026-12-26",
+    next: "bottle",
+    sources: ["holo","gs1"],
+    titles: ["Holographic Foil for Labels: Pattern Direction and Registration","标签用镭射烫金膜：怎样确认纹向和套位？"],
+    en: [
+      "Mark the viewing direction and the web direction on the same drawing. A holographic effect approved flat may look different after the label wraps around a bottle.",
+      "Take a bottle, not just a printout, to the approval meeting. A viewer normally turns the container around its vertical axis. A sample tilted from top to bottom can show a strong colour change that is hard to see in that motion.",
+      "## Random texture or a fixed emblem?",
+      "Ask whether the motif may start anywhere inside the die outline. If one emblem must appear at a fixed position, send the image repeat, registration reference and allowed displacement to the finisher. Confirm that the equipment can read and position the selected material.",
+      "## Sign the applied label",
+      "Apply labels from consecutive repeats and compare them under one light. Include the edge near the overlap and the scanner area. For authentication, define what is checked, by whom and against which master. A rainbow texture alone is a decoration.",
+    ],
+    cn: [
+      "一张图上标清观看方向和走料方向。平放时批准的镭射效果，贴到圆瓶上后不一定相同。",
+      "签样带一只实际瓶子，别只拿一张平面稿。顾客通常绕瓶身竖轴转动。样片上下倾斜时颜色变化很强，换成转瓶动作却可能很难看到。",
+      "## 通版纹还是固定位置的徽标？",
+      "先问清烫版轮廓内的纹样起点能否随机。若要求每枚徽标都在固定位置，要把图案重复长度、套位基准和允许偏差发给加工方，确认设备能识别并定位该材料。",
+      "## 签一张贴在瓶上的标签",
+      "连续取几个步距的标签贴瓶，在同一光源下对比，连同搭口附近和扫码区一起看。涉及防伪，再写明谁来检查、看哪一处、对照哪份母样。普通彩虹纹本身只是一种装饰。",
+    ],
+  },
+  // The Complete Guide to Cold Foil for Digital Printing
+  "33bf8285a7fd8186a455d4dbfc87d393": {
+    revision: "f61d73a3f529f7e2c5b068b153aedb27a82cb6f25c26f24c71f985b33c3cdab1",
+    reviewed: "2026-12-26",
+    next: "digital",
+    sources: ["mgi","scodix","toner"],
+    titles: ["Digital Foiling: UV Embellishment or Toner-Reactive Film?","数码烫印用哪种膜？先分清 UV 增效与碳粉烫印"],
+    en: [
+      "Ask what forms the image that picks up the foil. A jetted polymer, a screen-printed adhesive and a toner image are not interchangeable receiving layers.",
+      "A digital print may be finished on a completely separate machine. The printer model on the job ticket tells the foil supplier little if the next operation is a varnish and foil module. Record both pieces of equipment and the intervening coating.",
+      "## Three details to send with the machine name",
+      "For an MGI or Scodix installation, identify the finishing module, approved consumable and sequence used to bond the foil. For a toner system, identify the printable image, any laminate and the instructions for its heated unit. Do not copy a setting from a conventional UV cold foil line.",
+      "## Proof the difficult join",
+      "Place a fine reverse, a raised solid and an untouched printed patch together. Check pickup outside the image as well as gaps inside it. If the blank patch also takes foil, check for unintended receptive areas before increasing pressure. Ask about PC-Cold only after confirming the transfer route.",
+    ],
+    cn: [
+      "先问箔层靠什么图文转移。喷印聚合物、丝印胶和碳粉图文是不同的接收层，不能按同一款膜下单。",
+      "数码印刷完成后，可能要换到另一台机器做整饰。若下一道是光油与烫印模块，只报打印机型号对选膜帮助很小。两台设备和中间涂层都要记录。",
+      "## 报机型时再补三项",
+      "使用 MGI 或 Scodix 时，报清增效模块、配套耗材和结合顺序。碳粉烫印则要确认图文层、有无覆膜及加热单元的操作要求。不要照抄传统 UV 冷烫线的设置。",
+      "## 试一处最容易出问题的交界",
+      "把细反白、立体实地和未加胶的印刷区排在一起。图内查缺金，图外查带金。空白区也粘箔时，先查是否有不该接收箔的涂层，再考虑改压力。确认工艺后再询问 PC-Cold 试卷。",
+    ],
+  },
+  // ISO 9001 and RoHS: Why Certifications Matter When Sourcing Hot Stamping Foil
+  "33bf8285a7fd81ca9098f465e1febfe9": {
+    revision: "29d09c0f8443dfbdade6241efd09c0be958aa0e6bc54f1c3e60ffc65c19736bb",
+    reviewed: "2026-12-26",
+    next: "buyer",
+    sources: ["qms","rohs"],
+    titles: ["ISO 9001 and RoHS in a Foil RFQ: Two Different Checks","烫金箔采购文件里的 ISO 9001 和 RoHS，分别查什么？"],
+    en: [
+      "Check the scope of the supplier’s quality management system separately from the evidence required for the product. One document does not answer both questions.",
+      "A request for certificates often reaches a salesperson without a drawing, part number or destination. Start with a line identifying the foil grade, what it decorates and the final market. A carton around a device and a decorated component in the device are not the same use.",
+      "## Read the certificate header and scope",
+      "For ISO 9001, compare the legal name, covered site and listed activities with the factory or trader fulfilling the order. Check the issuing body and validity. A management system certificate is not a measurement of the chemical composition of a particular roll.",
+      "## Trace the sample behind a substance report",
+      "The EU RoHS framework concerns electrical and electronic equipment. Have the responsible compliance team determine applicability. If evidence is required, reconcile the report sample, colour, revision and scope with the material ordered. Ask for a gap review when the coating changes.",
+    ],
+    cn: [
+      "供应商质量管理体系的范围和具体产品所需的资料要分开核对。两件事不能靠同一份文件回答。",
+      "销售常收到一句“把证书发过来”，却没拿到图纸、料号或目的地。先写明箔的型号、烫在哪个部位、成品卖到哪里。电器外面的纸盒和电器内部的装饰件不是同一种用途。",
+      "## 先读证书抬头和范围",
+      "查看 ISO 9001 资料时，把公司名称、覆盖地址和活动范围与实际履约的工厂或贸易商对上。核对签发机构和有效状态。管理体系证书不是某一卷材料的化学成分检测值。",
+      "## 追溯物质检测的样品",
+      "欧盟 RoHS 针对电气电子设备，具体适用性请由合规负责人判断。确需支持资料时，将报告样品、色号、版本和范围对应到实际订料。涂层变化后应复核原有文件是否仍适用。",
+    ],
+  },
+  // Hot Stamping Foil for Leather Goods: Tips and Techniques
+  "33bf8285a7fd811b960cd64513425123": {
+    revision: "63834c466989f65c8351d005927155f96cd3659a9749409f7643118f4656c968",
+    reviewed: "2026-12-26",
+    next: "leather",
+    sources: ["leather","volume"],
+    titles: ["Leather Logo Rubs Off After Sewing: Proof the Assembly Sequence","皮具标志车缝后才掉金，试样遗漏了哪一步？"],
+    en: [
+      "A logo that passes on a flat offcut may meet different support, bending and friction after assembly. Keep a sample at each operation before blaming adhesion.",
+      "Take a bag flap with a logo near the edge. Skiving, lining and stitching change the thickness beneath the die. If the logo is stamped last, a seam can hold the die off the opposite edge. If it is stamped first, later handling can polish or scratch it.",
+      "## Compare the two possible sequences",
+      "On one panel stamp before lining and keep an untouched witness. On the other, stamp on a fixture that supports the assembled shape. Record the location of missed strokes against the seam. Compare both under the same angled light before flexing.",
+      "## Make the production ticket specific",
+      "Specify which step owns the impression, how the part sits, and what touches the mark in transport. Keep one assembled piece and one flat sample together. If only the finished part fails, the pair lets the workshop reproduce the fault without guessing the original surface.",
+    ],
+    cn: [
+      "平皮试片烫得牢，车缝后却可能遇到不同的承托、弯折和摩擦。每道工序都留样，先找首次受损的位置。",
+      "以标志靠边的包盖为例，削薄、贴里和车缝都会改变烫版下方厚度。最后才烫，接缝可能顶高一侧；先烫再加工，后面操作又可能把标志擦花。",
+      "## 两种顺序分别试",
+      "一片在贴里前烫，另留一片不再加工的对照；另一片做成成品后，用匹配形状的承托试烫。记下缺笔与接缝的相对位置，弯折前先在同一斜光下看。",
+      "## 工单具体到承托和工序",
+      "写清在哪一站烫、工件怎样放、转运中什么会碰到图案。把成品和一块平样一起留档。只有成品失效时，车间能用这对样复现，无需猜原来的表面是什么状态。",
+    ],
+  },
+  // Guide to Buying Bulk Hot Stamping Foil in Vietnam
+  "33bf8285a7fd811d8543fb997c3b37b2": {
+    revision: "97e81827bb32b71bfcd91f259c0ffa2ce518e5da6b04bf37147c4f038a5b836d",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["trade","icc"],
+    worksheet: true,
+    titles: ["Buying Foil in Bulk for Vietnam: Plan the First Shipment by Slit Width","越南印刷厂批量买烫金箔：首批怎样分配分切宽度？"],
+    en: [
+      "Translate confirmed print orders into slit widths and delivery dates before reserving master rolls. Keep the first import small enough to inspect before committing the balance.",
+      "A single request for gold foil can hide three incompatible needs: a narrow label press, a carton line with multiple foil feeds and a cover job with a wide solid. Collect the core, maximum outside diameter and winding direction for each machine.",
+      "## Cost one cutting pattern at a time",
+      "Ask the slitter to show which orders share a parent roll, how edges and splices are handled and how remnants are labelled. Do not pool widths across different grades merely because the colour is the same. Identify cartons by press and job to avoid reopening the shipment on the floor.",
+      "## Agree on the release point",
+      "Give the importer the product description and proposed delivery terms for review. Check procedures with the Vietnam Trade Information Portal and the appointed broker. Reserve a short press run on receipt; release the balance only after the slit rolls feed and match the approved shade.",
+    ],
+    cn: [
+      "预订母卷前，先把已确认的印刷订单换算成分切宽度和到货日期。首批要留出检验时间，再决定后续数量。",
+      "同一句采购金箔，背后可能是窄幅标签机、多路走箔纸盒机和大实地封面三种需求。先逐台收集卷芯、最大外径和收放卷方向，不能只合并米数。",
+      "## 一个排刀方案算一次",
+      "请分切厂标出哪些工单共用一支母卷，边料和接头如何处理，余料怎样贴标。不同型号不能因为颜色一样就合并排刀。外箱按机台和工单标记，到货后不用拆开所有包装找料。",
+      "## 约定什么时候放余货",
+      "向进口方提供材料说明和拟定交货条件，通过越南贸易信息门户和指定代理核对手续。到货先排一段短试，确认分切卷走料正常、颜色与签样相符，再放余货。",
+    ],
+  },
+  // Hot Stamping Foil for Cosmetics Packaging: Best Practices
+  "33bf8285a7fd81329269f25205f7a432": {
+    revision: "a1c128429d0ed04805a60feb99ab01a0c1d1f834f9960996e5c5f01e6f5a4d44",
+    reviewed: "2026-12-26",
+    next: "cosmetic",
+    sources: ["plastic","stocks"],
+    titles: ["Matching Gold Across a Cosmetic Carton, Label and Cap","化妆品纸盒、标签和瓶盖，怎样把金色配成一套？"],
+    en: [
+      "Match the finished components together under a common light. The best visual match across a carton, a curved label and a cap may require different foil grades.",
+      "The carton reflects a broad sheet of light. The cap throws a narrow highlight and the label changes as the bottle turns. A buyer comparing three loose strips on a white desk cannot see those differences, or the effect of a final clear coat.",
+      "## Pick a visual master and a process for each part",
+      "Name one component as the colour reference. Proof the board after lamination, the label after its topcoat and the cap on the moulded surface. Write down whether the aim is matching hue, brightness or the way a highlight travels. Different priorities produce different approvals.",
+      "## Release a set, not three isolated chips",
+      "Rotate the assembled pack on the shelf and photograph the same views for each revision. Keep limits for colour separate from the cap rub test and carton crease test. A visual approval on launch day does not settle durability.",
+    ],
+    cn: [
+      "纸盒、曲面标签和瓶盖要在同一光源下成套比色。三处金色看起来协调，并不要求三处都用同一型号。",
+      "纸盒反出一大片光，瓶盖常出现一道窄高光，瓶身标签的反射随转动变化。把三条散箔平放在白桌上，既看不出这些变化，也看不到最后一层罩光的影响。",
+      "## 先指定视觉基准，再分部件配膜",
+      "选一个部件作颜色基准。纸盒完成覆膜再看，标签做完罩光再看，瓶盖直接用成型件。写清优先对色相、亮度，还是高光移动时的效果。目标不同，签样结果就会变。",
+      "## 整套签样，分别验收",
+      "在陈列位置转动整套包装，每一版从相同角度拍照。色差限度、瓶盖耐擦、纸盒压线分别判定。上市样外观看起来统一，仍需要单独确认各部件的耐用性。",
+    ],
+  },
+  // Hot Stamping Foil for Wine & Spirits Packaging: A Complete Guide
+  "33bf8285a7fd8147abf2ff59a0da2e4d": {
+    revision: "18e83dc02f49eb57793699e06825d6f96b4be2fe8b5fcf648a1944a05fda1929",
+    reviewed: "2026-12-26",
+    next: "gift",
+    sources: ["prepress","stocks"],
+    titles: ["Foil for Wine and Spirits Boxes: Keep a Border Aligned Around Corners","酒盒礼盒烫金边如何跨过转角不断线、不错位？"],
+    en: [
+      "Check the printed wrap on the actual rigid box. A continuous rule can shift at a turn-in even when every flat sheet meets register.",
+      "On a spirits carton the eye follows a long border. A small difference across a corner is often more noticeable than a similar error in an isolated crest. Mark the visible face, hidden turn-in, grain direction and joining edge on the dieline.",
+      "## Read the mark before and after wrapping",
+      "Measure from the same printed reference to the gold rule on the flat sheet. Assemble several blanks on actual board and repeat from the finished corner. If only the assembled measurements spread, review wrap placement, board thickness and folding allowance before remaking the die.",
+      "## Distinguish a crack from a step",
+      "A visible break exposing paper needs a crease or material trial. Intact lines that meet at different heights point to placement. If the design allows, end the line deliberately before the corner or use a separate corner ornament. Agree the solution on a closed box with the lid fitted.",
+    ],
+    cn: [
+      "连续金边要在实际裱好的硬盒上验收。平张套印合格，包边折入时仍可能错台或断线。",
+      "酒盒正面的长金边会引导视线。转角一点点错台，比独立徽章偏同样距离更显眼。先在刀模图上标出展示面、内折区、纸纹方向和接合边。",
+      "## 分两次量位置",
+      "平张从同一个印刷基准量到金线，再用实际灰板裱几只盒子，从成品转角复量。如果平张稳定、成盒后才散开，先查裱位、板厚和折入余量，不要急着重做烫版。",
+      "## 分清裂纹和错台",
+      "金线断开露纸，先试压线与材料；两段都完整但高低不同，重点查定位。设计允许时可主动在转角前收线，或用独立角花过渡。签样时把盒盖装好再闭盒检查。",
+    ],
+  },
+  // How to Source Quality Hot Stamping Foil in Southeast Asia
+  "33bf8285a7fd8157a893fae078a8ff94": {
+    revision: "9a82db700481dd502c0a45c1f6e39aec0b244eaf1a31c65368c9c40bd9be1f6c",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["stocks","qms"],
+    titles: ["One Foil Specification for Two Southeast Asian Print Plants?","东南亚两家印刷厂能共用一个烫金箔规格吗？"],
+    en: [
+      "Keep a common visual standard across plants, but qualify each production route locally. Site-specific stock, tooling and coating can change the result.",
+      "Imagine a brand buying the same folding carton from converters in Vietnam and Thailand. Both drawings call the board coated. One plant stamps on ink, the other on a clear protective layer. The foil supplier needs the contact face at each site, not only the global board specification.",
+      "## Run a cross-site comparison",
+      "Split a reference roll, exchange approved flat sheets and ask each plant to print its local stock alongside the shared control where feasible. Tag every piece with the plant, surface and proof date. If the common sheet passes at both sites, investigate differences in local converting before changing grades.",
+      "## Separate buying leverage from release authority",
+      "The buyer can negotiate a combined forecast without forcing both sites to accept an untested substitute. Keep the approved grade and backup by plant. Require a new cross-check after a change of varnish, laminate or manufacturing site.",
+    ],
+    cn: [
+      "不同工厂可以共用外观标准，但要分别验证各自的生产路线。纸张、烫版和涂层不同，同一卷箔的结果也可能不同。",
+      "例如同一品牌在越南和泰国两地采购折叠纸盒。图纸都写涂布纸，但一厂烫在墨层上，另一厂烫在透明保护层上。供应商需要的是各厂实际接触面，不只是统一纸张规格。",
+      "## 安排交叉试样",
+      "分开同一支参照卷，交换已确认的平张。在设备允许时，两厂把本地纸和共用对照纸放在同次试样中。每件标工厂、表面和日期。若共用纸两地都通过，换箔前先查当地印后差别。",
+      "## 集中议价，分别放行",
+      "采购可按合并需求议价，但不要求两地接受未经验证的替代型号。按工厂登记已批准型号与备用型号。更换光油、覆膜或生产地时，安排一次新的交叉核对。",
+    ],
+  },
+  // How to Choose the Right Hot Stamping Foil for Your Project
+  "33bf8285a7fd816ebc6bce3d53c89398": {
+    revision: "20aec60cb92c5b6902b6386ee26f2fb7609ea6afc8000750e1a58ffe54af2b0a",
+    reviewed: "2026-12-26",
+    next: "texture",
+    sources: ["fine","grain"],
+    titles: ["Choosing Hot Stamping Foil When Fine Type Sits Beside a Solid","大实地旁边还有小字，烫金膜该按哪一处选？"],
+    en: [
+      "Proof the widest solid and the smallest reverse together. The useful setting range is where both pass, not where one photograph looks best.",
+      "A broad logo needs continuous coverage. Its nearby legal line may need the smallest openings to stay clear. A grade that fills uneven stock can also fill the space inside a letter. Send a full-size detail of the real artwork rather than a generic gold rectangle.",
+      "## Record two results for every setting",
+      "Keep tooling, stock and support fixed. Within approved limits change one setting and label each impression. Mark coverage and letter clarity separately. Repeat the most promising condition after stopping the press to check that both requirements survive a restart.",
+      "## What if the acceptable ranges never overlap?",
+      "Check die relief and contact first. Then compare a different release grade, widen the smallest counters with the designer or quote the solid as a separate pass. Include setup and extra register risk when comparing a second pass with an artwork change.",
+    ],
+    cn: [
+      "最大实地和最小反白要同版试。能同时过两项的范围才有量产价值，不要为了一张照片好看只顾一边。",
+      "大标志要连片覆盖，旁边的小字又不能堵住反白。能填住纸纹凹处的一款箔，未必能留住字腔。请把实际图稿的原尺寸细节发给供应商，不要只寄一个金色方块。",
+      "## 每一档工况打两项分",
+      "固定烫版、底材与承托，在允许范围内每次只调一项，给样张编号。实地覆盖和小字清晰度分开判。最有希望的工况停机重开再试，看两项能否一起复现。",
+      "## 两项始终没有交集怎么办？",
+      "先检查烫版深浅和接触。再试另一种离型特性，或请设计师放大最小反白，也可把实地拆出另烫。比较拆版与改稿时，要把新增校机和二次套位风险算进去。",
+    ],
+  },
+  // Hot Stamping Foil vs Cold Foil: What's the Difference?
+  "33bf8285a7fd81818dd9e20e54703c4f": {
+    revision: "96daf10b69e2182d26766ab910cd6e3c81e9832a21bf1ae976e488dc0544309a",
+    reviewed: "2026-12-26",
+    next: "compare",
+    sources: ["inks","offset"],
+    worksheet: true,
+    titles: ["Hot Foil vs Cold Foil Cost: Calculate Your Break-Even Run","热烫和冷烫哪个更省钱？用订单数据算交叉点"],
+    en: [
+      "Compare setup and running cost per accepted unit for two qualified routes. A break-even run belongs to one job and one pair of presses, not the entire industry.",
+      "A heated die can add tooling and setup to hot stamping. A cold route prints adhesive and may consume foil over a wider web. An inline process may avoid a separate pass. Count only the costs that actually change and include the same finished operations on both sides.",
+      "## An example with no assumed market prices",
+      "Assume hot setup costs 300 and each accepted piece adds 0.02. Cold setup costs 100 and each accepted piece adds 0.04, in the same currency. The setup difference is 200 and the unit difference is 0.02. Dividing gives 10,000 accepted pieces, where both totals equal 500. Below that volume cold costs less in this example; above it hot costs less.",
+      "## When the calculation does not apply",
+      "Reusable tooling changes repeat-order setup. Equal unit costs give no finite crossover unless the totals coincide. If the approved design requires a relief effect unavailable on one route, exclude that route before costing. Use the worksheet to check material yield, then add tooling, adhesive and machine time separately.",
+    ],
+    cn: [
+      "在两种工艺都能达到效果要求时，分别算校机费用和每件合格品的变动成本。交叉点只属于这张工单和这两台机器。",
+      "热烫可能多出烫版和装版成本。冷烫要印胶，走箔宽度也可能更大。联机生产有机会省掉一次独立加工。先列出真正不同的费用，两边都算到相同的成品工序。",
+      "## 一笔不代表市场报价的例子",
+      "假设同一币种下热烫准备费 300，每件合格品再花 0.02；冷烫准备费 100，每件再花 0.04。准备费差 200，单件差 0.02，相除为一万件，此时两边总额都是 500。只在这个例子里，低于一万件冷烫较省，高于一万件热烫较省。",
+      "## 什么时候不能这么算？",
+      "复购可重用烫版时要重算准备费。单件成本相同，若准备费也相同则始终等价，否则没有交叉点。若签样必须压凸而某条线做不到，先排除该路线。用表格核对材料消耗，再单列烫版、用胶和机时。",
+    ],
+  },
+  // Top 10 Hot Stamping Foil Manufacturers in China 2026
+  "33bf8285a7fd81b88f75c16ed0c6d802": {
+    revision: "bdac3b5d7ba836f3c05db55735dbf0d3c7b0ab65d59d4f7ccdce61d7aac06e9c",
+    reviewed: "2026-12-26",
+    next: "quote",
+    sources: ["qms","setup"],
+    titles: ["Shortlisting Foil Manufacturers in China: Ten Questions for a Factory Call","筛选中国烫金箔厂家：第一次连线要问的十个问题"],
+    en: [
+      "Use one real order to interview potential foil manufacturers. Ask ten questions about who makes the material, how trials are controlled and what happens after a failure.",
+      "An online list may put a coater, a slitter and a distributor in the same category. Each can be useful. Find out which operations the person on the call can control before comparing a quotation. Start by showing the actual finished surface and the defect you cannot accept.",
+      "## Questions one to five: follow a roll",
+      "Who coats the grade? Who slits it to our width? Which code ties a sample to the parent roll? How will the winding direction be marked? Can you show an anonymised record of a change from a sample to a repeat order? Ask to see one example label while discussing these answers.",
+      "## Questions six to ten: follow a complaint",
+      "Which press limits do you need? Which reference sample will you retain? What if our finish changes? Who reviews a rejected batch? When can a replacement decision be made? Send the responses back for written confirmation. Compare who owns each decision instead of awarding points for a rehearsed factory tour.",
+    ],
+    cn: [
+      "带一张真实工单和烫金箔厂家连线。十个问题分别核实谁生产、如何试样、交货以后出问题怎么处理。",
+      "网上的名单常把涂布厂、分切商和经销商放在一起。三者都有可能适合这单。比价前先问清对方实际掌握哪些工序。开场就展示成品表面和不能接受的缺陷。",
+      "## 前五问：跟着卷材走一遍",
+      "这款箔由谁涂布？谁负责分切到指定宽幅？哪一个编码能从样卷追到母卷？放卷方向怎样标？能否展示一份隐去客户资料的试样转复购记录？讨论时拿一张真实卷标作对照。",
+      "## 后五问：跟着异常走一遍",
+      "需要哪些机台限制？工厂留哪份参照样？我方更换涂层后怎么处理？哪位负责人复核争议批次？何时能决定补货？把答案发回确认。与其给看厂演示打分，不如比较每个决定有没有具体负责人。",
+    ],
+  },
+  // The Ultimate Guide to Hot Stamping Foil for Packaging Industry
+  "33bf8285a7fd81cca6e9fa3fae970a2c": {
+    revision: "a5d62e1146eece4fdbccc59124e5b973c064ef1181fd57bb9726967bf616bfd3",
+    reviewed: "2026-12-26",
+    next: "carton",
+    sources: ["prepress","stocks","gs1"],
+    titles: ["Packaging Foil Approval: From Artwork to the Packed Carton","包装烫金箔如何验收？从图稿到装箱的四道确认"],
+    en: [
+      "A foil proof on loose board does not cover every risk. Approve the artwork, printed surface, converted carton and packed product separately before the first production run.",
+      "Put the approved file version and the face to be stamped on the job ticket. If the same carton comes in multiple colours, mark which coating and ink build are shared and which change. That tells the operator where the first comparison is needed.",
+      "## Before cutting: file and surface",
+      "First, inspect a full-size foil separation over the cut and crease lines. Agree on the smallest gap, areas to avoid and register references. Second, proof on printed, cured and finished stock. Include one unfoiled border for comparison. A raw white board test cannot release a soft-touch laminated order.",
+      "## After cutting: fold and pack",
+      "Third, fold a blank and inspect the corners, glue flap and any barcode near a reflective area. Fourth, pack the carton with the real insert and divider. Check contact marks at reopening. Keep a flat sheet and a packed sample with a signed revision so a later complaint can be traced to the operation.",
+    ],
+    cn: [
+      "一张松散纸板上的烫样无法覆盖全部风险。首单量产前，按图稿、印后表面、成盒和装箱四个环节分别确认。",
+      "工单先写已确认的图稿版本和烫印面。同款盒分几个底色，要标出哪些版本共用涂层、哪些墨层不同。机长就能知道应该从哪组开始比较。",
+      "## 模切前：图稿和表面",
+      "第一，把原大烫金分色版叠在刀线与压线上，确认最小间隙、避让位置和套准基准。第二，在已经完成印刷、固化及表面处理的纸上试，留一段未烫的边作对照。白卡原纸试过，不代表触感膜订单已合格。",
+      "## 模切后：折盒和装箱",
+      "第三，实际折盒，看转角、糊口，以及靠近反光图案的条码。第四，用真实内托和隔板装箱，重开后检查接触痕迹。保留同版签字的平张和装箱样，日后客诉才能分段追溯。",
+    ],
+  },
+  // What is Hot Stamping Foil? A Complete Guide for Beginners
+  "33bf8285a7fd81e2a5f9c3dfdadcc94e": {
+    revision: "93d75730bd31688caf23f42f2db624c3b155d002015f91d1bcf52980f11c5775",
+    reviewed: "2026-12-26",
+    next: "sample",
+    sources: ["foil","structure"],
+    titles: ["Hot Stamping Foil for Beginners: A First Sample Request","第一次买烫金箔，怎样把需求说清楚？"],
+    en: [
+      "Ask for a trial on your material, not simply a roll of gold. A useful request identifies the surface, artwork, press and a check the finished piece must pass.",
+      "Hot stamping uses a heated tool to transfer decoration from a carrier to selected areas. Gold is a finish, not a full material specification. The same-looking roll may not release cleanly on both a laminated carton and a plastic pen barrel.",
+      "## An enquiry a supplier can answer",
+      "Try this example: We need a warm gold logo on matte-laminated paperboard. Our flatbed press will stamp a wide border and small text in one pass. Can you suggest two sample grades and starting conditions for this surface? We will check the smallest lettering and fold the carton before approval.",
+      "## What to send with the message",
+      "Include a printed offcut, a full-size drawing, a colour reference and the limits of the unwind unit. If the printer will choose the press later, say so. Ask for a trial width and sample terms first, then confirm supply length and cost against the approved result.",
+    ],
+    cn: [
+      "第一次询样不用先猜型号。说清烫在哪一层、做多大图案、用什么设备，以及成品至少要过哪项检查，比只问一卷金色更容易选对。",
+      "热烫是用加热的烫版把载膜上的装饰层局部转移到承印物。金色只是外观，不是完整型号。看起来相似的一卷箔，放在覆膜纸盒和塑料笔杆上，未必都能顺利转移。",
+      "## 供应商能直接跟进的询样示例",
+      "例如：我们在哑膜纸板上烫暖金标志，平压平机一次做宽边和小字。能否按这个表面推荐两款样箔，附上各自的试机起点？我们会检查最小文字，折成盒再确认。",
+      "## 随询价一起寄什么？",
+      "附印刷边角料、原尺寸图、实物颜色参照和放卷单元限制。机台还没定就直接说明，不必填个猜测值。先问试卷宽幅与样品条件，试过再按通过的型号确定大货长度和费用。",
+    ],
+  },
+};

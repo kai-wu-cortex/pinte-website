@@ -54,7 +54,9 @@ const RouteReady = () => {
     const types = new Set(Array.from(shell.querySelectorAll('script[type="application/ld+json"]'),
       tag => JSON.parse(tag.textContent!)['@type']));
     staticSchemas.forEach(tag => {
-      if (pathname !== entryPath || types.has(JSON.parse(tag.textContent!)['@type'])) tag.remove();
+      const type = JSON.parse(tag.textContent!)['@type'];
+      if (type === 'Organization' || type === 'WebSite') return;
+      if (pathname !== entryPath || types.has(type)) tag.remove();
     });
     document.documentElement.lang = pathname.startsWith('/en') ? 'en' : 'zh-CN';
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -72,6 +74,10 @@ function trackContact(event: MouseEvent) {
   if (!(anchor instanceof HTMLAnchorElement)) return;
   if (anchor.protocol === 'tel:') trackSalesEvent('sales_phone_click');
   else if (anchor.protocol === 'mailto:') trackSalesEvent('sales_email_click');
+  else if (anchor.origin !== window.location.origin) return;
+  else if (/^\/resources\/foil-cost-trial-(cn|en)\.xlsx$/.test(anchor.pathname)) trackSalesEvent('foil_cost_sheet_click');
+  else if (/^\/resources\/uv-cold-foil-trial-(cn|en)\.pdf$/.test(anchor.pathname)) trackSalesEvent('cold_trial_pdf_click');
+  else if (/^\/resources\/hot-stamping-trial-(cn|en)\.pdf$/.test(anchor.pathname)) trackSalesEvent('hot_trial_pdf_click');
   else if (/^\/(cn|en)\/quote\/?$/.test(anchor.pathname)) trackSalesEvent('quote_click');
 }
 

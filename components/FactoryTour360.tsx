@@ -27,7 +27,7 @@ const SCENES: Record<string, Scene> = {
     id: 'lobby',
     name: 'Factory Entrance',
     // High-res image provided by user
-    image: 'https://cos.pintecl.com/pano/AGC_20260104_111134262.PHOTOSPHERE%20%282%29.jpg', 
+    image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pano/AGC_20260104_111134262.PHOTOSPHERE%20%282%29.jpg',
     hotspots: [
       { id: 'h1', x: 25, y: 55, label: 'Go to Production Line', targetSceneId: 'production' },
       { id: 'h2', x: 75, y: 55, label: 'Visit Showroom', targetSceneId: 'showroom' }
@@ -36,7 +36,7 @@ const SCENES: Record<string, Scene> = {
   'production': {
     id: 'production',
     name: 'Coating Production Line',
-    image: 'https://cos.pintecl.com/pano/AGC_20260104_112425867.PHOTOSPHERE%20%282%29.jpg',
+    image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pano/AGC_20260104_112425867.PHOTOSPHERE%20%282%29.jpg',
     hotspots: [
       { id: 'p1', x: 50, y: 70, label: 'Back to Lobby', targetSceneId: 'lobby' },
       { id: 'p2', x: 90, y: 50, label: 'Go to Warehouse', targetSceneId: 'warehouse' }
@@ -45,7 +45,7 @@ const SCENES: Record<string, Scene> = {
   'warehouse': {
     id: 'warehouse',
     name: 'Logistics Warehouse',
-    image: 'https://cos.pintecl.com/pano/AGC_20260104_112622403.PHOTOSPHERE%20%282%29.jpg',
+    image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pano/AGC_20260104_112622403.PHOTOSPHERE%20%282%29.jpg',
     hotspots: [
       { id: 'w1', x: 10, y: 60, label: 'Back to Production', targetSceneId: 'production' }
     ]
@@ -53,7 +53,7 @@ const SCENES: Record<string, Scene> = {
   'showroom': {
     id: 'showroom',
     name: 'Product Showroom',
-    image: 'https://cos.pintecl.com/pano/AGC_20260104_112832421.PHOTOSPHERE%20%282%29.jpg',
+    image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pano/AGC_20260104_112832421.PHOTOSPHERE%20%282%29.jpg',
     hotspots: [
       { id: 's1', x: 50, y: 60, label: 'Exit to Lobby', targetSceneId: 'lobby' }
     ]
@@ -61,7 +61,7 @@ const SCENES: Record<string, Scene> = {
   'showroom2': {
     id: 'showroom2',
     name: 'Product Showroom 2',
-    image: 'https://cos.pintecl.com/pano/AGC_20260104_113103477.PHOTOSPHERE%20%282%29.jpg',
+    image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pano/AGC_20260104_113103477.PHOTOSPHERE%20%282%29.jpg',
     hotspots: [
       { id: 's1', x: 50, y: 60, label: 'Exit to Lobby', targetSceneId: 'lobby' }
     ]
@@ -69,7 +69,7 @@ const SCENES: Record<string, Scene> = {
   'showroom3': {
     id: 'showroom3',
     name: 'Product Showroom 3',
-    image: 'https://cos.pintecl.com/pano/AGC_20260104_113426100.PHOTOSPHERE%20%282%29.jpg',
+    image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pano/AGC_20260104_113426100.PHOTOSPHERE%20%282%29.jpg',
     hotspots: [
       { id: 's1', x: 50, y: 60, label: 'Exit to Lobby', targetSceneId: 'lobby' }
     ]
@@ -77,7 +77,7 @@ const SCENES: Record<string, Scene> = {
   'showroom4': {
     id: 'showroom4',
     name: 'Product Showroom 4',
-    image: 'https://cos.pintecl.com/pano/AGC_20260104_113829272.PHOTOSPHERE%20%282%29.jpg',
+    image: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pano/AGC_20260104_113829272.PHOTOSPHERE%20%282%29.jpg',
     hotspots: [
       { id: 's1', x: 50, y: 60, label: 'Exit to Lobby', targetSceneId: 'lobby' }
     ]

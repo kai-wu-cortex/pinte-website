@@ -1,5 +1,32 @@
 import type { BlogArticle } from './notionBlog';
 
+type PublishedPost = BlogArticle & {
+  cnEdition?: Pick<BlogArticle, 'title' | 'summary' | 'content'> & Partial<Pick<BlogArticle, 'cover' | 'category'>>;
+  dateModified?: string;
+  references?: string[];
+};
+
+export function articleForLanguage(post: PublishedPost, lang: string): PublishedPost {
+  if (lang !== 'cn' || !post.cnEdition) return post;
+  const { title, summary } = post.cnEdition;
+  return {
+    ...post, ...post.cnEdition,
+    seo: { ...post.seo, title, description: summary, keywords: [] },
+    geo: { ...post.geo, language: 'zh-CN' },
+  };
+}
+
+export const blogIndexMeta = {
+  en: {
+    title: 'Hot Stamping & UV Cold Foil Technical Articles | PINTE',
+    description: 'Troubleshoot foil transfer, compare stamping methods and plan press trials for labels, folding cartons, plastic parts and leather.',
+  },
+  cn: {
+    title: '烫金膜与 UV 冷烫技术文章 | 品特',
+    description: '查找烫金掉金、冷烫缺金、套印不准等问题的排查方法，对照标签、纸盒、塑料件和皮革的工艺要求安排打样。',
+  },
+};
+
 // Link at most one existing phrase per topic. Avoid changing headings, links,
 // technical markup or the copy stored in Notion.
 const topics: Array<[RegExp, string]> = [
@@ -17,12 +44,17 @@ const topics: Array<[RegExp, string]> = [
   [/\b(?:foil supplier|foil manufacturer|foil selection)\b|烫金膜选型|烫金膜厂家/i, 'guides/hot-stamping-foil-buyer-questions'],
 ];
 
-export function blogContent(article: BlogArticle, language: string) {
+export function blogContent(article: PublishedPost, language: string) {
   const lang = language === 'cn' ? 'cn' : 'en';
   const source = article.content || article.summary || '';
   const excerpt = source.replace(/^#+\s+.*$/gm, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/[*_\x60]/g, '').replace(/\s+/g, ' ').trim();
-  const description = (article.seo?.description?.trim() || article.summary?.trim() || excerpt).slice(0, 280);
+  const summary = article.seo?.description?.trim() || article.summary?.trim() || excerpt;
+  const description = summary.length <= 240 ? summary : summary.slice(0, 240)
+    .replace(/([。！？]|[.?!](?=\s))[^。！？.?!]*$/, '$1').replace(/\s+\S*$/, word => /[.!?]$/.test(word) ? word : '');
+  const cold = /cold (?:stamping )?foil|digital foil|冷烫/i.test(article.title);
+  const existingTargets = new Set(Array.from(source.matchAll(/\]\((\/[^\s)]+)\)/g), match => match[1]));
+  const internalLinks = new Set<string>();
   const links = new Set<string>();
   const html = source.split('\n').map(line => {
     const hasMarkup = /^\s*#|[\[\]<>*\x60|]|https?:/i.test(line);
@@ -32,21 +64,35 @@ export function blogContent(article: BlogArticle, language: string) {
         .replace(/^##? (.*)$/i, '<h2>$1</h2>')
         .replace(/\*\*(.*)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*)\*/g, '<em>$1</em>')
-        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s"<>]+|\/(?!\/)[^\s"<>]*)\)/gi, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s"<>]+|\/(?!\/)[^\s"<>]*)\)/gi, (_, label, url) => {
+          if (url.startsWith('/' + lang + '/')) {
+            internalLinks.add('https://www.pintecl.com' + url);
+            return '<a href="' + url + '">' + label + '</a>';
+          }
+          return '<a href="' + url + '" target="_blank" rel="noopener">' + label + '</a>';
+        });
     }
-    if (links.size === 2) return escaped;
-    let linked = escaped;
-    for (const [pattern, route] of topics) {
-      if (links.size === 2) break;
-      const section = route.split('/')[0];
-      if (Array.from(links).some(path => path.startsWith(section + '/') || path === section)) continue;
-      if (!pattern.test(escaped)) continue;
+    if (links.size >= 2) return escaped;
+    const matches: Array<{ start: number; end: number; route: string }> = [];
+    for (const [pattern, target] of topics) {
+      if (links.size >= 2) break;
+      const match = pattern.exec(escaped);
+      if (!match) continue;
+      const start = match.index;
+      const end = start + match[0].length;
+      if (matches.some(m => start < m.end && end > m.start)) continue;
+      const section = target.split('/')[0];
+      if (Array.from(links).some(path => path.split('/')[0] === section)) continue;
+      const route = cold && /hot-stamping-(troubleshooting|sampling-checklist)/.test(target)
+        ? 'guides/uv-cold-foil-troubleshooting' : target;
+      if (existingTargets.has('/' + lang + '/' + route + '/')) continue;
+      matches.push({ start, end, route });
       links.add(route);
-      linked = linked.replace(pattern, '<a href="/' + lang + '/' + route + '/">$&</a>');
     }
-    return linked;
+    return matches.sort((a, b) => b.start - a.start).reduce((line, { start, end, route }) =>
+      line.slice(0, start) + '<a href="/' + lang + '/' + route + '/">' + line.slice(start, end) + '</a>' + line.slice(end), escaped);
   }).join('<br />');
   const relatedLinks = Array.from(new Set([...links, 'products', 'guides', 'quote', 'blog']),
     route => 'https://www.pintecl.com/' + lang + '/' + route + '/');
-  return { html, description, relatedLinks };
+  return { html, description, relatedLinks: [...new Set([...relatedLinks, ...internalLinks])] };
 }

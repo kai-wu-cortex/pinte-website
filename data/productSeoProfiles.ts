@@ -1,4 +1,4 @@
-import type { CatalogItem } from '../types';
+import type { CatalogItem, ProductId } from '../types';
 
 export type ProductSeoLang = 'cn' | 'en';
 
@@ -57,7 +57,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_EN,
       applications: ['Paper gift boxes', 'Cosmetic folding cartons', 'Greeting cards', 'Pharma boxes', 'Labels'],
-      imageAlt: 'gold hot stamping foil on paper gift box packaging',
+      imageAlt: 'PK gold hot stamping foil rolls for paper cartons',
       faqs: [
         { question: 'Why does foil peel off on paper packaging?', answer: 'Common causes include unsuitable foil adhesive, low temperature, insufficient pressure, wet ink, varnish incompatibility, or surface contamination. Test on the actual printed paper before bulk purchase.' },
         { question: 'Can this foil stamp on laminated paper?', answer: 'It can be tested on OPP or laminated paper, but adhesion depends on the lamination surface. Tape and rub tests are recommended before production.' },
@@ -85,7 +85,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: ['Adhesion', '3M tape pull test', 'Rub resistance', 'Scratch resistance', 'Alcohol resistance when required', 'Transfer completeness on texture'],
       applications: ['Wine boxes', 'Luxury gift boxes', 'Book covers', 'Leather logos', 'Textured paper packaging'],
-      imageAlt: 'gold hot stamping foil on textured paper luxury box',
+      imageAlt: 'PK foil for stamping dark printed and textured stock',
       faqs: [
         { question: 'Why does rough paper need a special foil?', answer: 'Texture valleys can cause missing transfer. A stronger adhesive and more suitable release behavior help the foil fill uneven paper surfaces.' },
         { question: 'Can this foil be used for leather logo stamping?', answer: 'Yes, it can be sampled on PU, PVC or genuine leather. Temperature, pressure and dwell time must be adjusted to avoid burning or deep marks.' },
@@ -113,7 +113,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_EN,
       applications: ['Luxury tags', 'Business cards', 'Electronics packaging', 'Minimalist gift boxes'],
-      imageAlt: 'matte gold hot stamping foil on luxury paper tag',
+      imageAlt: 'PK matte gold foil colour sample for paper tags',
       faqs: [
         { question: 'How is matte foil different from glossy metallic foil?', answer: 'Matte foil gives a softer satin metallic effect with lower mirror reflection. It is often used for understated luxury packaging.' },
         { question: 'Can matte foil be scratched?', answer: 'Scratch resistance depends on foil grade, substrate and post-process handling. A rub and scratch test is recommended before production.' },
@@ -141,7 +141,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: ['Adhesion', 'Rub resistance', 'Scratch resistance', 'Holographic effect consistency', 'Registration check when required', 'Transfer completeness'],
       applications: ['Security labels', 'Tobacco packaging', 'Alcohol packaging', 'Toothpaste boxes', 'Promotional cartons'],
-      imageAlt: 'holographic hot stamping foil on security label packaging',
+      imageAlt: 'Gold, silver and holographic foil rolls for packaging',
       faqs: [
         { question: 'Is holographic foil mainly decorative or anti-counterfeit?', answer: 'It can be decorative, security-oriented, or both. For higher anti-counterfeit requirements, confirm pattern, registration and customization needs before ordering.' },
         { question: 'Can holographic foil be used on paper boxes?', answer: 'Yes. Test on the actual printed or laminated paper to confirm adhesion, edge definition and holographic effect.' },
@@ -169,7 +169,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PLASTIC_TESTS_EN,
       applications: ['Plastic caps', 'Appliance panels', 'Pen barrels', 'Switches', 'ABS decorative parts'],
-      imageAlt: 'silver hot stamping foil on plastic ABS parts',
+      imageAlt: 'PC hot stamping foil for plastic caps and ABS parts',
       faqs: [
         { question: 'Can this foil stamp on plastic?', answer: 'Yes, it is designed for common plastic substrates such as ABS, PS, PVC and acrylic. PP and PE usually require sampling because surface energy can vary.' },
         { question: 'Why does foil peel from plastic parts?', answer: 'Common causes include wrong foil grade, low surface energy, oil contamination, insufficient heat or pressure, or lack of surface treatment.' },
@@ -197,7 +197,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PLASTIC_TESTS_EN,
       applications: ['Lipstick tubes', 'Compacts', 'Mascara caps', 'Perfume caps', 'Skincare packaging', 'Plastic cosmetic containers'],
-      imageAlt: 'gold hot stamping foil on cosmetic packaging plastic cap',
+      imageAlt: 'PC-Alcohol hot stamping foil for cosmetic packaging',
       faqs: [
         { question: 'Why does cosmetic packaging need alcohol-resistant foil?', answer: 'Perfume, skincare, cleaning and filling processes may contact alcohol. Alcohol-resistant foil helps reduce rubbing, peeling and logo loss after exposure.' },
         { question: 'Can this foil be used on PP or PE?', answer: 'It can be sampled, but PP and PE are low surface energy plastics and may need surface treatment or grade adjustment.' },
@@ -208,7 +208,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
     },
     'PC-Cold': {
       seoTitle: 'Cold Foil for Digital UV Varnish, Screen Printing and Plastic Packaging',
-      compatibleSubstrates: ['UV varnish layer', 'Digital toner layer', 'Screen printed UV adhesive', 'PET film', 'PVC film', 'ABS', 'PS', 'PP', 'PE', 'Packaging materials'],
+      compatibleSubstrates: ['Compatible UV foiling varnish', 'Digitally printed foil adhesive', 'Screen printed UV adhesive', 'PET film', 'PVC film', 'ABS', 'PS', 'PP', 'PE', 'Packaging materials'],
       colors: ['Gold', 'Silver', 'Holographic', 'Red', 'Blue', 'Black', 'Matte metallic', 'Custom color'],
       specifications: [
         { label: 'Standard width', value: '640mm; custom slitting can be discussed' },
@@ -216,7 +216,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
         { label: 'Thickness', value: 'Subject to cold foil grade and UV varnish compatibility test' },
         { label: 'Core size', value: 'Confirm according to cold foil or digital enhancement system' },
       ],
-      processes: ['Cold foil', 'Digital cold foil', 'Screen printing cold foil', 'UV varnish transfer', 'No-plate foil transfer'],
+      processes: ['Cold foil', 'Digital cold foil', 'Screen printing cold foil', 'UV varnish transfer', 'Digital transfer without a hot die'],
       technicalParameters: [
         { label: 'Process window', value: 'Depends on UV adhesive/varnish, curing energy, machine speed and substrate; must be confirmed by sampling' },
         { label: 'Temperature', value: 'Cold foil does not rely on hot stamping die temperature; confirm by process system' },
@@ -225,10 +225,10 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: ['Adhesion', 'Rub resistance', 'Alcohol resistance when required', 'Scratch resistance', 'UV varnish compatibility', 'Transfer completeness', 'Fine line clarity'],
       applications: ['Digital packaging enhancement', 'Short-run cartons', 'Cosmetic labels', 'UV varnish foil transfer', 'Plastic packaging decoration'],
-      imageAlt: 'cold foil transfer on UV varnish cosmetic packaging',
+      imageAlt: 'PC-Cold foil for digital and screen-printed UV adhesive',
       faqs: [
         { question: 'Is cold foil the same as hot stamping foil?', answer: 'No. Cold foil transfers through adhesive or UV varnish systems instead of a heated die. Compatibility with the varnish and curing system must be tested.' },
-        { question: 'Does cold foil need plate making?', answer: 'Digital and screen-printing cold foil can reduce or avoid traditional metal die making, depending on the process.' },
+        { question: 'Does cold foil need plate making?', answer: 'Jetting the adhesive avoids a metal stamping die. Screen printing still needs a patterned screen. Toner foiling uses another bonding mechanism; qualify it separately.' },
         { question: 'Why does cold foil transfer unevenly?', answer: 'Common causes include UV varnish mismatch, insufficient curing, poor wetting, incorrect pressure, or unsuitable foil release.' },
         { question: 'Can PINTE send samples?', answer: COMMON_EN.samplePolicy },
       ],
@@ -253,7 +253,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_EN,
       applications: ['Gift boxes', 'Cosmetic boxes', 'Greeting cards', 'Dark card packaging', 'Brand color logos'],
-      imageAlt: 'glossy pigment hot stamping foil on dark gift box packaging',
+      imageAlt: 'Glossy PL pigment foil for dark cards',
       faqs: [
         { question: 'Why choose pigment foil instead of metallic foil?', answer: 'Pigment foil is useful when opaque color coverage matters more than metallic reflection, especially on dark or colored substrates.' },
         { question: 'Can pigment foil cover black paper?', answer: 'Yes, high-coverage pigment foil is designed for stronger opacity, but final coverage must be tested on the actual black card or coated paper.' },
@@ -281,7 +281,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_EN,
       applications: ['Premium gift boxes', 'Minimalist packaging', 'Greeting cards', 'Book covers', 'Brand logo stamping'],
-      imageAlt: 'matte pigment hot stamping foil on premium gift box',
+      imageAlt: 'Matte PY pigment foil for paper gift boxes',
       faqs: [
         { question: 'What is matte pigment foil used for?', answer: 'It is used when the design needs opaque, non-metallic, elegant color coverage on paper packaging.' },
         { question: 'Is matte pigment foil suitable for dark substrates?', answer: 'It can provide stronger coverage than many metallic foils, but color and opacity must be checked on the real substrate.' },
@@ -309,7 +309,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_EN,
       applications: ['Dark card packaging', 'Cosmetic boxes', 'Gift boxes', 'Greeting cards', 'High-contrast logos'],
-      imageAlt: 'pearl white pigment hot stamping foil on black card packaging',
+      imageAlt: 'Pearl white pigment foil for dark packaging',
       faqs: [
         { question: 'Can white pigment foil cover dark paper?', answer: 'It is designed for higher opacity than standard metallic foil, but coverage depends on substrate color, surface treatment and stamping settings.' },
         { question: 'Why does white foil look uneven?', answer: 'Uneven pressure, rough surface, insufficient heat or unsuitable foil grade can cause missing spots. Test pressure and dwell time on real dark card.' },
@@ -339,7 +339,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_CN,
       applications: ['纸质礼盒', '化妆品折叠盒', '贺卡', '药盒', '标签'],
-      imageAlt: 'gold hot stamping foil on paper gift box packaging',
+      imageAlt: '纸盒彩盒用 PK 金色烫金膜卷材',
       faqs: [
         { question: '为什么纸盒烫金会掉金？', answer: '常见原因包括胶层不匹配、温度低、压力不足、油墨未干、光油不兼容或表面污染。批量采购前应在真实印刷纸上测试。' },
         { question: '能不能烫覆膜纸？', answer: '可以打样测试 OPP 或覆膜纸，但附着力取决于覆膜表面，建议做胶带和耐磨测试。' },
@@ -367,7 +367,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: ['附着力', '3M 胶带拉扯测试', '耐磨', '耐刮', '按需耐酒精', '纹理表面转移完整度'],
       applications: ['酒盒', '高档礼盒', '精装书封面', '皮具 Logo', '特种纸包装'],
-      imageAlt: 'gold hot stamping foil on textured paper luxury box',
+      imageAlt: '重墨纸与纹理纸用 PK 系列烫金膜',
       faqs: [
         { question: '粗糙纸为什么要用专门烫金膜？', answer: '纹理凹位容易漏烫，需要更合适的胶层和离型表现来填充不平整纸面。' },
         { question: '能不能用于皮革 Logo？', answer: '可在 PU、PVC 或真皮上打样测试。需调整温度、压力和时间，避免烫伤或压痕过深。' },
@@ -395,7 +395,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_CN,
       applications: ['高档吊牌', '名片', '电子产品包装', '极简礼盒'],
-      imageAlt: 'matte gold hot stamping foil on luxury paper tag',
+      imageAlt: '纸质吊牌用 PK 哑金烫金膜色样',
       faqs: [
         { question: '哑光箔和亮面金属箔有什么区别？', answer: '哑光箔呈现更柔和的缎面金属效果，镜面反射更低，常用于低调高级包装。' },
         { question: '哑光箔耐刮吗？', answer: '耐刮表现取决于型号、底材和后加工处理，量产前建议做耐磨和耐刮测试。' },
@@ -423,7 +423,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: ['附着力', '耐磨', '耐刮', '镭射效果一致性', '按需套位检测', '转移完整度'],
       applications: ['防伪标签', '烟包', '酒包', '牙膏盒', '促销彩盒'],
-      imageAlt: 'holographic hot stamping foil on security label packaging',
+      imageAlt: '金色、银色和镭射包装烫金膜卷材',
       faqs: [
         { question: '镭射烫金膜是装饰还是防伪？', answer: '可以用于装饰，也可用于防伪。更高防伪需求需确认图案、定位精度和定制要求。' },
         { question: '镭射膜能用于纸盒彩盒吗？', answer: '可以，应在真实印刷或覆膜纸上确认附着力、边缘清晰度和镭射效果。' },
@@ -451,7 +451,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PLASTIC_TESTS_CN,
       applications: ['塑料瓶盖', '家电面板', '圆珠笔杆', '开关插座', 'ABS 装饰件'],
-      imageAlt: 'silver hot stamping foil on plastic ABS parts',
+      imageAlt: '塑料瓶盖与 ABS 件用 PC 烫金膜',
       faqs: [
         { question: '能不能烫塑料？', answer: '可以，适用于 ABS、PS、PVC、亚克力等常见塑料。PP、PE 表面能较低，通常需要打样确认。' },
         { question: '塑料件为什么会掉金？', answer: '常见原因包括型号不匹配、表面能低、油污、温度或压力不足、缺少表面处理。' },
@@ -479,7 +479,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PLASTIC_TESTS_CN,
       applications: ['口红管', '粉饼盒', '睫毛膏盖', '香水盖', '护肤品包装', '化妆品塑料容器'],
-      imageAlt: 'gold hot stamping foil on cosmetic packaging plastic cap',
+      imageAlt: '化妆品塑料包装用 PC 耐酒精烫金膜',
       faqs: [
         { question: '化妆品包装为什么要耐酒精烫金膜？', answer: '香水、护肤品、清洁和灌装过程可能接触酒精，耐酒精型号有助于减少擦拭后掉金和 Logo 脱落。' },
         { question: '能不能烫 PP 或 PE？', answer: '可以打样测试，但 PP 和 PE 表面能较低，可能需要表面处理或调整型号。' },
@@ -490,7 +490,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
     },
     'PC-Cold': {
       seoTitle: '数码 UV 光油、丝印冷烫和塑料包装用冷烫膜',
-      compatibleSubstrates: ['UV 光油层', '数码碳粉层', '丝印 UV 胶水层', 'PET 胶片', 'PVC 胶片', 'ABS', 'PS', 'PP', 'PE', '包装材料'],
+      compatibleSubstrates: ['配套 UV 烫金光油', '数码喷印胶层', '丝印 UV 胶水层', 'PET 胶片', 'PVC 胶片', 'ABS', 'PS', 'PP', 'PE', '包装材料'],
       colors: ['金', '银', '镭射', '红', '蓝', '黑', '哑光金属', '定制色'],
       specifications: [
         { label: '标准宽幅', value: '640mm；可沟通定制分切' },
@@ -498,7 +498,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
         { label: '厚度', value: '按冷烫型号和 UV 光油适配测试确认' },
         { label: '卷芯', value: '按冷烫或数码增效设备确认' },
       ],
-      processes: ['冷烫', '数码冷烫', '丝印冷烫', 'UV 光油转印', '无版转印'],
+      processes: ['冷烫', '数码冷烫', '丝印冷烫', 'UV 光油转印', '数码免热烫版转印'],
       technicalParameters: [
         { label: '工艺窗口', value: '取决于 UV 胶水/光油、固化能量、设备速度和底材；必须打样确认' },
         { label: '温度', value: '冷烫不依赖热烫版温度，需按具体工艺系统确认' },
@@ -507,10 +507,10 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: ['附着力', '耐磨', '按需耐酒精', '耐刮', 'UV 光油适配', '转移完整度', '细线清晰度'],
       applications: ['数码包装增效', '短单彩盒', '化妆品标签', 'UV 光油烫金', '塑料包装装饰'],
-      imageAlt: 'cold foil transfer on UV varnish cosmetic packaging',
+      imageAlt: '数码与丝印 UV 胶层用 PC-Cold 冷烫膜',
       faqs: [
         { question: '冷烫膜和热烫膜一样吗？', answer: '不一样。冷烫依靠胶水或 UV 光油体系转移，不依赖加热烫版，必须测试光油和固化系统适配。' },
-        { question: '冷烫需要制版吗？', answer: '数码和丝印冷烫可减少或避免传统金属烫版，具体取决于工艺。' },
+        { question: '冷烫需要制版吗？', answer: '数码喷胶无需金属烫版，丝印仍需制作网版。碳粉烫印的结合方式不同，应另行试样。' },
         { question: '冷烫为什么转移不均？', answer: '常见原因包括 UV 光油不匹配、固化不足、润湿差、压力不当或离型不合适。' },
         { question: '能否寄样？', answer: COMMON_CN.samplePolicy },
       ],
@@ -535,7 +535,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_CN,
       applications: ['礼盒', '化妆品盒', '贺卡', '深色卡纸包装', '品牌色 Logo'],
-      imageAlt: 'glossy pigment hot stamping foil on dark gift box packaging',
+      imageAlt: '深色卡纸用 PL 亮面颜料箔',
       faqs: [
         { question: '为什么选择颜料箔而不是金属箔？', answer: '当高遮盖纯色比金属反光更重要时，颜料箔更适合，尤其适合深色或有底色的材料。' },
         { question: '颜料箔能盖住黑卡吗？', answer: '高遮盖颜料箔用于提升不透明度，但最终遮盖力必须在真实黑卡或涂布纸上测试。' },
@@ -563,7 +563,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_CN,
       applications: ['高端礼盒', '极简包装', '贺卡', '书刊封面', '品牌 Logo 烫印'],
-      imageAlt: 'matte pigment hot stamping foil on premium gift box',
+      imageAlt: '纸质礼盒用 PY 哑面颜料箔',
       faqs: [
         { question: '哑面颜料箔适合什么用途？', answer: '适合在纸质包装上呈现不透明、非金属、低调高级的品牌色。' },
         { question: '哑面颜料箔适合深色底材吗？', answer: '相比很多金属箔，颜料箔有更强遮盖潜力，但颜色和遮盖力仍需在真实底材上确认。' },
@@ -591,7 +591,7 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
       ],
       qualityTests: PAPER_TESTS_CN,
       applications: ['黑卡包装', '化妆品盒', '礼盒', '贺卡', '高对比 Logo'],
-      imageAlt: 'pearl white pigment hot stamping foil on black card packaging',
+      imageAlt: '深色包装用珠光白颜料箔',
       faqs: [
         { question: '白色颜料箔能盖住深色纸吗？', answer: '白色颜料箔比普通金属箔更适合高遮盖，但具体效果取决于底材颜色、表面处理和烫印参数。' },
         { question: '白色烫印为什么不均匀？', answer: '压力不均、纸面粗糙、温度不足或型号不匹配都可能造成漏点，应在真实黑卡上测试。' },
@@ -605,6 +605,14 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
 
 export const getProductSeoProfile = (id: string, lang: ProductSeoLang): ProductSeoProfile | undefined =>
   PROFILES[lang]?.[id];
+
+// PC-Cold is cross-listed under plastics but its process belongs to digital/cold foil.
+export function findCatalogItem(catalog: Record<ProductId, CatalogItem[]>, id: string) {
+  for (const series of Object.keys(catalog) as ProductId[]) {
+    const item = catalog[series].find(candidate => candidate.id === id);
+    if (item) return { item, seriesId: id === 'PC-Cold' ? 'DIGITAL' as const : series };
+  }
+}
 
 export const mergeProductSeoProfile = <T extends CatalogItem>(
   item: T,

@@ -15,7 +15,7 @@ function one(nodes, label) {
   return nodes[0];
 }
 
-function sitemapPaths(xml) {
+function sitemapPaths(xml, blogImages, exists) {
   const doc = parseDocument(xml, { xmlMode: true });
   const paths = new Set();
   for (const element of tags(one(tags(doc, 'urlset'), 'urlset'), 'url')) {
@@ -25,6 +25,15 @@ function sitemapPaths(xml) {
     assert(loc === site + pathname && /^\/(en|cn)\/(?:[\w-]+\/)*$/.test(pathname), `Invalid sitemap URL: ${loc}`);
     assert(!paths.has(pathname), `Duplicate sitemap URL: ${loc}`);
     paths.add(pathname);
+    for (const image of tags(element, 'image:loc')) {
+      const url = new URL(text(image));
+      assert(url.protocol === 'https:' && url.hostname !== 'cos.pintecl.com', 'Invalid image: ' + url);
+      if (url.origin === site) assert(exists(decodeURIComponent(url.pathname.slice(1))), 'Missing image: ' + url);
+    }
+    if (/^\/(en|cn)\/blog\/[^/]+\/$/.test(pathname)) {
+      const images = tags(element, 'image:loc').map(text);
+      blogImages.set(pathname, images);
+    }
   }
   for (const lang of ['en', 'cn']) {
     for (const section of ['', 'products/', 'guides/', 'blog/']) {
@@ -124,7 +133,7 @@ function checkMetadata(doc, pathname, noIndex) {
   const schema = type => one(schemas.filter(s => s['@type'] === type), type + ' JSON-LD');
   schema('Organization');
   schema('WebSite');
-  if (suffix === '/' || (suffix.startsWith('/products/category/') && schemas.some(s => s['@type'] === 'FAQPage'))) {
+  if (suffix === '/' || suffix.startsWith('/products/category/') || /^\/products\/item\/(?!G-)/.test(suffix)) {
     const questions = schema('FAQPage').mainEntity;
     const copy = text(one(tags(doc, 'main'), 'main')).replace(/\s+/g, ' ');
     assert(questions.length, 'Missing FAQs');
@@ -144,6 +153,12 @@ function checkMetadata(doc, pathname, noIndex) {
     }
   } else if (/^\/products\/(item|category)\//.test(suffix)) {
     assert.equal(schema('Product').url, canonical);
+    if (suffix.startsWith('/products/item/')) {
+      assert.equal(schema('Product').name, text(one(tags(doc, 'h1'), 'product heading')));
+      if (suffix.endsWith('/PC-Cold/')) {
+        assert(!text(one(tags(doc, 'main'), 'main')).includes('°C'), 'Cold foil must not inherit hot die settings');
+      }
+    }
   } else if (suffix.startsWith('/solutions/')) {
     assert.equal(schema('Service').url, canonical);
   } else {
@@ -158,10 +173,22 @@ function checkContent(doc, pathname, posts, exists) {
   if (!/^\/(en|cn)\/$/.test(pathname)) assert.equal(main.attribs['data-route'], pathname.slice(0, -1));
   const heading = text(one(tags(main, 'h1'), 'h1'));
   assert(heading, 'Empty H1');
+  if (pathname.includes('/guides/')) {
+    const copy = [text(main), text(one(tags(doc, 'title'), 'title')), ...tags(doc, 'meta').map(el => el.attribs.content)];
+    for (const el of tags(doc, 'script').filter(el => el.attribs.type === 'application/ld+json')) {
+      copy.push(JSON.stringify(json(el), (_, value) =>
+        typeof value === 'string' && value.startsWith('https://') ? '' : value));
+    }
+    assert(!/\b(?:SEO|GEO)\b|AI search optimization|citation guide|采购搜索工具/i.test(copy.join(' ')), 'Internal strategy in customer guide');
+  }
   const links = new Set();
   for (const a of tags(root, 'a')) {
-    if (!a.attribs.href || !text(a)) continue;
+    if (!a.attribs.href) continue;
     const url = new URL(a.attribs.href, site + pathname);
+    if (url.origin === site && url.pathname.startsWith('/resources/')) {
+      assert(exists(url.pathname.slice(1)), 'Missing download: ' + url.pathname);
+      assert(url.pathname.includes('-' + pathname.slice(1, 3) + '.'), 'Wrong download language');
+    }
     if (url.origin !== site || !/^\/(en|cn)\//.test(url.pathname)) continue;
     const target = url.pathname.replace(/\/?$/, '/');
     assert(exists(target.slice(1) + 'index.html'), `Broken link: ${a.attribs.href}`);
@@ -169,8 +196,8 @@ function checkContent(doc, pathname, posts, exists) {
   }
   const lang = pathname.slice(0, 3);
   const alternate = (lang === '/en' ? '/cn' : '/en') + pathname.slice(3);
-  // The original storefront uses buttons for language switching and some routes.
-  const storefront = /^\/(en|cn)\/(?:products\/|products\/category\/[^/]+\/|solutions\/[^/]+\/|blog\/[^/]+\/)?$/.test(pathname);
+  assert(links.has(alternate), 'Missing language switch: ' + alternate);
+  const storefront = /^\/(en|cn)\/(?:products\/|products\/(?:category|item)\/[^/]+\/|solutions\/[^/]+\/|blog\/[^/]+\/)?$/.test(pathname);
   const required = storefront
     ? [lang + '/products/', lang + '/about/', lang + '/quote/', lang + '/privacy/', lang + '/terms/']
     : [alternate, lang + '/', lang + '/blog/', lang + '/products/', lang + '/guides/', lang + '/quote/'];
@@ -198,13 +225,33 @@ function checkContent(doc, pathname, posts, exists) {
     const embedded = one(tags(doc, 'script').filter(el => el.attribs.id === 'pinte-blog-data'), 'embedded post');
     assert.equal(embedded.attribs.type, 'application/json');
     const post = posts.get(slug);
-    assert(post && post.title.trim() === heading && post.slug === slug, 'Blog cache mismatch');
+    const edition = (lang === '/cn' && post?.cnEdition) || post;
+    assert(edition && edition.title.trim() === heading && post.slug === slug, 'Blog cache mismatch');
     assert.deepEqual(json(embedded), post, 'Embedded data differs from deployed blog cache');
     const body = one(tags(main, 'article').filter(el => 'data-blog-body' in el.attribs), 'article body');
     assert(text(body).length >= 80, 'Missing article body');
     assert(links.has(lang + '/blog/'), 'Missing blog index link');
     const article = tags(doc, 'script').filter(el => el.attribs.type === 'application/ld+json')
       .map(json).find(schema => schema['@type'] === 'Article');
+    assert.equal(article.headline, heading, 'Article headline differs from heading');
+    if (post.cnEdition) {
+      assert.equal(article.inLanguage, lang === '/cn' ? 'zh-CN' : 'en');
+      assert.equal(body.attribs.lang, article.inLanguage);
+      assert.equal(article.description, edition.summary);
+      assert(!text(body).includes('Primary keyword:'), 'Editorial metadata in published article');
+      assert.deepEqual(article.citation, post.references);
+      const internal = tags(body, 'a').map(a => a.attribs.href).filter(href => href?.startsWith(lang + '/'));
+      assert.equal(new Set(internal).size, internal.length, 'Repeated internal link in edited copy');
+      const cover = edition.cover || post.cover;
+      if (cover?.startsWith(site + '/images/blog-covers/')) {
+        assert.equal(article.image, cover, 'Incorrect Article cover');
+        assert(tags(doc, 'meta').some(el => el.attribs.property === 'og:image' && el.attribs.content === cover),
+          'Incorrect Open Graph cover');
+      }
+      for (const url of article.citation) {
+        assert(tags(body, 'a').some(a => a.attribs.href === url), 'Missing source: ' + url);
+      }
+    }
     for (const link of tags(body, 'a')) {
       const href = link.attribs.href;
       if (!href?.startsWith(lang + '/')) continue;
@@ -225,7 +272,23 @@ export function verifyStaticSite(directory = 'dist') {
   }
 
   const checkAssets = checkBundle(read, exists);
-  const paths = sitemapPaths(read('sitemap.xml'));
+  const blogImages = new Map();
+  const paths = sitemapPaths(read('sitemap.xml'), blogImages, exists);
+  const { products } = JSON.parse(read('product-feed.json'));
+  assert(products.length && new Set(products.map(item => item.id)).size === products.length, 'Empty or duplicate product feed');
+  for (const product of products) {
+    const url = new URL(product.link);
+    if (['PC-Cold', 'series-DIGITAL', 'series-GLITTER'].includes(product.id)) {
+      assert(!product.recommended_temperature, 'Hot stamping settings attached to ' + product.id);
+    }
+    assert(url.origin === site && paths.has(url.pathname), 'Invalid product URL: ' + product.link);
+  }
+  for (const lang of ['en', 'cn']) {
+    for (const slug of ['hot-stamping', 'uv-cold-foil']) {
+      assert(read('resources/' + slug + '-trial-' + lang + '.pdf').startsWith('%PDF-'), 'Invalid trial PDF');
+    }
+    assert(read('resources/foil-cost-trial-' + lang + '.xlsx').startsWith('PK'), 'Invalid trial spreadsheet');
+  }
   const resources = [...read('llms.txt').matchAll(/\]\((https:\/\/www\.pintecl\.com\/[^)]+)\)/g)];
   assert(resources.length, 'Missing llms.txt links');
   for (const [, url] of resources) {
@@ -249,11 +312,22 @@ export function verifyStaticSite(directory = 'dist') {
   const { articles } = JSON.parse(read('blog-data/index.json'));
   assert(articles?.length, 'Empty blog index');
   const posts = new Map();
-  for (const { slug } of articles) {
+  for (const item of articles) {
+    const { slug } = item;
     assert(/^[\w-]+$/.test(slug) && !posts.has(slug), `Invalid or duplicate slug: ${slug}`);
     posts.set(slug, JSON.parse(read('blog-data/' + slug + '.json')));
+    const post = posts.get(slug);
+    assert.equal(item.title, post.title);
+    assert.equal(item.cnEdition?.title, post.cnEdition?.title);
+    assert(!item.content && !item.cnEdition?.content, 'Article body must not be shipped in list data');
     for (const lang of ['en', 'cn']) {
-      assert(paths.has(`/${lang}/blog/${slug}/`), `Missing ${lang} blog sitemap page: ${slug}`);
+      const pathname = `/${lang}/blog/${slug}/`;
+      assert(paths.has(pathname), 'Missing blog sitemap page: ' + pathname);
+      const cover = (lang === 'cn' && post.cnEdition?.cover) || post.cover;
+      if (post.cnEdition && cover?.startsWith(site + '/images/blog-covers/')) {
+        assert(blogImages.get(pathname)?.includes(cover), 'Wrong sitemap cover: ' + pathname);
+        assert(exists(new URL(cover).pathname.slice(1)), 'Missing blog cover: ' + cover);
+      }
     }
   }
 

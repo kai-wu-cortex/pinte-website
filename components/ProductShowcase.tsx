@@ -1,5 +1,6 @@
 
 import React, { useState, useMemo, useEffect, Suspense } from 'react';
+import { photoProps } from '../services/productImages';
 import {
   ArrowRight,
   Search,
@@ -145,7 +146,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                     </div>
                 ) : (
                     <Link
-                        to={`/${lang}/products/foils`}
+                        to={`/${lang}/products/foils/`}
                         className="bg-neutral-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-pinte-blue transition-colors flex items-center gap-2"
                     >
                         <LayoutGrid size={16} />
@@ -201,7 +202,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                     {ui.discoverTitle.replace(/<br\/>/g, ' ')}
                  </h1>
                  <Link
-                    to={`/${lang}/products/foils`}
+                    to={`/${lang}/products/foils/`}
                     className="inline-flex items-center gap-2 border-b-2 border-neutral-900 pb-1 text-lg font-bold hover:text-pinte-blue hover:border-pinte-blue transition-colors"
                  >
                     {ui.viewFoilRange || "View All Product Colors"} <ArrowRight size={20} />
@@ -250,7 +251,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                                 {/* Image Section */}
                                 <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
                                     <img
-                                        src={item.image}
+                                        {...photoProps(item.image, '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw')}
                                         alt={item.name}
                                         className="w-full h-full object-cover mix-blend-multiply group-hover/card:scale-105 transition-transform duration-700"
                                         loading="lazy"

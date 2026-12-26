@@ -11,7 +11,8 @@ import dotenv from 'dotenv';
 import { CONTENT_EN, CONTENT_ZH } from '../data/content.ts';
 import { GEO_GUIDES } from '../data/geoGuides.ts';
 import GENERATED_GUIDES from '../data/generatedGuides.ts';
-import { mergeProductSeoProfile } from '../data/productSeoProfiles.ts';
+import { findCatalogItem, mergeProductSeoProfile } from '../data/productSeoProfiles.ts';
+import { publishedIndexItem } from './lib/blog-editions.mjs';
 
 dotenv.config({ path: '.env.production' });
 dotenv.config();
@@ -33,8 +34,8 @@ const staticPages = [
   {
     loc: '',
     images: [{
-      loc: '/images/pinte-stamping-foils.webp',
-      caption: { en: 'PINTE gold, silver and holographic stamping foils', cn: '品特金色、银色与镭射烫金膜' },
+      loc: CONTENT_EN.HERO_SLIDES[0].image,
+      caption: { en: 'PINTE hot stamping foil for packaging, labels, plastic parts and leather', cn: '品特烫金膜：纸盒包装、标签、塑料件与皮革烫印' },
     }],
     changefreq: 'daily',
     priority: '1.0',
@@ -96,6 +97,7 @@ const productItems = Array.from(new Set(
 const solutions = Object.keys(CONTENT_EN.SOLUTIONS_DATA);
 const legacyGuidePages = GEO_GUIDES.map((guide) => ({
   loc: `guides/${guide.slug}`,
+  lastmod: guide.dateModified || guide.datePublished,
   changefreq: 'monthly',
   priority: guide.priority <= 2 ? '0.9' : '0.8',
 }));
@@ -139,7 +141,7 @@ export function localizedImageLocation(location, lang) {
 
 function normalizedDateModified(value) {
   const timestamp = Date.parse(value);
-  return Number.isNaN(timestamp) ? '' : new Date(timestamp).toISOString().slice(0, 10);
+  return !Number.isFinite(timestamp) || timestamp > Date.now() ? '' : new Date(timestamp).toISOString().slice(0, 10);
 }
 
 function getGeneratedGuidePages() {
@@ -159,17 +161,11 @@ function getGeneratedGuidePages() {
 
     const [enGuide] = en;
     const [cnGuide] = cn;
-    const lastmod = [enGuide.dateModified, cnGuide.dateModified]
-      .map(normalizedDateModified)
-      .filter(Boolean)
-      .sort()
-      .at(-1);
-
     return {
       loc: `guides/${slug}`,
       changefreq: 'monthly',
       priority: '0.8',
-      ...(lastmod ? { lastmod } : {}),
+      lastmod: { en: enGuide.dateModified, cn: cnGuide.dateModified },
       images: [
         {
           loc: { en: enGuide.heroImage, cn: cnGuide.heroImage },
@@ -202,20 +198,11 @@ function getNotionDate(page) {
     const value = dateProp?.date?.start || dateProp?.formula?.date?.start;
     if (!value) continue;
 
-    const timestamp = Date.parse(value);
-    if (Number.isNaN(timestamp)) continue;
-
-    // Sitemap lastmod must describe an actual modification, not a future editorial deadline.
-    const cappedTimestamp = Math.min(timestamp, Date.now());
-    return new Date(cappedTimestamp).toISOString().split('T')[0];
+    const date = normalizedDateModified(value);
+    if (date) return date;
   }
 
-  const pageTimestamp = Date.parse(page.last_edited_time || '');
-  if (!Number.isNaN(pageTimestamp)) {
-    return new Date(Math.min(pageTimestamp, Date.now())).toISOString().split('T')[0];
-  }
-
-  return new Date().toISOString().split('T')[0];
+  return normalizedDateModified(page.last_edited_time);
 }
 
 function getNotionPlainText(prop) {
@@ -249,16 +236,19 @@ function cachedArticleToBlogSitemapEntry(article) {
 
   const title = article?.title || article?.seo?.title || '';
   const summary = article?.summary || article?.seo?.description || '';
-  const cover = article?.cover || article?.seo?.ogImage || '';
+  const cover = article.cnEdition?.cover
+    ? { cn: article.cnEdition.cover, en: article.cover }
+    : article?.cover || article?.seo?.ogImage || '';
 
   return {
     loc: `${siteUrl}/blog/${slug}`,
-    lastmod: normalizedDateModified(article?.date) || new Date().toISOString().split('T')[0],
+    lastmod: normalizedDateModified(article?.dateModified || article?.date),
     changefreq: 'weekly',
     priority: 0.8,
     images: cover ? [{
       loc: cover,
-      caption: trimText(`${title}${summary ? ` - ${summary}` : ''}`, 220),
+      caption: article.cnEdition ? { cn: article.cnEdition.title, en: title } :
+        trimText(`${title}${summary ? ` - ${summary}` : ''}`, 220),
     }] : [],
   };
 }
@@ -269,7 +259,8 @@ function readBlogPagesFromArticleCache() {
   try {
     const cache = JSON.parse(fs.readFileSync(blogDataCachePath, 'utf8'));
     if (!Array.isArray(cache.articles)) return [];
-    return cache.articles.map(cachedArticleToBlogSitemapEntry).filter(Boolean);
+    return cache.articles.map(item => publishedIndexItem(item, path.dirname(blogDataCachePath)))
+      .map(cachedArticleToBlogSitemapEntry).filter(Boolean);
   } catch (error) {
     console.warn('⚠️ Could not read static blog data cache:', error.message);
     return [];
@@ -365,7 +356,7 @@ async function collectBlogPages() {
     const pages = [
       {
         loc: `${siteUrl}/blog`,
-        lastmod: new Date().toISOString().split('T')[0],
+        lastmod: cachedArticles.map(page => page.lastmod).filter(Boolean).sort().at(-1),
         changefreq: 'daily',
         priority: 0.9,
       },
@@ -384,7 +375,7 @@ async function collectBlogPages() {
       const pages = [
         {
           loc: `${siteUrl}/blog`,
-          lastmod: new Date().toISOString().split('T')[0],
+          lastmod: fetchedPages.map(page => page.lastmod).filter(Boolean).sort().at(-1),
           changefreq: 'daily',
           priority: 0.9,
         },
@@ -406,15 +397,16 @@ async function collectBlogPages() {
 
 // Generate XML sitemap
 export function generateSitemap(blogPages = [], guidePages = getGuidePages()) {
-  const today = new Date().toISOString().split('T')[0];
   let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 `;
 
-  const addUrl = ({ route, changefreq, priority, lastmod = today, images = [] }) => {
+  const addUrl = ({ route, changefreq, priority, lastmod, images = [] }) => {
     languages.forEach((lang) => {
+      // A deployment is not an editorial update. Omit unknown and future dates.
+      const modified = normalizedDateModified(lastmod?.[lang] || lastmod);
       const loc = `${siteUrl}${routePath(lang, route)}`;
       const enHref = `${siteUrl}${routePath('en', route)}`;
       const cnHref = `${siteUrl}${routePath('cn', route)}`;
@@ -435,8 +427,7 @@ export function generateSitemap(blogPages = [], guidePages = getGuidePages()) {
     <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="${cnHref}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${enHref}" />
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
+${modified ? `    <lastmod>${modified}</lastmod>\n` : ''}    <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${imageXml ? `${imageXml}\n` : ''}  </url>
 `;
@@ -466,6 +457,7 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
   // Add product categories
   productCategories.forEach((categoryId) => {
     const product = CONTENT_EN.PRODUCT_DATA[categoryId];
+    const cnProduct = CONTENT_ZH.PRODUCT_DATA[categoryId] || product;
     addUrl({
       route: `products/category/${categoryId}`,
       changefreq: 'weekly',
@@ -474,7 +466,7 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
         loc: product.heroImage,
         caption: {
           en: `${product.name} product roll for ${product.applications.join(', ')}. Compatible substrates include ${product.substrates.join(', ')}.`,
-          cn: `${product.name} 产品卷料，适用于 ${product.applications.join('、')}，兼容底材包括 ${product.substrates.join('、')}。`,
+          cn: `${cnProduct.name} 产品卷料，适用于${cnProduct.applications.join('、')}，适配底材包括${cnProduct.substrates.join('、')}。`,
         },
       }] : [],
     });
@@ -493,6 +485,8 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
       }
     }
     const item = rawItem ? mergeProductSeoProfile(rawItem, 'en') : undefined;
+    const cnRaw = Object.values(CONTENT_ZH.CATALOG_DATA).flat().find(p => p.id === productId);
+    const cnItem = cnRaw ? mergeProductSeoProfile(cnRaw, 'cn') : item;
     addUrl({
       route: `products/item/${productId}`,
       changefreq: 'weekly',
@@ -501,7 +495,7 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
         loc: item.image,
         caption: {
           en: `${item.imageAlt || item.name} - ${trimText(item.description || item.content || series?.description || '', 140)}`,
-          cn: `${item.name} 产品图 - 适用于 ${(item.applications || series?.applications || []).join('、')}。`,
+          cn: `${cnItem.name}：${trimText(cnItem.description || cnItem.content || cnItem.name, 100)}`,
         },
       }] : [],
     });
@@ -539,7 +533,7 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
       if (route) {
         addUrl({
           route,
-          lastmod: page.lastmod || today,
+          lastmod: page.lastmod,
           changefreq: page.changefreq || 'weekly',
           priority: page.priority || '0.8',
           images: page.images || [],
@@ -647,33 +641,41 @@ function generateProductFeed() {
       image_link: series.heroImage,
       brand: 'PINTE',
       product_type: series.subtitle || 'Hot Stamping Foil',
-      availability: 'in_stock',
+      availability_note: 'Confirm stock and lead time when requesting a quote.',
       quote_url: `${siteUrl}/en/quote/`,
       substrates: series.substrates,
       applications: series.applications,
       colors: series.colors,
       specifications: series.params,
-      recommended_temperature: series.temp,
+      recommended_temperature: ['DIGITAL', 'GLITTER'].includes(seriesId) ? undefined : series.temp,
       target_markets: ['Vietnam', 'Thailand', 'Malaysia', 'Indonesia', 'Singapore', 'Southeast Asia', 'United States', 'Europe'],
     });
   }
 
+  const byId = new Map();
   for (const [seriesId, items] of Object.entries(CONTENT_EN.CATALOG_DATA)) {
     const series = CONTENT_EN.PRODUCT_DATA[seriesId];
     for (const item of items) {
       const enrichedItem = mergeProductSeoProfile(item, 'en');
+      const existing = byId.get(enrichedItem.id);
+      if (existing) {
+        existing.categories.push(series.name);
+        existing.tags = [...new Set([...existing.tags, ...(enrichedItem.tags || [])])];
+        continue;
+      }
       products.push({
         id: enrichedItem.id,
         title: enrichedItem.name,
-        description: enrichedItem.content || enrichedItem.description,
+        description: enrichedItem.description,
         link: `${siteUrl}/en/products/item/${enrichedItem.id}/`,
         image_link: enrichedItem.image,
         image_alt: enrichedItem.imageAlt || enrichedItem.name,
         brand: 'PINTE',
         product_type: enrichedItem.subtitle || series?.name || 'Hot Stamping Foil',
-        availability: 'in_stock',
+        availability_note: 'Confirm stock and lead time when requesting a quote.',
         quote_url: `${siteUrl}/en/quote/`,
-        series: series?.name,
+        series: CONTENT_EN.PRODUCT_DATA[findCatalogItem(CONTENT_EN.CATALOG_DATA, item.id).seriesId].name,
+        categories: [series.name],
         substrates: enrichedItem.compatibleSubstrates || series?.substrates || [],
         applications: enrichedItem.applications || series?.applications || [],
         colors: enrichedItem.colors || series?.colors || [],
@@ -682,12 +684,13 @@ function generateProductFeed() {
         specifications: enrichedItem.specifications || enrichedItem.params || [],
         technical_parameters: enrichedItem.technicalParameters || [],
         quality_tests: enrichedItem.qualityTests || [],
-        recommended_temperature: enrichedItem.temp || series?.temp,
+        recommended_temperature: enrichedItem.temp,
         moq: enrichedItem.moq || 'MOQ depends on color, finish, roll width, and customization scope.',
         sample_policy: enrichedItem.samplePolicy || 'Sample rolls, color cards, slitting options, and substrate-based model recommendations are available before bulk orders.',
         customization_lead_time: enrichedItem.customizationLeadTime,
         faq: enrichedItem.faqs || [],
       });
+      byId.set(enrichedItem.id, products.at(-1));
     }
   }
 

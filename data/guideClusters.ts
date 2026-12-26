@@ -139,6 +139,7 @@ export const LEGACY_GUIDE_CLUSTERS: Readonly<Record<string, GuideClusterId>> = {
   'hot-stamping-foil-buying-guide': 'procurement-specifications',
   'paper-box-packaging-hot-stamping-foil-guide': 'paper-carton-packaging',
   'hot-stamping-troubleshooting': 'troubleshooting',
+  'uv-cold-foil-troubleshooting': 'troubleshooting',
   'hot-foil-vs-cold-foil-vs-holographic': 'process-comparison',
   'cosmetic-packaging-foil-guide': 'cosmetic-packaging',
   'hot-stamping-foil-structure-selection-guide': 'fundamentals-terminology',

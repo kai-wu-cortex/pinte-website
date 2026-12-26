@@ -5,8 +5,10 @@ import { StaticRouter } from 'react-router-dom/server';
 import { DomUtils, parseDocument } from 'htmlparser2';
 import { LanguageProvider } from '../contexts/LanguageContext';
 import Home from '../pages/Home';
+import GeoGuide from '../pages/GeoGuide';
 import BlogItem from '../pages/BlogItem';
 import type { BlogArticle } from '../services/notionBlog';
+import ProductItem from '../pages/ProductItem';
 import ProductCatalog from '../pages/ProductCatalog';
 import ProductCategory from '../pages/ProductCategory';
 import SolutionDetail from '../pages/SolutionDetail';
@@ -25,8 +27,10 @@ export function renderStorefront(route: string, lang: Lang, blog?: { article: Bl
           <NavBar />
           <Routes>
             <Route index element={<Home />} />
+            <Route path="guides/:slug" element={<GeoGuide />} />
             {blog && <Route path="blog/:slug" element={<BlogItem initialArticle={blog.article} staticBody={blog.html} />} />}
             <Route path="products" element={<main><ProductCatalog /></main>} />
+            <Route path="products/item/:id" element={<main><ProductItem /></main>} />
             <Route path="products/category/:id" element={<main><ProductCategory /></main>} />
             <Route path="solutions/:id" element={<main><SolutionDetail /></main>} />
           </Routes>

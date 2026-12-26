@@ -2,6 +2,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react';
+import { photoProps } from '../services/productImages';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Section, ProductId } from '../types';
 import { Link, useNavigate } from 'react-router-dom';
@@ -227,7 +228,8 @@ const Home: React.FC = () => {
             {content.HERO_SLIDES.map((slide, index) => (
               <div key={slide.id} className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === heroImageIndex ? 'opacity-100' : 'opacity-0'}`}>
                 <img
-                  src={slide.image}
+                  {...photoProps(slide.image, '100vw', [768, 1280, 1920])}
+                  fetchPriority={index === 0 ? 'high' : 'low'}
                   className="w-full h-full object-cover"
                   alt={slide.subtitle}
                   loading={index === 0 ? "eager" : "lazy"}
@@ -334,7 +336,7 @@ const Home: React.FC = () => {
       <section id="about" className="relative bg-neutral-50 pb-24">
         <div className="w-full h-[100vh] min-h-[600px] relative z-0">
            <div className="absolute inset-0 overflow-hidden">
-             <img src="https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/%E7%94%BB%E6%9D%BF%201.png" className="w-full h-full object-cover" alt="Company Panorama" style={{ objectPosition: 'center' }} />
+             <img {...photoProps('https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/%E7%94%BB%E6%9D%BF%201.png', '100vw')} loading="lazy" className="w-full h-full object-cover" alt="Company Panorama" style={{ objectPosition: 'center' }} />
              <div className="absolute inset-0 bg-black/20"></div>
            </div>
            <div className="absolute top-16 left-8 md:left-24 bg-white/90 backdrop-blur-md px-6 py-3 rounded-full shadow-lg z-10">
@@ -399,13 +401,13 @@ const Home: React.FC = () => {
                     return (
                       <Link
                         key={id}
-                        to={`/${lang}/products/category/${id}`}
+                        to={`/${lang}/products/category/${id}/`}
                         aria-label={lang === 'cn' ? `查看 ${product.name} 烫金膜系列详情` : `View ${product.name} foil series details`}
                         className="group cursor-pointer relative h-[350px] md:h-[500px] overflow-hidden rounded-[2.5rem] shadow-lg hover:shadow-2xl transition-all duration-500"
                       >
                          <div className="absolute inset-0">
                            <img
-                             src={product.heroImage}
+                             {...photoProps(product.heroImage, '(min-width: 1024px) 32vw, (min-width: 768px) 50vw, 100vw')}
                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                              alt={product.name}
                              loading="lazy"
@@ -533,9 +535,9 @@ const Home: React.FC = () => {
              <div className="relative h-full min-h-[500px]">
                 <div className="aspect-[4/5] rounded-[3rem] overflow-hidden sticky top-32 shadow-2xl shadow-neutral-200">
                    <img
-                     src="https://s3plus.meituan.net/opapisdk/op_ticket_1_5677168484_1765950617863_qdqqd_jqs18c.JPG"
+                     {...photoProps(content.HERO_SLIDES[2].image, '(min-width: 1024px) 50vw, 100vw', [768, 1280, 1920])}
                      className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
-                     alt="Green Future"
+                     alt={ui.about.cultureTitle}
                      loading="lazy"
                      width={800}
                      height={1000}
@@ -544,7 +546,7 @@ const Home: React.FC = () => {
                       <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mb-6 border border-white/20"><Trophy size={32} className="text-white" /></div>
                       <h3 className="text-3xl font-bold mb-2">{ui.about.cultureTitle}</h3>
                       <p className="opacity-80 leading-relaxed">{ui.about.cultureDesc}</p>
-                      <Link to={`/${lang}/culture`} className="mt-8 bg-white text-neutral-900 px-8 py-3 rounded-full text-sm font-bold w-fit hover:bg-blue-50 transition-colors flex items-center gap-2">
+                      <Link to={`/${lang}/culture/`} className="mt-8 bg-white text-neutral-900 px-8 py-3 rounded-full text-sm font-bold w-fit hover:bg-blue-50 transition-colors flex items-center gap-2">
                          {ui.about.readMore} <ArrowRight size={16}/>
                       </Link>
                    </div>

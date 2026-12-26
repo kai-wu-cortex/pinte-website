@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DomUtils, parseDocument } from 'htmlparser2';
 import { htmlLangAttr, type Lang } from './prerender/i18n.js';
+import { publishEditions } from './scripts/lib/blog-editions.mjs';
 import {
   buildCanonicalUrl,
   buildSnapshot,
@@ -201,6 +202,7 @@ export const prerender = {
     // Work only on Vite's copy. A build must never rewrite the source cache.
     if (path.resolve(dir) !== path.resolve('dist')) throw new Error('Expected dist output');
     execFileSync(process.execPath, ['scripts/sync-blog-cache.mjs', '--fallback', '--dist'], { stdio: 'inherit' });
+    publishEditions(dir);
     execFileSync(process.execPath, ['--loader', 'ts-node/esm', 'scripts/generate-sitemap.js', '--dist'], { stdio: 'inherit' });
     prerenderSite(dir);
   },

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import DOMPurify from 'dompurify';
-import { blogContent } from '../services/blogContent';
+import { articleForLanguage, blogContent } from '../services/blogContent';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import SEOMeta, { generateArticleSchema, generateBreadcrumbSchema } from '../components/SEOMeta';
@@ -16,7 +16,8 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
   const navigate = useNavigate();
   const { lang } = useLanguage();
   const embeddedArticle = initialArticle ?? (slug ? getEmbeddedBlogArticle(slug) : null);
-  const [article, setArticle] = useState<BlogArticle | null>(embeddedArticle);
+  const [source, setArticle] = useState<BlogArticle | null>(embeddedArticle);
+  const article = source ? articleForLanguage(source, lang) : null;
   const [loading, setLoading] = useState(!embeddedArticle);
   const [error, setError] = useState<string | null>(null);
   const [copySuccess, setCopySuccess] = useState(false);
@@ -81,10 +82,10 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
   // 估算阅读时间
   const estimateReadTime = (content: string | undefined) => {
     if (!content) return 1;
-    const wordsPerMinute = lang === 'cn' ? 300 : 200;
-    const words = content.replace(/[#*`\n]/g, '').length;
-    const minutes = Math.ceil(words / wordsPerMinute);
-    return minutes;
+    const text = content.replace(/\[[^\]]+\]\([^)]+\)/g, '');
+    const han = text.match(/[\u3400-\u9fff]/g)?.length || 0;
+    const words = text.match(/[a-z0-9]+/gi)?.length || 0;
+    return Math.max(1, Math.ceil(han / 300 + words / 200));
   };
 
   // 分享到社交媒体
@@ -121,7 +122,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
           </h1>
           <p className="text-neutral-500 mb-8">{error}</p>
           <Link 
-            to={`/${lang}/blog`}
+            to={`/${lang}/blog/`}
             className="inline-flex items-center gap-2 text-pinte-blue font-bold"
           >
             <ArrowLeft size={18} />
@@ -147,12 +148,13 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
     relatedLinks,
     image: article.seo?.ogImage || article.cover,
     datePublished: article.date,
-    dateModified: article.date,
+    dateModified: article.dateModified || article.date,
+    citations: article.references,
     author: article.author,
     url: `/${lang}/blog/${article.slug}/`,
     category: article.category,
     tags: article.tags,
-    geo: { ...article.geo, language: lang === 'cn' ? 'zh-CN' : 'en' }
+    geo: { ...article.geo, language: article.geo?.language || (lang === 'cn' ? 'zh-CN' : 'en') }
   });
 
   return (
@@ -162,7 +164,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
         description={description}
         keywords={article.seo?.keywords || article.tags}
         image={article.seo?.ogImage || article.cover}
-        url={`/${lang}/blog/${article.slug}`}
+        url={`/${lang}/blog/${article.slug}/`}
         type="article"
         publishedTime={article.date}
         author={article.author}
@@ -171,7 +173,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
         geoRegion={article.geo?.region}
         geoPlacename={article.geo?.locality}
         locale={lang === 'cn' ? 'zh_CN' : 'en_US'}
-        canonicalUrl={`/${lang}/blog/${article.slug}`}
+        canonicalUrl={`/${lang}/blog/${article.slug}/`}
       />
       
       {/* JSON-LD Structure Data */}
@@ -186,7 +188,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
         {/* Hero Section */}
         <div className="relative h-[50vh] min-h-[400px] overflow-hidden">
           <img 
-            src={article.cover || 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/blog-default.jpg'} 
+            src={article.cover || '/images/guides/source/hot-stamping-foil-metallic-roll-library-1200x675.webp'}
             alt={article.title}
             className="w-full h-full object-cover"
           />
@@ -194,7 +196,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
           
           {/* Back Button */}
           <Link 
-            to={`/${lang}/blog`}
+            to={`/${lang}/blog/`}
             className="absolute top-6 left-6 z-10 flex items-center gap-2 text-white/80 hover:text-white bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full transition-colors"
           >
             <ArrowLeft size={18} />
@@ -209,7 +211,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
                 {article.category?.map((cat, i) => (
                   <Link
                     key={i}
-                    to={`/${lang}/blog?category=${encodeURIComponent(cat)}`}
+                    to={`/${lang}/blog/?category=${encodeURIComponent(cat)}`}
                     className="px-3 py-1 bg-pinte-blue text-white text-sm font-bold rounded-full hover:bg-pinte-dark transition-colors"
                   >
                     {cat}
@@ -257,7 +259,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
               {article.tags?.map((tag, i) => (
                 <Link
                   key={i}
-                  to={`/${lang}/blog?search=${encodeURIComponent(tag)}`}
+                  to={`/${lang}/blog/?search=${encodeURIComponent(tag)}`}
                   className="px-3 py-1 bg-neutral-100 text-neutral-600 text-sm rounded-full hover:bg-pinte-blue hover:text-white transition-colors"
                 >
                   #{tag}
@@ -322,6 +324,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
                 prose-ul:text-neutral-600 prose-ol:text-neutral-600
                 prose-li:marker:text-pinte-blue
               "
+              lang={article.geo?.language || undefined}
               data-blog-body=""
               dangerouslySetInnerHTML={{ __html: staticBody ?? DOMPurify.sanitize(html, {
                 ALLOWED_TAGS: ['h2', 'h3', 'strong', 'em', 'br', 'a'],
@@ -367,7 +370,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
                 : 'Explore more insights about hot stamping foils and packaging industry'}
             </p>
             <Link 
-              to={`/${lang}/blog`}
+              to={`/${lang}/blog/`}
               className="inline-flex items-center gap-2 bg-white text-pinte-blue px-6 py-3 rounded-full font-bold hover:bg-blue-50 transition-colors"
             >
               {lang === 'cn' ? '查看更多文章' : 'View More Articles'}

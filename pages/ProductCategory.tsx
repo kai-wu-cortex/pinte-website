@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { photoProps } from '../services/productImages';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ProductId } from '../types';
@@ -52,13 +53,13 @@ const ProductCategory: React.FC = () => {
     },
     PC: {
       cn: {
-        title: `${product.name} | 塑料件/ABS/PP/PVC/化妆品包装 Hot Stamping Foil 烫金膜 | PINTE品特`,
-        description: 'PC系列专为塑胶材质设计，支持ABS、PS、PVC、亚克力等多种塑胶，优异耐酒精性能，完美通过百格测试，是化妆品包材烫金的最佳选择。',
+        title: '塑胶烫金膜 PC 系列：ABS、PP、PVC 与化妆品瓶盖 | 品特',
+        description: '按塑料树脂、表面处理和烫印方式比较 PC 塑胶烫金膜。提供化妆品瓶盖耐酒精、附着和耐磨打样建议，按实件确认型号、分切和交期。',
         keywords: ['PC系列', 'PC塑胶烫金箔', '塑胶烫金', '化妆品包材烫金', 'ABS烫金箔', 'PS烫金', 'PVC烫金', '亚克力烫金', '耐酒精烫金箔', '塑胶烫金箔厂家', '东莞PC烫金箔', '化妆品包装烫金箔供应', '东南亚塑胶烫金箔'],
       },
       en: {
-        title: `${product.name} | Plastic Hot Stamping Foil for ABS, PP, PVC & Cosmetic Packaging | PINTE`,
-        description: 'PC series hot stamping foil specially engineered for plastic materials, supports ABS, PS, PVC, acrylic and other plastics. Excellent alcohol resistance, passes cross-cut test perfectly, ideal for cosmetic packaging hot stamping.',
+        title: 'Plastic Hot Stamping Foil for ABS, PP & PVC Caps | PINTE PC',
+        description: 'Compare plastic foil grades for caps and moulded parts. Check surface treatment, alcohol wipe and rub tests, then request a roll for a trial on your actual part.',
         keywords: ['PC series', 'plastic hot stamping foil', 'cosmetic packaging foil', 'ABS stamping foil', 'PS stamping', 'PVC stamping', 'acrylic stamping', 'alcohol resistant foil', 'plastic foil manufacturer Dongguan China', 'hot stamping foil for plastic packaging Southeast Asia'],
       },
     },
@@ -76,13 +77,13 @@ const ProductCategory: React.FC = () => {
     },
     DIGITAL: {
       cn: {
-        title: `${product.name} | 标签/短单/数码增效 Digital Cold Foil 冷烫膜 | PINTE品特`,
-        description: '数码冷烫系列无需制版，直接在UV光油或数码墨层上进行固化转移，适合个性化定制与小批量生产，适配MGI、Scodix等数码增效设备。',
+        title: 'UV 冷烫膜与数码烫金膜：标签、丝印和包装增效 | 品特',
+        description: '按 MGI、Scodix、丝印或标签设备选择试样。核对 UV 胶、固化路径、速度、剥离与叠印附着，再确定冷烫膜型号与分切宽幅。',
         keywords: ['数码冷烫', '冷烫箔', '数码烫金', '无需制版烫金', '个性化烫金', '小批量烫金', '数码增效烫金', 'MGI冷烫', 'Scodix烫金', 'UV冷烫箔', '东莞数码冷烫箔厂家', '东南亚数码烫金供应商'],
       },
       en: {
-        title: `${product.name} | Digital Cold Foil for Labels, MGI, Scodix & Short-Run Packaging | PINTE`,
-        description: 'Digital cold foil series requires no plate making, direct curing transfer on UV varnish or digital toner layers, ideal for personalization and short-run production, compatible with MGI, Scodix and other digital enhancement equipment.',
+        title: 'UV Cold Stamping Foil for Labels & Digital Foiling | PINTE',
+        description: 'Select cold foil for label, screen and digital jobs. Match the adhesive, cure path and press model, including MGI or Scodix, before ordering a trial roll.',
         keywords: ['digital cold foil', 'cold foil stamping', 'digital hot stamping', 'plate-free foil', 'personalized packaging foil', 'short-run foil', 'digital enhancement foil', 'MGI compatible foil', 'Scodix compatible foil', 'UV curable cold foil', 'digital foil manufacturer China'],
       },
     },
@@ -228,24 +229,42 @@ const ProductCategory: React.FC = () => {
       },
     ],
   };
+  const cn = lang === 'cn';
+  const digital = id === 'DIGITAL';
   const categoryFaqs = [
-    {
-      q: lang === 'cn' ? '这款烫金箔适合什么材质？' : 'What materials is this hot stamping foil suitable for?',
-      a: lang === 'cn'
-        ? `${product.name} 适合 ${product.substrates.join('、')} 等底材。批量采购前建议提供真实底材做温度、压力和附着力测试。`
-        : `${product.name} is suitable for ${product.substrates.join(', ')}. Before bulk purchase, test temperature, pressure, and adhesion on the real substrate.`,
+    digital ? {
+      q: cn ? '数码冷烫和丝印冷烫可以共用一款膜吗？' : 'Can I use one foil for screen and digital embellishment?',
+      a: cn ? '不能默认通用。请提供设备型号、UV 胶或聚合物、印刷底材和叠印要求，用同一图稿分别确认转移与剥离。' : 'Not without a trial. Specify the machine, adhesive or polymer, stock and overprint. Compare transfer and release on each line with the same artwork.',
+    } : id === 'PC' ? {
+      q: cn ? 'PP 和 ABS 瓶盖能用同一款塑胶烫金膜吗？' : 'Will one plastic foil work on both PP and ABS caps?',
+      a: cn ? '先确认实际接触的是树脂、油漆还是底涂。分别用两种实盖试烫并冷却，按约定方法复测附着、耐磨和耐酒精。' : 'Check whether the foil contacts resin, paint or primer. Stamp each actual cap, allow it to cool and compare adhesion, rub and alcohol wipe results under agreed conditions.',
+    } : {
+      q: cn ? '怎样确认底材是否适合？' : 'How can I confirm the substrate is suitable?',
+      a: cn ? `参考底材：${product.substrates.join('、')}。以实际表面打样，后道加工后再确认外观和附着。` : `Start with ${product.substrates.join(', ')}. Test the actual finished surface and check appearance and adhesion after converting.`,
+    },
+    digital ? {
+      q: cn ? '冷烫膜与热烫膜如何选择？' : 'Cold foil vs hot foil: which should I order?',
+      a: cn ? '联机印胶转移要匹配胶与固化工艺。使用加热烫版的工单需选择热烫系列。两者不能按相同版温选型。' : 'For inline adhesive transfer, qualify the adhesive and cure path. For a heated die, choose a hot stamping grade. Die temperature is not a cold foil specification.',
+    } : id === 'GLITTER' ? {
+      q: cn ? '金葱粉如何选粒径？' : 'How should I select glitter particle size?',
+      a: cn ? '请说明使用方式、网版或喷涂设备和目标闪光效果，先用实际载体测试分散与覆盖。' : 'Specify the application method, screen or spray equipment and desired finish. Trial dispersion and coverage in the actual medium.',
+    } : {
+      q: cn ? '推荐烫印温度是多少？' : 'What stamping temperature should I test?',
+      a: cn
+        ? `热烫参考：平面 ${product.temp.flat}，圆面 ${product.temp.round}。需结合具体型号、底材耐温和设备打样确认，不适用于冷烫。`
+        : `Hot stamping trial references: flat ${product.temp.flat}, round ${product.temp.round}. Confirm grade, heat tolerance and machine limits with a sample. Not for cold foil.`,
     },
     {
-      q: lang === 'cn' ? '可以提供定制颜色吗？' : 'Do you offer custom colors?',
-      a: lang === 'cn'
-        ? '可以。PINTE 支持 Pantone 专色、宽幅、卷长和样卷测试，具体起订量按规格确认。'
-        : 'Yes. PINTE supports Pantone matching, custom width, custom roll length, and sample roll testing. MOQ depends on the specification.',
+      q: cn ? '可以提供定制颜色吗？' : 'Do you offer custom colours?',
+      a: cn ? '可提供目标色号或实物样品，按签样光源与表面效果比色，定制规格另行确认。' : 'Provide a colour reference or physical sample. Compare the finish under agreed lighting before confirming the custom specification.',
     },
     {
-      q: lang === 'cn' ? '推荐烫印温度是多少？' : 'What stamping temperature is recommended?',
-      a: lang === 'cn'
-        ? `平面烫印参考 ${product.temp.flat}，圆面/曲面烫印参考 ${product.temp.round}。实际参数需结合底材、设备和图案面积打样确认。`
-        : `Flat stamping reference: ${product.temp.flat}; round or curved stamping reference: ${product.temp.round}. Final parameters should be confirmed by sampling with the substrate, machine, and artwork area.`,
+      q: cn ? '最小起订量和交期是多少？' : 'What are the minimum order and lead time?',
+      a: cn ? '现货、定制色和特殊规格的起订量不同。请提供型号、规格、数量与交付地点，报价时确认起订量和交期。' : 'Stock and custom specifications have different minimums. Send the grade, dimensions, quantity and destination to confirm the order minimum and dispatch date.',
+    },
+    {
+      q: cn ? '可以提供样品吗？' : 'Can I request a sample?',
+      a: cn ? '可以。请随询样提供实际底材、图稿和验收要求，并在寄出前确认样品规格与运费。' : 'Yes. Include the production substrate, artwork and acceptance criteria. Confirm sample size and shipping charges before dispatch.',
     },
   ];
   const procurementProfiles: Record<string, {
@@ -325,6 +344,16 @@ const ProductCategory: React.FC = () => {
       <script type="application/ld+json">
         {JSON.stringify(productSchema)}
       </script>
+      <script type="application/ld+json">
+        {JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: categoryFaqs.map(({ q, a }) => ({
+            '@type': 'Question', name: q,
+            acceptedAnswer: { '@type': 'Answer', text: a },
+          })),
+        })}
+      </script>
       <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-100">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:h-20 sm:flex-row items-center justify-between gap-3">
            <button
@@ -370,14 +399,14 @@ const ProductCategory: React.FC = () => {
               </div>
            </div>
            <div className="flex-1 w-full h-[400px]">
-              <img src={product.heroImage} alt={`${seo.title} product roll and stamping effect`} className="w-full h-full object-cover rounded-3xl shadow-soft" />
+              <img {...photoProps(product.heroImage, '(min-width: 1024px) 50vw, 100vw')} alt={product.name} className="w-full h-full object-cover rounded-3xl shadow-soft" />
            </div>
         </div>
 
         <section className="bg-white rounded-[2rem] border border-neutral-100 shadow-sm p-6 md:p-8 mb-12">
           <div className="mb-8">
             <span className="text-xs font-bold uppercase tracking-[0.24em] text-pinte-blue">
-              <Link to={`/${lang}/guides/hot-stamping-foil-buying-guide/`}>
+              <Link to={`/${lang}/${digital ? 'solutions/digital_cold' : id === 'PC' ? 'solutions/plastic_surface' : 'guides/hot-stamping-foil-buying-guide'}/`}>
                 {lang === 'cn' ? '采购选型信息' : 'Buyer Selection Information'}
               </Link>
             </span>
@@ -387,7 +416,13 @@ const ProductCategory: React.FC = () => {
                 : `${product.name}: Structure, Specifications, Applications, and Features`}
             </h2>
             <p className="mt-3 text-neutral-600 leading-relaxed">
-              {lang === 'cn'
+              {digital ? (cn
+                ? <>冷烫要匹配设备、胶层与实际面材。可先试 <Link to="/cn/products/item/PC-Cold/">PC-Cold 数码与丝印冷烫膜</Link>，再按<Link to="/cn/guides/uv-cold-foil-troubleshooting/">冷烫试机表</Link>核对固化、剥离和叠印附着。</>
+                : <>Match the foil to the machine, adhesive and stock. Compare <Link to="/en/products/item/PC-Cold/">PC-Cold for screen and digital foiling</Link> with a reference roll. Use the <Link to="/en/guides/uv-cold-foil-troubleshooting/">UV cold foil trial sheet</Link> to check transfer, cure and overprint adhesion.</>
+              ) : id === 'PC' ? (cn
+                ? <>请在成型件上对比<Link to="/cn/products/item/PC-Standard/">标准塑胶箔</Link>与<Link to="/cn/products/item/PC-Alcohol/">耐酒精型号</Link>，按<Link to="/cn/guides/hot-stamping-troubleshooting/">热烫排查表</Link>分别确认接触、附着和擦拭耐性。</>
+                : <>Compare <Link to="/en/products/item/PC-Standard/">standard plastic foil</Link> and an <Link to="/en/products/item/PC-Alcohol/">alcohol-resistant grade</Link> on the moulded part. Use the <Link to="/en/guides/hot-stamping-troubleshooting/">hot stamping trial sheet</Link> to separate contact defects from adhesion failures.</>
+              ) : lang === 'cn'
                 ? <>{product.name} 适用于 {product.substrates.join('、')}，常见应用包括 {product.applications.join('、')}。批量采购前建议用真实底材确认<Link to="/cn/guides/hot-stamping-sampling-checklist/">温度、压力、速度、附着力和转移完整度</Link>。</>
                 : <>{product.name} is suitable for {product.substrates.join(', ')} and commonly used in {product.applications.join(', ')}. Before bulk orders, confirm <Link to="/en/guides/hot-stamping-sampling-checklist/">temperature, pressure, speed, adhesion, and transfer completeness</Link> on the actual substrate.</>}
             </p>
@@ -509,7 +544,7 @@ const ProductCategory: React.FC = () => {
            </div>
         )}
 
-        {detailTab === 'specs' && (
+        <div hidden={detailTab !== 'specs'}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in slide-in-from-bottom-4">
              <div className="bg-white p-8 rounded-[2rem] border border-neutral-100">
                <h3 className="text-xl font-bold mb-6 flex items-center gap-2"><Layers size={20} className="text-pinte-blue"/> {ui.products.techSpecs}</h3>
@@ -523,11 +558,11 @@ const ProductCategory: React.FC = () => {
                </div>
              </div>
              <div className="bg-white p-8 rounded-[2rem] border border-neutral-100">
-               <h3 className="text-xl font-bold mb-6 flex items-center gap-2"><Thermometer size={20} className="text-pinte-blue"/> {ui.products.tempRec}</h3>
+               <h3 className="text-xl font-bold mb-6 flex items-center gap-2"><Thermometer size={20} className="text-pinte-blue"/> {digital ? (cn ? '冷烫工艺' : 'Cold transfer process') : ui.products.tempRec}</h3>
                <div className="space-y-6">
                   <div>
                     <div className="flex justify-between mb-2">
-                      <span className="text-neutral-500">{ui.products.flat}</span>
+                      <span className="text-neutral-500">{digital ? (cn ? '固化' : 'Curing') : ui.products.flat}</span>
                       <span className="font-bold text-pinte-blue">{product.temp.flat}</span>
                     </div>
                     <div className="h-2 bg-neutral-100 rounded-full overflow-hidden">
@@ -536,7 +571,7 @@ const ProductCategory: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex justify-between mb-2">
-                      <span className="text-neutral-500">{ui.products.round}</span>
+                      <span className="text-neutral-500">{digital ? (cn ? '转印' : 'Transfer') : ui.products.round}</span>
                       <span className="font-bold text-pinte-blue">{product.temp.round}</span>
                     </div>
                     <div className="h-2 bg-neutral-100 rounded-full overflow-hidden">
@@ -546,10 +581,9 @@ const ProductCategory: React.FC = () => {
                </div>
              </div>
           </div>
-        )}
+        </div>
 
-        {detailTab === 'apps' && (
-           <div className="animate-in slide-in-from-bottom-4">
+        <div hidden={detailTab !== 'apps'} className="animate-in slide-in-from-bottom-4">
              <div className="bg-white p-8 rounded-[2rem] border border-neutral-100 mb-8">
                 <h3 className="text-xl font-bold mb-6">{ui.products.substrates}</h3>
                 <div className="flex flex-wrap gap-3">
@@ -574,7 +608,7 @@ const ProductCategory: React.FC = () => {
                 </div>
                 <div className="bg-pinte-blue text-white p-8 rounded-[2rem] flex flex-col justify-center items-center text-center">
                    <h3 className="text-2xl font-bold mb-4">{ui.products.needHelp}</h3>
-                   <p className="mb-6 opacity-90">Our technical team is ready to solve your stamping problems.</p>
+                   <p className="mb-6 opacity-90">{cn ? '请提供底材、设备和打样要求，以便技术人员协助选型。' : 'Send the substrate, press and trial requirements for a grade recommendation.'}</p>
                    <button
                      data-quote-click
                      onClick={() => setShowQuote(true)}
@@ -585,94 +619,23 @@ const ProductCategory: React.FC = () => {
                 </div>
              </div>
            </div>
-        )}
 
-        {detailTab === 'faq' && (
-           <div className="animate-in slide-in-from-bottom-4">
+        <div hidden={detailTab !== 'faq'} className="animate-in slide-in-from-bottom-4">
              <div className="bg-white p-8 rounded-[2rem] border border-neutral-100">
                <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
                  <HelpCircle size={20} className="text-pinte-blue" />
                  {lang === 'cn' ? '常见问题' : 'Frequently Asked Questions'}
                </h3>
                <div className="space-y-6">
-                 <details className="group open">
-                   <summary className="cursor-pointer list-none flex justify-between items-center font-semibold text-lg text-neutral-900">
-                     <span>{lang === 'cn' ? '这款烫金箔适合什么材质？' : 'What materials is this hot stamping foil suitable for?'}</span>
-                     <ChevronRight size={18} className="text-neutral-400 group-open:rotate-90 transition-transform" />
-                   </summary>
-                   <div className="mt-3 text-neutral-600 leading-relaxed">
-                     {lang === 'cn'
-                       ? (id === 'PK'
-                         ? 'PK咖啡底系列专为粗糙不平整表面设计，特别适合粗纹纸、压纹皮革、特种纸等难烫材料。对于重油墨纸张，特有抗氧化涂层能保证烫后光泽不发黑。'
-                         : id === 'PC'
-                           ? 'PC系列专为塑胶材质设计，支持ABS、PS、PVC、亚克力等多种塑胶，优异的耐酒精性能，完美适配化妆品包材。'
-                           : id === 'PLPY'
-                             ? '颜料箔适合各种纸质基材，包括铜版纸、白卡纸、艺术纸、皮革等，不依赖镀铝层，能呈现纯正饱满的色彩。'
-                             : '数码冷烫箔适合印刷后冷烫工艺，适配大多数数码印刷机，能在多种涂层纸上获得稳定烫印效果。'
-                       )
-                       : (id === 'PK'
-                         ? 'PK Brown Back series is specially designed for rough and uneven surfaces, perfect for rough paper, embossed leather, specialty paper and other difficult-to-stamp materials. For heavy ink paper, the special anti-oxidation coating ensures the gloss does not turn black after stamping.'
-                         : id === 'PC'
-                           ? 'PC series is designed for plastic materials, supports ABS, PS, PVC, acrylic and other plastics. Excellent alcohol resistance perfectly matches cosmetic packaging materials.'
-                           : id === 'PLPY'
-                             ? 'Pigment foil is suitable for various paper substrates including coated paper, ivory board, art paper, leather, etc. It does not rely on an aluminum layer and can present pure and full colors.'
-                             : 'Digital cold foil is suitable for post-printing cold stamping processes, compatible with most digital printing machines, and can achieve stable stamping effects on various coated papers.'
-                       )
-                     }
-                   </div>
-                 </details>
-
-                 <details className="group">
-                   <summary className="cursor-pointer list-none flex justify-between items-center font-semibold text-lg text-neutral-900">
-                     <span>{lang === 'cn' ? '可以提供定制颜色吗？' : 'Do you offer custom colors?'}</span>
-                     <ChevronRight size={18} className="text-neutral-400 group-open:rotate-90 transition-transform" />
-                   </summary>
-                   <div className="mt-3 text-neutral-600 leading-relaxed">
-                     {lang === 'cn'
-                       ? '是的，我们提供Pantone专色定制服务。最小起订量根据规格不同，请联系我们的销售团队获取详细报价和交期。'
-                       : 'Yes, we provide Pantone custom color service. MOQ varies according to specifications. Please contact our sales team for detailed quotation and delivery time.'
-                     }
-                   </div>
-                 </details>
-
-                 <details className="group">
-                   <summary className="cursor-pointer list-none flex justify-between items-center font-semibold text-lg text-neutral-900">
-                     <span>{lang === 'cn' ? '最小起订量是多少？' : 'What is your minimum order quantity?'}</span>
-                     <ChevronRight size={18} className="text-neutral-400 group-open:rotate-90 transition-transform" />
-                   </summary>
-                   <div className="mt-3 text-neutral-600 leading-relaxed">
-                     {lang === 'cn'
-                       ? '标准规格最小起订量是一卷（0.64m × 120m）。对于定制颜色和特殊规格，MOQ会根据实际情况调整，请咨询我们。'
-                       : 'The minimum order quantity for standard specifications is one roll (0.64m × 120m). For custom colors and special specifications, MOQ will be adjusted according to the actual situation, please consult us.'
-                     }
-                   </div>
-                 </details>
-
-                 <details className="group">
-                   <summary className="cursor-pointer list-none flex justify-between items-center font-semibold text-lg text-neutral-900">
-                     <span>{lang === 'cn' ? '可以提供样品吗？' : 'Do you provide samples?'}</span>
-                     <ChevronRight size={18} className="text-neutral-400 group-open:rotate-90 transition-transform" />
-                   </summary>
-                   <div className="mt-3 text-neutral-600 leading-relaxed">
-                     {lang === 'cn'
-                       ? '是的，我们提供小样品免费测试，您只需要支付运费。样品可以满足您打样测试烫印效果的需求。点击"获取样品"按钮即可申请。'
-                       : 'Yes, we provide free small samples for testing, you only need to pay for shipping. Samples can meet your needs for testing the stamping effect. Click the "Request Sample" button to apply.'
-                     }
-                   </div>
-                 </details>
-
-                 <details className="group">
-                   <summary className="cursor-pointer list-none flex justify-between items-center font-semibold text-lg text-neutral-900">
-                     <span>{lang === 'cn' ? '交货期需要多久？' : 'What is your delivery lead time?'}</span>
-                     <ChevronRight size={18} className="text-neutral-400 group-open:rotate-90 transition-transform" />
-                   </summary>
-                   <div className="mt-3 text-neutral-600 leading-relaxed">
-                     {lang === 'cn'
-                       ? '标准现货通常3-7天内发货。定制产品根据数量和规格不同，一般需要7-15天。急单可以协商优先安排生产。'
-                       : 'Standard stock usually ships within 3-7 days. Custom products usually take 7-15 days depending on quantity and specifications. Rush orders can be prioritized upon negotiation.'
-                     }
-                   </div>
-                 </details>
+                 {categoryFaqs.map(({ q, a }) => (
+                   <details key={q} className="group">
+                     <summary className="cursor-pointer list-none flex justify-between items-center font-semibold text-lg text-neutral-900">
+                       <span>{q}</span>
+                       <ChevronRight size={18} className="text-neutral-400 group-open:rotate-90 transition-transform" />
+                     </summary>
+                     <div className="mt-3 text-neutral-600 leading-relaxed">{a}</div>
+                   </details>
+                 ))}
                </div>
              </div>
              <div className="mt-8 bg-pinte-blue/5 p-8 rounded-[2rem] border border-pinte-blue/20 text-center">
@@ -690,8 +653,7 @@ const ProductCategory: React.FC = () => {
                  {lang === 'cn' ? '联系我们' : 'Contact Us'}
                </button>
              </div>
-           </div>
-        )}
+        </div>
       </div>
     </div>
   );

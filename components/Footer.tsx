@@ -2,31 +2,11 @@
 import React from 'react';
 import { PinteLogo } from './PinteLogo';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Section } from '../types';
 import { Globe, Mail, Building2, Phone, Facebook } from 'lucide-react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const Footer: React.FC = () => {
   const { ui, lang } = useLanguage();
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const handleNavClick = (sectionId: string) => {
-    // Get current language from path
-    const pathSegments = location.pathname.split('/').filter(Boolean);
-    const currentLang = pathSegments[0] || lang;
-    // If we are navigating to a section on the home page
-    if (!location.pathname.includes(`/${currentLang}/`) && location.pathname !== `/${currentLang}`) {
-        navigate(`/${currentLang}`, { state: { scrollTo: sectionId } });
-    } else {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            const y = element.getBoundingClientRect().top + window.scrollY - 100;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-        }
-    }
-  };
-
   const footerQrContacts = [
     {
       name: lang === 'cn' ? '吴经理' : 'Manager Wu',
@@ -106,10 +86,10 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="font-bold text-lg mb-6 text-neutral-900">{ui.footer.quickLinks}</h4>
             <ul className="space-y-4 text-neutral-600 font-medium">
-                <li><button onClick={() => handleNavClick(Section.HOME)} className="hover:text-pinte-blue transition-colors text-left">{ui.nav.home}</button></li>
-                <li><Link to={`/${lang}/products`} className="hover:text-pinte-blue transition-colors">{ui.nav.products}</Link></li>
-                <li><button onClick={() => handleNavClick(Section.SOLUTIONS)} className="hover:text-pinte-blue transition-colors text-left">{ui.nav.solutions}</button></li>
-                <li><Link to={`/${lang}/about`} className="hover:text-pinte-blue transition-colors">{ui.nav.about}</Link></li>
+                <li><Link to={`/${lang}/`} className="hover:text-pinte-blue transition-colors text-left">{ui.nav.home}</Link></li>
+                <li><Link to={`/${lang}/products/`} className="hover:text-pinte-blue transition-colors">{ui.nav.products}</Link></li>
+                <li><Link to={`/${lang}/#solutions`} className="hover:text-pinte-blue transition-colors text-left">{ui.nav.solutions}</Link></li>
+                <li><Link to={`/${lang}/about/`} className="hover:text-pinte-blue transition-colors">{ui.nav.about}</Link></li>
             </ul>
           </div>
 
@@ -191,9 +171,9 @@ const Footer: React.FC = () => {
         <div className="pt-8 border-t border-neutral-100 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-neutral-400 text-sm">{ui.footer.rights}</p>
             <div className="flex gap-8 text-sm font-medium text-neutral-500">
-              <Link to={`/${lang}/privacy`} className="hover:text-pinte-blue transition-colors">{ui.footer.privacy}</Link>
-              <Link to={`/${lang}/terms`} className="hover:text-pinte-blue transition-colors">{ui.footer.terms}</Link>
-              <a href="#" className="hover:text-pinte-blue transition-colors">{ui.footer.sitemap}</a>
+              <Link to={`/${lang}/privacy/`} className="hover:text-pinte-blue transition-colors">{ui.footer.privacy}</Link>
+              <Link to={`/${lang}/terms/`} className="hover:text-pinte-blue transition-colors">{ui.footer.terms}</Link>
+              <a href="/sitemap.xml" className="hover:text-pinte-blue transition-colors">{ui.footer.sitemap}</a>
             </div>
         </div>
       </div>

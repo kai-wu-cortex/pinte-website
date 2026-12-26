@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { photoProps } from '../services/productImages';
 import { CatalogItem, UILabels } from '../types';
 import { 
   ArrowLeft, 
@@ -15,15 +16,17 @@ import {
   FileText,
   ImageIcon
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import QuoteRequest from './QuoteRequest';
 
 interface ItemDetailViewProps {
   item: CatalogItem;
-  onBack: () => void;
+  backTo: string;
+  lang: 'cn' | 'en';
   ui?: UILabels;
 }
 
-const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => {
+const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, backTo, lang, ui }) => {
   const [showQuote, setShowQuote] = useState(false);
   const [activeTab, setActiveTab] = useState<'specs' | 'apps'>('specs');
 
@@ -37,7 +40,8 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
       applications: "Applications",
       tabs: { specs: "Specs", apps: "Apps" }
   };
-  const isCn = t.techSpecs.includes('规格') || t.applications.includes('应用');
+  const isCn = lang === 'cn';
+  const cold = item.id === 'PC-Cold';
   const labels = {
     substrates: isCn ? '适用底材' : 'Compatible Substrates',
     colors: isCn ? '颜色与效果' : 'Colors and Effects',
@@ -74,15 +78,15 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
       {/* Navigation Header */}
       <div className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-100">
         <div className="max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between">
-           <button 
-            onClick={onBack}
+           <Link
+            to={backTo}
             className="flex items-center gap-2 text-neutral-600 hover:text-pinte-blue font-medium transition-colors"
             >
              <ArrowLeft size={20} />
              <span>{t.backToList}</span>
-           </button>
+           </Link>
            <span className="font-bold text-neutral-400 text-sm uppercase tracking-widest hidden md:block">
-             Product Detail
+             {isCn ? '产品详情' : 'Product Detail'}
            </span>
            <button 
              data-quote-click
@@ -101,7 +105,7 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
             {/* Image */}
             <div className="relative aspect-square lg:aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-neutral-200 group">
                 <img
-                    src={item.image}
+                    {...photoProps(item.image, '(min-width: 1024px) 50vw, 100vw')}
                     alt={item.imageAlt || item.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="eager"
@@ -121,12 +125,12 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
 
             {/* Content */}
             <div>
-                <p className="text-sm font-bold text-neutral-400 tracking-widest uppercase mb-2">Product Detail</p>
+                <p className="text-sm font-bold text-neutral-400 tracking-widest uppercase mb-2">{isCn ? '产品详情' : 'Product Detail'}</p>
                 <h1 className="text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-4 leading-tight">
                     {item.name}
                 </h1>
                 <p className="text-xl text-neutral-500 font-medium mb-8">
-                    {item.subtitle || "High Performance Foil Series"}
+                    {item.subtitle || item.id}
                 </p>
                 <div className="prose prose-neutral text-neutral-600 leading-relaxed mb-8">
                     {item.description}
@@ -172,8 +176,7 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
             </div>
 
             <div className="bg-white rounded-[3rem] border border-neutral-100 shadow-xl shadow-neutral-100/50 p-8 md:p-12">
-                {activeTab === 'specs' && (
-                    <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+                <div hidden={activeTab !== 'specs'} className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                             {/* Params Table */}
                             <div>
@@ -189,7 +192,7 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
                                     ))}
                                     {/* Default param if none */}
                                     {(!item.params || item.params.length === 0) && (
-                                        <p className="text-neutral-400 italic">No detailed parameters.</p>
+                                        <p className="text-neutral-400 italic">{isCn ? '请按实际应用确认规格。' : 'Confirm specifications for the intended use.'}</p>
                                     )}
                                 </div>
                             </div>
@@ -197,7 +200,7 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
                             {/* Temperature or Extra Info */}
                             <div className="bg-neutral-50 rounded-3xl p-8">
                                 <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
-                                    <Thermometer className="text-pinte-blue"/> {t.tempRec}
+                                    <Thermometer className="text-pinte-blue"/> {cold ? (isCn ? '冷烫工艺' : 'Cold transfer') : t.tempRec}
                                 </h3>
                                 {item.temp ? (
                                     <div className="space-y-6">
@@ -220,11 +223,17 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
                                             </div>
                                         </div>
                                         <p className="text-xs text-neutral-400 mt-4 leading-relaxed">
-                                            * {labels.note}
+                                            * <Link to={`/${lang}/guides/hot-stamping-sampling-checklist/`}>{labels.note}</Link>
                                         </p>
                                     </div>
                                 ) : (
-                                    <p className="text-neutral-500">Contact sales for Technical Datasheet (TDS).</p>
+                                    <p className="text-neutral-500">
+                                        {cold ? (
+                                            <Link to={`/${lang}/guides/uv-cold-foil-troubleshooting/`}>
+                                                {isCn ? '使用冷烫试机表确认胶型、固化顺序、车速与剥离效果。' : 'Use the UV cold foil trial sheet to check adhesive, cure sequence, speed and release.'}
+                                            </Link>
+                                        ) : (isCn ? '请向销售人员索取技术资料。' : 'Contact sales for a technical data sheet.')}
+                                    </p>
                                 )}
                             </div>
                         </div>
@@ -299,10 +308,8 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
                           </div>
                         )}
                     </div>
-                )}
 
-                {activeTab === 'apps' && (
-                    <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+                <div hidden={activeTab !== 'apps'} className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                         <h3 className="text-xl font-bold mb-8 text-center">{t.applications}</h3>
                         <div className="flex flex-wrap justify-center gap-4">
                             {item.applications?.map((app, i) => (
@@ -329,7 +336,6 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
                           </div>
                         ) : null}
                     </div>
-                )}
             </div>
         </div>
 
@@ -337,7 +343,7 @@ const ItemDetailView: React.FC<ItemDetailViewProps> = ({ item, onBack, ui }) => 
         {item.detailImage && (
             <div className="w-full rounded-[2.5rem] overflow-hidden shadow-lg shadow-blue-50 border border-neutral-100 mt-12 animate-in fade-in slide-in-from-bottom-4">
                 <img
-                    src={item.detailImage}
+                    {...photoProps(item.detailImage, '(min-width: 1200px) 1200px, 100vw')}
                     alt={`${item.name} Technical Details`}
                     className="w-full h-auto object-cover"
                     loading="lazy"

@@ -1,6 +1,7 @@
 
 import React from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { photoProps } from '../services/productImages';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ArrowLeft, CheckCircle2, Layers } from 'lucide-react';
 import { PinteLogo } from '../components/PinteLogo';
@@ -18,13 +19,18 @@ const SolutionDetail: React.FC = () => {
         <div className="min-h-screen flex items-center justify-center">
             <div className="text-center">
             <h2 className="text-2xl font-bold">Solution Not Found</h2>
-            <button onClick={() => navigate('/')} className="mt-4 text-pinte-blue underline">Back Home</button>
+            <button onClick={() => navigate(`/${lang}/`)} className="mt-4 text-pinte-blue underline">Back Home</button>
             </div>
         </div>
       );
   }
 
   const series = content.SERIES_INFO[solution.series] || content.SERIES_INFO['PK'];
+  const isCold = id === 'digital_cold';
+  const cn = lang === 'cn';
+  const worksheet = `/resources/${isCold ? 'uv-cold-foil' : 'hot-stamping'}-trial-${cn ? 'cn' : 'en'}.pdf`;
+  const guide = isCold ? 'uv-cold-foil-troubleshooting' : 'hot-stamping-troubleshooting';
+  const category = isCold ? 'DIGITAL' : solution.series;
   const canonicalUrl = `/${lang}/solutions/${solution.id}`;
   const solutionProfiles: Record<string, {
     seoTitle: string;
@@ -133,11 +139,42 @@ const SolutionDetail: React.FC = () => {
           ],
           sampleCta: 'For plastic sampling, send resin name, surface treatment, mold-release/cleaning method, artwork position, curvature and durability standard.',
         },
+    digital_cold: cn
+      ? {
+          seoTitle: '数码冷烫与丝印冷烫：UV 胶、设备和样卷怎么配',
+          meta: '数码冷烫和丝印冷烫如何选膜？比较 MGI、Scodix、丝印和柔印的胶图、压合与固化要求，下载试机表检查针孔、掉金和叠印。',
+          answer: '数码增效先确认设备型号、聚合物和打印模式；丝印先看网版和胶图能否保住反白细节；柔印还要记录网纹辊和线速度。三条路线都要用实际面材复核转移、剥离与后道耐磨，不能只凭金银色号换膜。',
+          substrateRows: [
+            { substrate: '数码增效纸盒', foil: '按机型试配数码箔', risk: '胶层高度与离型不匹配', test: '核对打印模式和聚合物，实地与小字同版测试' },
+            { substrate: '丝印局部 UV', foil: 'PC-Cold 试样', risk: '胶图扩张，细节粘连', test: '对照网版、胶图和剥离后的反白间隙' },
+            { substrate: '卷筒标签', foil: '适配该固化路径的冷烫箔', risk: '提速或复卷后转移不稳', test: '同幅左中右取样，记录实测曝光与叠印附着' },
+          ],
+          issueRows: [
+            { issue: '只在提速后缺金', cause: '接触、供胶或曝光随线速改变', action: '基准速度与计划速度交替复测，分别核对胶图和实测曝光' },
+            { issue: '叠印掉色但金属仍在', cause: '油墨和箔面结合不佳', action: '比较叠印与未叠印样，复核油墨、光油及固化条件' },
+          ],
+          sampleCta: '请提供设备型号、胶或聚合物型号、印刷面材、运行速度、图稿和叠印要求。',
+        }
+      : {
+          seoTitle: 'Digital vs Screen Cold Foil: UV Adhesive and Press Trials',
+          meta: 'Match cold foil to digital, screen or flexo equipment. Test adhesive coverage, UV exposure and overprint on labels or cartons with a printable trial sheet.',
+          answer: 'For digital embellishment, start with the machine model, polymer and print mode. For screen printing, check the stencil and open gaps in the adhesive image. For flexo, record the anilox and line speed. Test release and rub resistance on the finished pack before ordering by colour.',
+          substrateRows: [
+            { substrate: 'Digital carton', foil: 'Machine-matched digital grade', risk: 'Polymer height or release mismatch', test: 'Compare a solid and fine type using the intended print mode and polymer' },
+            { substrate: 'Screen-printed spot UV', foil: 'PC-Cold trial', risk: 'Adhesive spreads into fine gaps', test: 'Compare reverse lines in the stencil, adhesive image and finished transfer' },
+            { substrate: 'Roll label', foil: 'Cold foil qualified for the cure path', risk: 'Transfer changes at speed or after rewind', test: 'Retain three lanes, measured exposure and overprint adhesion results' },
+          ],
+          issueRows: [
+            { issue: 'Voids at higher speed', cause: 'Contact, adhesive delivery or exposure changes', action: 'Alternate the reference and target speeds. Compare the adhesive image and measured exposure separately.' },
+            { issue: 'Ink rubs off, metal remains', cause: 'Ink adhesion to the foil topcoat', action: 'Retain overprinted and bare patches. Review the ink, varnish and cure conditions.' },
+          ],
+          sampleCta: 'Send the press model, adhesive or polymer code, face stock, speed, artwork and any overprint requirements.',
+        },
     plastic_surface: lang === 'cn'
       ? {
-          seoTitle: '塑料表面烫金膜解决方案｜PP、PVC、PET、ABS 塑胶件热烫',
+          seoTitle: '塑料件烫金不牢怎么办？PP、ABS、PVC 附着力排查',
           meta: '塑料表面烫金膜选型和故障排查，覆盖 PP、PVC、PET、ABS、亚克力、耐酒精、耐刮、表面处理和样品测试。',
-          answer: '塑料表面烫金应把底材树脂、表面处理、耐性测试和设备类型放在颜色之前确认。PP、PE 低表面能风险高，ABS 和 PS 相对容易但仍需测试耐酒精和耐刮。最终参数必须通过真实部件打样确认。',
+          answer: '瓶盖只有一侧缺字，先查治具与局部接触；整片冷却后才起翘，再对比型号和实际表面，包括喷漆、底涂。装配前留一份样品，区分初始附着问题和旋盖线上的磨损。',
           substrateRows: [
             { substrate: 'ABS / PS / 亚克力', foil: 'PC 塑胶热烫膜', risk: '耐酒精和刮擦不达标', test: '百格、酒精擦拭、耐刮、耐磨' },
             { substrate: 'PP / PE', foil: 'PC 膜 + 表面处理', risk: '附着弱、边缘翘起', test: '表面能、底涂/火焰/电晕后附着' },
@@ -151,9 +188,9 @@ const SolutionDetail: React.FC = () => {
           sampleCta: '请提供塑料材质、表面处理、部件照片、图案文件、机器类型和耐性验收标准。',
         }
       : {
-          seoTitle: 'Hot Stamping Foil for Plastic Surfaces: PP, PVC, PET, ABS and Acrylic Parts',
-          meta: 'Plastic surface hot stamping foil selection and troubleshooting for PP, PVC, PET, ABS and acrylic parts, covering alcohol resistance, scratch resistance, surface treatment and sampling.',
-          answer: 'For plastic surface stamping, confirm resin type, surface treatment, durability tests, and machine type before color. PP and PE carry higher low-surface-energy risk. ABS and PS are usually easier, but alcohol and scratch resistance still need testing. Final parameters must be confirmed on real molded parts.',
+          seoTitle: 'Hot Stamping on Plastic: Fix Peeling on PP, ABS and PVC',
+          meta: 'Foil lifting on plastic caps? Check part support, surface treatment and foil grade. Compare adhesion, rub and alcohol wipe tests on real moulded parts.',
+          answer: 'If only one edge of a cap is missing, check the fixture and local contact first. If the whole image lifts after cooling, compare the foil grade and actual surface, including paint or primer. Keep a sample before assembly to separate initial adhesion from wear on the capping line.',
           substrateRows: [
             { substrate: 'ABS / PS / acrylic', foil: 'PC plastic hot stamping foil', risk: 'Alcohol and scratch resistance failure', test: 'Cross-cut, alcohol wipe, scratch and rub tests' },
             { substrate: 'PP / PE', foil: 'PC foil plus surface treatment', risk: 'Weak adhesion and edge lifting', test: 'Surface energy and adhesion after primer/flame/corona treatment' },
@@ -168,7 +205,7 @@ const SolutionDetail: React.FC = () => {
         },
   };
   const profile = solutionProfiles[solution.id] || {
-    seoTitle: `${solution.title} Hot Stamping Foil Application Solution`,
+    seoTitle: cn ? solution.title : `${solution.title} | Hot Stamping Foil`,
     meta: solution.description,
     answer: solution.description,
     substrateRows: [
@@ -181,8 +218,8 @@ const SolutionDetail: React.FC = () => {
   };
   const solutionKeywords = [
     solution.title,
-    `${solution.title} hot stamping foil`,
-    'hot stamping foil solution',
+    isCold ? 'UV cold foil transfer' : `${solution.title} hot stamping foil`,
+    isCold ? 'screen printing cold foil' : 'hot stamping foil solution',
     'packaging foil supplier',
     'PINTE',
     'Dongguan China',
@@ -194,7 +231,8 @@ const SolutionDetail: React.FC = () => {
     name: solution.title,
     description: profile.meta,
     image: solution.img,
-    serviceType: 'Hot stamping foil application solution',
+    serviceType: isCold ? 'Digital and screen cold foil transfer' : 'Hot stamping foil application solution',
+    subjectOf: { '@type': 'DigitalDocument', url: `https://www.pintecl.com${worksheet}`, encodingFormat: 'application/pdf' },
     provider: {
       '@type': 'Organization',
       name: 'PINTE 品特',
@@ -232,7 +270,7 @@ const SolutionDetail: React.FC = () => {
        <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-100">
          <div className="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between">
             <button 
-             onClick={() => navigate('/')}
+             onClick={() => navigate(`/${lang}/`)}
              className="flex items-center gap-2 text-neutral-600 hover:text-pinte-blue font-medium transition-colors"
             >
               <ArrowLeft size={20} />
@@ -253,12 +291,12 @@ const SolutionDetail: React.FC = () => {
                        <div>
                            <p className="text-pinte-blue text-sm font-bold tracking-widest uppercase mb-2">Core Technology</p>
                            <h1 className="text-4xl font-display font-bold text-blue-600 leading-tight">
-                               {series.title}
+                               {isCold ? (cn ? '数码与丝印冷烫' : 'Digital and Screen Cold Foil') : id === 'plastic_surface' ? (cn ? '塑料件烫金与附着力排查' : 'Hot Stamping on Plastic') : solution.title}
                            </h1>
                        </div>
                        <div className="bg-white p-8 rounded-3xl border border-neutral-100 shadow-sm">
                            <ul className="space-y-6">
-                               {series.features.map((feature, idx) => (
+                               {(isCold ? content.PRODUCT_DATA.DIGITAL.features.map(item => item.title) : series.features).map((feature, idx) => (
                                    <li key={idx} className="flex items-center gap-4 group">
                                        <div className="w-6 h-6 rounded-full border-2 border-neutral-200 flex items-center justify-center text-transparent group-hover:border-pinte-blue group-hover:bg-pinte-blue group-hover:text-white transition-all">
                                            <CheckCircle2 size={14} />
@@ -273,14 +311,16 @@ const SolutionDetail: React.FC = () => {
                        <div className="bg-white p-6 rounded-3xl border border-neutral-100 shadow-sm relative overflow-hidden group">
                            <p className="font-bold text-neutral-900 mb-4 flex items-center gap-2">
                                <Layers size={18} className="text-pinte-blue"/>
-                               <span>Standard Roll产品图样</span>
+                               <span>{cn ? '样卷与色卡' : 'Foil samples'}</span>
                            </p>
                            <div className="aspect-[4/3] rounded-2xl overflow-hidden">
-                               <img src={series.rollImg} alt="Foil Roll" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+                               <img {...photoProps(series.rollImg, '(min-width: 1024px) 36vw, 100vw')} alt={`${solution.title} ${cn ? '样卷' : 'foil sample'}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
                            </div>
                            <div className="mt-4 text-sm text-neutral-500">
-                               <p>60+ Colors Available<br/>超100+色卡可供选择</p>
-                               <p className="text-xs opacity-70 mt-1">100% Imported Material, 100% Self-developed Formula<br/>100% 进口原材料，100% 自研配方</p>
+                               <p>{cn ? '以实物签样确认颜色与光泽。' : 'Approve colour and gloss against a physical sample.'}</p>
+                               <p className="text-xs opacity-70 mt-1">
+                                 <Link to={`/${lang}/products/foils/`}>{cn ? '查看电子色卡' : 'View the colour chart'}</Link>
+                               </p>
                            </div>
                        </div>
                    </div>
@@ -289,7 +329,7 @@ const SolutionDetail: React.FC = () => {
                <div className="lg:w-2/3">
                     <div className="space-y-12">
                         <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-neutral-200 group">
-                            <img src={solution.img} alt={solution.title} className="w-full h-[500px] lg:h-[700px] object-cover"/>
+                            <img {...photoProps(solution.img, '(min-width: 1024px) 50vw, 100vw')} alt={solution.title} className="w-full h-[500px] lg:h-[700px] object-cover"/>
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90"></div>
                             <div className="absolute bottom-0 left-0 p-8 md:p-12 text-white">
                                 <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 leading-tight">{solution.title}</h2>
@@ -315,27 +355,35 @@ const SolutionDetail: React.FC = () => {
                                 )}
                             </div>
                             <div className="bg-pinte-blue text-white p-8 rounded-3xl flex flex-col justify-center items-center text-center">
-                                <h3 className="font-bold text-xl mb-2">{ui.solutions.getDatasheet}</h3>
-                                <p className="text-white/80 text-sm mb-6">Download the technical datasheet.</p>
+                                <h3 className="font-bold text-xl mb-2">{cn ? (isCold ? 'UV 冷烫试机记录表' : '热烫打样记录表') : (isCold ? 'UV cold foil trial sheet' : 'Hot stamping trial sheet')}</h3>
+                                <p className="text-white/80 text-sm mb-6">{cn ? '记录基准样、单项调整和复测结果。' : 'Record a baseline, one change and the repeat trial.'}</p>
                                 <a 
-                                  href="https://s3plus.meituan.net/opapisdk/op_ticket_1_5677168484_1766806720196_qdqqd_1guxxu.pdf"
+                                  href={worksheet}
+                                  download
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="bg-white text-pinte-blue px-6 py-2.5 rounded-full font-bold hover:bg-neutral-100 transition-colors inline-block"
                                 >
-                                    {ui.solutions.downloadPdf}
+                                    {cn ? '下载 PDF' : 'Download PDF'}
                                 </a>
                             </div>
                         </div>
                         <section className="bg-white p-8 rounded-3xl border border-neutral-100">
                             <p className="text-sm font-bold tracking-widest uppercase text-pinte-blue mb-3">
-                                {lang === 'cn' ? '采购选型建议' : 'Buyer Selection Answer'}
+                                <Link to={`/${lang}/guides/${guide}/`}>
+                                  {cn ? (isCold ? '冷烫故障排查' : '热烫故障排查') : (isCold ? 'Cold foil troubleshooting' : 'Hot stamping troubleshooting')}
+                                </Link>
                             </p>
                             <h2 className="text-2xl md:text-3xl font-display font-bold text-neutral-950 mb-4">
                                 {lang === 'cn' ? `${solution.title} 怎么选膜` : `How to Choose Foil for ${solution.title}`}
                             </h2>
                             <p className="text-neutral-700 leading-relaxed text-lg">
-                                {profile.answer}
+                                {profile.answer}{' '}
+                                {category in content.PRODUCT_DATA && (
+                                  <Link className="text-pinte-blue underline" to={`/${lang}/products/category/${category}/`}>
+                                    {content.PRODUCT_DATA[category as keyof typeof content.PRODUCT_DATA].name}
+                                  </Link>
+                                )}
                             </p>
                         </section>
 
@@ -391,13 +439,13 @@ const SolutionDetail: React.FC = () => {
                                 <h2 className="text-2xl font-bold mb-3">{lang === 'cn' ? '打样前请提供这些资料' : 'Send These Details Before Sampling'}</h2>
                                 <p className="text-white/85 leading-relaxed max-w-2xl">{profile.sampleCta}</p>
                             </div>
-                            <button
+                            <Link
                               data-quote-click
-                              onClick={() => navigate(`/${lang}/quote`)}
+                              to={`/${lang}/quote/`}
                               className="shrink-0 rounded-full bg-white px-6 py-3 font-bold text-pinte-blue hover:bg-neutral-100 transition-colors"
                             >
                                 {lang === 'cn' ? '提交样品需求' : 'Request Sample Support'}
-                            </button>
+                            </Link>
                         </section>
                     </div>
                </div>

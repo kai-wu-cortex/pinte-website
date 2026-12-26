@@ -1,43 +1,32 @@
 
 import React from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import ItemDetailView from '../components/ItemDetailView';
 import { useLanguage } from '../contexts/LanguageContext';
-import { ProductId, CatalogItem } from '../types';
 import SEOMeta from '../components/SEOMeta';
-import { mergeProductSeoProfile } from '../data/productSeoProfiles';
+import { findCatalogItem, mergeProductSeoProfile } from '../data/productSeoProfiles';
 
 const ProductItem: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { content, ui, lang } = useLanguage();
-  const navigate = useNavigate();
+  const selection = id && findCatalogItem(content.CATALOG_DATA, id);
+  const cn = lang === 'cn';
 
-  // Find item
-  let selectedItem: CatalogItem | undefined;
-  let selectedSeriesId: ProductId | undefined;
-  for (const catId of Object.keys(content.CATALOG_DATA)) {
-      const found = content.CATALOG_DATA[catId as ProductId].find(i => i.id === id);
-      if (found) {
-          selectedItem = found;
-          selectedSeriesId = catId as ProductId;
-          break;
-      }
-  }
-
-  if (!selectedItem) {
+  if (!selection) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold">Product Not Found</h2>
-          <button onClick={() => navigate('/products')} className="mt-4 text-pinte-blue underline">Back to Catalog</button>
+          <h2 className="text-2xl font-bold">{cn ? '未找到该产品' : 'Product Not Found'}</h2>
+          <Link to={`/${lang}/products/`} className="mt-4 text-pinte-blue underline">{ui.products.backToList}</Link>
         </div>
       </div>
     );
   }
 
-  const enrichedItem = mergeProductSeoProfile(selectedItem, lang === 'cn' ? 'cn' : 'en');
-  const description = enrichedItem.content || enrichedItem.description;
-  const selectedSeries = selectedSeriesId ? content.PRODUCT_DATA[selectedSeriesId] : undefined;
+  const { item, seriesId } = selection;
+  const enrichedItem = mergeProductSeoProfile(item, cn ? 'cn' : 'en');
+  const description = enrichedItem.description;
+  const selectedSeries = content.PRODUCT_DATA[seriesId];
   const canonicalUrl = `/${lang}/products/item/${enrichedItem.id}`;
   const keywords = [
     enrichedItem.name,
@@ -45,7 +34,7 @@ const ProductItem: React.FC = () => {
     ...(enrichedItem.tags || []),
     ...(enrichedItem.compatibleSubstrates || []),
     ...(enrichedItem.colors || []),
-    'hot stamping foil',
+    selectedSeries.name,
     'PINTE',
     'Dongguan China',
   ].filter(Boolean) as string[];
@@ -67,96 +56,41 @@ const ProductItem: React.FC = () => {
       url: 'https://www.pintecl.com',
       logo: 'https://www.pintecl.com/logo.svg',
     },
-    category: enrichedItem.subtitle || 'Hot Stamping Foil',
+    category: selectedSeries.name,
     material: enrichedItem.compatibleSubstrates?.join(', ') || enrichedItem.tags?.join(', '),
     url: `https://www.pintecl.com${canonicalUrl}/`,
     additionalProperty: [
-      ...(enrichedItem.params || selectedSeries?.params || []).map((param) => ({
-        '@type': 'PropertyValue',
-        name: param.label,
-        value: param.value,
+      ...[...(enrichedItem.params || []), ...(enrichedItem.technicalParameters || [])].map(({ label, value }) => ({
+        '@type': 'PropertyValue', name: label, value,
       })),
-      ...(enrichedItem.temp || selectedSeries?.temp
-        ? [
-            {
-              '@type': 'PropertyValue',
-              name: 'Recommended flat stamping temperature',
-              value: (enrichedItem.temp || selectedSeries?.temp)?.flat,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Recommended round stamping temperature',
-              value: (enrichedItem.temp || selectedSeries?.temp)?.round,
-            },
-          ]
-        : []),
-      ...(enrichedItem.compatibleSubstrates?.length
-        ? [{
-            '@type': 'PropertyValue',
-            name: 'Compatible substrates',
-            value: enrichedItem.compatibleSubstrates.join(', '),
-          }]
-        : []),
-      ...(enrichedItem.colors?.length
-        ? [{
-            '@type': 'PropertyValue',
-            name: 'Colors and effects',
-            value: enrichedItem.colors.join(', '),
-          }]
-        : []),
-      ...(enrichedItem.processes?.length
-        ? [{
-            '@type': 'PropertyValue',
-            name: 'Supported processes',
-            value: enrichedItem.processes.join(', '),
-          }]
-        : []),
-      ...(enrichedItem.qualityTests?.length
-        ? [{
-            '@type': 'PropertyValue',
-            name: 'Quality tests',
-            value: enrichedItem.qualityTests.join(', '),
-          }]
-        : []),
-      ...(enrichedItem.technicalParameters?.length
-        ? enrichedItem.technicalParameters.map((param) => ({
-            '@type': 'PropertyValue',
-            name: param.label,
-            value: param.value,
-          }))
-        : []),
-      ...(selectedSeries?.substrates?.length
-        ? [{
-            '@type': 'PropertyValue',
-            name: 'Series substrates',
-            value: selectedSeries.substrates.join(', '),
-          }]
-        : []),
-      ...((enrichedItem.applications || selectedSeries?.applications)?.length
-        ? [{
-            '@type': 'PropertyValue',
-            name: 'Typical applications',
-            value: (enrichedItem.applications || selectedSeries?.applications || []).join(', '),
-          }]
-        : []),
-      {
-        '@type': 'PropertyValue',
-        name: 'Sample and quotation policy',
-        value: enrichedItem.samplePolicy || 'Color cards, sample rolls, slitting options, and substrate-based model recommendations are available before bulk orders.',
-      },
-      {
-        '@type': 'PropertyValue',
-        name: 'MOQ',
-        value: enrichedItem.moq || 'MOQ depends on color, finish, roll width, and customization scope.',
-      },
+      ...[
+        [cn ? '适用底材' : 'Compatible substrates', enrichedItem.compatibleSubstrates],
+        [cn ? '颜色与效果' : 'Colors and effects', enrichedItem.colors],
+        [cn ? '适用工艺' : 'Supported processes', enrichedItem.processes],
+        [cn ? '质量测试' : 'Quality tests', enrichedItem.qualityTests],
+        [cn ? '应用场景' : 'Typical applications', enrichedItem.applications],
+        [cn ? '样品政策' : 'Sample policy', enrichedItem.samplePolicy],
+        ['MOQ', enrichedItem.moq],
+        [cn ? '定制周期' : 'Custom lead time', enrichedItem.customizationLeadTime],
+      ].filter(([, value]) => value?.length).map(([name, value]) => ({
+        '@type': 'PropertyValue', name, value: Array.isArray(value) ? value.join(cn ? '、' : ', ') : value,
+      })),
     ],
     sku: enrichedItem.id,
   };
+  const faqSchema = enrichedItem.faqs?.length ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: enrichedItem.faqs.map(({ question, answer }) => ({
+      '@type': 'Question', name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  } : null;
   return (
     <>
       <SEOMeta
-        title={`${enrichedItem.name} | PINTE Hot Stamping Foil`}
-        description={description.slice(0, 155)}
+        title={`${enrichedItem.name} | ${cn ? '品特' : 'PINTE'}`}
+        description={description}
         keywords={keywords}
         image={enrichedItem.image}
         url={canonicalUrl}
@@ -166,9 +100,11 @@ const ProductItem: React.FC = () => {
       <script type="application/ld+json">
         {JSON.stringify(productSchema)}
       </script>
+      {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
       <ItemDetailView
         item={enrichedItem}
-        onBack={() => navigate(-1)}
+        backTo={`/${lang}/products/category/${seriesId}/`}
+        lang={cn ? 'cn' : 'en'}
         ui={ui}
       />
     </>
