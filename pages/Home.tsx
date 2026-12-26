@@ -26,7 +26,8 @@ const NumberTicker = ({
   duration = 2000,
   textClassName = "text-3xl md:text-4xl text-neutral-900" 
 }: any) => {
-  const [count, setCount] = useState(0);
+  const finalNumber = Number.parseInt(targetValue.replace(/,/g, ''), 10) || 0;
+  const [count, setCount] = useState(() => typeof window === 'undefined' ? finalNumber : 0);
   const elementRef = useRef<HTMLDivElement>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
   
@@ -39,7 +40,6 @@ const NumberTicker = ({
     Award
   };
   const Icon = iconName ? ICON_MAP[iconName] : null;
-  const finalNumber = parseInt(targetValue.replace(/,/g, '').replace(/\+/g, '')) || 0;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -70,7 +70,7 @@ const NumberTicker = ({
   }, [hasAnimated, finalNumber, duration]);
 
   return (
-    <div ref={elementRef} className="text-center group">
+    <div ref={elementRef} data-nosnippet="" className="text-center group">
       {Icon && (
         <div className="flex justify-center mb-4">
           <div className="w-12 h-12 bg-blue-50 text-pinte-blue rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:bg-pinte-blue group-hover:text-white">
@@ -79,7 +79,7 @@ const NumberTicker = ({
         </div>
       )}
       <div className={`font-display font-bold mb-2 tracking-tight ${textClassName}`}>
-        {count.toLocaleString()}{suffix}
+        {iconName === 'Building2' ? count : count.toLocaleString('en-US')}{suffix}
       </div>
       {label && <p className="text-sm font-medium text-neutral-500 uppercase tracking-widest">{label}</p>}
     </div>
@@ -87,7 +87,7 @@ const NumberTicker = ({
 };
 
 const MatrixText = ({ targetText, label, icon: Icon }: any) => {
-  const [displayText, setDisplayText] = useState('');
+  const [displayText, setDisplayText] = useState(() => typeof window === 'undefined' ? targetText : '');
   const elementRef = useRef<HTMLDivElement>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
   const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*';
@@ -376,7 +376,7 @@ const Home: React.FC = () => {
                     <NumberTicker targetValue="28+" suffix="+" duration={2500} textClassName="text-7xl lg:text-8xl text-pinte-blue leading-none" />
                     <div className="flex flex-col"><span className="text-xl font-bold text-neutral-900">YEARS</span><span className="text-neutral-400 text-sm">{ui.about.yearsExp}</span></div>
                 </div>
-                <div className="text-s text-neutral-500 leading-relaxed text-justify opacity-80 group-hover:opacity-100 transition-opacity" dangerouslySetInnerHTML={{__html: ui.about.history}} />
+                <div data-nosnippet="" className="text-s text-neutral-500 leading-relaxed text-justify opacity-80 group-hover:opacity-100 transition-opacity" dangerouslySetInnerHTML={{__html: ui.about.history}} />
               </div>
            </div>
         </div>

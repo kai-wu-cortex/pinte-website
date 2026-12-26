@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEOMeta, { generateBreadcrumbSchema } from '../components/SEOMeta';
-import { getGeneratedGuide, type GeneratedGuideRecord } from '../data/guideContent';
+import type { GeneratedGuideRecord, GuideSummary } from '../data/guideContent';
 import { getGeoGuide, guideCustomerText, type GuideLang } from '../data/geoGuides';
 import { CONTENT_EN, CONTENT_ZH } from '../data/content';
 import { resolveGuideImageAsset, resolveGuideInlineImageAssets } from '../data/guideImages';
@@ -13,6 +13,7 @@ const SITE_URL = 'https://www.pintecl.com';
 interface LongFormGuideProps {
   guide: GeneratedGuideRecord;
   lang: GuideLang;
+  summaries: readonly GuideSummary[];
 }
 
 const absoluteUrl = (value: string) => {
@@ -34,7 +35,7 @@ const isValidSourceUrl = (value: string) => {
   }
 };
 
-const LongFormGuide: React.FC<LongFormGuideProps> = ({ guide, lang }) => {
+const LongFormGuide: React.FC<LongFormGuideProps> = ({ guide, lang, summaries }) => {
   const bodyRef = React.useRef<HTMLDivElement>(null);
   const isChinese = lang === 'cn';
   const canonicalPath = `/${lang}/guides/${guide.slug}/`;
@@ -48,23 +49,13 @@ const LongFormGuide: React.FC<LongFormGuideProps> = ({ guide, lang }) => {
   const relatedGuidesTitle = isChinese ? '相关指南' : 'Related guides';
   const viewProductLabel = isChinese ? '查看产品' : 'View product';
   const readGuideLabel = isChinese ? '阅读指南' : 'Read guide';
-  const fallbackImage = resolveGuideImageAsset({
-    slug: guide.slug,
-    cluster: guide.cluster,
-    intent: guide.intent,
-    primaryKeyword: guide.primaryKeyword,
-  });
-  const inlineImages = resolveGuideInlineImageAssets({
-    slug: guide.slug,
-    cluster: guide.cluster,
-    intent: guide.intent,
-    primaryKeyword: guide.primaryKeyword,
-  });
+  const fallbackImage = resolveGuideImageAsset(guide.slug);
+  const inlineImages = resolveGuideInlineImageAssets(guide.slug, guide.heroImage);
   const visualImage = guide.heroImage
     ? {
       src: guide.heroImage,
       width: 1200,
-      height: 630,
+      height: 675,
       alt: guide.heroAlt || guide.title,
       caption: guide.heroAlt || guide.description,
     }
@@ -88,7 +79,7 @@ const LongFormGuide: React.FC<LongFormGuideProps> = ({ guide, lang }) => {
     }];
   });
   const relatedGuides = guide.relatedGuides.flatMap((slug) => {
-    const generatedGuide = getGeneratedGuide(slug, lang);
+    const generatedGuide = summaries.find(summary => summary.slug === slug && summary.lang === lang);
     if (generatedGuide) {
       return [{ slug, title: generatedGuide.title }];
     }
@@ -111,10 +102,8 @@ const LongFormGuide: React.FC<LongFormGuideProps> = ({ guide, lang }) => {
       '@type': 'Organization',
       name: guide.author,
     },
-    reviewedBy: {
-      '@type': 'Organization',
-      name: guide.reviewer,
-    },
+    publisher: { '@type': 'Organization', name: 'PINTE', url: SITE_URL },
+    citation: safeSources.map(source => source.url),
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': canonicalUrl,
@@ -164,7 +153,7 @@ const LongFormGuide: React.FC<LongFormGuideProps> = ({ guide, lang }) => {
   return (
     <>
       <SEOMeta
-        title={guide.title}
+        title={`${guide.title} | PINTE`}
         description={guide.description}
         keywords={[guide.primaryKeyword]}
         image={visualImage.src}
@@ -209,8 +198,8 @@ const LongFormGuide: React.FC<LongFormGuideProps> = ({ guide, lang }) => {
                 <dd>{guide.author}</dd>
               </div>
               <div className="flex gap-1.5">
-                <dt>{isChinese ? '审核' : 'Reviewer'}:</dt>
-                <dd>{guide.reviewer}</dd>
+                <dt>{isChinese ? '资料来源' : 'Sources'}:</dt>
+                <dd><a href="#guide-references-title">{safeSources.length}</a></dd>
               </div>
               <div className="flex gap-1.5">
                 <dt>{isChinese ? '发布' : 'Published'}:</dt>
@@ -328,7 +317,7 @@ const LongFormGuide: React.FC<LongFormGuideProps> = ({ guide, lang }) => {
           </section>
 
           <section aria-labelledby="guide-references-title" className="py-10 border-t border-neutral-200">
-            <h2 id="guide-references-title" className="text-2xl font-bold text-neutral-950 mb-5">
+            <h2 id="guide-references-title" className="scroll-mt-24 text-2xl font-bold text-neutral-950 mb-5">
               {referencesTitle}
             </h2>
             <ol className="space-y-6">

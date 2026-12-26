@@ -4,6 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DomUtils, parseDocument } from 'htmlparser2';
 import { htmlLangAttr, type Lang } from './prerender/i18n.js';
+import guides from './data/generatedGuides.js';
+import { GEO_GUIDES, guideCustomerText } from './data/geoGuides.js';
 import { publishEditions } from './scripts/lib/blog-editions.mjs';
 import {
   buildCanonicalUrl,
@@ -126,8 +128,8 @@ function renderHead(
   <meta name="description" content="${escapeHtml(meta.description)}">
   ${meta.keywords.length ? `<meta name="keywords" content="${escapeHtml(meta.keywords.join(', '))}">` : ''}
   <meta name="author" content="${escapeHtml(blogData?.author || 'Dongguan Best Craftwork Products Co., Ltd.')}">
-  <meta name="robots" content="${meta.noIndex ? 'noindex, follow' : 'index, follow'}">
-  <meta name="googlebot" content="${meta.noIndex ? 'noindex, follow' : 'index, follow'}">
+  <meta name="robots" content="${meta.noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
+  <meta name="googlebot" content="${meta.noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
   <meta name="geo.region" content="CN-44">
   <meta name="geo.placename" content="Dongguan">
   <meta name="geo.position" content="23.0489;113.7447">
@@ -202,7 +204,16 @@ export const prerender = {
     // Work only on Vite's copy. A build must never rewrite the source cache.
     if (path.resolve(dir) !== path.resolve('dist')) throw new Error('Expected dist output');
     execFileSync(process.execPath, ['scripts/sync-blog-cache.mjs', '--fallback', '--dist'], { stdio: 'inherit' });
-    publishEditions(dir);
+    const guideLinks = new Map<string, { slug: string; title: string }>();
+    for (const guide of guides) {
+      if (guide.status === 'published') guideLinks.set(guide.topicId + ':' + guide.lang, guide);
+    }
+    for (const { slug, title } of GEO_GUIDES) {
+      for (const lang of ['en', 'cn'] as const) {
+        guideLinks.set(slug + ':' + lang, { slug, title: guideCustomerText(title[lang], lang) });
+      }
+    }
+    publishEditions(dir, guideLinks);
     execFileSync(process.execPath, ['--loader', 'ts-node/esm', 'scripts/generate-sitemap.js', '--dist'], { stdio: 'inherit' });
     prerenderSite(dir);
   },

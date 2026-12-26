@@ -1,6 +1,22 @@
 
 
-import { FoilItem } from '../types';
+import type { FoilItem } from '../types';
+
+// Some pigment entries combine a reference code and both localized swatch names.
+export function foilColorLabel(foil: FoilItem, lang: string) {
+  const color = foil.code.match(/^(\S+)\s+(.+?)（(.+?)）$/);
+  if (!color) return foil.code;
+  const [, prefix, zh, en] = color;
+  const name = lang === 'cn' ? zh : en;
+  return prefix === zh ? name : prefix + ' ' + name;
+}
+
+export function foilAlt(foil: FoilItem, lang: string, preview = false) {
+  const color = foilColorLabel(foil, lang);
+  const id = color === foil.name ? foil.name : foil.name + ' ' + color;
+  if (lang === 'cn') return '品特 ' + id + (preview ? ' 烫印效果示例' : ' 烫金膜色样');
+  return id + (preview ? ' foil stamping preview' : ' foil swatch');
+}
 
 const swatches = 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/product/';
 

@@ -5,154 +5,38 @@ slug: foil-grade-selection-fine-lines-small-type-pu-synthetic-leather-as-supplie
 status: published
 cluster: leather
 intent: substrate-selection
-title: >-
-  PU synthetic leather As-supplied or uncoated surface Flatbed or platen hot stamping Fine lines and
-  small type: foil selection guide
-description: >-
-  Covers PU synthetic leather Flatbed or platen hot stamping projects, including As-supplied or
-  uncoated surface, Fine lines and small type, sampling tests, supplier RFQ, and production
-  acceptance.
-primary_keyword: >-
-  pu synthetic leather as-supplied or uncoated surface flatbed or platen hot stamping fine lines and
-  small type: foil selection guide
-secondary_keywords:
-  - Selection
-  - Fine Lines Small Type
-  - Leather Goods Bookbinding
-  - Leather Hot
-related_products:
-  - PK
-related_guides:
-  - hot-stamping-foil-buying-guide
-  - hot-stamping-troubleshooting
+title: "Fine Foil on PU Leather: Check the Topcoat and Backing"
+description: "Reproduce a PU trim logo on the final foam and backing. Isolate a heat mark, collapsed support and unwanted foil pickup before changing the grade."
+primary_keyword: "PU leather logos"
+related_products: ["PK"]
+related_guides: ["hot-stamping-foil-buying-guide","hot-stamping-troubleshooting"]
 author: PINTE Technical Team
 reviewer: PINTE Application Engineer
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-008.avif
-hero_alt: PU synthetic leather Flatbed or platen hot stamping hot stamping foil application reference
-answer: >-
-  For PU synthetic leather, foil selection should match As-supplied or uncoated surface, Flatbed or
-  platen hot stamping, Fine lines and small type, artwork detail, and finished-package durability.
-  Final settings require sampling on the actual substrate, machine, artwork/design, and speed before
-  bulk production.
+date_modified: '2026-12-26'
+hero_image: /images/guides/source/hot-stamping-foil-multi-application-packaging-samples-1200x675.webp
+hero_alt: "Fine foil decoration on a cover, tag and paper packaging"
+answer: "PU describes a material family, not a single stamping face. A soft topcoat can gloss under the die while a compressible backing lets a small stroke sink into the surface."
 faqs:
-  - question: Can PU synthetic leather foil be ordered by color name only?
-    answer: >-
-      No. Color is only the visual target; foil choice also depends on As-supplied or uncoated
-      surface, Flatbed or platen hot stamping, artwork detail, press speed, and durability testing.
-  - question: What condition is most often missed during sampling?
-    answer: >-
-      Real surface condition and production speed are often missed. Final settings must be confirmed
-      on the actual substrate, machine, artwork/design, and speed.
-  - question: How can the RFQ get a more useful supplier answer?
-    answer: >-
-      State substrate, surface treatment, process route, target finish, artwork challenge, test
-      requirement, roll specification, and quantity; ask the supplier to return a foil family and
-      test recommendation.
+  - question: "Can a PU swatch qualify a padded bag?"
+    answer: "It can screen shade and obvious incompatibility. Confirm definition on the finished build because padding changes the contact area."
 sources:
-  - label: Foil & Specialty Effects Association
-    title: 'FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet'
-    publisher: Foil & Specialty Effects Association
-    url: >-
-      https://fsea.com/uncategorized/2020/fsea-and-paperspecs-release-print-decorating-reference-for-designers-foil-cheat-sheet/
-    summary: >-
-      Association overview confirming distinct hot foil, cold foil, toner digital foil, varnish
-      digital foil, and foil-substrate categories for designer process comparison.
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
-  - label: Foilco Limited
-    title: Foilco D4 Foil Grade Guide - Edition 1
-    publisher: Foilco Limited
-    url: 'https://www.foilco.com/app/uploads/2019/05/Grade-Guide-Booklet_E_Doc.pdf'
-    summary: >-
-      Official grade-selection guide covering finish families, typical applications, and
-      grade-dependent substrate/artwork fit. The guide itself says its information is general and
-      recommends testing and technical support.
-  - label: LEONHARD KURZ
-    title: Decoration Processes
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-world.com/en/solutions/decoration-processes/'
-    summary: >-
-      Official overview of hot stamping and related decoration processes for plastic surfaces,
-      including partial and full-surface decoration and complex geometries. It does not identify
-      PINTE grades or validate every resin.
+  - label: "Plastics Decorating"
+    title: "Foils, dies and machines for molded parts"
+    url: "https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/"
+  - label: "Foilco"
+    title: "Fine detail foiling"
+    url: "https://www.foilco.com/fine-detail-foiling/"
 ---
-## Core decision
 
-This guide is for PU synthetic leather foil projects in Leather goods and bookbinding, with attention to As-supplied or uncoated surface, Flatbed or platen hot stamping, and Fine lines and small type. Do not brief the supplier with only “bright gold,” “matte gold,” or “holographic.” The useful brief connects substrate construction, surface treatment, artwork difficulty, machine route, and finished-package testing. Final settings require sampling on the actual substrate, machine, artwork/design, and speed before bulk production.
+## Use a supported and an assembled sample
 
-## Specific scope
+Try the same emblem on an offcut with approved support and on a panel made up as sold. Keep a blank area around the logo. A halo without metallic pickup indicates a surface change; photograph it before touching or rubbing the panel.
 
-The practical buyer question is: Which foil selection checks matter for fine lines and small type on pU synthetic leather under As-supplied or uncoated surface / Flatbed or platen hot stamping / Natural and synthetic leather hot stamping / Leather goods and bookbinding / Fine lines and small type?
+## Read the narrowest gap after flexing
 
-The substrate is PU synthetic leather, the surface is As-supplied or uncoated surface, the process is Flatbed or platen hot stamping, and the application is Leather goods and bookbinding. Artwork attention: Fine lines and small type.
+Bend around the intended corner radius and inspect both ends of the stroke. Cracks at a fixed bend may require a different logo position. Film bridging two letters on a flat panel warrants a release and die-detail comparison instead.
 
-The scope is: Narrows grade selection to Fine lines and small type, PU synthetic leather, As-supplied or uncoated surface, and Flatbed or platen hot stamping. Useful working terms include Selection, Fine Lines Small Type, Leather Goods Bookbinding, Leather Hot. Reference context includes Fsea Foil Cheat Sheet, Inx Hot Cold Foil Guide, Foilco D4 Grade Guide, Kurz Decoration Processes, Kurz Hot Stamping. These details help buyers, designers, press operators, and quality teams discuss the same production risk; they do not replace job-specific sampling.
+Final settings require a trial with the actual substrate, production press, approved artwork and target speed. [Review the stamping surface on leather goods](/en/solutions/leather/)
 
-## Application context and risk
-
-- Typical substrate: PU synthetic leather
-- Surface condition: As-supplied or uncoated surface
-- Process route: Flatbed or platen hot stamping
-- Application: Leather goods and bookbinding
-- Main concern: Fine lines and small type
-- Related PINTE direction: PK hot stamping foil for paper, carton, leather, and general packaging trials
-
-If the artwork includes Fine lines and small type, keep those details in the trial area instead of judging only from a large solid block.
-
-If the same package includes large solid areas, fine lines, small type, embossing, or post-lamination handling, include those areas in the same trial. A small test on blank stock may not represent adhesion, edge definition, rub resistance, or optical consistency on the finished package.
-
-## Substrate-specific notes
-
-PU synthetic leather is mainly a topcoat and foam-layer question. It is usually more uniform than natural leather, but coating hardness, hand-feel oils, hydrolysis resistance treatment, and emboss depth can shift the stamping window. Small logos should be checked for whitening and pressure halos.
-
-PU production risk often appears after use rather than at first transfer. Wallets, bags, covers, and trim pieces may show edge lift or local whitening after abrasion, folding, sweat, or cleaning-agent exposure.
-
-## Surface and process notes
-
-As-supplied or uncoated surfaces look simple, but moisture, dusting, fiber roughness, and print preparation can change metallic coverage and edge cleanliness.
-
-Flatbed hot stamping is driven by pressure uniformity, die temperature, dwell time, and makeready. It suits paper and cartons, but fine lines, solid areas, and laminated surfaces need separate confirmation.
-
-Fine lines and small type should be tested with the real minimum type, reverse lines, and logo corners; edge cleanliness matters more than first-glance brightness.
-
-## Foil selection and sampling workflow
-
-1. Confirm that the substrate sample matches production, including coating, lamination, varnish, ink, and surface contamination risk.
-2. Confirm the Flatbed or platen hot stamping route and record temperature, pressure, dwell time, speed, web tension, or UV curing conditions as applicable.
-3. Test the difficult area from the real artwork and watch for Fine lines and small type, edge cleanliness, registration, gloss, and coverage stability.
-4. Change only one variable per trial and mark the sample with foil family, roll reference, machine route, and settings.
-5. Keep separate visual, durability-tested, and retained production samples so repeat orders can be judged against evidence instead of memory.
-
-## Acceptance checks
-
-- Production-representative substrate, machine, artwork, and speed trial
-- Controlled process-window sampling
-- Visual transfer-completeness inspection
-- Magnified edge and fine-detail inspection
-- Supplier grade selection notes and recorded pass/fail criteria
-
-Define the pass condition before testing. For example, decide whether slight edge residue is allowed after tape pull, how many rub cycles are required, and whether alcohol wiping reflects the final use case. A test without pass criteria is weak for supplier comparison and weak for batch follow-up.
-
-## Common mistakes
-
-- Choosing by color name while ignoring how As-supplied or uncoated surface and Flatbed or platen hot stamping affect adhesive and release behavior.
-- Replacing the finished package with a lab coupon, then discovering Fine lines and small type during production.
-- Changing several variables at once, which hides whether the problem came from temperature, pressure, speed, substrate, or foil grade.
-- Failing to keep approved samples and roll labels, making repeat-order color and gloss comparison subjective.
-
-## How to use the sources
-
-- Foil & Specialty Effects Association: FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet, used for process limits, test-method context, or foil grade-selection principles.
-- INX International Ink Co.: Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques, used for process limits, test-method context, or foil grade-selection principles.
-- Foilco Limited: Foilco D4 Foil Grade Guide - Edition 1, used for process limits, test-method context, or foil grade-selection principles.
-
-These references are useful for process principles and test boundaries, but they do not replace production sampling. Final purchasing decisions should be based on the actual substrate, machine, artwork, speed, and customer acceptance requirements.
+Related check: [Foil Lettering on PVC Covers: Test the Spine After Binding](/en/guides/foil-grade-selection-fine-lines-small-type-pvc-synthetic-leather-book-cover-as-supplie-0olyp5r/)

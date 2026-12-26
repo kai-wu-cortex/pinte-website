@@ -16,7 +16,7 @@
       "cn": "涂层玻璃容器细线和小文字选膜时要确认哪些条件（适用条件：底涂或增附着涂层 / 异形件滚烫 / 涂层玻璃特殊热烫 / 化妆品和个人护理包装 / 细线和小文字）？"
     },
     "related_products": [
-      "PK"
+      "PC"
     ],
     "source_keys": [
       "inx-hot-cold-foil-guide",
@@ -102882,7 +102882,7 @@
       "cn": "薄膜标签面材连续镭射纹理选膜时要确认哪些条件（适用条件：印刷冷烫胶层 / 窄幅冷烫 / 装饰性连续镭射转印 / 折叠纸盒和彩盒包装 / 连续镭射纹理）？"
     },
     "related_products": [
-      "PLPY"
+      "DIGITAL"
     ],
     "source_keys": [
       "bobst-novafoil-106-hologram",
@@ -102923,7 +102923,7 @@
     "informational_only_reason": "No confirmed PINTE product-series mapping is available yet; keep this as a qualification or buyer-education topic until evidence supports a product recommendation.",
     "related_guides": [
       "hot-foil-vs-cold-foil-vs-holographic",
-      "hot-stamping-foil-substrate-compatibility-and-compliance"
+      "uv-cold-foil-troubleshooting"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -149983,8 +149983,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-foil-vs-cold-foil-vs-holographic",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -162349,8 +162349,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-foil-vs-cold-foil-vs-holographic",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-foil-vs-cold-foil-vs-holographic"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -166537,8 +166537,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-foil-vs-cold-foil-vs-holographic",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-foil-vs-cold-foil-vs-holographic"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -209174,8 +209174,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "paper-box-packaging-hot-stamping-foil-guide",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-foil-vs-cold-foil-vs-holographic"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -209650,8 +209650,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "paper-box-packaging-hot-stamping-foil-guide",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -216595,7 +216595,7 @@
       "cn": "折叠纸盒纸板连续镭射纹理选膜时要确认哪些条件（适用条件：OPP 或 PET 覆膜 / 平压平热烫 / 纸张纸板颜料箔热烫 / 化妆品和个人护理包装 / 连续镭射纹理）？"
     },
     "related_products": [
-      "PLPY"
+      "PK"
     ],
     "source_keys": [
       "astm-d5264-98r19-abrasion",
@@ -216634,8 +216634,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "paper-box-packaging-hot-stamping-foil-guide",
-      "hot-stamping-sampling-checklist"
+      "hot-foil-vs-cold-foil-vs-holographic",
+      "paper-box-packaging-hot-stamping-foil-guide"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -289868,8 +289868,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-stamping-sampling-checklist",
-      "hot-stamping-troubleshooting"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -289937,8 +289937,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-stamping-sampling-checklist",
-      "hot-stamping-troubleshooting"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -296333,8 +296333,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-stamping-sampling-checklist",
-      "hot-stamping-troubleshooting"
+      "hot-foil-vs-cold-foil-vs-holographic",
+      "hot-stamping-sampling-checklist"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -312899,8 +312899,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-stamping-sampling-checklist",
-      "hot-stamping-troubleshooting"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -313253,8 +313253,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-stamping-sampling-checklist",
-      "hot-stamping-troubleshooting"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -313322,8 +313322,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-stamping-sampling-checklist",
-      "hot-stamping-troubleshooting"
+      "uv-cold-foil-troubleshooting",
+      "hot-foil-vs-cold-foil-vs-holographic"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -313391,8 +313391,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-stamping-sampling-checklist",
-      "hot-stamping-troubleshooting"
+      "uv-cold-foil-troubleshooting",
+      "hot-foil-vs-cold-foil-vs-holographic"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -313745,8 +313745,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-stamping-sampling-checklist",
-      "hot-stamping-troubleshooting"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -314441,8 +314441,8 @@
     ],
     "score": 556,
     "related_guides": [
-      "hot-stamping-sampling-checklist",
-      "hot-stamping-troubleshooting"
+      "uv-cold-foil-troubleshooting",
+      "hot-foil-vs-cold-foil-vs-holographic"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -399052,8 +399052,8 @@
     ],
     "score": 420,
     "related_guides": [
-      "hot-foil-vs-cold-foil-vs-holographic",
-      "hot-stamping-foil-buying-guide"
+      "uv-cold-foil-troubleshooting",
+      "hot-foil-vs-cold-foil-vs-holographic"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -403617,7 +403617,8 @@
       "cn": "纸质标签面材应选择窄幅冷烫还是平压平热烫（适用条件：UV 或 LED-UV 油墨层 / 窄幅冷烫 / 装饰性连续镭射转印）？"
     },
     "related_products": [
-      "PK"
+      "PK",
+      "DIGITAL"
     ],
     "source_keys": [
       "fsea-foil-cheat-sheet",
@@ -428395,8 +428396,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-foil-buying-guide",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -428459,8 +428460,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-foil-buying-guide",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -476530,8 +476531,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -476646,8 +476647,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -476765,8 +476766,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -476825,8 +476826,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -476944,8 +476945,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -477004,8 +477005,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -477612,8 +477613,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -478220,8 +478221,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -482487,8 +482488,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",
@@ -484297,8 +484298,8 @@
     ],
     "score": 638,
     "related_guides": [
-      "hot-stamping-troubleshooting",
-      "hot-stamping-sampling-checklist"
+      "uv-cold-foil-troubleshooting",
+      "hot-stamping-foil-substrate-compatibility-and-compliance"
     ],
     "priority": "P0",
     "batch": "2026-07-p0-01",

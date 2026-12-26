@@ -5,130 +5,38 @@ slug: combined-foil-stamping-embossing-vs-flatbed-platen-hot-stamping-folding-ca
 status: published
 cluster: process-comparison
 intent: comparison
-title: 折叠纸盒彩盒烫金压凸复合工艺与平压平热烫对比指南
-description: 围绕折叠纸盒彩盒项目，说明原始或未涂布表面、选型稳定性、打样测试、供应商询价和量产验收。
-primary_keyword: 折叠纸盒彩盒烫金压凸复合工艺与平压平热烫对比指南
-secondary_keywords:
-  - Comparison
-  - Hot Stamping Embossing
-  - Hot Stamping Flatbed
-  - Board Folding Carton
-related_products:
-  - PK
-related_guides:
-  - hot-foil-vs-cold-foil-vs-holographic
-  - hot-stamping-foil-buying-guide
+title: "折叠纸盒烫金压凸，选一次成型还是分两道做？"
+description: "从金属图案和凸起边界是否重合入手，对照组合版与分次加工的版费、肩部覆盖和套准。"
+primary_keyword: "纸盒模具"
+related_products: ["PK"]
+related_guides: ["hot-foil-vs-cold-foil-vs-holographic","hot-stamping-foil-buying-guide"]
 author: PINTE 技术团队
 reviewer: PINTE 应用工程师
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-029.avif
-hero_alt: 折叠纸盒彩盒计划烫印工艺烫金膜应用参考图
-answer: >-
-  折叠纸盒彩盒项目不能只按颜色选膜，应同时确认原始或未涂布表面、计划烫印工艺、烫金压凸复合工艺与平压平热烫的工艺选择、图稿细节和成品耐性。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/hot-stamping-foil-paper-carton-packaging-1200x675.webp
+hero_alt: "折叠纸盒与硬盒上的金属边框和标志"
+answer: "金属图形和压凸轮廓重合、纸板成型顺畅时，可试组合版。两者边界不同或需要独立调整时，分道试样更合适。"
 faqs:
-  - question: 折叠纸盒彩盒项目能不能直接按颜色下单？
-    answer: 不建议。颜色只是外观目标，真正决定膜材的是原始或未涂布表面、计划烫印工艺、图稿细节、机台速度和成品耐性测试。
-  - question: 打样时最容易漏掉什么条件？
-    answer: 最容易漏掉真实表面状态和生产速度。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
-  - question: 询价时怎样让供应商回复更准确？
-    answer: 把底材、表面处理、工艺路线、目标效果、图稿难点、测试要求、卷料规格和数量写清楚，并要求供应商给出膜系和测试建议。
+  - question: "少走一遍机器就一定更便宜吗？"
+    answer: "改版频繁时未必。若只改金属轮廓、不改浮雕，应先问哪些版件还能复用。"
 sources:
-  - label: Foil & Specialty Effects Association
-    title: 'FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet'
-    publisher: Foil & Specialty Effects Association
-    url: >-
-      https://fsea.com/uncategorized/2020/fsea-and-paperspecs-release-print-decorating-reference-for-designers-foil-cheat-sheet/
-    summary: >-
-      Association overview confirming distinct hot foil, cold foil, toner digital foil, varnish
-      digital foil, and foil-substrate categories for designer process comparison.
-  - label: Gietz AG
-    title: GIETZ | Hot Foil Stamping | Tray Forming machines
-    publisher: Gietz AG
-    url: 'https://www.gietz.ch/en/home.html'
-    summary: >-
-      Official manufacturer entry point confirming Gietz as a supplier of hot-foil equipment for
-      printing and packaging. Use linked model documentation for any numeric machine claim.
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
-  - label: LEONHARD KURZ
-    title: KURZ Cold Transfer | Fast & Brilliant Finishing
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-graphics.com/en/cold-transfer/'
-    summary: >-
-      Official overview of sheet-fed and web-fed cold transfer, application types, design
-      capabilities, and label substrates. It supports process taxonomy, not PINTE grade
-      compatibility.
+  - label: "PostPress"
+    title: "烫金与压凸版的制作和选用"
+    url: "https://postpressmag.com/articles/2024/qa-on-foil-stamping-and-embossing-engravings/"
+  - label: "PostPress"
+    title: "化妆品盒烫金与压凸实例"
+    url: "https://postpressmag.com/articles/2025/cosmetic-box-captivates-with-foil-and-embossing/"
 ---
-## 核心判断
 
-这篇指南面向包装应用中的折叠纸盒彩盒烫金膜项目，重点判断原始或未涂布表面、计划烫印工艺和烫金压凸复合工艺与平压平热烫的工艺选择之间的关系。采购时不能只说“亮金”“哑金”或“镭射”，而要把底材结构、表面处理、图稿难度、设备路线和成品测试一起交给供应商判断。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+## 把烫金版与压凸版叠起来看
 
-## 本文具体解决的问题
+只在顶部烫金的徽标和大金面外圈另做无金压凸，需要的版型不同。标出必须重合的边和故意缩进的位置，请制版方圈出成型后容易堵住的留白。
 
-实际读者通常会问：折叠纸盒纸板应选择烫金压凸还是平压平热烫（适用条件：原始未涂布表面 / 烫金压凸 / 标准纸张盒彩热烫）？
+## 高点亮，还要看斜肩
 
-底材是折叠纸盒彩盒，表面是原始或未涂布表面，工艺是计划工艺，应用是实际包装应用。比较对象是烫金压凸复合工艺和平压平热烫。
+斜光看凸起斜肩是否露底、背面是否压伤、涂层是否开裂。拿同一凸高的分道样对照，再把二次套准和搬运成本与组合版返修成本放在一起算。
 
-这篇文章的边界是：Compares two compatible processes for the same Folding carton board and surface condition instead of describing foil transfer in general. 相关判断词包括 Comparison、Hot Stamping Embossing、Hot Stamping Flatbed、Board Folding Carton。参考资料方向包括 Fsea Foil Cheat Sheet、Gietz Hot Foil Machines、Inx Hot Cold Foil Guide、Kurz Cold Transfer、Kurz Decoration Processes。这些信息用于帮助采购、设计、机长和质检用同一套语言讨论问题，不用于替代真实订单打样。
+最终参数需在实际基材、量产设备、正式图稿和目标速度下打样确认。 [比较每单耗材成本与不良率（Excel）](/resources/foil-cost-trial-cn.xlsx)
 
-## 适用场景与主要风险
-
-- 典型底材：折叠纸盒彩盒
-- 表面条件：原始或未涂布表面
-- 工艺路线：计划烫印工艺
-- 应用场景：包装应用
-- 核心关注：烫金压凸复合工艺与平压平热烫的工艺选择
-- 推荐产品方向：PK 系列纸张、纸盒、皮革及通用包装热烫膜
-
-如果同一个包装同时包含大面积实地、细线、小文字、压凸或覆膜后加工，应把这些区域都放进同一轮测试。只在空白底材上做小样，通常无法代表最终包装上的附着、边缘清晰度和耐磨表现。
-
-## 底材专项说明
-
-折叠纸盒纸板通常还会经过印刷、上光、覆膜、模切、压痕和糊盒。烫金膜选择要考虑纸板挺度、折线位置、油墨层和后加工摩擦，不能只按单张平面效果判断。
-
-纸盒项目要把包装正面、折边、压痕附近和大面积装饰区分开观察。礼品和化妆品纸盒尤其要控制批次色差、边缘毛刺和堆叠运输后的耐磨。
-
-## 表面和工艺提示
-
-原始或未涂布表面看似简单，但纸张含水、粉尘、纤维粗糙度和油墨前处理都会影响金属覆盖与边缘干净度。
-
-## 选膜和打样步骤
-
-1. 先确认底材样品是否与量产一致，包括涂层、覆膜、光油、油墨和表面污染情况。
-2. 再确认计划烫印工艺的机台条件，记录温度、压力、停留时间、速度、张力或 UV 固化条件。
-3. 用最终图稿中的困难区域打样，重点观察烫金压凸复合工艺与平压平热烫的工艺选择是否出现，以及边缘、套准、光泽和覆盖是否稳定。
-4. 每一轮打样只改变一个变量，并在样品背面或记录表中写清膜系、卷号、机台和参数。
-5. 把外观确认样、耐性测试样和量产留样分开保存，复购时用样品和卷标沟通，而不是只用颜色名称沟通。
-
-## 验收测试建议
-
-- 使用接近量产的底材、机台、图稿和速度做打样
-- 做受控工艺窗口打样，每次只改变一个变量
-- Visual transfer-completeness inspection
-- Magnified edge and fine-detail inspection
-- 记录供应商选型建议和明确的通过/失败标准
-
-验收时应先定义“通过”标准。例如胶带测试后是否允许边缘轻微残留，耐磨测试做多少次，酒精擦拭是否用于最终使用场景。没有标准的测试结果很难用于供应商比较，也很难追溯后续批次差异。
-
-## 常见误区
-
-- 只按颜色名称选膜，忽略了原始或未涂布表面和计划烫印工艺对胶层和离型的影响。
-- 用实验室小片代替真实成品，导致量产后才发现烫金压凸复合工艺与平压平热烫的工艺选择。
-- 多个变量同时调整，无法判断问题来自温度、压力、速度、底材还是膜材。
-- 没有保留确认样和卷标，复购时只能凭印象比较颜色和光泽。
-
-## 资料参考方式
-
-- Foil & Specialty Effects Association：FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet，用于理解工艺边界、测试方法或膜材等级选择原则。
-- Gietz AG：GIETZ | Hot Foil Stamping | Tray Forming machines，用于理解工艺边界、测试方法或膜材等级选择原则。
-- INX International Ink Co.：Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques，用于理解工艺边界、测试方法或膜材等级选择原则。
-
-这些资料适合用来理解工艺原则和测试边界，但不能替代真实订单打样。最终采购决定应以实际底材、机台、图稿、速度和客户验收要求为准。
+接着核对：[纸盒烫金压凸缺边，什么时候该修版？](/cn/guides/die-material-hardness-relief-level-wear-checks-combined-foil-stamping-embossing-foldin-14zq6dl/)

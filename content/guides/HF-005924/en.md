@@ -5,133 +5,38 @@ slug: what-foil-web-tension-feed-means-foil-stamping-1366n1k
 status: published
 cluster: parameters-testing
 intent: definition
-title: 膜带张力 in hot stamping foil projects
-description: >-
-  Covers   projects, including , selection stability, sampling tests, supplier RFQ, and production
-  acceptance.
-primary_keyword: 膜带张力 in hot stamping foil projects
-secondary_keywords:
-  - Variable
-  - Foil Tension
-related_products:
-  - PK
-related_guides:
-  - hot-stamping-sampling-checklist
-  - hot-stamping-troubleshooting
+title: "Foil Feed or Tension? Reading Wrinkles on a Hot Stamping Press"
+description: "Inspect the spent carrier across a full feed cycle to distinguish skew, variable tension and a short foil advance on a platen press."
+primary_keyword: "Foil web tension"
+related_products: ["PK"]
+related_guides: ["hot-stamping-sampling-checklist","hot-stamping-troubleshooting"]
 author: PINTE Technical Team
 reviewer: PINTE Application Engineer
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-025.avif
-hero_alt: the production substrate the planned foil process hot stamping foil application reference
-answer: >-
-  For the production substrate, foil selection should match the actual surface treatment, the
-  planned foil process, Foil web tension and feed, artwork detail, and finished-package durability.
-  Final settings require sampling on the actual substrate, machine, artwork/design, and speed before
-  bulk production.
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/hot-stamping-foil-procurement-specifications-1200x675.webp
+hero_alt: "Rolls, width measurements and packaging at a foil workstation"
+answer: "Feed length determines how much fresh foil reaches the die. Tension keeps the web controlled as it moves and stops. Tightening the unwind cannot replace an advance that repeatedly brings a used area under the image."
 faqs:
-  - question: Can the production substrate foil be ordered by color name only?
-    answer: >-
-      No. Color is only the visual target; foil choice also depends on the actual surface treatment,
-      the planned foil process, artwork detail, press speed, and durability testing.
-  - question: What condition is most often missed during sampling?
-    answer: >-
-      Real surface condition and production speed are often missed. Final settings must be confirmed
-      on the actual substrate, machine, artwork/design, and speed.
-  - question: How can the RFQ get a more useful supplier answer?
-    answer: >-
-      State substrate, surface treatment, process route, target finish, artwork challenge, test
-      requirement, roll specification, and quantity; ask the supplier to return a foil family and
-      test recommendation.
+  - question: "Is a shorter feed always cheaper?"
+    answer: "Count rejected impressions as well as foil saved. A restart that overlaps the previous image can erase the saving."
 sources:
-  - label: ASTM International
-    title: ASTM D3359-23 Standard Test Methods for Rating Adhesion by Tape Test
-    publisher: ASTM International
-    url: 'https://store.astm.org/d3359-23.html'
-    summary: >-
-      Official scope, significance, and limitations for tape-test ratings of relatively ductile
-      coatings, developed for metallic substrates. The page explicitly notes limitations for
-      non-metallic substrates, tape selection, and operator technique.
-  - label: International Organization for Standardization
-    title: 'ISO 2409:2020 - Paints and varnishes - Cross-cut test'
-    publisher: International Organization for Standardization
-    url: 'https://www.iso.org/standard/76041.html'
-    summary: >-
-      Official scope and limitations for classifying resistance of paint and varnish coatings to
-      separation by a cross-cut method. It is not a direct measurement of adhesion and must not be
-      presented as automatically applicable to every foil/substrate system.
-  - label: International Organization for Standardization
-    title: >-
-      ISO 2836:2021 - Graphic technology - Prints and printing inks - Assessment of resistance of
-      prints to various agents
-    publisher: International Organization for Standardization
-    url: 'https://www.iso.org/standard/76452.html'
-    summary: >-
-      Official scope for assessing printed-material resistance to specified liquid and solid agents,
-      solvents, varnishes, and acids across traditional and digital printing. Food-safety claims are
-      outside its scope.
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
+  - label: "PostPress"
+    title: "Foil press setup and registration"
+    url: "https://postpressmag.com/articles/2024/foil-set-up-and-makeready-on-a-clamshell-press/"
+  - label: "KURZ"
+    title: "Hot stamping process and applications"
+    url: "https://www.kurz-graphics.com/en/hot-stamping/faq-hot-stamping/"
 ---
-## Core decision
 
-This guide is for the production substrate foil projects in the packaging application, with attention to the actual surface treatment, the planned foil process, and Foil web tension and feed. Do not brief the supplier with only “bright gold,” “matte gold,” or “holographic.” The useful brief connects substrate construction, surface treatment, artwork difficulty, machine route, and finished-package testing. Final settings require sampling on the actual substrate, machine, artwork/design, and speed before bulk production.
+## Read the waste roll like a print
 
-## Specific scope
+Lay a length of removed carrier flat. Mark the feed direction and measure the smallest gap between successive spent images. Check every step in a variable feed sequence. If the same two outlines touch on each cycle, verify the feed programme and actual travel.
 
-The practical buyer question is: What does foil web tension and feed mean for a foil stamping project?
+## Compare a full and a small roll
 
-The substrate is the actual substrate, the surface is the actual surface, the process is the planned process, and the application is the real packaging application.
+For diagonal creases, have the operator check roll seating and web alignment. Note whether slack appears after a stop or as the unwind gets smaller. Follow the press maker's tension procedure before testing again.
 
-The scope is: Defines Foil web tension and feed as a planning term and links it to sampling, process limits, and buyer decisions. Useful working terms include Variable, Foil Tension. Reference context includes Astm D3359 23 Tape Test, Iso 2409 2020 Cross Cut, Iso 2836 2021 Print Resistance, Inx Hot Cold Foil Guide, Kurz Hot Stamping. These details help buyers, designers, press operators, and quality teams discuss the same production risk; they do not replace job-specific sampling.
+Final settings require a trial with the actual substrate, production press, approved artwork and target speed. [Hot stamping trial record (PDF)](/resources/hot-stamping-trial-en.pdf)
 
-## Application context and risk
-
-- Typical substrate: the production substrate
-- Surface condition: the actual surface treatment
-- Process route: the planned foil process
-- Application: the packaging application
-- Main concern: Foil web tension and feed
-- Related PINTE direction: PK hot stamping foil for paper, carton, leather, and general packaging trials
-
-If the same package includes large solid areas, fine lines, small type, embossing, or post-lamination handling, include those areas in the same trial. A small test on blank stock may not represent adhesion, edge definition, rub resistance, or optical consistency on the finished package.
-
-## Surface and process notes
-
-## Foil selection and sampling workflow
-
-1. Confirm that the substrate sample matches production, including coating, lamination, varnish, ink, and surface contamination risk.
-2. Confirm the the planned foil process route and record temperature, pressure, dwell time, speed, web tension, or UV curing conditions as applicable.
-3. Test the difficult area from the real artwork and watch for Foil web tension and feed, edge cleanliness, registration, gloss, and coverage stability.
-4. Change only one variable per trial and mark the sample with foil family, roll reference, machine route, and settings.
-5. Keep separate visual, durability-tested, and retained production samples so repeat orders can be judged against evidence instead of memory.
-
-## Acceptance checks
-
-- Taxonomy definition
-- Supplier sampling notes
-- Related process or test source
-
-Define the pass condition before testing. For example, decide whether slight edge residue is allowed after tape pull, how many rub cycles are required, and whether alcohol wiping reflects the final use case. A test without pass criteria is weak for supplier comparison and weak for batch follow-up.
-
-## Common mistakes
-
-- Choosing by color name while ignoring how the actual surface treatment and the planned foil process affect adhesive and release behavior.
-- Replacing the finished package with a lab coupon, then discovering Foil web tension and feed during production.
-- Changing several variables at once, which hides whether the problem came from temperature, pressure, speed, substrate, or foil grade.
-- Failing to keep approved samples and roll labels, making repeat-order color and gloss comparison subjective.
-
-## How to use the sources
-
-- ASTM International: ASTM D3359-23 Standard Test Methods for Rating Adhesion by Tape Test, used for process limits, test-method context, or foil grade-selection principles.
-- International Organization for Standardization: ISO 2409:2020 - Paints and varnishes - Cross-cut test, used for process limits, test-method context, or foil grade-selection principles.
-- International Organization for Standardization: ISO 2836:2021 - Graphic technology - Prints and printing inks - Assessment of resistance of prints to various agents, used for process limits, test-method context, or foil grade-selection principles.
-
-These references are useful for process principles and test boundaries, but they do not replace production sampling. Final purchasing decisions should be based on the actual substrate, machine, artwork, speed, and customer acceptance requirements.
+Related check: [Specifying Foil Roll Width, Length, Core and Winding Direction](/en/guides/what-roll-width-length-winding-core-means-foil-stamping-0off6dg/)

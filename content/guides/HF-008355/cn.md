@@ -5,118 +5,38 @@ slug: what-moq-order-quantity-means-foil-stamping-086or6b
 status: published
 cluster: procurement-specifications
 intent: definition
-title: 起订量和采购数量在烫金膜项目中的含义
-description: 围绕项目，说明、选型稳定性、打样测试、供应商询价和量产验收。
-primary_keyword: 起订量和采购数量在烫金膜项目中的含义
-secondary_keywords:
-  - Procurement
-  - Moq Order Quantity
-related_products:
-  - PK
-related_guides:
-  - hot-stamping-foil-buying-guide
-  - hot-stamping-sampling-checklist
+title: "烫金膜起订量怎么算？现货分切和定制整批如何比价"
+description: "分清涂布批量、分切起点和整箱数量，按实际走箔米数折成整卷，再把余料成本算进采购价。"
+primary_keyword: "烫金膜起订量"
+related_products: ["PK"]
+related_guides: ["hot-stamping-foil-buying-guide","hot-stamping-sampling-checklist"]
 author: PINTE 技术团队
 reviewer: PINTE 应用工程师
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-035.avif
-hero_alt: 实际承印材料计划烫印工艺烫金膜应用参考图
-answer: 实际承印材料项目不能只按颜色选膜，应同时确认实际表面处理、计划烫印工艺、起订量和采购数量、图稿细节和成品耐性。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+date_modified: '2026-12-26'
+hero_image: /images/guides/hot-stamping-foil-selection-guide-1200x675.webp
+hero_alt: "金银和彩色箔卷与底材样片"
+answer: "先问起订量对应什么：现货母卷切一小卷、一箱标准卷，还是专色单独开一缸。单位报价接近，实际需要付的钱可能相差很大。"
 faqs:
-  - question: 实际承印材料项目能不能直接按颜色下单？
-    answer: 不建议。颜色只是外观目标，真正决定膜材的是实际表面处理、计划烫印工艺、图稿细节、机台速度和成品耐性测试。
-  - question: 打样时最容易漏掉什么条件？
-    answer: 最容易漏掉真实表面状态和生产速度。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
-  - question: 询价时怎样让供应商回复更准确？
-    answer: 把底材、表面处理、工艺路线、目标效果、图稿难点、测试要求、卷料规格和数量写清楚，并要求供应商给出膜系和测试建议。
+  - question: "一张纸上有几个标志就乘几倍用量吗？"
+    answer: "按独立送箔的路数和各自实际步距算。同一路箔横排几个标志，可能只消耗一次步距。"
 sources:
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
-  - label: LEONHARD KURZ
-    title: KURZ Hot Stamping | Get the Exceptional
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-graphics.com/en/hot-stamping/'
-    summary: >-
-      Official overview of graphic hot stamping, use cases, effect families, and paper, cardboard,
-      laminated, label, and difficult-surface applications. Product-specific performance still
-      requires grade selection and sampling.
-  - label: UNIVACCO Technology Inc.
-    title: Hot Stamping Foil | Univacco High-Quality Metallic Foil Supplier
-    publisher: UNIVACCO Technology Inc.
-    url: 'https://www.univacco.com/hot-stamping-foil.htm'
-    summary: >-
-      Official hot-stamping overview listing heat-and-pressure transfer, machine categories, and
-      substrate categories. It demonstrates why substrate-specific grades exist but does not
-      validate a PINTE series.
-  - label: Reddit r/Leathercraft
-    title: What to consider when buying a hot foil stamping machine?
-    publisher: Reddit r/Leathercraft
-    url: 'https://www.reddit.com/r/Leathercraft/comments/1bhmxew/'
-    summary: >-
-      Real-user procurement question language about machine choice, die mounting, and leather
-      projects. Use only to frame buyer questions; equipment recommendations require manufacturer
-      specifications and application trials.
+  - label: "ITW"
+    title: "12GREDR 箔储存条件示例（PDF）"
+    url: "https://itwcer.com/wp-content/uploads/2023/04/Technical-Data-Sheet-12GREDR.pdf"
+  - label: "Profoil"
+    title: "特定型号的储存说明示例（PDF）"
+    url: "https://www.profoil.com/wp-content/uploads/2025/05/RP-CH-Foil-Spec-Sheet.pdf"
 ---
-## 核心判断
 
-这篇指南面向包装应用中的实际承印材料烫金膜项目，重点判断实际表面处理、计划烫印工艺和起订量和采购数量之间的关系。采购时不能只说“亮金”“哑金”或“镭射”，而要把底材结构、表面处理、图稿难度、设备路线和成品测试一起交给供应商判断。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+## 从印次折成整卷
 
-## 本文具体解决的问题
+假设单路箔每印一次前进 0.20 米，印一万次要 2,000 米。举例另预留 100 米调机和接卷，每卷可用 500 米，就要备 5 卷，按此用量还剩 400 米。
 
-实际读者通常会问：起订量和采购数量对烫金项目意味着什么？
+## 余料能不能再用
 
-底材是实际承印物，表面是实际表面，工艺是计划工艺，应用是实际包装应用。
+用到厂总价除以合格品数量。只有在该型号规定的保存条件和期限内已有订单能用掉，余料才算库存价值。以上仅为算例，不代表品特包装规格。
 
-这篇文章的边界是：Defines MOQ and order quantity as a planning term and links it to sampling, process limits, and buyer decisions. 相关判断词包括 Procurement、Moq Order Quantity。参考资料方向包括 Inx Hot Cold Foil Guide、Kurz Hot Stamping、Univacco Hot Stamping Foil、Reddit Leathercraft Machine Buying、Foilco D4 Grade Guide。这些信息用于帮助采购、设计、机长和质检用同一套语言讨论问题，不用于替代真实订单打样。
+最终参数需在实际基材、量产设备、正式图稿和目标速度下打样确认。 [比较每单耗材成本与不良率（Excel）](/resources/foil-cost-trial-cn.xlsx)
 
-## 适用场景与主要风险
-
-- 典型底材：实际承印材料
-- 表面条件：实际表面处理
-- 工艺路线：计划烫印工艺
-- 应用场景：包装应用
-- 核心关注：起订量和采购数量
-- 推荐产品方向：PK 系列纸张、纸盒、皮革及通用包装热烫膜
-
-如果同一个包装同时包含大面积实地、细线、小文字、压凸或覆膜后加工，应把这些区域都放进同一轮测试。只在空白底材上做小样，通常无法代表最终包装上的附着、边缘清晰度和耐磨表现。
-
-## 表面和工艺提示
-
-## 选膜和打样步骤
-
-1. 先确认底材样品是否与量产一致，包括涂层、覆膜、光油、油墨和表面污染情况。
-2. 再确认计划烫印工艺的机台条件，记录温度、压力、停留时间、速度、张力或 UV 固化条件。
-3. 用最终图稿中的困难区域打样，重点观察起订量和采购数量是否出现，以及边缘、套准、光泽和覆盖是否稳定。
-4. 每一轮打样只改变一个变量，并在样品背面或记录表中写清膜系、卷号、机台和参数。
-5. 把外观确认样、耐性测试样和量产留样分开保存，复购时用样品和卷标沟通，而不是只用颜色名称沟通。
-
-## 验收测试建议
-
-- Taxonomy definition
-- Supplier 打样 notes
-- Related process or 测试 source
-
-验收时应先定义“通过”标准。例如胶带测试后是否允许边缘轻微残留，耐磨测试做多少次，酒精擦拭是否用于最终使用场景。没有标准的测试结果很难用于供应商比较，也很难追溯后续批次差异。
-
-## 常见误区
-
-- 只按颜色名称选膜，忽略了实际表面处理和计划烫印工艺对胶层和离型的影响。
-- 用实验室小片代替真实成品，导致量产后才发现起订量和采购数量。
-- 多个变量同时调整，无法判断问题来自温度、压力、速度、底材还是膜材。
-- 没有保留确认样和卷标，复购时只能凭印象比较颜色和光泽。
-
-## 资料参考方式
-
-- INX International Ink Co.：Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques，用于理解工艺边界、测试方法或膜材等级选择原则。
-- LEONHARD KURZ：KURZ Hot Stamping | Get the Exceptional，用于理解工艺边界、测试方法或膜材等级选择原则。
-- UNIVACCO Technology Inc.：Hot Stamping Foil | Univacco High-Quality Metallic Foil Supplier，用于理解工艺边界、测试方法或膜材等级选择原则。
-
-这些资料适合用来理解工艺原则和测试边界，但不能替代真实订单打样。最终采购决定应以实际底材、机台、图稿、速度和客户验收要求为准。
+接着核对：[烫金膜卷宽、米数、纸芯和收卷方向怎么报？](/cn/guides/what-roll-width-length-winding-core-means-foil-stamping-0off6dg/)

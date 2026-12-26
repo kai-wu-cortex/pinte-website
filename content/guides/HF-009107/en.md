@@ -5,141 +5,38 @@ slug: why-alcohol-chemical-resistance-failure-happens-abs-flatbed-platen-hot-sta
 status: published
 cluster: troubleshooting
 intent: troubleshooting
-title: >-
-  Alcohol or chemical resistance failure on As-supplied or uncoated surface ABS: troubleshooting
-  guide
-description: >-
-  Covers ABS Flatbed or platen hot stamping projects, including As-supplied or uncoated surface,
-  Alcohol or chemical resistance failure, sampling tests, supplier RFQ, and production acceptance.
-primary_keyword: >-
-  alcohol or chemical resistance failure on as-supplied or uncoated surface abs: troubleshooting
-  guide
-secondary_keywords:
-  - Troubleshooting
-  - Alcohol Chemical Failure
-  - Alcohol Chemical Rub
-related_products:
-  - PC
-related_guides:
-  - hot-stamping-troubleshooting
-  - hot-stamping-sampling-checklist
+title: "Alcohol Wipes on Foiled ABS Caps: What Actually Failed?"
+description: "Separate staining, gloss loss, lifted metal and a change in the ABS itself. Define the test liquid and delivery conditions before specifying foil."
+primary_keyword: "Alcohol rub on ABS"
+related_products: ["PC"]
+related_guides: ["hot-stamping-troubleshooting","hot-stamping-sampling-checklist"]
 author: PINTE Technical Team
 reviewer: PINTE Application Engineer
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-048.avif
-hero_alt: ABS Flatbed or platen hot stamping hot stamping foil application reference
-answer: >-
-  For ABS, foil selection should match As-supplied or uncoated surface, Flatbed or platen hot
-  stamping, Alcohol or chemical resistance failure, artwork detail, and finished-package durability.
-  Final settings require sampling on the actual substrate, machine, artwork/design, and speed before
-  bulk production.
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/hot-stamping-foil-cosmetic-packaging-1200x675.webp
+hero_alt: "Foil details on cartons, bottles and cosmetic containers"
+answer: "A request for an alcohol-resistant logo is incomplete without the liquid, contact time and rejection limit. A discoloured cloth, a dull patch and exposed ABS are three different observations."
 faqs:
-  - question: Can ABS foil be ordered by color name only?
-    answer: >-
-      No. Color is only the visual target; foil choice also depends on As-supplied or uncoated
-      surface, Flatbed or platen hot stamping, artwork detail, press speed, and durability testing.
-  - question: What condition is most often missed during sampling?
-    answer: >-
-      Real surface condition and production speed are often missed. Final settings must be confirmed
-      on the actual substrate, machine, artwork/design, and speed.
-  - question: How can the RFQ get a more useful supplier answer?
-    answer: >-
-      State substrate, surface treatment, process route, target finish, artwork challenge, test
-      requirement, roll specification, and quantity; ask the supplier to return a foil family and
-      test recommendation.
+  - question: "Does a print resistance standard certify a moulded cap?"
+    answer: "No. Check the standard's scope and the brand's finished-part protocol before claiming compliance."
 sources:
-  - label: International Organization for Standardization
-    title: >-
-      ISO 2836:2021 - Graphic technology - Prints and printing inks - Assessment of resistance of
-      prints to various agents
-    publisher: International Organization for Standardization
-    url: 'https://www.iso.org/standard/76452.html'
-    summary: >-
-      Official scope for assessing printed-material resistance to specified liquid and solid agents,
-      solvents, varnishes, and acids across traditional and digital printing. Food-safety claims are
-      outside its scope.
-  - label: Foil & Specialty Effects Association
-    title: 'FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet'
-    publisher: Foil & Specialty Effects Association
-    url: >-
-      https://fsea.com/uncategorized/2020/fsea-and-paperspecs-release-print-decorating-reference-for-designers-foil-cheat-sheet/
-    summary: >-
-      Association overview confirming distinct hot foil, cold foil, toner digital foil, varnish
-      digital foil, and foil-substrate categories for designer process comparison.
-  - label: LEONHARD KURZ
-    title: Decoration Processes
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-world.com/en/solutions/decoration-processes/'
-    summary: >-
-      Official overview of hot stamping and related decoration processes for plastic surfaces,
-      including partial and full-surface decoration and complex geometries. It does not identify
-      PINTE grades or validate every resin.
-  - label: LEONHARD KURZ
-    title: KURZ Hot Stamping | Get the Exceptional
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-graphics.com/en/hot-stamping/'
-    summary: >-
-      Official overview of graphic hot stamping, use cases, effect families, and paper, cardboard,
-      laminated, label, and difficult-surface applications. Product-specific performance still
-      requires grade selection and sampling.
+  - label: "Plastics Decorating"
+    title: "Foils, dies and machines for molded parts"
+    url: "https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/"
+  - label: "ISO 2836:2021"
+    title: "Resistance of prints to specified agents"
+    url: "https://www.iso.org/standard/76452.html"
 ---
-## Core decision
 
-This guide is for ABS foil projects in the packaging application, with attention to As-supplied or uncoated surface, Flatbed or platen hot stamping, and Alcohol or chemical resistance failure. Do not brief the supplier with only “bright gold,” “matte gold,” or “holographic.” The useful brief connects substrate construction, surface treatment, artwork difficulty, machine route, and finished-package testing. Final settings require sampling on the actual substrate, machine, artwork/design, and speed before bulk production.
+## Retain a plain cap from the same moulding lot
 
-## Specific scope
+Agree a supplier-approved compatibility test with the customer. Include the liquid identity and concentration, wipe material, load, cycles and recovery time. Have the test team compare plain and decorated parts, plus an unexposed control. Record the effect of any lacquer on the cap.
 
-The practical buyer question is: How should a converter diagnose alcohol or chemical resistance failure on aBS under As-supplied or uncoated surface / Flatbed or platen hot stamping / Rigid plastic component hot stamping / Alcohol or chemical resistance failure?
+## Photograph the first change
 
-The substrate is ABS, the surface is As-supplied or uncoated surface, the process is Flatbed or platen hot stamping, and the application is the real packaging application. Failure symptom: Alcohol or chemical resistance failure.
+If the plain cap also hazes, investigate the resin or coating before changing foil. If only the ink above the metal comes away, test that layer separately. Evaluate a PC-Alcohol sample against the agreed cap, not the grade name.
 
-The scope is: Diagnoses Alcohol or chemical resistance failure for a defined substrate, surface, and process instead of splitting the same user problem by test method. Useful working terms include Troubleshooting, Alcohol Chemical Failure, Alcohol Chemical Rub. Reference context includes Iso 2836 2021 Print Resistance, Fsea Foil Cheat Sheet, Kurz Decoration Processes, Kurz Hot Stamping, Univacco Hot Stamping Foil. These details help buyers, designers, press operators, and quality teams discuss the same production risk; they do not replace job-specific sampling.
+Final settings require a trial with the actual substrate, production press, approved artwork and target speed. [Review PC-Alcohol sample requirements](/en/products/item/PC-Alcohol/)
 
-## Application context and risk
-
-- Typical substrate: ABS
-- Surface condition: As-supplied or uncoated surface
-- Process route: Flatbed or platen hot stamping
-- Application: the packaging application
-- Main concern: Alcohol or chemical resistance failure
-- Related PINTE direction: PC plastic hot stamping foil for caps, ABS, PP, PE, and molded parts
-
-If the same package includes large solid areas, fine lines, small type, embossing, or post-lamination handling, include those areas in the same trial. A small test on blank stock may not represent adhesion, edge definition, rub resistance, or optical consistency on the finished package.
-
-## Surface and process notes
-
-As-supplied or uncoated surfaces look simple, but moisture, dusting, fiber roughness, and print preparation can change metallic coverage and edge cleanliness.
-
-Flatbed hot stamping is driven by pressure uniformity, die temperature, dwell time, and makeready. It suits paper and cartons, but fine lines, solid areas, and laminated surfaces need separate confirmation.
-
-## Foil selection and sampling workflow
-
-1. Confirm that the substrate sample matches production, including coating, lamination, varnish, ink, and surface contamination risk.
-2. Confirm the Flatbed or platen hot stamping route and record temperature, pressure, dwell time, speed, web tension, or UV curing conditions as applicable.
-3. Test the difficult area from the real artwork and watch for Alcohol or chemical resistance failure, edge cleanliness, registration, gloss, and coverage stability.
-4. Change only one variable per trial and mark the sample with foil family, roll reference, machine route, and settings.
-5. Keep separate visual, durability-tested, and retained production samples so repeat orders can be judged against evidence instead of memory.
-
-## Acceptance checks
-
-- Production-representative substrate, machine, artwork, and speed trial
-- Alcohol or specified-agent rub test
-- Supplier grade selection notes and recorded pass/fail criteria
-
-Define the pass condition before testing. For example, decide whether slight edge residue is allowed after tape pull, how many rub cycles are required, and whether alcohol wiping reflects the final use case. A test without pass criteria is weak for supplier comparison and weak for batch follow-up.
-
-## Common mistakes
-
-- Choosing by color name while ignoring how As-supplied or uncoated surface and Flatbed or platen hot stamping affect adhesive and release behavior.
-- Replacing the finished package with a lab coupon, then discovering Alcohol or chemical resistance failure during production.
-- Changing several variables at once, which hides whether the problem came from temperature, pressure, speed, substrate, or foil grade.
-- Failing to keep approved samples and roll labels, making repeat-order color and gloss comparison subjective.
-
-## How to use the sources
-
-- International Organization for Standardization: ISO 2836:2021 - Graphic technology - Prints and printing inks - Assessment of resistance of prints to various agents, used for process limits, test-method context, or foil grade-selection principles.
-- Foil & Specialty Effects Association: FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet, used for process limits, test-method context, or foil grade-selection principles.
-- LEONHARD KURZ: Decoration Processes, used for process limits, test-method context, or foil grade-selection principles.
-
-These references are useful for process principles and test boundaries, but they do not replace production sampling. Final purchasing decisions should be based on the actual substrate, machine, artwork, speed, and customer acceptance requirements.
+Related check: [Holographic Foil on ABS: Check the Pattern Across a Moulded Part](/en/guides/foil-grade-selection-continuous-holographic-pattern-abs-as-supplied-uncoated-surface-15e1hfw/)

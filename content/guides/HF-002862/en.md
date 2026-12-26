@@ -5,157 +5,38 @@ slug: foil-grade-selection-continuous-holographic-pattern-polyethylene-pe-corona
 status: published
 cluster: label-printing
 intent: substrate-selection
-title: >-
-  Polyethylene (PE) Corona or plasma treatment Narrow-web cold foil transfer Continuous holographic
-  pattern: foil selection guide
-description: >-
-  Covers Polyethylene (PE) Narrow-web cold foil transfer projects, including Corona or plasma
-  treatment, Continuous holographic pattern, sampling tests, supplier RFQ, and production
-  acceptance.
-primary_keyword: >-
-  polyethylene (pe) corona or plasma treatment narrow-web cold foil transfer continuous holographic
-  pattern: foil selection guide
-secondary_keywords:
-  - Selection
-  - Continuous Holographic Pattern
-  - Cosmetics Personal Care
-  - Label Cold Transfer
-related_products:
-  - DIGITAL
-related_guides:
-  - hot-foil-vs-cold-foil-vs-holographic
-  - hot-stamping-sampling-checklist
+title: "Holographic Cold Foil on PE Labels: Test It on a Squeeze Bottle"
+description: "Map cracks on a decorated PE label to the strain zones of the actual bottle before approving film treatment or foil choice."
+primary_keyword: "PE squeeze labels"
+related_products: ["DIGITAL"]
+related_guides: ["uv-cold-foil-troubleshooting","hot-foil-vs-cold-foil-vs-holographic"]
 author: PINTE Technical Team
 reviewer: PINTE Application Engineer
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-004.avif
-hero_alt: Polyethylene (PE) Narrow-web cold foil transfer hot stamping foil application reference
-answer: >-
-  For Polyethylene (PE), foil selection should match Corona or plasma treatment, Narrow-web cold
-  foil transfer, Continuous holographic pattern, artwork detail, and finished-package durability.
-  Final settings require sampling on the actual substrate, machine, artwork/design, and speed before
-  bulk production.
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/narrow-web-cold-foil-label-printing-1200x675.webp
+hero_alt: "Silver carrier and printed labels on a narrow-web line"
+answer: "A flat proof can hide a problem that appears only when a PE label stretches around the shoulder. Keep one flat label and apply a matching one to the actual filled shape used for approval."
 faqs:
-  - question: Can Polyethylene (PE) foil be ordered by color name only?
-    answer: >-
-      No. Color is only the visual target; foil choice also depends on Corona or plasma treatment,
-      Narrow-web cold foil transfer, artwork detail, press speed, and durability testing.
-  - question: What condition is most often missed during sampling?
-    answer: >-
-      Real surface condition and production speed are often missed. Final settings must be confirmed
-      on the actual substrate, machine, artwork/design, and speed.
-  - question: How can the RFQ get a more useful supplier answer?
-    answer: >-
-      State substrate, surface treatment, process route, target finish, artwork challenge, test
-      requirement, roll specification, and quantity; ask the supplier to return a foil family and
-      test recommendation.
+  - question: "Should we simply increase treatment?"
+    answer: "No. First identify the coated side and any treatment limit specified by the film supplier. A wetting check cannot reproduce squeezing."
 sources:
-  - label: ASTM International
-    title: >-
-      ASTM D5264-98(2019) Standard Practice for Abrasion Resistance of Printed Materials by the
-      Sutherland Rub Tester
-    publisher: ASTM International
-    url: 'https://store.astm.org/d5264-98r19.html'
-    summary: >-
-      Official active practice for comparative laboratory abrasion testing of flat printed materials
-      including labels and folding cartons. It supports method selection, not an unqualified
-      durability guarantee.
-  - label: Heidelberger Druckmaschinen AG
-    title: Cold transfer unit FoilStar
-    publisher: Heidelberger Druckmaschinen AG
-    url: >-
-      https://www.heidelberg.com/global/en/print_and_packaging/products/offset_printing/peripherals/printing_and_coating_unit/foil_star/product_information_19/foil_star.jsp
-    summary: >-
-      Official equipment page for inline sheet-fed cold transfer, including UV/LED-UV applications,
-      register, multi-reel operation, fine elements, solids, and IML variants. Claims are
-      FoilStar-specific.
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
-  - label: Foilco Limited
-    title: Foilco D4 Foil Grade Guide - Edition 1
-    publisher: Foilco Limited
-    url: 'https://www.foilco.com/app/uploads/2019/05/Grade-Guide-Booklet_E_Doc.pdf'
-    summary: >-
-      Official grade-selection guide covering finish families, typical applications, and
-      grade-dependent substrate/artwork fit. The guide itself says its information is general and
-      recommends testing and technical support.
+  - label: "UNIVACCO"
+    title: "Narrow-web cold foil process notes"
+    url: "https://www.univacco.com/narrow-web-cold-foil.htm"
+  - label: "Vetaphone"
+    title: "Using dyne pens to check film before converting"
+    url: "https://www.vetaphone.com/knowledge-hub/checking-your-surface-energy-using-dyne-pens/"
 ---
-## Core decision
 
-This guide is for Polyethylene (PE) foil projects in Cosmetics and personal care, with attention to Corona or plasma treatment, Narrow-web cold foil transfer, and Continuous holographic pattern. Do not brief the supplier with only “bright gold,” “matte gold,” or “holographic.” The useful brief connects substrate construction, surface treatment, artwork difficulty, machine route, and finished-package testing. Final settings require sampling on the actual substrate, machine, artwork/design, and speed before bulk production.
+## Choose a consistent point of flex
 
-## Specific scope
+Mark the high-flex band on a spare bottle. Place a repeated foil element across that zone and a second on a less flexible panel. Compare before application, after application and after the agreed handling cycle. Keep the adhesive and label orientation unchanged.
 
-The practical buyer question is: Which foil selection checks matter for continuous holographic pattern on polyethylene (PE) under Corona or plasma treatment / Narrow-web cold foil transfer / Paper and film label cold transfer / Cosmetics and personal care / Continuous holographic pattern?
+## Trace the line back through the decoration
 
-The substrate is Polyethylene (PE), the surface is Corona or plasma treatment, the process is Narrow-web cold foil transfer, and the application is Cosmetics and personal care. Artwork attention: Continuous holographic pattern.
+If the ink and foil split together at the same bend, test a shorter motif or leave a break in the band. If only one area loses foil while the film stays flat, check wetting on unused stock from the same roll. Preserve the failed part without flattening it.
 
-The scope is: Narrows grade selection to Continuous holographic pattern, Polyethylene (PE), Corona or plasma treatment, and Narrow-web cold foil transfer. Useful working terms include Selection, Continuous Holographic Pattern, Cosmetics Personal Care, Label Cold Transfer. Reference context includes Astm D5264 98r19 Abrasion, Heidelberg Foilstar, Inx Hot Cold Foil Guide, Foilco D4 Grade Guide, Kurz Cold Transfer. These details help buyers, designers, press operators, and quality teams discuss the same production risk; they do not replace job-specific sampling.
+Final settings require a trial with the actual substrate, production press, approved artwork and target speed. [Diagnose eight cold foil defects](/en/guides/uv-cold-foil-troubleshooting/)
 
-## Application context and risk
-
-- Typical substrate: Polyethylene (PE)
-- Surface condition: Corona or plasma treatment
-- Process route: Narrow-web cold foil transfer
-- Application: Cosmetics and personal care
-- Main concern: Continuous holographic pattern
-- Related PINTE direction: Digital and cold transfer foil for labels and short-run embellishment
-
-If the artwork includes Continuous holographic pattern, keep those details in the trial area instead of judging only from a large solid block.
-
-If the same package includes large solid areas, fine lines, small type, embossing, or post-lamination handling, include those areas in the same trial. A small test on blank stock may not represent adhesion, edge definition, rub resistance, or optical consistency on the finished package.
-
-## Substrate-specific notes
-
-Polyethylene is often used for flexible bottles, tubes, films, and lightweight packaging parts. Its surface-energy decay, soft recovery, and scratch behavior differ from PP and paper. PE foil testing should include bending, squeezing, shipping abrasion, and hand-contact contamination, not only the brightness immediately after transfer.
-
-PE projects should also track material batch and pretreatment window. Even when the color looks identical, resin formulation, slip additives, recycled content, and surface aging can change cold-foil adhesive wetting and final adhesion.
-
-## Surface and process notes
-
-Corona or plasma treatment should be treated as a time-sensitive surface condition. If label film has aged or been contaminated, cold-foil adhesive wetting can change, so surface wetting should be rechecked before scale-up.
-
-Narrow-web cold foil concentrates risk in web tension, adhesive volume, nip pressure, UV curing, and registration. It suits label converting, but it is sensitive to roll consistency and inline control.
-
-Continuous holographic patterns require checks for orientation, pitch, and seam appearance, not only a local rainbow effect.
-
-## Foil selection and sampling workflow
-
-1. Confirm that the substrate sample matches production, including coating, lamination, varnish, ink, and surface contamination risk.
-2. Confirm the Narrow-web cold foil transfer route and record temperature, pressure, dwell time, speed, web tension, or UV curing conditions as applicable.
-3. Test the difficult area from the real artwork and watch for Continuous holographic pattern, edge cleanliness, registration, gloss, and coverage stability.
-4. Change only one variable per trial and mark the sample with foil family, roll reference, machine route, and settings.
-5. Keep separate visual, durability-tested, and retained production samples so repeat orders can be judged against evidence instead of memory.
-
-## Acceptance checks
-
-- Production-representative substrate, machine, artwork, and speed trial
-- Controlled process-window sampling
-- Magnified edge and fine-detail inspection
-- Surface-energy or wetting check
-- Supplier grade selection notes and recorded pass/fail criteria
-
-Define the pass condition before testing. For example, decide whether slight edge residue is allowed after tape pull, how many rub cycles are required, and whether alcohol wiping reflects the final use case. A test without pass criteria is weak for supplier comparison and weak for batch follow-up.
-
-## Common mistakes
-
-- Choosing by color name while ignoring how Corona or plasma treatment and Narrow-web cold foil transfer affect adhesive and release behavior.
-- Replacing the finished package with a lab coupon, then discovering Continuous holographic pattern during production.
-- Changing several variables at once, which hides whether the problem came from temperature, pressure, speed, substrate, or foil grade.
-- Failing to keep approved samples and roll labels, making repeat-order color and gloss comparison subjective.
-
-## How to use the sources
-
-- ASTM International: ASTM D5264-98(2019) Standard Practice for Abrasion Resistance of Printed Materials by the Sutherland Rub Tester, used for process limits, test-method context, or foil grade-selection principles.
-- Heidelberger Druckmaschinen AG: Cold transfer unit FoilStar, used for process limits, test-method context, or foil grade-selection principles.
-- INX International Ink Co.: Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques, used for process limits, test-method context, or foil grade-selection principles.
-
-These references are useful for process principles and test boundaries, but they do not replace production sampling. Final purchasing decisions should be based on the actual substrate, machine, artwork, speed, and customer acceptance requirements.
+Related check: [Foil Scuffs on PE Squeeze Labels: Separate Flexing from Rub](/en/guides/why-scratch-scuff-rub-failure-happens-polyethylene-pe-narrow-web-cold-foil-transfer-co-03jouvq/)

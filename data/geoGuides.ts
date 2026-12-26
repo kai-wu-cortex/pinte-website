@@ -30,7 +30,7 @@ export interface GeoGuide {
   }>;
   substrateFit: Array<{
     substrate: Record<GuideLang, string>;
-    recommendedFoil: string;
+    recommendedFoil: { en: string; cn: string; product?: string };
     note: Record<GuideLang, string>;
   }>;
   troubleshooting: Array<{
@@ -55,6 +55,7 @@ export interface GeoGuide {
   sourceReferences?: Array<{
     label: string;
     title: string;
+    titleCn?: string;
     url: string;
   }>;
   relatedRoutes: string[];
@@ -63,6 +64,7 @@ export interface GeoGuide {
 export const GEO_GUIDES: GeoGuide[] = [
   {
     slug: 'hot-stamping-foil-buying-guide',
+    dateModified: '2026-12-26',
     priority: 1,
     title: {
       en: 'Hot Stamping Foil Buying Guide: How to Choose Foil for Paper, Plastic, and Leather',
@@ -103,10 +105,10 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
     ],
     substrateFit: [
-      { substrate: { en: 'Textured paper / rough board', cn: '粗纹纸 / 粗糙纸板' }, recommendedFoil: 'PK Brown Back Series', note: { en: 'Higher filling and anti-oxidation performance for uneven or heavy-ink surfaces.', cn: '适合不平整和重油墨表面，填充性与抗氧化表现更稳。' } },
-      { substrate: { en: 'ABS, PS, PVC, acrylic, cosmetic plastic', cn: 'ABS、PS、PVC、亚克力、化妆品塑胶' }, recommendedFoil: 'PC Plastic/Cold Foils', note: { en: 'Use plastic-grade foil and validate alcohol resistance for cosmetic packaging.', cn: '需使用塑胶专用箔，并验证化妆品包装常见耐酒精要求。' } },
-      { substrate: { en: 'Colored card, gift box paper, leatherette', cn: '彩色卡纸、礼盒纸、充皮纸' }, recommendedFoil: 'PL/PY Pigment Foils', note: { en: 'Pigment foil helps when opaque color coverage is more important than metallic shine.', cn: '当高遮盖纯色比金属光泽更重要时，优先考虑颜料箔。' } },
-      { substrate: { en: 'UV varnish / digital enhancement layer', cn: 'UV 光油 / 数码增效层' }, recommendedFoil: 'Digital Cold Foil', note: { en: 'Best for short-run, variable, or plate-free enhancement jobs.', cn: '适合短单、可变数据和免制版增效工艺。' } },
+      { substrate: { en: 'Textured paper / rough board', cn: '粗纹纸 / 粗糙纸板' }, recommendedFoil: { en: 'PK Brown Back Series', cn: 'PK 咖啡底系列', product: 'category/PK' }, note: { en: 'Higher filling and anti-oxidation performance for uneven or heavy-ink surfaces.', cn: '适合不平整和重油墨表面，填充性与抗氧化表现更稳。' } },
+      { substrate: { en: 'ABS, PS, PVC, acrylic, cosmetic plastic', cn: 'ABS、PS、PVC、亚克力、化妆品塑胶' }, recommendedFoil: { en: 'PC Plastic/Cold Foils', cn: 'PC 塑胶烫印与冷烫系列', product: 'category/PC' }, note: { en: 'Use plastic-grade foil and validate alcohol resistance for cosmetic packaging.', cn: '需使用塑胶专用箔，并验证化妆品包装常见耐酒精要求。' } },
+      { substrate: { en: 'Colored card, gift box paper, leatherette', cn: '彩色卡纸、礼盒纸、充皮纸' }, recommendedFoil: { en: 'PL/PY Pigment Foils', cn: 'PL/PY 颜料箔', product: 'category/PLPY' }, note: { en: 'Pigment foil helps when opaque color coverage is more important than metallic shine.', cn: '当高遮盖纯色比金属光泽更重要时，优先考虑颜料箔。' } },
+      { substrate: { en: 'UV varnish / digital enhancement layer', cn: 'UV 光油 / 数码增效层' }, recommendedFoil: { en: 'Digital Cold Foil', cn: '数码冷烫膜', product: 'category/DIGITAL' }, note: { en: 'Best for short-run, variable, or plate-free enhancement jobs.', cn: '适合短单、可变数据和免制版增效工艺。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Poor adhesion or foil peeling', cn: '附着不牢或掉金' }, likelyCause: { en: 'Wrong adhesive layer, low pressure, insufficient heat, contaminated substrate.', cn: '胶层不匹配、压力不足、温度不够或底材表面污染。' }, action: { en: 'Raise pressure gradually, clean substrate, test plastic/paper-specific foil, and run tape adhesion checks.', cn: '逐步提高压力，清洁底材，测试纸张/塑胶专用箔，并做胶带附着力测试。' } },
@@ -121,6 +123,11 @@ export const GEO_GUIDES: GeoGuide[] = [
       { question: { en: 'Can one hot stamping foil work on every substrate?', cn: '一种烫金膜能适配所有底材吗？' }, answer: { en: 'No. A foil that works on coated paper may fail on plastic or textured leather because adhesive and release layers behave differently.', cn: '不能。铜版纸上好用的箔，在塑胶或纹理皮革上可能因胶层和离型差异而失效。' } },
       { question: { en: 'Should I choose foil by color first?', cn: '采购时应该先按颜色选吗？' }, answer: { en: 'Color matters, but substrate and process fit should come first. After the correct series is chosen, select color and finish.', cn: '颜色重要，但应先确认底材和工艺匹配，再选择颜色与表面效果。' } },
       { question: { en: 'What should I send for sampling?', cn: '打样需要提供什么？' }, answer: { en: 'Send real substrate sheets or parts, ink/lamination details, artwork size, machine type, and expected durability tests.', cn: '建议提供真实底材或工件、油墨/覆膜信息、图稿尺寸、设备类型和预期耐性测试。' } },
+    ],
+    sourceReferences: [
+      { label: '1', title: 'KURZ: Hot stamping process and applications', titleCn: 'KURZ：热烫工艺与应用', url: 'https://www.kurz-graphics.com/en/hot-stamping/faq-hot-stamping/' },
+      { label: '2', title: 'PostPress: Troubleshooting paper stocks and coatings', titleCn: 'PostPress：纸张与涂层加工难题', url: 'https://postpressmag.com/articles/2021/working-through-challenges-with-todays-paper-stocks-and-coatings/' },
+      { label: '3', title: 'Plastics Decorating: Foils, dies and machines for molded parts', titleCn: 'Plastics Decorating：塑料件的烫印材料、模具与机台', url: 'https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/' },
     ],
     relatedRoutes: ['products/category/PK', 'products/category/PC', 'products/category/PLPY', 'quote'],
   },
@@ -246,16 +253,16 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
     ],
     substrateFit: [
-      { substrate: { en: 'White card / SBS board', cn: '白卡纸 / SBS 纸板' }, recommendedFoil: 'General metallic hot stamping foil for paper packaging', note: { en: 'Usually stable, but ink or varnish can affect adhesion; test logo, small text, and large solid areas.', cn: '通常较稳定，但油墨或光油会影响附着；需测试 Logo、小字和大面积实地。' } },
-      { substrate: { en: 'Coated art paper', cn: '铜版纸 / 涂布纸' }, recommendedFoil: 'High-gloss metallic foil with clean release', note: { en: 'Smooth surfaces can show pinholes or pressure marks if settings are wrong; check brightness and edges.', cn: '平滑表面参数不当时易出现针孔或压痕；重点检查亮度和边缘。' } },
-      { substrate: { en: 'Uncoated kraft paper', cn: '未涂布牛皮纸' }, recommendedFoil: 'Stronger adhesive grade or rough-paper foil', note: { en: 'Rough fibers can cause incomplete transfer; test pressure and dwell time carefully.', cn: '粗纤维可能导致转移不完整；需谨慎测试压力和停留时间。' } },
-      { substrate: { en: 'Textured specialty paper', cn: '纹理特种纸' }, recommendedFoil: 'PK Brown Back Series', note: { en: 'Deep texture can create missing spots; always test the real material, not a flat substitute.', cn: '深纹理可能出现漏烫；必须测试真实材料，不只测平整样纸。' } },
-      { substrate: { en: 'UV-printed paper', cn: 'UV 印刷纸' }, recommendedFoil: 'Foil compatible with UV ink or UV varnish surfaces', note: { en: 'Poor surface energy may cause peeling; run tape and rub tests after stamping.', cn: '表面能不合适会掉金；烫后做胶带和耐磨测试。' } },
-      { substrate: { en: 'Water-based varnished paper', cn: '水性上光纸' }, recommendedFoil: 'Paper foil with adhesion to coated surfaces', note: { en: 'Varnish formulation may block adhesion; compare varnished and unvarnished samples.', cn: '光油配方可能影响附着；对比上光与未上光样。' } },
-      { substrate: { en: 'Matte laminated paper', cn: '哑膜覆膜纸' }, recommendedFoil: 'Foil grade for matte OPP/PET lamination', note: { en: 'Low adhesion can cause peeling or dull effect; run cross-cut tape and rub tests.', cn: '低附着可能导致掉金或光泽发暗；需做百格胶带和耐磨测试。' } },
-      { substrate: { en: 'Gloss laminated paper', cn: '亮膜覆膜纸' }, recommendedFoil: 'Foil for glossy OPP or film-laminated paper', note: { en: 'Slippery surface may cause incomplete transfer; test pressure, temperature, and adhesion.', cn: '表面较滑可能转移不完整；需测试压力、温度和附着力。' } },
-      { substrate: { en: 'Embossed rigid box paper', cn: '压纹精品盒纸' }, recommendedFoil: 'Foil for embossing or combination stamping', note: { en: 'Cracking or broken lines may appear after embossing, creasing, or folding.', cn: '凹凸、压痕或折叠后可能开裂或断线。' } },
-      { substrate: { en: 'Metallic paperboard', cn: '金银卡纸 / 金属纸板' }, recommendedFoil: 'Special foil or pigment foil depending on contrast', note: { en: 'Main risks are low contrast, poor visibility, or surface incompatibility; check color contrast and adhesion.', cn: '主要风险是对比度低、可视性差或表面不兼容；重点检查颜色对比和附着。' } },
+      { substrate: { en: 'White card / SBS board', cn: '白卡纸 / SBS 纸板' }, recommendedFoil: { en: 'General metallic hot stamping foil for paper packaging', cn: '纸盒包装通用金属热烫箔' }, note: { en: 'Usually stable, but ink or varnish can affect adhesion; test logo, small text, and large solid areas.', cn: '通常较稳定，但油墨或光油会影响附着；需测试 Logo、小字和大面积实地。' } },
+      { substrate: { en: 'Coated art paper', cn: '铜版纸 / 涂布纸' }, recommendedFoil: { en: 'High-gloss metallic foil with clean release', cn: '离型干净的高光金属箔' }, note: { en: 'Smooth surfaces can show pinholes or pressure marks if settings are wrong; check brightness and edges.', cn: '平滑表面参数不当时易出现针孔或压痕；重点检查亮度和边缘。' } },
+      { substrate: { en: 'Uncoated kraft paper', cn: '未涂布牛皮纸' }, recommendedFoil: { en: 'Stronger adhesive grade or rough-paper foil', cn: '强附着型号或粗面纸专用箔' }, note: { en: 'Rough fibers can cause incomplete transfer; test pressure and dwell time carefully.', cn: '粗纤维可能导致转移不完整；需谨慎测试压力和停留时间。' } },
+      { substrate: { en: 'Textured specialty paper', cn: '纹理特种纸' }, recommendedFoil: { en: 'PK Brown Back Series', cn: 'PK 咖啡底系列', product: 'category/PK' }, note: { en: 'Deep texture can create missing spots; always test the real material, not a flat substitute.', cn: '深纹理可能出现漏烫；必须测试真实材料，不只测平整样纸。' } },
+      { substrate: { en: 'UV-printed paper', cn: 'UV 印刷纸' }, recommendedFoil: { en: 'Foil compatible with UV ink or UV varnish surfaces', cn: '适配 UV 油墨或 UV 光油表面的箔' }, note: { en: 'Poor surface energy may cause peeling; run tape and rub tests after stamping.', cn: '表面能不合适会掉金；烫后做胶带和耐磨测试。' } },
+      { substrate: { en: 'Water-based varnished paper', cn: '水性上光纸' }, recommendedFoil: { en: 'Paper foil with adhesion to coated surfaces', cn: '适配涂布面的纸用烫金膜' }, note: { en: 'Varnish formulation may block adhesion; compare varnished and unvarnished samples.', cn: '光油配方可能影响附着；对比上光与未上光样。' } },
+      { substrate: { en: 'Matte laminated paper', cn: '哑膜覆膜纸' }, recommendedFoil: { en: 'Foil grade for matte OPP/PET lamination', cn: '哑面 OPP/PET 覆膜纸适配型号' }, note: { en: 'Low adhesion can cause peeling or dull effect; run cross-cut tape and rub tests.', cn: '低附着可能导致掉金或光泽发暗；需做百格胶带和耐磨测试。' } },
+      { substrate: { en: 'Gloss laminated paper', cn: '亮膜覆膜纸' }, recommendedFoil: { en: 'Foil for glossy OPP or film-laminated paper', cn: '亮面 OPP 或覆膜纸用箔' }, note: { en: 'Slippery surface may cause incomplete transfer; test pressure, temperature, and adhesion.', cn: '表面较滑可能转移不完整；需测试压力、温度和附着力。' } },
+      { substrate: { en: 'Embossed rigid box paper', cn: '压纹精品盒纸' }, recommendedFoil: { en: 'Foil for embossing or combination stamping', cn: '压凸或烫凸一体工艺用箔' }, note: { en: 'Cracking or broken lines may appear after embossing, creasing, or folding.', cn: '凹凸、压痕或折叠后可能开裂或断线。' } },
+      { substrate: { en: 'Metallic paperboard', cn: '金银卡纸 / 金属纸板' }, recommendedFoil: { en: 'Special foil or pigment foil depending on contrast', cn: '按对比度选特种箔或颜料箔' }, note: { en: 'Main risks are low contrast, poor visibility, or surface incompatibility; check color contrast and adhesion.', cn: '主要风险是对比度低、可视性差或表面不兼容；重点检查颜色对比和附着。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Incomplete foil transfer', cn: '转移不完整' }, likelyCause: { en: 'Low temperature, insufficient pressure, short dwell time, wrong foil grade, or rough paper surface.', cn: '温度低、压力不足、停留时间短、型号不匹配或纸面粗糙。' }, action: { en: 'Increase temperature or pressure gradually, test a stronger adhesive foil, and check paper smoothness.', cn: '逐步提高温度或压力，测试更强附着型号，并检查纸面平滑度。' } },
@@ -358,9 +365,9 @@ export const GEO_GUIDES: GeoGuide[] = [
       { label: { en: 'Post-stamping tests', cn: '烫后测试' }, guidance: { en: 'Run tape, rub, alcohol, scratch, and aging checks based on the final package use.', cn: '按最终包装用途做胶带、耐磨、耐酒精、耐刮和老化测试。' } },
     ],
     substrateFit: [
-      { substrate: { en: 'Rough paper', cn: '粗糙纸' }, recommendedFoil: 'PK Brown Back Series', note: { en: 'Improves filling and transfer on uneven texture.', cn: '改善纹理凹凸处的填充和转移完整度。' } },
-      { substrate: { en: 'Cosmetic plastic', cn: '化妆品塑胶' }, recommendedFoil: 'PC Plastic/Cold Foils', note: { en: 'Validate cross-cut and alcohol rubbing tests.', cn: '重点验证百格和耐酒精擦拭。' } },
-      { substrate: { en: 'Dark colored paper', cn: '深色纸张' }, recommendedFoil: 'PL/PY Pigment Foils', note: { en: 'Opaque pigment helps avoid show-through.', cn: '高遮盖颜料箔可减少底色透出。' } },
+      { substrate: { en: 'Rough paper', cn: '粗糙纸' }, recommendedFoil: { en: 'PK Brown Back Series', cn: 'PK 咖啡底系列', product: 'category/PK' }, note: { en: 'Improves filling and transfer on uneven texture.', cn: '改善纹理凹凸处的填充和转移完整度。' } },
+      { substrate: { en: 'Cosmetic plastic', cn: '化妆品塑胶' }, recommendedFoil: { en: 'PC Plastic/Cold Foils', cn: 'PC 塑胶烫印与冷烫系列', product: 'category/PC' }, note: { en: 'Validate cross-cut and alcohol rubbing tests.', cn: '重点验证百格和耐酒精擦拭。' } },
+      { substrate: { en: 'Dark colored paper', cn: '深色纸张' }, recommendedFoil: { en: 'PL/PY Pigment Foils', cn: 'PL/PY 颜料箔', product: 'category/PLPY' }, note: { en: 'Opaque pigment helps avoid show-through.', cn: '高遮盖颜料箔可减少底色透出。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Foil peeling after tape test', cn: '胶带测试后掉金' }, likelyCause: { en: 'Adhesive mismatch or insufficient activation.', cn: '胶层不匹配或胶层未充分激活。' }, action: { en: 'Test a substrate-specific foil and increase heat/pressure in small steps.', cn: '测试底材专用箔，并小幅提高温度或压力。' } },
@@ -448,9 +455,9 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
     ],
     substrateFit: [
-      { substrate: { en: 'Topcoated PP or PET label', cn: '带面涂的 PP 或 PET 标签' }, recommendedFoil: 'UV flexo cold foil', note: { en: 'Verify the printable side and actual coating lot. Compare adhesive wetting with a retained approved roll [3].', cn: '核对可印面和实际面涂批次，与留存合格卷比较胶的润湿情况 [3]。' } },
-      { substrate: { en: 'Coated paper label', cn: '涂布纸标签' }, recommendedFoil: 'UV cold foil', note: { en: 'Test solids for voids and fine reverses for spread. Compare the approved surface with the production paper.', cn: '实地看针孔，反白细线看扩张。对照签样底材与量产纸面。' } },
-      { substrate: { en: 'Screen or digital decoration', cn: '丝印或数码增效包装' }, recommendedFoil: 'PINTE PC-Cold', note: { en: 'Request a trial matched to the adhesive, press model and overprint. This is a candidate, not an approval for every press.', cn: '按胶水、机型和叠印要求申请试样。该型号是试机候选，不代表所有设备已经适配。' } },
+      { substrate: { en: 'Topcoated PP or PET label', cn: '带面涂的 PP 或 PET 标签' }, recommendedFoil: { en: 'UV flexo cold foil', cn: '柔印 UV 冷烫膜', product: 'category/DIGITAL' }, note: { en: 'Verify the printable side and actual coating lot. Compare adhesive wetting with a retained approved roll [3].', cn: '核对可印面和实际面涂批次，与留存合格卷比较胶的润湿情况 [3]。' } },
+      { substrate: { en: 'Coated paper label', cn: '涂布纸标签' }, recommendedFoil: { en: 'UV cold foil', cn: 'UV 冷烫膜', product: 'category/DIGITAL' }, note: { en: 'Test solids for voids and fine reverses for spread. Compare the approved surface with the production paper.', cn: '实地看针孔，反白细线看扩张。对照签样底材与量产纸面。' } },
+      { substrate: { en: 'Screen or digital decoration', cn: '丝印或数码增效包装' }, recommendedFoil: { en: 'PINTE PC-Cold', cn: '品特 PC-Cold 冷烫膜', product: 'item/PC-Cold' }, note: { en: 'Request a trial matched to the adhesive, press model and overprint. This is a candidate, not an approval for every press.', cn: '按胶水、机型和叠印要求申请试样。该型号是试机候选，不代表所有设备已经适配。' } },
     ],
     troubleshooting: [
       {
@@ -512,22 +519,23 @@ export const GEO_GUIDES: GeoGuide[] = [
   },
   {
     slug: 'hot-foil-vs-cold-foil-vs-holographic',
+    dateModified: '2026-12-26',
     priority: 3,
     title: { en: 'Hot Foil vs Cold Foil vs Holographic Foil: Which Should You Choose?', cn: '热烫膜、冷烫膜、镭射烫金膜有什么区别？' },
     metaDescription: { en: 'Compare hot foil, cold foil, and holographic foil by process, substrate, cost, speed, visual effect, and best packaging use cases.', cn: '从工艺、底材、成本、速度、视觉效果和包装应用对比热烫膜、冷烫膜和镭射烫金膜。' },
     primaryKeyword: { en: 'hot foil vs cold foil', cn: '热烫膜 冷烫膜 区别' },
     secondaryKeywords: { en: ['holographic hot stamping foil', 'cold foil stamping', 'hot stamping foil comparison'], cn: ['镭射烫金膜', '冷烫箔', '热烫箔对比'] },
     audience: { en: 'Brand packaging teams, converters, and buyers comparing foil processes before production.', cn: '量产前对比烫印工艺的品牌包材团队、加工厂和采购。' },
-    answer: { en: 'Choose hot foil when you need strong metallic impact and durable transfer on paper, plastic, or leather. Choose cold foil for high-speed inline printing, variable digital effects, and short runs. Choose holographic foil when the packaging needs rainbow, security, or premium visual effects. Final selection still depends on substrate and sampling.', cn: '需要强金属质感和稳定转移时选热烫膜；需要联机高速印刷、数码增效或短单时选冷烫膜；需要彩虹、防伪或高端视觉效果时选镭射烫金膜。最终仍要按底材和打样结果确认。' },
+    answer: { en: 'Hot and cold describe how foil transfers. Holographic describes the light pattern, so a holographic foil can be made for either route. Start with the press: a heated die for hot stamping, or a printed adhesive for cold transfer. Specify the finish next. A decorative rainbow alone does not authenticate a product.', cn: '热烫和冷烫说的是转移方式，镭射说的是光学效果。镭射箔既有热烫型，也有冷烫型。先看设备用加热烫版还是印刷胶层，再选效果。普通彩虹纹只能装饰，不能单凭它鉴别真伪。' },
     factors: [
       { label: { en: 'Process', cn: '工艺' }, guidance: { en: 'Hot foil uses heat and pressure; cold foil uses adhesive/UV curing; holographic foil can be hot or cold depending on construction.', cn: '热烫靠温度和压力，冷烫靠胶水/UV 固化，镭射箔可按结构用于热烫或冷烫。' } },
       { label: { en: 'Best use', cn: '适合用途' }, guidance: { en: 'Luxury boxes often use hot foil; labels and inline printing often use cold foil; security and premium effects use holographic foil.', cn: '高端礼盒彩盒常用热烫，标签和联机印刷常用冷烫，防伪和高端效果常用镭射箔。' } },
       { label: { en: 'Procurement note', cn: '采购注意' }, guidance: { en: 'Ask whether the foil is formulated for your machine type and varnish/adhesive system.', cn: '必须确认箔是否适配你的设备类型和光油/胶水体系。' } },
     ],
     substrateFit: [
-      { substrate: { en: 'Rigid gift box paper', cn: '精品礼盒纸' }, recommendedFoil: 'Hot Foil / PK Brown Back', note: { en: 'Strong premium metallic result and good depth.', cn: '金属质感强，适合高端包装。' } },
-      { substrate: { en: 'Label stock / inline printing', cn: '标签材料 / 联机印刷' }, recommendedFoil: 'Digital Cold Foil', note: { en: 'Fast for short-run and variable enhancement.', cn: '适合短单和可变增效。' } },
-      { substrate: { en: 'Security packaging', cn: '防伪包装' }, recommendedFoil: 'Holographic Foil', note: { en: 'Adds rainbow/security visual recognition.', cn: '增强彩虹、防伪和识别效果。' } },
+      { substrate: { en: 'Rigid gift box paper', cn: '精品礼盒纸' }, recommendedFoil: { en: 'Hot Foil / PK Brown Back', cn: '热烫箔或 PK 咖啡底系列', product: 'category/PK' }, note: { en: 'Strong premium metallic result and good depth.', cn: '金属质感强，适合高端包装。' } },
+      { substrate: { en: 'Label stock / inline printing', cn: '标签材料 / 联机印刷' }, recommendedFoil: { en: 'Digital Cold Foil', cn: '数码冷烫膜', product: 'category/DIGITAL' }, note: { en: 'Fast for short-run and variable enhancement.', cn: '适合短单和可变增效。' } },
+      { substrate: { en: 'Security packaging', cn: '防伪包装' }, recommendedFoil: { en: 'Holographic Foil', cn: '镭射箔' }, note: { en: 'Adds rainbow/security visual recognition.', cn: '增强彩虹、防伪和识别效果。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Cold foil does not transfer evenly', cn: '冷烫转移不均' }, likelyCause: { en: 'Adhesive/UV curing mismatch or low surface wetting.', cn: '胶水/UV 固化不匹配或表面润湿不足。' }, action: { en: 'Test compatible varnish, curing energy, and foil release.', cn: '测试匹配光油、固化能量和箔离型。' } },
@@ -538,12 +546,18 @@ export const GEO_GUIDES: GeoGuide[] = [
       { question: { en: 'Is cold foil cheaper than hot foil?', cn: '冷烫一定比热烫便宜吗？' }, answer: { en: 'Not always. Cold foil can be faster inline, but total cost depends on adhesive, curing, waste, order size, and required finish.', cn: '不一定。冷烫可联机高速生产，但总成本取决于胶水、固化、损耗、订单量和效果要求。' } },
       { question: { en: 'Can holographic foil be used on cosmetic packaging?', cn: '镭射烫金膜适合化妆品包装吗？' }, answer: { en: 'Yes, if the effect matches the brand and the substrate passes adhesion, rub, and alcohol-resistance tests.', cn: '可以，但要符合品牌视觉，并通过附着、耐磨和耐酒精测试。' } },
     ],
+    sourceReferences: [
+      { label: '1', title: 'PostPress: Matching metallic effects to a print job', titleCn: 'PostPress：为印刷订单选择金属效果工艺', url: 'https://postpressmag.com/articles/2025/metallic-embellishments-for-print-finding-the-right-fit/' },
+      { label: '2', title: 'KURZ: Cold transfer for packaging and labels', titleCn: 'KURZ：包装与标签的冷转印', url: 'https://www.kurz-graphics.com/en/cold-transfer/' },
+      { label: '3', title: 'KURZ: Registered holographic effect example', titleCn: 'KURZ：定位全息效果实例', url: 'https://www.kurz-graphics.com/en/hot-stamping/trustseal-sfx/' },
+    ],
     relatedRoutes: ['guides/uv-cold-foil-troubleshooting', 'products/category/DIGITAL', 'products/category/PC', 'products/category/PK', 'quote'],
   },
   {
     slug: 'cosmetic-packaging-foil-guide',
+    dateModified: '2026-12-26',
     priority: 1,
-    title: { en: 'Hot Stamping Foil for Cosmetic Packaging: A Buyer Guide', cn: '化妆品包装烫金膜采购指南' },
+    title: { en: 'Hot Stamping Foil for Cosmetic Packaging: A Buyer’s Guide', cn: '化妆品包装烫金膜采购指南' },
     metaDescription: { en: 'Choose hot stamping foil for cosmetic boxes, perfume boxes, makeup packaging, labels, plastic caps, glass bottles, tubes, and alcohol-resistant decorative parts.', cn: '面向化妆品盒、香水盒、彩妆盒、标签、塑料瓶盖、玻璃瓶、软管和耐酒精装饰件的烫金膜选型指南。' },
     primaryKeyword: { en: 'cosmetic packaging hot stamping foil', cn: '化妆品包装烫金膜' },
     secondaryKeywords: { en: ['hot stamping foil for cosmetic boxes', 'foil for perfume packaging', 'alcohol resistant foil', 'plastic hot stamping foil', 'foil for lipstick tubes'], cn: ['化妆品盒烫金膜', '香水包装烫金膜', '耐酒精烫金箔', '塑胶烫金膜', '口红管烫金膜'] },
@@ -606,26 +620,26 @@ export const GEO_GUIDES: GeoGuide[] = [
           en: [
             'A useful sample request should include substrate name, surface treatment, ink or varnish information, product photo, artwork size, minimum line width, stamping area, machine type, die material, target color, roll width, roll length, core size, required MOQ, and lead-time expectations.',
             'Recommended temperature, pressure, and speed can only be starting points. The final production window must be confirmed by sampling because machines, dies, operator settings, and substrate batches all affect the result.',
-            'For export cosmetic packaging, also clarify documentation needs such as RoHS, REACH, heavy metal, MSDS, alcohol-resistance, rub-resistance, or customer-specific test methods before placing a bulk order.',
+            'For export orders, ask the buyer which material declarations apply to the destination and the finished pack. Specify alcohol exposure and rub tests separately from that paperwork.',
           ],
           cn: [
             '有效的打样需求应包含底材名称、表面处理、油墨或光油信息、产品照片、图案尺寸、最小线宽、烫印面积、设备类型、烫版材料、目标颜色、卷宽、卷长、卷芯、起订量和交期要求。',
             '推荐温度、压力和速度只能作为起始参考。最终量产窗口必须通过打样确认，因为设备、烫版、操作设定和底材批次都会影响结果。',
-            '出口化妆品包装还应在批量采购前说明文件需求，例如 RoHS、REACH、重金属、MSDS、耐酒精、耐磨或客户指定测试方法。',
+            '出口订单先按目的地和成品用途确认客户需要的材料声明。耐酒精和耐磨另订测试条件，不能用材料文件替代成品验证。',
           ],
         },
       },
     ],
     substrateFit: [
-      { substrate: { en: 'Coated paper', cn: '涂布纸' }, recommendedFoil: 'PK Brown Back / Metallic Packaging Foil', note: { en: 'Main risk: incomplete transfer on ink or coating. Test edge sharpness, tape adhesion, and large-area uniformity.', cn: '主要风险：油墨或涂层上转移不完整。测试边缘清晰度、胶带附着和大面积均匀度。' } },
-      { substrate: { en: 'UV varnished paper', cn: 'UV 光油纸' }, recommendedFoil: 'Packaging Foil for Varnished Surfaces', note: { en: 'Main risk: adhesion mismatch with cured varnish. Test after full curing and confirm surface energy.', cn: '主要风险：与固化光油附着不匹配。应在光油完全固化后测试并确认表面能。' } },
-      { substrate: { en: 'Matte laminated paper', cn: '哑膜纸' }, recommendedFoil: 'PK / Clean-release Metallic Foil', note: { en: 'Main risk: blurry edges or peeling. Test heat window, pressure balance, and rub resistance.', cn: '主要风险：边缘发糊或掉金。测试温度窗口、压力均衡和耐磨。' } },
-      { substrate: { en: 'Gloss laminated paper', cn: '亮膜纸' }, recommendedFoil: 'High-gloss Packaging Foil', note: { en: 'Main risk: surface slip and weak anchoring. Test tape adhesion and scratch resistance.', cn: '主要风险：表面滑移和附着不足。测试胶带附着和耐刮。' } },
-      { substrate: { en: 'PP plastic', cn: 'PP 塑料' }, recommendedFoil: 'PC Plastic Foil after Surface Treatment', note: { en: 'Main risk: low surface energy. Test primer or flame/corona treatment, alcohol resistance, and cross-cut adhesion.', cn: '主要风险：表面能低。测试底涂或火焰/电晕处理、耐酒精和百格附着。' } },
-      { substrate: { en: 'PET plastic', cn: 'PET 塑料' }, recommendedFoil: 'PC Plastic Foil / PET-compatible Foil', note: { en: 'Main risk: heat sensitivity or coating mismatch. Test deformation, adhesion, and rub resistance.', cn: '主要风险：耐热或涂层匹配问题。测试变形、附着和耐磨。' } },
-      { substrate: { en: 'ABS cosmetic parts', cn: 'ABS 化妆品部件' }, recommendedFoil: 'PC Alcohol Resistant Foil', note: { en: 'Main risk: alcohol wipe failure. Test cross-cut, rub, and alcohol exposure on the molded part.', cn: '主要风险：酒精擦拭后掉金。需在注塑件上测试百格、耐磨和耐酒精。' } },
-      { substrate: { en: 'Glass bottle / coated glass', cn: '玻璃瓶 / 涂层玻璃' }, recommendedFoil: 'Foil Matched to Coating or Label Layer', note: { en: 'Main risk: bare glass or coating mismatch. Test the actual coating, primer, label, or ink system.', cn: '主要风险：裸玻璃或涂层不匹配。需测试真实涂层、底涂、标签或油墨体系。' } },
-      { substrate: { en: 'Label stock', cn: '标签材料' }, recommendedFoil: 'Hot Foil or Digital Cold Foil', note: { en: 'Main risk: line speed, registration, and adhesive/UV compatibility. Test on the final label construction.', cn: '主要风险：线速、套准和胶水/UV 兼容性。需在最终标签结构上测试。' } },
+      { substrate: { en: 'Coated paper', cn: '涂布纸' }, recommendedFoil: { en: 'PK Brown Back / Metallic Packaging Foil', cn: 'PK 咖啡底或包装金属箔', product: 'category/PK' }, note: { en: 'Main risk: incomplete transfer on ink or coating. Test edge sharpness, tape adhesion, and large-area uniformity.', cn: '主要风险：油墨或涂层上转移不完整。测试边缘清晰度、胶带附着和大面积均匀度。' } },
+      { substrate: { en: 'UV varnished paper', cn: 'UV 光油纸' }, recommendedFoil: { en: 'Packaging Foil for Varnished Surfaces', cn: '光油表面用包装箔' }, note: { en: 'Main risk: adhesion mismatch with cured varnish. Test after full curing and confirm surface energy.', cn: '主要风险：与固化光油附着不匹配。应在光油完全固化后测试并确认表面能。' } },
+      { substrate: { en: 'Matte laminated paper', cn: '哑膜纸' }, recommendedFoil: { en: 'PK / Clean-release Metallic Foil', cn: 'PK 系列或离型干净的金属箔', product: 'category/PK' }, note: { en: 'Main risk: blurry edges or peeling. Test heat window, pressure balance, and rub resistance.', cn: '主要风险：边缘发糊或掉金。测试温度窗口、压力均衡和耐磨。' } },
+      { substrate: { en: 'Gloss laminated paper', cn: '亮膜纸' }, recommendedFoil: { en: 'High-gloss Packaging Foil', cn: '高光包装烫金膜' }, note: { en: 'Main risk: surface slip and weak anchoring. Test tape adhesion and scratch resistance.', cn: '主要风险：表面滑移和附着不足。测试胶带附着和耐刮。' } },
+      { substrate: { en: 'PP plastic', cn: 'PP 塑料' }, recommendedFoil: { en: 'PC Plastic Foil after Surface Treatment', cn: '表面处理后试用 PC 塑胶箔', product: 'category/PC' }, note: { en: 'Main risk: low surface energy. Test primer or flame/corona treatment, alcohol resistance, and cross-cut adhesion.', cn: '主要风险：表面能低。测试底涂或火焰/电晕处理、耐酒精和百格附着。' } },
+      { substrate: { en: 'PET plastic', cn: 'PET 塑料' }, recommendedFoil: { en: 'PC Plastic Foil / PET-compatible Foil', cn: 'PC 塑胶箔或 PET 适配箔', product: 'category/PC' }, note: { en: 'Main risk: heat sensitivity or coating mismatch. Test deformation, adhesion, and rub resistance.', cn: '主要风险：耐热或涂层匹配问题。测试变形、附着和耐磨。' } },
+      { substrate: { en: 'ABS cosmetic parts', cn: 'ABS 化妆品部件' }, recommendedFoil: { en: 'PC Alcohol Resistant Foil', cn: 'PC 耐酒精级烫金膜', product: 'item/PC-Alcohol' }, note: { en: 'Main risk: alcohol wipe failure. Test cross-cut, rub, and alcohol exposure on the molded part.', cn: '主要风险：酒精擦拭后掉金。需在注塑件上测试百格、耐磨和耐酒精。' } },
+      { substrate: { en: 'Glass bottle / coated glass', cn: '玻璃瓶 / 涂层玻璃' }, recommendedFoil: { en: 'Foil Matched to Coating or Label Layer', cn: '按涂层或标签表层配箔' }, note: { en: 'Main risk: bare glass or coating mismatch. Test the actual coating, primer, label, or ink system.', cn: '主要风险：裸玻璃或涂层不匹配。需测试真实涂层、底涂、标签或油墨体系。' } },
+      { substrate: { en: 'Label stock', cn: '标签材料' }, recommendedFoil: { en: 'Hot Foil or Digital Cold Foil', cn: '热烫箔或数码冷烫膜' }, note: { en: 'Main risk: line speed, registration, and adhesive/UV compatibility. Test on the final label construction.', cn: '主要风险：线速、套准和胶水/UV 兼容性。需在最终标签结构上测试。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Poor adhesion', cn: '附着不牢' }, likelyCause: { en: 'Wrong adhesive layer, low surface energy, uncured ink, incompatible varnish, or insufficient heat/pressure.', cn: '胶层不匹配、表面能低、油墨未干、光油不兼容或温压不足。' }, action: { en: 'Test the real substrate, verify curing, increase adhesion grade, and confirm temperature/pressure by sampling.', cn: '用真实底材测试，确认固化状态，换附着更强的型号，并通过打样确认温压。' } },
@@ -643,10 +657,17 @@ export const GEO_GUIDES: GeoGuide[] = [
       { question: { en: 'What temperature should cosmetic packaging foil use?', cn: '化妆品包装烫金膜需要多少温度？' }, answer: { en: 'There is no universal setting. Temperature depends on substrate, foil grade, die, machine, pressure, and speed; use supplier recommendations only as a starting range and confirm by sampling.', cn: '没有通用固定值。温度取决于底材、膜型号、烫版、设备、压力和速度；供应商建议只能作为起始范围，最终需打样确认。' } },
       { question: { en: 'Can PINTE provide color cards and sample rolls?', cn: 'PINTE 能提供色卡和样卷吗？' }, answer: { en: 'Yes. PINTE can provide color cards, sample rolls, and substrate-based model recommendations.', cn: '可以。PINTE 可提供色卡、样卷和按底材推荐型号服务。' } },
     ],
+    sourceReferences: [
+      { label: '1', title: 'PostPress: A cosmetic box with foil and embossing', titleCn: 'PostPress：化妆品盒烫金与压凸实例', url: 'https://postpressmag.com/articles/2025/cosmetic-box-captivates-with-foil-and-embossing/' },
+      { label: '2', title: 'Plastics Decorating: Foils, dies and machines for molded parts', titleCn: 'Plastics Decorating：塑料件的烫印材料、模具与机台', url: 'https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/' },
+      { label: '3', title: 'Marabu: Primer and hot stamping on glass (PDF)', titleCn: 'Marabu：玻璃底涂与热烫工艺示例（PDF）', url: 'https://www.marabu-northamerica.com/fileadmin/marabu-druckfarben/PDFs/TechInfos/Hot_stamping_TI_GB_1023.pdf' },
+      { label: '4', title: 'ISO 2836:2021: Resistance of prints to specified agents', titleCn: 'ISO 2836:2021：印刷品耐特定介质试验的范围', url: 'https://www.iso.org/standard/76452.html' },
+    ],
     relatedRoutes: ['products/category/PC', 'products/category/PK', 'products/category/DIGITAL', 'products/category/PLPY', 'products/item/PC-Alcohol', 'guides/hot-foil-vs-cold-foil-cosmetic-packaging', 'guides/hot-stamping-foil-substrate-compatibility-and-compliance', 'quote'],
   },
   {
     slug: 'hot-stamping-foil-structure-selection-guide',
+    dateModified: '2026-12-26',
     priority: 1,
     title: { en: 'Hot Stamping Foil Structure and Selection Guide', cn: '烫金膜结构与选型指南' },
     metaDescription: { en: 'Understand hot stamping foil layers: PET carrier, release layer, color layer, metallized layer, and adhesive layer, and how each layer affects adhesion, transfer, gloss, and defects.', cn: '解释烫金膜的 PET 基膜、离型层、色层、镀铝层和胶层，以及各层如何影响附着、转移、光泽和常见缺陷。' },
@@ -696,9 +717,9 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
     ],
     substrateFit: [
-      { substrate: { en: 'Coated or laminated paper', cn: '涂布纸或覆膜纸' }, recommendedFoil: 'Packaging Foil with Clean Release', note: { en: 'Focus on release, edge sharpness, and adhesion to ink/coating.', cn: '重点关注离型、边缘清晰度以及与油墨/涂层的附着。' } },
-      { substrate: { en: 'PP, PET, ABS, PVC plastic', cn: 'PP、PET、ABS、PVC 塑料' }, recommendedFoil: 'PC Plastic Foil', note: { en: 'Focus on adhesive layer, surface energy, heat tolerance, and alcohol resistance.', cn: '重点关注胶层、表面能、耐热和耐酒精。' } },
-      { substrate: { en: 'Leather, PU, synthetic leather', cn: '真皮、PU、合成革' }, recommendedFoil: 'Leather-suitable PK / Metallic Foil', note: { en: 'Focus on texture depth, pressure mark, flexibility, and rub resistance.', cn: '重点关注纹理深度、压痕、柔韧性和耐磨。' } },
+      { substrate: { en: 'Coated or laminated paper', cn: '涂布纸或覆膜纸' }, recommendedFoil: { en: 'Packaging Foil with Clean Release', cn: '离型干净的包装箔' }, note: { en: 'Focus on release, edge sharpness, and adhesion to ink/coating.', cn: '重点关注离型、边缘清晰度以及与油墨/涂层的附着。' } },
+      { substrate: { en: 'PP, PET, ABS, PVC plastic', cn: 'PP、PET、ABS、PVC 塑料' }, recommendedFoil: { en: 'PC Plastic Foil', cn: 'PC 塑胶箔', product: 'category/PC' }, note: { en: 'Focus on adhesive layer, surface energy, heat tolerance, and alcohol resistance.', cn: '重点关注胶层、表面能、耐热和耐酒精。' } },
+      { substrate: { en: 'Leather, PU, synthetic leather', cn: '真皮、PU、合成革' }, recommendedFoil: { en: 'Leather-suitable PK / Metallic Foil', cn: '适配皮革的 PK 系列或金属箔', product: 'item/PK-Heavy' }, note: { en: 'Focus on texture depth, pressure mark, flexibility, and rub resistance.', cn: '重点关注纹理深度、压痕、柔韧性和耐磨。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Poor adhesion', cn: '附着不牢' }, likelyCause: { en: 'Adhesive layer or substrate surface mismatch.', cn: '胶层或底材表面不匹配。' }, action: { en: 'Change adhesive grade, clean/pretreat surface, and sample again on the production material.', cn: '更换胶层等级，清洁/预处理表面，并在量产材料上重新打样。' } },
@@ -710,10 +731,16 @@ export const GEO_GUIDES: GeoGuide[] = [
       { question: { en: 'What layer makes foil stick to the substrate?', cn: '烫金膜靠哪一层附着到底材？' }, answer: { en: 'The adhesive layer bonds the decorative layers to the substrate after heat, pressure, or the relevant process activates it.', cn: '胶层在温度、压力或对应工艺作用下，把装饰层结合到底材上。' } },
       { question: { en: 'Does a thicker foil always mean better quality?', cn: '烫金膜越厚质量越好吗？' }, answer: { en: 'No. Performance depends on layer design, release, adhesive match, color stability, slitting quality, and substrate fit, not thickness alone.', cn: '不是。性能取决于层结构、离型、胶层匹配、颜色稳定、分切质量和底材适配，而不只是厚度。' } },
     ],
+    sourceReferences: [
+      { label: '1', title: 'Foilco: Structure of foil', titleCn: 'Foilco：烫印箔的层结构', url: 'https://www.foilco.com/structure-of-foil/' },
+      { label: '2', title: 'KURZ: Hot stamping process and applications', titleCn: 'KURZ：热烫工艺与应用', url: 'https://www.kurz-graphics.com/en/hot-stamping/faq-hot-stamping/' },
+      { label: '3', title: 'Foilco: Matt pigment foil', titleCn: 'Foilco：哑光颜料箔', url: 'https://www.foilco.com/matt-pigment-foil/' },
+    ],
     relatedRoutes: ['guides/cosmetic-packaging-foil-guide', 'guides/hot-stamping-troubleshooting', 'guides/hot-stamping-foil-substrate-compatibility-and-compliance', 'products/category/PK', 'products/category/PC', 'quote'],
   },
   {
     slug: 'cosmetic-packaging-hot-stamping-troubleshooting',
+    dateModified: '2026-12-26',
     priority: 1,
     title: { en: 'Cosmetic Packaging Hot Stamping Troubleshooting Guide', cn: '化妆品包装烫金故障排查指南' },
     metaDescription: { en: 'Troubleshoot poor adhesion, foil peeling, incomplete transfer, blurry edges, pinholes, dull gloss, and cracking when stamping cosmetic boxes, labels, caps, and plastic parts.', cn: '排查化妆品盒、标签、瓶盖和塑料件烫金中的附着不牢、掉金、缺金、糊边、针孔、光泽暗和折后开裂。' },
@@ -744,13 +771,13 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
     ],
     substrateFit: [
-      { substrate: { en: 'Cosmetic paper box with lamination', cn: '覆膜化妆品纸盒' }, recommendedFoil: 'PK / Packaging Metallic Foil', note: { en: 'Check lamination type, ink curing, edge sharpness, and fold cracking.', cn: '检查覆膜类型、油墨固化、边缘清晰度和折后开裂。' } },
-      { substrate: { en: 'Plastic cap or ABS compact', cn: '塑料瓶盖或 ABS 粉盒' }, recommendedFoil: 'PC Alcohol Resistant Foil', note: { en: 'Check surface energy, mold release contamination, cross-cut adhesion, and alcohol wipe.', cn: '检查表面能、脱模剂污染、百格附着和耐酒精擦拭。' } },
-      { substrate: { en: 'Cosmetic label stock', cn: '化妆品标签材料' }, recommendedFoil: 'Hot Foil or Digital Cold Foil', note: { en: 'Check line speed, registration, UV curing, slitting quality, and rub resistance.', cn: '检查线速、套准、UV 固化、分切质量和耐磨。' } },
+      { substrate: { en: 'Cosmetic paper box with lamination', cn: '覆膜化妆品纸盒' }, recommendedFoil: { en: 'PK / Packaging Metallic Foil', cn: 'PK 系列或包装金属箔', product: 'category/PK' }, note: { en: 'Check lamination type, ink curing, edge sharpness, and fold cracking.', cn: '检查覆膜类型、油墨固化、边缘清晰度和折后开裂。' } },
+      { substrate: { en: 'Plastic cap or ABS compact', cn: '塑料瓶盖或 ABS 粉盒' }, recommendedFoil: { en: 'PC Alcohol Resistant Foil', cn: 'PC 耐酒精级烫金膜', product: 'item/PC-Alcohol' }, note: { en: 'Check surface energy, mold release contamination, cross-cut adhesion, and alcohol wipe.', cn: '检查表面能、脱模剂污染、百格附着和耐酒精擦拭。' } },
+      { substrate: { en: 'Cosmetic label stock', cn: '化妆品标签材料' }, recommendedFoil: { en: 'Hot Foil or Digital Cold Foil', cn: '热烫箔或数码冷烫膜' }, note: { en: 'Check line speed, registration, UV curing, slitting quality, and rub resistance.', cn: '检查线速、套准、UV 固化、分切质量和耐磨。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Poor adhesion', cn: '附着不牢' }, likelyCause: { en: 'Adhesive/substrate mismatch, low heat, low pressure, wet ink, incompatible varnish, or surface contamination.', cn: '胶层/底材不匹配、温度低、压力低、油墨未干、光油不兼容或表面污染。' }, action: { en: 'Use final material, confirm ink/varnish curing, clean the surface, and test a stronger adhesive grade.', cn: '使用最终材料，确认油墨/光油固化，清洁表面，并测试更强胶层型号。' } },
-      { issue: { en: 'Foil peeling', cn: '掉金 / 脱落' }, likelyCause: { en: 'Durability requirement is higher than the selected foil grade, especially for plastic or alcohol exposure.', cn: '耐性要求高于所选型号，尤其常见于塑料件或酒精接触场景。' }, action: { en: 'Switch to alcohol-resistant plastic foil and run rub, tape, cross-cut, and alcohol tests before bulk approval.', cn: '改用耐酒精塑胶箔，并在批量前做耐磨、胶带、百格和耐酒精测试。' } },
+      { issue: { en: 'Foil peeling', cn: '掉金 / 脱落' }, likelyCause: { en: 'Durability requirement is higher than the selected foil grade, especially for plastic or alcohol exposure.', cn: '耐性要求高于所选型号，尤其常见于塑料件或酒精接触场景。' }, action: { en: 'Inspect which layer lifts. If loss follows liquid exposure on a cap, compare a suitable resistant grade against the current foil using the same cap and agreed liquid.', cn: '先看脱落的是哪一层。瓶盖接触液体后才掉箔，用同一批盖和约定试液，对比现用箔与相应耐性型号。' } },
       { issue: { en: 'Incomplete transfer', cn: '缺金' }, likelyCause: { en: 'Heat, pressure, dwell time, or die contact is insufficient; release may be too tight for the substrate.', cn: '温度、压力、停留时间或烫版接触不足；离型对该底材偏紧。' }, action: { en: 'Adjust one variable at a time, inspect die contact, and compare an easier-release foil.', cn: '一次调整一个变量，检查烫版接触，并对比更易离型型号。' } },
       { issue: { en: 'Blurry edges', cn: '糊边' }, likelyCause: { en: 'Too much heat, pressure, or dwell time; die is worn; foil releases too easily for small artwork.', cn: '温度、压力或停留时间过高；烫版磨损；对小图案而言离型过易。' }, action: { en: 'Reduce heat/dwell time, check die sharpness, and test clean-release foil for fine details.', cn: '降低温度/停留时间，检查烫版清晰度，并测试适合细节的干净离型膜。' } },
       { issue: { en: 'Pinholes', cn: '针孔' }, likelyCause: { en: 'Dust, rough coating, uneven pressure, or foil grade not designed for large solid areas.', cn: '灰尘、涂层粗糙、压力不均或膜不适合大面积实地。' }, action: { en: 'Clean sheets, improve pressure uniformity, inspect coating, and test solid-area foil.', cn: '清洁纸张，改善压力均匀，检查涂层，并测试大面积适用型号。' } },
@@ -762,10 +789,17 @@ export const GEO_GUIDES: GeoGuide[] = [
       { question: { en: 'Why does cosmetic packaging foil peel after alcohol wiping?', cn: '为什么化妆品包装酒精擦拭后掉金？' }, answer: { en: 'The foil grade may not be alcohol resistant, or the plastic/coating surface may not allow strong bonding. Test PC alcohol-resistant foil on the actual part.', cn: '可能是膜型号不耐酒精，也可能是塑料/涂层表面附着不足。应在真实部件上测试耐酒精 PC 箔。' } },
       { question: { en: 'Should I increase temperature when foil does not transfer?', cn: '缺金时是不是只要升温？' }, answer: { en: 'Not always. Heat is one variable, but pressure, die contact, release, substrate roughness, and coating condition can also cause incomplete transfer.', cn: '不一定。温度只是一个变量，压力、烫版接触、离型、底材粗糙度和涂层状态也可能造成缺金。' } },
     ],
+    sourceReferences: [
+      { label: '1', title: 'Plastics Decorating: Foils, dies and machines for molded parts', titleCn: 'Plastics Decorating：塑料件的烫印材料、模具与机台', url: 'https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/' },
+      { label: '2', title: 'PostPress: Troubleshooting paper stocks and coatings', titleCn: 'PostPress：纸张与涂层加工难题', url: 'https://postpressmag.com/articles/2021/working-through-challenges-with-todays-paper-stocks-and-coatings/' },
+      { label: '3', title: 'ASTM D5264-98 (2019): Printed material rub testing', titleCn: 'ASTM D5264-98 (2019)：印刷品摩擦测试方法', url: 'https://store.astm.org/d5264-98r19.html' },
+      { label: '4', title: 'ISO 2836:2021: Resistance of prints to specified agents', titleCn: 'ISO 2836:2021：印刷品耐特定介质试验的范围', url: 'https://www.iso.org/standard/76452.html' },
+    ],
     relatedRoutes: ['guides/cosmetic-packaging-foil-guide', 'guides/hot-stamping-foil-structure-selection-guide', 'products/category/PC', 'products/item/PC-Alcohol', 'quote'],
   },
   {
     slug: 'hot-foil-vs-cold-foil-cosmetic-packaging',
+    dateModified: '2026-12-26',
     priority: 2,
     title: { en: 'Hot Foil vs Cold Foil for Cosmetic Packaging', cn: '化妆品包装热烫与冷烫对比指南' },
     metaDescription: { en: 'Compare hot foil and cold foil for cosmetic boxes, labels, cartons, plastic parts, metallic effects, machine setup, cost, durability, and order volume.', cn: '对比化妆品盒、标签、纸盒和塑料件上的热烫与冷烫，包括机器、成本、效果、耐性和订单量。' },
@@ -813,9 +847,9 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
     ],
     substrateFit: [
-      { substrate: { en: 'Perfume box / cosmetic carton', cn: '香水盒 / 化妆品纸盒' }, recommendedFoil: 'Hot Foil', note: { en: 'Good for premium logos, fine edges, and localized metallic highlights.', cn: '适合高端 Logo、细边缘和局部金属亮点。' } },
-      { substrate: { en: 'Cosmetic label stock', cn: '化妆品标签材料' }, recommendedFoil: 'Cold Foil or Hot Foil', note: { en: 'Cold foil is efficient inline; hot foil may be better for premium small logos.', cn: '冷烫适合联机效率，热烫适合高端小面积 Logo。' } },
-      { substrate: { en: 'Plastic caps / ABS parts', cn: '塑料瓶盖 / ABS 件' }, recommendedFoil: 'Hot Foil / PC Plastic Foil', note: { en: 'Usually needs plastic-grade foil and alcohol-resistance validation.', cn: '通常需要塑胶级箔并验证耐酒精。' } },
+      { substrate: { en: 'Perfume box / cosmetic carton', cn: '香水盒 / 化妆品纸盒' }, recommendedFoil: { en: 'Hot Foil', cn: '热烫箔' }, note: { en: 'Good for premium logos, fine edges, and localized metallic highlights.', cn: '适合高端 Logo、细边缘和局部金属亮点。' } },
+      { substrate: { en: 'Cosmetic label stock', cn: '化妆品标签材料' }, recommendedFoil: { en: 'Cold Foil or Hot Foil', cn: '冷烫膜或热烫箔' }, note: { en: 'Cold foil is efficient inline; hot foil may be better for premium small logos.', cn: '冷烫适合联机效率，热烫适合高端小面积 Logo。' } },
+      { substrate: { en: 'Plastic caps / ABS parts', cn: '塑料瓶盖 / ABS 件' }, recommendedFoil: { en: 'Hot Foil / PC Plastic Foil', cn: '热烫箔或 PC 塑胶箔', product: 'category/PC' }, note: { en: 'Usually needs plastic-grade foil and alcohol-resistance validation.', cn: '通常需要塑胶级箔并验证耐酒精。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Cold foil does not transfer evenly', cn: '冷烫转移不均' }, likelyCause: { en: 'Adhesive laydown, UV/LED curing, surface wetting, or foil release mismatch.', cn: '上胶量、UV/LED 固化、表面润湿或膜离型不匹配。' }, action: { en: 'Test adhesive, curing energy, line speed, and foil release together.', cn: '联合测试胶水、固化能量、线速和膜离型。' } },
@@ -826,21 +860,28 @@ export const GEO_GUIDES: GeoGuide[] = [
       { question: { en: 'Is cold foil always cheaper for cosmetic labels?', cn: '化妆品标签冷烫一定更便宜吗？' }, answer: { en: 'No. Cold foil can reduce inline handling, but total cost depends on adhesive, curing, waste, speed, setup, and order volume.', cn: '不一定。冷烫可以减少联机处理，但总成本取决于胶水、固化、损耗、速度、设置和订单量。' } },
       { question: { en: 'Can cold foil be used on plastic caps?', cn: '冷烫能用于塑料瓶盖吗？' }, answer: { en: 'Cold foil is mainly used with printed adhesive systems. Plastic caps more often require hot stamping with plastic-grade foil, but the exact process must be tested.', cn: '冷烫主要依赖印刷胶水体系。塑料瓶盖更常用塑胶级热烫箔，但具体工艺必须测试确认。' } },
     ],
+    sourceReferences: [
+      { label: '1', title: 'PostPress: Matching metallic effects to a print job', titleCn: 'PostPress：为印刷订单选择金属效果工艺', url: 'https://postpressmag.com/articles/2025/metallic-embellishments-for-print-finding-the-right-fit/' },
+      { label: '2', title: 'UNIVACCO: Narrow-web cold foil process notes', titleCn: 'UNIVACCO：窄幅冷烫应用说明', url: 'https://www.univacco.com/narrow-web-cold-foil.htm' },
+      { label: '3', title: 'UNIVACCO: Sheet-fed offset cold foil', titleCn: 'UNIVACCO：单张纸胶印冷烫', url: 'https://www.univacco.com/sheet-fed-offset-cold-foil.htm' },
+      { label: '4', title: 'PostPress: A cosmetic box with foil and embossing', titleCn: 'PostPress：化妆品盒烫金与压凸实例', url: 'https://postpressmag.com/articles/2025/cosmetic-box-captivates-with-foil-and-embossing/' },
+    ],
     relatedRoutes: ['guides/uv-cold-foil-troubleshooting', 'guides/cosmetic-packaging-foil-guide', 'guides/hot-foil-vs-cold-foil-vs-holographic', 'products/category/DIGITAL', 'products/category/PC', 'products/category/PK', 'quote'],
   },
   {
     slug: 'hot-stamping-foil-substrate-compatibility-and-compliance',
+    dateModified: '2026-12-26',
     priority: 2,
     title: { en: 'Hot Stamping Foil Substrate Compatibility and Compliance Guide', cn: '烫金膜底材适配与合规检测指南' },
-    metaDescription: { en: 'Compare hot stamping foil fit for coated paper, UV varnish, rough paper, PP, PE, PVC, PET, ABS, laminates, synthetic leather, and cosmetic packaging tests such as RoHS, REACH, rub, scratch, and alcohol resistance.', cn: '对比涂布纸、UV 光油、粗糙纸、PP、PE、PVC、PET、ABS、覆膜、合成革的烫金膜适配，以及 RoHS、REACH、耐磨、耐刮和耐酒精测试。' },
+    metaDescription: { en: 'Match hot foil to coated board, PP, PET, ABS and leather. Separate adhesion and rub tests from EU packaging, REACH and buyer documentation requests.', cn: '按涂布纸、PP、PET、ABS 和皮革的实际烫印面选箔，分清附着与耐磨试验、欧盟包装与 REACH 要求，以及客户另行指定的材料文件。' },
     primaryKeyword: { en: 'hot stamping foil substrate compatibility', cn: '烫金膜底材适配' },
     secondaryKeywords: { en: ['hot stamping foil compliance', 'foil for coated paper PP PE PVC PET ABS', 'REACH RoHS hot stamping foil', 'alcohol resistant cosmetic foil'], cn: ['烫金膜合规', '涂布纸 PP PE PVC PET ABS 烫金膜', 'REACH RoHS 烫金膜', '耐酒精化妆品烫金膜'] },
     audience: { en: 'Packaging buyers, cosmetic packaging engineers, label printers, gift box factories, plastic component suppliers, and quality teams preparing export orders.', cn: '准备出口订单的包装采购、化妆品包材工程师、标签印刷厂、礼盒厂、塑料件供应商和品质团队。' },
-    answer: { en: 'Hot stamping foil compatibility depends on the substrate surface, not only the base material name. Coated paper, UV varnished paper, rough paper, PP, PE, PVC, PET, ABS, laminates, and synthetic leather may each need different release and adhesive behavior. For cosmetic packaging and export orders, buyers should also confirm testing documents such as RoHS, REACH, MSDS, heavy metal, rub resistance, scratch resistance, alcohol resistance, heat resistance, and batch traceability when required.', cn: '烫金膜适配取决于底材表面，而不只是材料名称。涂布纸、UV 光油纸、粗糙纸、PP、PE、PVC、PET、ABS、覆膜材料和合成革可能分别需要不同离型和胶层表现。化妆品包装和出口订单还应按需确认 RoHS、REACH、MSDS、重金属、耐磨、耐刮、耐酒精、耐温和批次追溯文件。' },
+    answer: { en: 'Name the layer the foil touches: bare resin, ink, varnish, laminate or topcoat. Prove adhesion on that surface. Separately, ask which market, component and material revision the documentation must cover. A rub test cannot establish compliance, and a material declaration cannot predict peeling.', cn: '先写清烫金膜实际接触的是树脂、墨层、光油、覆膜还是面涂，在这一层验证附着。文件则要另问销售市场、具体部件和材料版本。耐磨通过不等于合规，材料声明也不能预判掉金。' },
     factors: [
       { label: { en: 'Surface treatment', cn: '表面处理' }, guidance: { en: 'Ink, varnish, lamination, coating, primer, or anti-scratch treatment can change foil adhesion more than the substrate name.', cn: '油墨、光油、覆膜、涂层、底涂或防刮处理对附着的影响可能大于底材名称本身。' } },
       { label: { en: 'Required tests', cn: '测试要求' }, guidance: { en: 'Define rub, scratch, tape, cross-cut, alcohol, heat, folding, and aging tests before sample approval.', cn: '在样品确认前定义耐磨、耐刮、胶带、百格、耐酒精、耐温、耐折和老化测试。' } },
-      { label: { en: 'Documentation', cn: '文件要求' }, guidance: { en: 'Compliance needs vary by buyer, market, and end use. Confirm RoHS, REACH, MSDS, heavy metal, or customer-specific forms early.', cn: '合规文件因客户、市场和用途不同而不同。应尽早确认 RoHS、REACH、MSDS、重金属或客户指定表格。' } },
+      { label: { en: 'Documentation', cn: '文件要求' }, guidance: { en: 'Tie each requested document to a named part, grade, colour, revision and intended market.', cn: '把每份文件与部件、型号、颜色、版本和销售市场对应。' } },
     ],
     articleSections: [
       {
@@ -860,12 +901,12 @@ export const GEO_GUIDES: GeoGuide[] = [
         title: { en: 'Compliance and durability for cosmetic packaging', cn: '化妆品包装的合规与耐性' },
         body: {
           en: [
-            'Cosmetic packaging may need both decorative quality and safety-related documentation. Depending on the market and buyer requirement, this can include RoHS, REACH, MSDS, heavy metal screening, restricted substance declarations, or batch records.',
+            'For an EU carton, check the packaging rules separately from any chemical information requested under REACH. The RoHS Directive concerns electrical and electronic equipment. Do not treat a customer request for a RoHS screen as a general packaging certificate. Ask the responsible compliance team to confirm the scope [2–4].',
             'Durability tests should match the real use case. Perfume caps may need alcohol wiping. Makeup compacts may need rub and scratch tests. Folding cartons may need fold-crack checks. Labels may need abrasion, tape, and storage-condition tests.',
             'A supplier should avoid promising universal compliance for every order without checking the exact foil, color, substrate, and market requirement. The practical approach is to confirm documents and tests before mass production.',
           ],
           cn: [
-            '化妆品包装可能同时需要装饰质量和安全相关文件。根据市场和客户要求，可能包括 RoHS、REACH、MSDS、重金属筛查、限制物质声明或批次记录。',
+            '出口欧盟的纸盒，先核对包装要求，再分别核实 REACH 涉及的化学品信息。RoHS 指令针对电气电子设备。即使品牌单独要求做 RoHS 物质筛查，也不能把报告当作包装通用合格证。具体适用范围由负责合规的团队核实 [2–4]。',
             '耐性测试应匹配真实使用场景。香水瓶盖可能需要耐酒精擦拭；彩妆粉盒可能需要耐磨和耐刮；折叠纸盒可能需要折后开裂测试；标签可能需要耐摩擦、胶带和仓储条件测试。',
             '供应商不应在未确认具体膜、颜色、底材和市场要求前承诺所有订单通用合规。更实际的做法是在量产前确认文件和测试项目。',
           ],
@@ -873,29 +914,38 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
     ],
     substrateFit: [
-      { substrate: { en: 'Coated paper', cn: '涂布纸' }, recommendedFoil: 'PK / Packaging Metallic Foil', note: { en: 'Check ink curing, coating compatibility, tape adhesion, and edge sharpness.', cn: '检查油墨固化、涂层兼容、胶带附着和边缘清晰。' } },
-      { substrate: { en: 'UV varnished paper', cn: 'UV 光油纸' }, recommendedFoil: 'Foil for Varnished Surfaces', note: { en: 'Check UV curing, surface energy, and adhesion after storage.', cn: '检查 UV 固化、表面能和放置后的附着。' } },
-      { substrate: { en: 'Rough paper / specialty paper', cn: '粗糙纸 / 特种纸' }, recommendedFoil: 'PK Brown Back / Easy-release Foil', note: { en: 'Check incomplete transfer, pinholes, pressure marks, and large-area uniformity.', cn: '检查缺金、针孔、压痕和大面积均匀度。' } },
-      { substrate: { en: 'PP / PE / PVC', cn: 'PP / PE / PVC' }, recommendedFoil: 'PC Plastic Foil with Pretreatment if Needed', note: { en: 'Check surface energy, primer/flame/corona treatment, adhesion, heat, and alcohol resistance.', cn: '检查表面能、底涂/火焰/电晕处理、附着、耐热和耐酒精。' } },
-      { substrate: { en: 'PET / ABS / PP components', cn: 'PET / ABS / PP 部件' }, recommendedFoil: 'PC Plastic Foil', note: { en: 'Check molded-part contamination, deformation, cross-cut adhesion, rub, and alcohol wipe.', cn: '检查注塑件污染、变形、百格附着、耐磨和酒精擦拭。' } },
-      { substrate: { en: 'Laminates', cn: '覆膜材料' }, recommendedFoil: 'Foil Matched to Lamination Film', note: { en: 'Check matte/gloss/soft-touch film type, slip, adhesion, and scratch resistance.', cn: '检查哑膜/亮膜/肤感膜类型、滑移、附着和耐刮。' } },
-      { substrate: { en: 'Synthetic leather / PU / PVC leather', cn: '合成革 / PU / PVC 皮革' }, recommendedFoil: 'PK / Leather-suitable Foil', note: { en: 'Check texture depth, pressure mark, heat tolerance, flexibility, and rub resistance.', cn: '检查纹理深度、压痕、耐热、柔韧和耐磨。' } },
+      { substrate: { en: 'Coated paper', cn: '涂布纸' }, recommendedFoil: { en: 'PK / Packaging Metallic Foil', cn: 'PK 系列或包装金属箔', product: 'category/PK' }, note: { en: 'Check ink curing, coating compatibility, tape adhesion, and edge sharpness.', cn: '检查油墨固化、涂层兼容、胶带附着和边缘清晰。' } },
+      { substrate: { en: 'UV varnished paper', cn: 'UV 光油纸' }, recommendedFoil: { en: 'Foil for Varnished Surfaces', cn: '光油表面用箔' }, note: { en: 'Check UV curing, surface energy, and adhesion after storage.', cn: '检查 UV 固化、表面能和放置后的附着。' } },
+      { substrate: { en: 'Rough paper / specialty paper', cn: '粗糙纸 / 特种纸' }, recommendedFoil: { en: 'PK Brown Back / Easy-release Foil', cn: 'PK 咖啡底或易离型箔', product: 'category/PK' }, note: { en: 'Check incomplete transfer, pinholes, pressure marks, and large-area uniformity.', cn: '检查缺金、针孔、压痕和大面积均匀度。' } },
+      { substrate: { en: 'PP / PE / PVC', cn: 'PP / PE / PVC' }, recommendedFoil: { en: 'PC Plastic Foil with Pretreatment if Needed', cn: 'PC 塑胶箔，按需做预处理', product: 'category/PC' }, note: { en: 'Check surface energy, primer/flame/corona treatment, adhesion, heat, and alcohol resistance.', cn: '检查表面能、底涂/火焰/电晕处理、附着、耐热和耐酒精。' } },
+      { substrate: { en: 'PET / ABS / PP components', cn: 'PET / ABS / PP 部件' }, recommendedFoil: { en: 'PC Plastic Foil', cn: 'PC 塑胶箔', product: 'category/PC' }, note: { en: 'Check molded-part contamination, deformation, cross-cut adhesion, rub, and alcohol wipe.', cn: '检查注塑件污染、变形、百格附着、耐磨和酒精擦拭。' } },
+      { substrate: { en: 'Laminates', cn: '覆膜材料' }, recommendedFoil: { en: 'Foil Matched to Lamination Film', cn: '按覆膜种类配箔' }, note: { en: 'Check matte/gloss/soft-touch film type, slip, adhesion, and scratch resistance.', cn: '检查哑膜/亮膜/肤感膜类型、滑移、附着和耐刮。' } },
+      { substrate: { en: 'Synthetic leather / PU / PVC leather', cn: '合成革 / PU / PVC 皮革' }, recommendedFoil: { en: 'PK / Leather-suitable Foil', cn: 'PK 系列或皮革专用箔', product: 'item/PK-Heavy' }, note: { en: 'Check texture depth, pressure mark, heat tolerance, flexibility, and rub resistance.', cn: '检查纹理深度、压痕、耐热、柔韧和耐磨。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Same foil works on one paper but fails on another', cn: '同一款膜在一种纸上可以，另一种纸不行' }, likelyCause: { en: 'Different coating, ink, varnish, lamination, roughness, or curing condition.', cn: '涂层、油墨、光油、覆膜、粗糙度或固化状态不同。' }, action: { en: 'Test each production substrate separately and record the exact surface treatment.', cn: '每种量产底材分别测试，并记录准确表面处理。' } },
       { issue: { en: 'Plastic part fails adhesion test', cn: '塑料件附着测试失败' }, likelyCause: { en: 'Low surface energy, mold release contamination, wrong adhesive grade, or heat sensitivity.', cn: '表面能低、脱模剂污染、胶层等级错误或耐热不足。' }, action: { en: 'Clean or pretreat the part and test PC plastic foil with the required durability method.', cn: '清洁或预处理部件，并用指定耐性方法测试 PC 塑胶箔。' } },
       { issue: { en: 'Compliance document does not match order', cn: '合规文件与订单不匹配' }, likelyCause: { en: 'Document was requested after color, foil grade, or market requirement changed.', cn: '颜色、膜型号或市场要求变化后才补要文件。' }, action: { en: 'Confirm required documents before sampling and link them to foil grade, color, and batch.', cn: '打样前确认所需文件，并关联到膜型号、颜色和批次。' } },
     ],
-    samplingChecklist: { en: ['Send real substrate samples and surface treatment details.', 'List required tests: tape, cross-cut, rub, scratch, alcohol, heat, folding, aging, or migration-related checks.', 'Confirm market and buyer documents: RoHS, REACH, MSDS, heavy metal, restricted substances, or batch traceability.', 'Approve foil only after the required tests pass on the final substrate.'], cn: ['提供真实底材样品和表面处理信息。', '列出所需测试：胶带、百格、耐磨、耐刮、耐酒精、耐温、耐折、老化或迁移相关检查。', '确认市场和客户文件：RoHS、REACH、MSDS、重金属、限制物质或批次追溯。', '只有在最终底材上通过所需测试后再确认膜。'] },
+    samplingChecklist: { en: ['Send real substrate samples and surface treatment details.', 'List required tests: tape, cross-cut, rub, scratch, alcohol, heat, folding, aging, or migration-related checks.', 'Separate market requirements from buyer forms. Check part numbers and lot references.', 'Approve foil only after the required tests pass on the final substrate.'], cn: ['提供真实底材样品和表面处理信息。', '列出所需测试：胶带、百格、耐磨、耐刮、耐酒精、耐温、耐折、老化或迁移相关检查。', '分开列明市场要求与客户表格，核对零件编号和批次。', '只有在最终底材上通过所需测试后再确认膜。'] },
     faqs: [
       { question: { en: 'Does PINTE foil support REACH or RoHS documents?', cn: 'PINTE 烫金膜能提供 REACH 或 RoHS 文件吗？' }, answer: { en: 'Document availability depends on foil grade, color, batch, and buyer requirement. Confirm the required documents before sampling or bulk order approval.', cn: '文件可提供情况取决于膜型号、颜色、批次和客户要求。请在打样或批量确认前说明所需文件。' } },
       { question: { en: 'Can one foil work on coated paper, plastic, and leather?', cn: '一款膜能同时烫涂布纸、塑料和皮革吗？' }, answer: { en: 'Sometimes a foil has broad compatibility, but procurement should not assume it. Paper, plastic, and leather should each be sampled because adhesive and release needs differ.', cn: '有些型号兼容范围较广，但采购不能默认。纸、塑料和皮革应分别打样，因为胶层和离型需求不同。' } },
+    ],
+    sourceReferences: [
+      { label: '1', title: 'Vetaphone: Using dyne pens to check film before converting', titleCn: 'Vetaphone：加工前检查薄膜表面润湿性', url: 'https://www.vetaphone.com/knowledge-hub/checking-your-surface-energy-using-dyne-pens/' },
+      { label: '2', title: 'European Commission: EU packaging and packaging waste', titleCn: 'European Commission：欧盟包装与包装废弃物要求', url: 'https://environment.ec.europa.eu/topics/waste-and-recycling/packaging-waste_en' },
+      { label: '3', title: 'European Commission: REACH and chemical substances', titleCn: 'European Commission：REACH 与化学品管理', url: 'https://environment.ec.europa.eu/topics/chemicals/reach-regulation_en' },
+      { label: '4', title: 'European Commission: Scope of the RoHS Directive', titleCn: 'European Commission：RoHS 指令适用范围', url: 'https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en' },
+      { label: '5', title: 'ASTM D3359-23: Tape testing: scope and limitations', titleCn: 'ASTM D3359-23：胶带试验范围与局限', url: 'https://store.astm.org/d3359-23.html' },
     ],
     relatedRoutes: ['guides/cosmetic-packaging-foil-guide', 'guides/hot-stamping-foil-structure-selection-guide', 'products/category/PC', 'products/category/PK', 'products/category/PLPY', 'quote'],
   },
   {
     slug: 'hot-stamping-sampling-checklist',
+    dateModified: '2026-12-26',
     priority: 5,
+    worksheet: 'hot-stamping',
     title: { en: 'Hot Stamping Foil Sampling Checklist: 12 Parameters to Confirm Before Bulk Purchase', cn: '烫金膜打样测试清单：采购前必须确认的 12 个参数' },
     metaDescription: { en: 'A procurement checklist for sample testing hot stamping foil before bulk orders: substrate, temperature, pressure, speed, adhesion, durability, width, MOQ, and repeatability.', cn: '烫金膜批量采购前的打样测试清单，覆盖底材、温度、压力、速度、附着力、耐性、宽幅、起订量和复购稳定性。' },
     primaryKeyword: { en: 'hot stamping foil sampling checklist', cn: '烫金膜打样测试清单' },
@@ -908,9 +958,9 @@ export const GEO_GUIDES: GeoGuide[] = [
       { label: { en: 'Approval standard', cn: '验收标准' }, guidance: { en: 'Define pass/fail criteria before testing: tape, rub, alcohol, scratch, folding, or aging.', cn: '测试前定义通过标准：胶带、耐磨、耐酒精、耐刮、折线或老化。' } },
     ],
     substrateFit: [
-      { substrate: { en: 'Paperboard', cn: '纸板' }, recommendedFoil: 'PK / PLPY / Metallic Foil', note: { en: 'Confirm ink, coating, lamination, and roughness.', cn: '确认油墨、涂层、覆膜和粗糙度。' } },
-      { substrate: { en: 'Plastic part', cn: '塑胶件' }, recommendedFoil: 'PC Plastic Foil', note: { en: 'Confirm resin type and surface treatment.', cn: '确认树脂类型和表面处理。' } },
-      { substrate: { en: 'Leather / PU / PVC', cn: '真皮 / PU / PVC' }, recommendedFoil: 'PK / Leather-suitable Foil', note: { en: 'Confirm texture depth, softness, and heat tolerance.', cn: '确认纹理深度、软硬度和耐温。' } },
+      { substrate: { en: 'Paperboard', cn: '纸板' }, recommendedFoil: { en: 'PK / PLPY / Metallic Foil', cn: 'PK、PL/PY 系列或金属箔' }, note: { en: 'Confirm ink, coating, lamination, and roughness.', cn: '确认油墨、涂层、覆膜和粗糙度。' } },
+      { substrate: { en: 'Plastic part', cn: '塑胶件' }, recommendedFoil: { en: 'PC Plastic Foil', cn: 'PC 塑胶箔', product: 'category/PC' }, note: { en: 'Confirm resin type and surface treatment.', cn: '确认树脂类型和表面处理。' } },
+      { substrate: { en: 'Leather / PU / PVC', cn: '真皮 / PU / PVC' }, recommendedFoil: { en: 'PK / Leather-suitable Foil', cn: 'PK 系列或皮革专用箔', product: 'item/PK-Heavy' }, note: { en: 'Confirm texture depth, softness, and heat tolerance.', cn: '确认纹理深度、软硬度和耐温。' } },
     ],
     troubleshooting: [
       { issue: { en: 'Sample passes but bulk fails', cn: '打样通过但量产失败' }, likelyCause: { en: 'Different substrate batch, unrecorded parameter change, or roll/batch variation.', cn: '底材批次不同、参数未记录或卷料批次差异。' }, action: { en: 'Lock the substrate batch, record settings, and confirm repeat-order tolerance.', cn: '锁定底材批次，记录参数，并确认复购批次容差。' } },
@@ -923,6 +973,11 @@ export const GEO_GUIDES: GeoGuide[] = [
     faqs: [
       { question: { en: 'Can I approve foil only by color card?', cn: '只看色卡可以确认烫金膜吗？' }, answer: { en: 'No. Color cards help narrow choices, but approval must happen on the real substrate and production process.', cn: '不建议。色卡只能缩小选择范围，最终必须在真实底材和生产工艺上确认。' } },
       { question: { en: 'How many test points should I run?', cn: '打样要测试几个参数点？' }, answer: { en: 'Run at least 3-5 temperature points and adjust pressure/speed one variable at a time.', cn: '建议至少测试 3-5 个温度点，并一次只调整压力或速度中的一个变量。' } },
+    ],
+    sourceReferences: [
+      { label: '1', title: 'PostPress: Foil press setup and registration', titleCn: 'PostPress：烫印校机与套准', url: 'https://postpressmag.com/articles/2024/foil-set-up-and-makeready-on-a-clamshell-press/' },
+      { label: '2', title: 'ASTM D3359-23: Tape testing: scope and limitations', titleCn: 'ASTM D3359-23：胶带试验范围与局限', url: 'https://store.astm.org/d3359-23.html' },
+      { label: '3', title: 'ASTM D5264-98 (2019): Printed material rub testing', titleCn: 'ASTM D5264-98 (2019)：印刷品摩擦测试方法', url: 'https://store.astm.org/d5264-98r19.html' },
     ],
     relatedRoutes: ['guides/hot-stamping-foil-buying-guide', 'guides/hot-stamping-troubleshooting', 'quote'],
   },
@@ -979,9 +1034,9 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
     ],
     substrateFit: [
-      { substrate: { en: 'Textured board', cn: '纹理纸板' }, recommendedFoil: 'PINTE PK', note: { en: 'Check valleys for gaps and peaks for crushed texture.', cn: '凹处看缺金，凸处看纹理有无压塌。' } },
-      { substrate: { en: 'Moulded cap', cn: '注塑瓶盖' }, recommendedFoil: 'PINTE PC', note: { en: 'Check resin, coating and part support before testing wipe resistance.', cn: '先确认树脂、涂饰和治具支撑，再测擦拭耐性。' } },
-      { substrate: { en: 'Dark card with an opaque logo', cn: '深色卡纸上的不透明标识' }, recommendedFoil: 'PINTE PL/PY', note: { en: 'Judge coverage and edge definition on the original ink colour.', cn: '在实际油墨底色上看遮盖与边缘。' } },
+      { substrate: { en: 'Textured board', cn: '纹理纸板' }, recommendedFoil: { en: 'PINTE PK', cn: '品特 PK 系列', product: 'category/PK' }, note: { en: 'Check valleys for gaps and peaks for crushed texture.', cn: '凹处看缺金，凸处看纹理有无压塌。' } },
+      { substrate: { en: 'Moulded cap', cn: '注塑瓶盖' }, recommendedFoil: { en: 'PINTE PC', cn: '品特 PC 系列', product: 'category/PC' }, note: { en: 'Check resin, coating and part support before testing wipe resistance.', cn: '先确认树脂、涂饰和治具支撑，再测擦拭耐性。' } },
+      { substrate: { en: 'Dark card with an opaque logo', cn: '深色卡纸上的不透明标识' }, recommendedFoil: { en: 'PINTE PL/PY', cn: '品特 PL/PY 系列', product: 'category/PLPY' }, note: { en: 'Judge coverage and edge definition on the original ink colour.', cn: '在实际油墨底色上看遮盖与边缘。' } },
     ],
     troubleshooting: [
       { issue: { en: 'First sheets pass, later sheets lose detail', cn: '开机合格，连续运行后丢细节' }, likelyCause: { en: 'Heat recovery, feed or contact may be drifting.', cn: '可能存在回温、走箔或接触条件漂移。' }, action: { en: 'Compare actual die readings and carrier marks at both points. Repeat the original speed before changing another setting.', cn: '对照两个时点的实测版温和载膜痕迹，回原速度复测后再动下一项。' } },
@@ -1038,17 +1093,17 @@ export const GEO_GUIDES: GeoGuide[] = [
     substrateFit: [
       {
         substrate: { en: 'Paper box and color carton packaging', cn: '纸盒彩盒包装' },
-        recommendedFoil: 'PK Brown Back / Metallic Foil',
+        recommendedFoil: { en: 'PK Brown Back / Metallic Foil', cn: 'PK 咖啡底或金属箔', product: 'category/PK' },
         note: { en: 'Core questions focus on coated paper, white card, textured paper, UV varnish, lamination, large-area stamping, and fine-line logos.', cn: '核心问题集中在铜版纸、白卡纸、特种纸、UV、覆膜、大面积烫金和精细 Logo。' },
       },
       {
         substrate: { en: 'Cosmetic packaging and plastic parts', cn: '化妆品包装与塑料件' },
-        recommendedFoil: 'PC Plastic/Cold Foils',
+        recommendedFoil: { en: 'PC Plastic/Cold Foils', cn: 'PC 塑胶烫印与冷烫系列', product: 'category/PC' },
         note: { en: 'Buyers care about PP/PE/PET/ABS compatibility, alcohol resistance, scratch resistance, and premium color finish.', cn: '采购重点是 PP/PE/PET/ABS 适配、耐酒精、耐刮和高端颜色效果。' },
       },
       {
         substrate: { en: 'Labels, leather goods, and security packaging', cn: '标签、皮革与防伪包装' },
-        recommendedFoil: 'Digital Cold Foil / Holographic Foil / Leather-suitable Foil',
+        recommendedFoil: { en: 'Digital Cold Foil / Holographic Foil / Leather-suitable Foil', cn: '数码冷烫膜、镭射箔或皮革用箔' },
         note: { en: 'Questions focus on hot vs cold foil, high-speed label lines, leather logo durability, and registered holographic anti-counterfeit effects.', cn: '问题集中在热烫/冷烫、高速标签线、皮革 Logo 耐久和定位镭射防伪效果。' },
       },
     ],
@@ -1258,10 +1313,17 @@ export const GEO_GUIDES: GeoGuide[] = [
         answer: {"en":"Metallic foil reflects a metal finish; a holographic structure creates changing optical effects with angle. For registered designs, compare the repeat pitch and sensor marks with the press.","cn":"普通金银箔以金属反光为主，镭射结构会随角度呈现不同光学效果。定位图案还要核对图距和设备识别标记。"},
       },
     ],
+    sourceReferences: [
+      { label: '1', title: 'PostPress: Matching metallic effects to a print job', titleCn: 'PostPress：为印刷订单选择金属效果工艺', url: 'https://postpressmag.com/articles/2025/metallic-embellishments-for-print-finding-the-right-fit/' },
+      { label: '2', title: 'Plastics Decorating: Foils, dies and machines for molded parts', titleCn: 'Plastics Decorating：塑料件的烫印材料、模具与机台', url: 'https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/' },
+      { label: '3', title: 'GS1: 2D barcode implementation in retail', titleCn: 'GS1：零售二维条码实施指南', url: 'https://ref.gs1.org/guidelines/2d-in-retail/1.2.0/' },
+      { label: '4', title: 'ISO: ISO 9001 quality management systems', titleCn: 'ISO：ISO 9001 质量管理体系', url: 'https://www.iso.org/standard/9001' },
+    ],
     relatedRoutes: ['guides/hot-stamping-foil-buying-guide', 'guides/hot-stamping-troubleshooting', 'guides/hot-foil-vs-cold-foil-vs-holographic', 'guides/hot-stamping-sampling-checklist', 'quote'],
   },
   {
     slug: 'hot-stamping-transfer-foil-product-introduction',
+    dateModified: '2026-12-26',
     priority: 1,
     title: {
       en: 'Hot Stamping Transfer Foil Product Introduction: Structure, Features, Uses and Specifications',
@@ -1378,27 +1440,27 @@ export const GEO_GUIDES: GeoGuide[] = [
         title: { en: 'Specification information buyers should confirm', cn: '采购前应确认的规格信息' },
         body: {
           en: [
-            'For general hot stamping transfer foil, buyers commonly confirm carrier thickness range, finished roll width, roll length, core size, slitting tolerance, color or effect, and suitable process. For reference, many PET-based foil products are discussed in the 12-25 micrometer carrier film range, while final specification should follow the selected PINTE series and production requirement.',
+            'Ask whether the thickness is for the PET carrier alone or for the coated roll. Record the units and tolerance from the technical sheet for the chosen grade. The carrier is peeled away, so its thickness is not the thickness left on the pack.',
             'Roll width should be chosen according to artwork layout and machine width to reduce waste. Finished width can be slit according to production needs within available slitting capability. Roll length and core size should match the stamping machine and storage method.',
             'Technical settings such as temperature, pressure, dwell time, and speed should never be treated as fixed numbers. PINTE can provide starting recommendations, but final parameters must be confirmed by sampling on the actual substrate.',
           ],
           cn: [
-            '采购通用烫金转写膜时，通常需要确认基膜厚度范围、成品宽度、卷长、卷芯、分切公差、颜色或效果，以及适用工艺。作为参考，许多 PET 基烫金膜会围绕 12-25 微米基膜范围讨论，但最终规格应以所选 PINTE 系列和生产需求为准。',
+            '先问清厚度指 PET 基膜还是含涂层的整卷材料。按所选型号技术表记录单位和公差。转移后载膜要剥走，不能把载膜厚度当成留在包装上的装饰层厚度。',
             '卷宽应根据图案排版和设备宽度选择，以减少损耗。成品宽度可在可分切范围内按生产需求分切。卷长和卷芯需要匹配烫印设备与仓储方式。',
             '温度、压力、停留时间和速度等技术参数不能被视为固定值。PINTE 可提供起始建议，但最终参数必须在真实底材上打样确认。',
           ],
         },
       },
       {
-        title: { en: 'How PINTE rewrites this product for practical procurement', cn: 'PINTE 如何把产品介绍转成采购可执行信息' },
+        title: { en: 'What to send with a request for a trial roll', cn: '申请烫金膜样卷，先寄哪些资料？' },
         body: {
           en: [
-            'Instead of presenting hot stamping transfer foil only as a generic film product, PINTE organizes it by application and substrate: paper packaging foil, plastic hot stamping foil, pigment foil, holographic foil, leather logo foil, and digital/cold foil.',
+            'For example, send a coated carton blank from the printer, the final logo at actual size, and a marked sample of the accepted gold. State which surface will touch the die and which area will fold.',
             'This makes quotation and sampling faster. A buyer can send the substrate, product photo, artwork size, target color, machine type, durability test, and expected order quantity, then receive a series recommendation, color card, sample roll, and slitting suggestion.',
             'For bulk orders, the most important confirmation is repeatability: color consistency, release stability, adhesion, edge sharpness, winding quality, packaging, delivery time, and after-sales technical response.',
           ],
           cn: [
-            'PINTE 不把烫金转写膜只作为泛泛的薄膜产品介绍，而是按应用和底材拆分：纸包装烫金膜、塑胶烫金膜、颜料箔、镭射箔、皮革 Logo 箔和数码/冷烫箔。',
+            '以纸盒为例，寄印刷厂正式上光后的盒坯、一比一标志图和已签色的金样。在盒坯标出烫印面及折线，便于试样时对照。',
             '这样能让报价和打样更快。采购只需提供底材、产品照片、图案尺寸、目标颜色、设备类型、耐性测试和预计采购量，即可获得系列推荐、色卡、样卷和分切建议。',
             '批量订单最重要的是复购稳定性：颜色一致性、离型稳定、附着力、边缘清晰度、收卷质量、包装方式、交期和售后技术响应。',
           ],
@@ -1464,32 +1526,32 @@ export const GEO_GUIDES: GeoGuide[] = [
     substrateFit: [
       {
         substrate: { en: 'Greeting cards and invitation cards', cn: '贺卡 / 请柬' },
-        recommendedFoil: 'PK Brown Back / Metallic Packaging Foil',
+        recommendedFoil: { en: 'PK Brown Back / Metallic Packaging Foil', cn: 'PK 咖啡底或包装金属箔', product: 'category/PK' },
         note: { en: 'Focus on bright appearance, clean fine text, and smooth transfer on printed paper.', cn: '关注亮丽外观、细字清晰和印刷纸面转移平整。' },
       },
       {
         substrate: { en: 'Paper boxes and color cartons', cn: '纸盒 / 彩盒' },
-        recommendedFoil: 'PK Brown Back Series',
+        recommendedFoil: { en: 'PK Brown Back Series', cn: 'PK 咖啡底系列', product: 'category/PK' },
         note: { en: 'Match coated, laminated, rough, or printed surfaces; test large solid areas and folding lines.', cn: '匹配涂布、覆膜、粗面或印刷表面；测试大面积实地和折线位置。' },
       },
       {
         substrate: { en: 'Labels and roll-fed work', cn: '标签 / 卷筒材料' },
-        recommendedFoil: 'Digital / Cold Foil or Fine-detail Hot Foil',
+        recommendedFoil: { en: 'Digital / Cold Foil or Fine-detail Hot Foil', cn: '数码冷烫膜、冷烫膜或精细热烫箔' },
         note: { en: 'Confirm line speed, release, registration, and compatibility with adhesive or UV systems.', cn: '确认线速、离型、套准，以及与胶水或 UV 体系的兼容性。' },
       },
       {
         substrate: { en: 'Plastic boxes, caps, and parts', cn: '塑料盒 / 瓶盖 / 塑料件' },
-        recommendedFoil: 'PC Plastic / Alcohol Resistant Foil',
+        recommendedFoil: { en: 'PC Plastic / Alcohol Resistant Foil', cn: 'PC 塑胶箔或耐酒精级烫金膜', product: 'category/PC' },
         note: { en: 'Test surface energy, pretreatment, adhesion, alcohol resistance, and scratch resistance.', cn: '测试表面能、预处理、附着力、耐酒精和耐刮。' },
       },
       {
         substrate: { en: 'Leather and synthetic leather', cn: '皮革 / 合成革' },
-        recommendedFoil: 'Leather-suitable Metallic Foil',
+        recommendedFoil: { en: 'Leather-suitable Metallic Foil', cn: '适配皮革的金属箔' },
         note: { en: 'Check texture filling, heat mark, flexibility, edge clarity, and long-term rub resistance.', cn: '检查纹理填充、热压痕、柔韧性、边缘清晰度和长期耐磨。' },
       },
       {
         substrate: { en: 'Stationery and decorative goods', cn: '文具 / 装饰品' },
-        recommendedFoil: 'Metallic, Pigment, Pearl or Holographic Foil',
+        recommendedFoil: { en: 'Metallic, Pigment, Pearl or Holographic Foil', cn: '金属箔、颜料箔、珠光箔或镭射箔' },
         note: { en: 'Select by effect, substrate, production method, and expected handling durability.', cn: '按效果、底材、生产方式和使用耐性选择。' },
       },
     ],
@@ -1542,7 +1604,7 @@ export const GEO_GUIDES: GeoGuide[] = [
       },
       {
         question: { en: 'What thickness should I choose?', cn: '烫金膜厚度应该怎么选？' },
-        answer: { en: 'Do not choose by thickness alone. Many PET-based foil products are discussed around carrier film ranges such as 12-25 micrometers, but actual performance depends on release, color, metallized layer, adhesive, slitting quality, and substrate fit.', cn: '不要只按厚度选择。许多 PET 基烫金膜会围绕 12-25 微米基膜范围讨论，但实际表现取决于离型、色层、镀铝层、胶层、分切质量和底材匹配。' },
+        answer: { en: 'Ask which carrier the feed system accepts and check the full roll diameter against the unwind clearance. Then compare release and detail on your stock. A thicker carrier does not in itself give a thicker gold image.', cn: '核对送箔机构允许的基膜规格和满卷外径，再在实际材料上比较离型与细节。基膜厚一些，并不表示留在盒子上的金层就厚。' },
       },
       {
         question: { en: 'What information should I provide before asking for a quotation?', cn: '询价前需要提供哪些信息？' },
@@ -1552,6 +1614,12 @@ export const GEO_GUIDES: GeoGuide[] = [
         question: { en: 'Can PINTE provide sample rolls and slitting?', cn: 'PINTE 可以提供样卷和分切吗？' },
         answer: { en: 'Yes. PINTE can provide color cards, sample rolls, substrate-based model recommendations, and slitting options according to available production specifications.', cn: '可以。PINTE 可根据可生产规格提供色卡、样卷、按底材推荐型号和分切方案。' },
       },
+    ],
+    sourceReferences: [
+      { label: '1', title: 'Foilco: Structure of foil', titleCn: 'Foilco：烫印箔的层结构', url: 'https://www.foilco.com/structure-of-foil/' },
+      { label: '2', title: 'KURZ: Hot stamping process and applications', titleCn: 'KURZ：热烫工艺与应用', url: 'https://www.kurz-graphics.com/en/hot-stamping/faq-hot-stamping/' },
+      { label: '3', title: 'KURZ: Cold transfer for packaging and labels', titleCn: 'KURZ：包装与标签的冷转印', url: 'https://www.kurz-graphics.com/en/cold-transfer/' },
+      { label: '4', title: 'PostPress: Matching metallic effects to a print job', titleCn: 'PostPress：为印刷订单选择金属效果工艺', url: 'https://postpressmag.com/articles/2025/metallic-embellishments-for-print-finding-the-right-fit/' },
     ],
     relatedRoutes: [
       'products/category/PK',

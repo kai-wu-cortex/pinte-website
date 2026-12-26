@@ -9,7 +9,9 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { CONTENT_EN, CONTENT_ZH } from '../data/content.ts';
+import { FOIL_CATALOG, foilAlt } from '../data/foil_data.ts';
 import { GEO_GUIDES } from '../data/geoGuides.ts';
+import { GUIDE_IMAGE_ASSETS, resolveGuideImageAsset } from '../data/guideImages.ts';
 import GENERATED_GUIDES from '../data/generatedGuides.ts';
 import { findCatalogItem, mergeProductSeoProfile } from '../data/productSeoProfiles.ts';
 import { publishedIndexItem } from './lib/blog-editions.mjs';
@@ -29,6 +31,40 @@ const outputDir = process.argv.includes('--dist') ? 'dist' : 'public';
 const blogSitemapPath = path.join(process.cwd(), outputDir, 'sitemap-blog.json');
 const blogDataCachePath = path.join(process.cwd(), outputDir, 'blog-data', 'index.json');
 
+// Several grades share the same photograph. List each file once per page.
+function swatchImages(preview) {
+  const groups = new Map();
+  for (const foil of FOIL_CATALOG) {
+    const loc = preview ? foil.previewImage : foil.image;
+    if (!loc) continue;
+    if (!groups.has(loc)) groups.set(loc, []);
+    groups.get(loc).push(foil);
+  }
+  return Array.from(groups, ([loc, foils]) => {
+    const names = [...new Set(foils.map(foil => foil.name))].join(', ');
+    return {
+      loc,
+      caption: foils.length === 1
+        ? { cn: foilAlt(foils[0], 'cn', preview), en: foilAlt(foils[0], 'en', preview) }
+        : {
+            cn: '品特 ' + names + (preview ? ' 烫印效果示例' : ' 烫金膜色样'),
+            en: names + (preview ? ' foil stamping preview' : ' foil swatch'),
+          },
+    };
+  });
+}
+
+// A grade can be listed in several series. The catalogue shows grade photos,
+// while category banners belong only to the corresponding category pages.
+const productItems = [...new Set(Object.values(CONTENT_EN.CATALOG_DATA).flat().map(item => item.id))];
+const catalogImages = new Map();
+for (const id of productItems) {
+  const { item } = findCatalogItem(CONTENT_EN.CATALOG_DATA, id);
+  if (!item.image || catalogImages.has(item.image)) continue;
+  const cn = findCatalogItem(CONTENT_ZH.CATALOG_DATA, id)?.item;
+  catalogImages.set(item.image, { loc: item.image, caption: { en: item.name, cn: cn?.name || item.name } });
+}
+
 // Define all static pages with their priorities and change frequencies
 const staticPages = [
   {
@@ -42,31 +78,38 @@ const staticPages = [
   },
   {
     loc: 'about',
+    lastmod: '2026-12-26',
     changefreq: 'monthly',
     priority: '0.8',
   },
   {
     loc: 'products',
+    images: [...catalogImages.values()],
     changefreq: 'weekly',
     priority: '0.9',
   },
   {
     loc: 'products/foils',
+    images: swatchImages(false),
+    lastmod: '2026-12-26',
     changefreq: 'weekly',
     priority: '0.8',
   },
   {
     loc: 'culture',
+    lastmod: '2026-12-26',
     changefreq: 'monthly',
     priority: '0.7',
   },
   {
     loc: 'quote',
+    lastmod: '2026-12-26',
     changefreq: 'weekly',
     priority: '0.8',
   },
   {
     loc: 'tour',
+    lastmod: '2026-12-26',
     changefreq: 'monthly',
     priority: '0.7',
   },
@@ -77,11 +120,17 @@ const staticPages = [
   },
   {
     loc: 'guides',
+    images: [{
+      loc: GUIDE_IMAGE_ASSETS.sourceMetallicFoilRollLibrary.src,
+      caption: GUIDE_IMAGE_ASSETS.sourceMetallicFoilRollLibrary.alt,
+    }],
     changefreq: 'weekly',
     priority: '0.9',
   },
   {
     loc: 'pintefoils',
+    images: swatchImages(true),
+    lastmod: '2026-12-26',
     changefreq: 'monthly',
     priority: '0.8',
   },
@@ -89,18 +138,17 @@ const staticPages = [
 ];
 
 const productCategories = Object.keys(CONTENT_EN.PRODUCT_DATA);
-const productItems = Array.from(new Set(
-  Object.values(CONTENT_EN.CATALOG_DATA)
-    .flat()
-    .map((product) => product.id)
-));
 const solutions = Object.keys(CONTENT_EN.SOLUTIONS_DATA);
-const legacyGuidePages = GEO_GUIDES.map((guide) => ({
-  loc: `guides/${guide.slug}`,
-  lastmod: guide.dateModified || guide.datePublished,
-  changefreq: 'monthly',
-  priority: guide.priority <= 2 ? '0.9' : '0.8',
-}));
+const legacyGuidePages = GEO_GUIDES.map(guide => {
+  const image = resolveGuideImageAsset(guide.slug);
+  return {
+    loc: `guides/${guide.slug}`,
+    lastmod: guide.dateModified || guide.datePublished,
+    images: [{ loc: image.src, caption: image.alt }],
+    changefreq: 'monthly',
+    priority: guide.priority <= 2 ? '0.9' : '0.8',
+  };
+});
 
 function escapeXml(value) {
   return String(value ?? '')
@@ -434,10 +482,15 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
     });
   };
 
+  const latestGuideDates = Object.fromEntries(languages.map(lang => [
+    lang, guidePages.map(guide => normalizedDateModified(guide.lastmod?.[lang] || guide.lastmod)).sort().at(-1),
+  ]));
+
   // Add static pages
   staticPages.forEach((page) => {
     addUrl({
       route: page.loc,
+      lastmod: page.loc === 'guides' ? latestGuideDates : page.loc === 'blog' ? blogPages.find(entry => /\/blog\/?$/.test(entry.loc))?.lastmod : page.lastmod,
       images: page.images,
       changefreq: page.changefreq,
       priority: page.priority,
@@ -474,18 +527,10 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
 
   // Add product detail pages
   productItems.forEach((productId) => {
-    let rawItem;
-    let series;
-    for (const [seriesId, items] of Object.entries(CONTENT_EN.CATALOG_DATA)) {
-      const matched = items.find((item) => item.id === productId);
-      if (matched) {
-        rawItem = matched;
-        series = CONTENT_EN.PRODUCT_DATA[seriesId];
-        break;
-      }
-    }
-    const item = rawItem ? mergeProductSeoProfile(rawItem, 'en') : undefined;
-    const cnRaw = Object.values(CONTENT_ZH.CATALOG_DATA).flat().find(p => p.id === productId);
+    const { item: rawItem, seriesId } = findCatalogItem(CONTENT_EN.CATALOG_DATA, productId);
+    const series = CONTENT_EN.PRODUCT_DATA[seriesId];
+    const item = mergeProductSeoProfile(rawItem, 'en');
+    const cnRaw = findCatalogItem(CONTENT_ZH.CATALOG_DATA, productId)?.item;
     const cnItem = cnRaw ? mergeProductSeoProfile(cnRaw, 'cn') : item;
     addUrl({
       route: `products/item/${productId}`,
@@ -507,13 +552,14 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
     const cnSolution = CONTENT_ZH.SOLUTIONS_DATA[solutionId] || solution;
     addUrl({
       route: `solutions/${solutionId}`,
+      lastmod: '2026-12-26',
       changefreq: 'weekly',
       priority: '0.8',
       images: solution?.img ? [{
         loc: solution.img,
         caption: {
-          en: `${solution.title} hot stamping foil application for ${solution.features.join(', ')}.`,
-          cn: `${cnSolution.title} 烫金膜应用方案，重点包括 ${cnSolution.features.join('、')}。`,
+          en: `${solution.title}: ${solution.features.join(', ')}.`,
+          cn: `${cnSolution.title}：${cnSolution.features.join('、')}。`,
         },
       }] : [],
     });

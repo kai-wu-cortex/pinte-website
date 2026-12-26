@@ -22,7 +22,12 @@ const Privacy = React.lazy(() => import('./pages/Privacy'));
 const Terms = React.lazy(() => import('./pages/Terms'));
 const PinteFoils = React.lazy(() => import('./pages/PinteFoils'));
 const SeoGeoSop = React.lazy(() => import('./pages/SeoGeoSop'));
-const GeoGuideCatalog = React.lazy(() => import('./pages/GeoGuideCatalog'));
+const GeoGuideCatalog = React.lazy(async () => {
+  const [{ default: Catalog }, { summaries }] = await Promise.all([
+    import('./pages/GeoGuideCatalog'), import('virtual:pinte-guides'),
+  ]);
+  return { default: () => <Catalog summaries={summaries} /> };
+});
 const GuideRoute = React.lazy(() => import('./pages/GuideRoute'));
 
 // Loading spinner component for Suspense
@@ -77,6 +82,7 @@ function trackContact(event: MouseEvent) {
   else if (anchor.origin !== window.location.origin) return;
   else if (/^\/resources\/foil-cost-trial-(cn|en)\.xlsx$/.test(anchor.pathname)) trackSalesEvent('foil_cost_sheet_click');
   else if (/^\/resources\/uv-cold-foil-trial-(cn|en)\.pdf$/.test(anchor.pathname)) trackSalesEvent('cold_trial_pdf_click');
+  else if (/^\/resources\/cap-foil-trial-(cn|en)\.pdf$/.test(anchor.pathname)) trackSalesEvent('cap_trial_pdf_click');
   else if (/^\/resources\/hot-stamping-trial-(cn|en)\.pdf$/.test(anchor.pathname)) trackSalesEvent('hot_trial_pdf_click');
   else if (/^\/(cn|en)\/quote\/?$/.test(anchor.pathname)) trackSalesEvent('quote_click');
 }
@@ -138,14 +144,14 @@ const AppRoutes = () => {
       <Route path="/:lang" element={<LanguageLayout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
-        <Route path="solutions/:id" element={<SolutionDetail />} />
-        <Route path="products" element={<ProductCatalog />} />
-        <Route path="products/foils" element={<ProductCatalog />} />
-        <Route path="products/category/:id" element={<ProductCategory />} />
-        <Route path="products/item/:id" element={<ProductItem />} />
-        <Route path="culture" element={<Culture />} />
-        <Route path="quote" element={<Quote />} />
-        <Route path="tour" element={<FactoryTour />} />
+        <Route path="solutions/:id" element={<main><SolutionDetail /></main>} />
+        <Route path="products" element={<main><ProductCatalog /></main>} />
+        <Route path="products/foils" element={<main><ProductCatalog /></main>} />
+        <Route path="products/category/:id" element={<main><ProductCategory /></main>} />
+        <Route path="products/item/:id" element={<main><ProductItem /></main>} />
+        <Route path="culture" element={<main><Culture /></main>} />
+        <Route path="quote" element={<main><Quote /></main>} />
+        <Route path="tour" element={<main><FactoryTour /></main>} />
         <Route path="blog" element={<BlogCatalog />} />
         <Route path="blog/:slug" element={<BlogItem />} />
         <Route path="guides" element={<GeoGuideCatalog />} />

@@ -5,7 +5,14 @@ import { StaticRouter } from 'react-router-dom/server';
 import { DomUtils, parseDocument } from 'htmlparser2';
 import { LanguageProvider } from '../contexts/LanguageContext';
 import Home from '../pages/Home';
+import About from '../pages/About';
+import Culture from '../pages/Culture';
+import PinteFoils from '../pages/PinteFoils';
 import GeoGuide from '../pages/GeoGuide';
+import GeoGuideCatalog from '../pages/GeoGuideCatalog';
+import LongFormGuide from '../pages/LongFormGuide';
+import publishedGuides from '../data/generatedGuides';
+import type { GeneratedGuideRecord } from '../data/guideContent';
 import BlogItem from '../pages/BlogItem';
 import type { BlogArticle } from '../services/notionBlog';
 import ProductItem from '../pages/ProductItem';
@@ -20,14 +27,24 @@ import type { Lang } from './i18n';
 // metadata; extract it here so the static shell has only one set of head tags.
 export function renderStorefront(route: string, lang: Lang, blog?: { article: BlogArticle; html: string }) {
   const path = '/' + lang + '/' + route;
+  const guide: GeneratedGuideRecord | undefined = route.startsWith('guides/')
+    ? publishedGuides.find(row => row.lang === lang && row.slug === route.slice('guides/'.length))
+    : undefined;
   const markup = renderToStaticMarkup(
     <StaticRouter location={path.replace(/\/?$/, '/')}>
       <Routes>
+        <Route path="/:lang/pintefoils" element={<PinteFoils />} />
         <Route path="/:lang/*" element={<LanguageProvider>
           <NavBar />
           <Routes>
             <Route index element={<Home />} />
-            <Route path="guides/:slug" element={<GeoGuide />} />
+            <Route path="about" element={<About />} />
+            <Route path="culture" element={<main><Culture /></main>} />
+            <Route path="products/foils" element={<main><ProductCatalog /></main>} />
+            <Route path="guides" element={<GeoGuideCatalog summaries={publishedGuides} />} />
+            <Route path="guides/:slug" element={guide
+              ? <LongFormGuide guide={guide} lang={lang} summaries={publishedGuides} />
+              : <GeoGuide />} />
             {blog && <Route path="blog/:slug" element={<BlogItem initialArticle={blog.article} staticBody={blog.html} />} />}
             <Route path="products" element={<main><ProductCatalog /></main>} />
             <Route path="products/item/:id" element={<main><ProductItem /></main>} />
@@ -57,5 +74,7 @@ export function renderStorefront(route: string, lang: Lang, blog?: { article: Bl
     }
     if (['title', 'meta', 'link'].includes(el.name)) DomUtils.removeElement(el);
   }
-  return { title, description, image, jsonLd, html: DomUtils.getOuterHTML(doc, { encodeEntities: 'utf8' }) };
+  const keywords = meta('keywords').split(',').map(word => word.trim()).filter(Boolean);
+  const publishedTime = meta('article:published_time') || undefined;
+  return { title, description, image, keywords, publishedTime, jsonLd, html: DomUtils.getOuterHTML(doc, { encodeEntities: 'utf8' }) };
 }

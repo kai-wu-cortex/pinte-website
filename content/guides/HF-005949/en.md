@@ -5,146 +5,38 @@ slug: foil-grade-selection-continuous-holographic-pattern-abs-as-supplied-uncoat
 status: published
 cluster: plastics
 intent: substrate-selection
-title: >-
-  ABS As-supplied or uncoated surface Flatbed or platen hot stamping Continuous holographic pattern:
-  foil selection guide
-description: >-
-  Covers ABS Flatbed or platen hot stamping projects, including As-supplied or uncoated surface,
-  Continuous holographic pattern, sampling tests, supplier RFQ, and production acceptance.
-primary_keyword: >-
-  abs as-supplied or uncoated surface flatbed or platen hot stamping continuous holographic pattern:
-  foil selection guide
-secondary_keywords:
-  - Selection
-  - Continuous Holographic Pattern
-  - Consumer Plastic Products
-  - Rigid Plastic Hot
-related_products:
-  - PC
-related_guides:
-  - hot-stamping-foil-substrate-compatibility-and-compliance
-  - hot-stamping-troubleshooting
+title: "Holographic Foil on ABS: Check the Pattern Across a Moulded Part"
+description: "Map the highlight on the final ABS part and compare a flat witness to distinguish weak contact from a viewing-angle change."
+primary_keyword: "Holographic ABS trim"
+related_products: ["PC"]
+related_guides: ["hot-stamping-foil-substrate-compatibility-and-compliance","hot-stamping-troubleshooting"]
 author: PINTE Technical Team
 reviewer: PINTE Application Engineer
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-026.avif
-hero_alt: ABS Flatbed or platen hot stamping hot stamping foil application reference
-answer: >-
-  For ABS, foil selection should match As-supplied or uncoated surface, Flatbed or platen hot
-  stamping, Continuous holographic pattern, artwork detail, and finished-package durability. Final
-  settings require sampling on the actual substrate, machine, artwork/design, and speed before bulk
-  production.
+date_modified: '2026-12-26'
+hero_image: /images/guides/source/hot-stamping-foil-metallic-roll-library-1200x675.webp
+hero_alt: "Silver, gold and holographic foils beside finished samples"
+answer: "Rotate the part while keeping the lamp fixed. If a dull area brightens as the surface turns, inspect the viewing geometry before treating it as missing transfer."
 faqs:
-  - question: Can ABS foil be ordered by color name only?
-    answer: >-
-      No. Color is only the visual target; foil choice also depends on As-supplied or uncoated
-      surface, Flatbed or platen hot stamping, artwork detail, press speed, and durability testing.
-  - question: What condition is most often missed during sampling?
-    answer: >-
-      Real surface condition and production speed are often missed. Final settings must be confirmed
-      on the actual substrate, machine, artwork/design, and speed.
-  - question: How can the RFQ get a more useful supplier answer?
-    answer: >-
-      State substrate, surface treatment, process route, target finish, artwork challenge, test
-      requirement, roll specification, and quantity; ask the supplier to return a foil family and
-      test recommendation.
+  - question: "Will a standard holographic pattern authenticate the part?"
+    answer: "A stock pattern is a visual finish. Authentication needs a specified feature, controlled reference and a defined inspection process."
 sources:
-  - label: Foil & Specialty Effects Association
-    title: 'FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet'
-    publisher: Foil & Specialty Effects Association
-    url: >-
-      https://fsea.com/uncategorized/2020/fsea-and-paperspecs-release-print-decorating-reference-for-designers-foil-cheat-sheet/
-    summary: >-
-      Association overview confirming distinct hot foil, cold foil, toner digital foil, varnish
-      digital foil, and foil-substrate categories for designer process comparison.
-  - label: Foilco Limited
-    title: Foilco D4 Foil Grade Guide - Edition 1
-    publisher: Foilco Limited
-    url: 'https://www.foilco.com/app/uploads/2019/05/Grade-Guide-Booklet_E_Doc.pdf'
-    summary: >-
-      Official grade-selection guide covering finish families, typical applications, and
-      grade-dependent substrate/artwork fit. The guide itself says its information is general and
-      recommends testing and technical support.
-  - label: LEONHARD KURZ
-    title: Decoration Processes
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-world.com/en/solutions/decoration-processes/'
-    summary: >-
-      Official overview of hot stamping and related decoration processes for plastic surfaces,
-      including partial and full-surface decoration and complex geometries. It does not identify
-      PINTE grades or validate every resin.
-  - label: LEONHARD KURZ
-    title: KURZ Hot Stamping | Get the Exceptional
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-graphics.com/en/hot-stamping/'
-    summary: >-
-      Official overview of graphic hot stamping, use cases, effect families, and paper, cardboard,
-      laminated, label, and difficult-surface applications. Product-specific performance still
-      requires grade selection and sampling.
+  - label: "Plastics Decorating"
+    title: "Foils, dies and machines for molded parts"
+    url: "https://plasticsdecorating.com/articles/2024/hot-stamping-plastic-parts-working-with-foils-dies-and-machines/"
+  - label: "KURZ"
+    title: "Registered holographic effect example"
+    url: "https://www.kurz-graphics.com/en/hot-stamping/trustseal-sfx/"
 ---
-## Core decision
 
-This guide is for ABS foil projects in Consumer plastic products, with attention to As-supplied or uncoated surface, Flatbed or platen hot stamping, and Continuous holographic pattern. Do not brief the supplier with only “bright gold,” “matte gold,” or “holographic.” The useful brief connects substrate construction, surface treatment, artwork difficulty, machine route, and finished-package testing. Final settings require sampling on the actual substrate, machine, artwork/design, and speed before bulk production.
+## Find the face the die actually meets
 
-## Specific scope
+Verify whether the moulding is bare ABS or carries a clear layer. Record the cavity number and location of any draft or rib. Compare a flat coupon of the same finish with the face on its production fixture. A coupon cannot reveal a hollow behind the emblem.
 
-The practical buyer question is: Which foil selection checks matter for continuous holographic pattern on aBS under As-supplied or uncoated surface / Flatbed or platen hot stamping / Rigid plastic component hot stamping / Consumer plastic products / Continuous holographic pattern?
+## Follow a single repeat
 
-The substrate is ABS, the surface is As-supplied or uncoated surface, the process is Flatbed or platen hot stamping, and the application is Consumer plastic products. Artwork attention: Continuous holographic pattern.
+Mark the foil direction on a drawing. Track one repeated element across the part and examine its perimeter under magnification. A missing section that stays fixed to the part deserves a contact check. A direction change that follows the roll deserves a winding review.
 
-The scope is: Narrows grade selection to Continuous holographic pattern, ABS, As-supplied or uncoated surface, and Flatbed or platen hot stamping. Useful working terms include Selection, Continuous Holographic Pattern, Consumer Plastic Products, Rigid Plastic Hot. Reference context includes Fsea Foil Cheat Sheet, Foilco D4 Grade Guide, Kurz Decoration Processes, Kurz Hot Stamping, Univacco Hot Stamping Foil. These details help buyers, designers, press operators, and quality teams discuss the same production risk; they do not replace job-specific sampling.
+Final settings require a trial with the actual substrate, production press, approved artwork and target speed. [Check the moulded part and surface finish](/en/solutions/plastic_surface/)
 
-## Application context and risk
-
-- Typical substrate: ABS
-- Surface condition: As-supplied or uncoated surface
-- Process route: Flatbed or platen hot stamping
-- Application: Consumer plastic products
-- Main concern: Continuous holographic pattern
-- Related PINTE direction: PC plastic hot stamping foil for caps, ABS, PP, PE, and molded parts
-
-If the artwork includes Continuous holographic pattern, keep those details in the trial area instead of judging only from a large solid block.
-
-If the same package includes large solid areas, fine lines, small type, embossing, or post-lamination handling, include those areas in the same trial. A small test on blank stock may not represent adhesion, edge definition, rub resistance, or optical consistency on the finished package.
-
-## Surface and process notes
-
-As-supplied or uncoated surfaces look simple, but moisture, dusting, fiber roughness, and print preparation can change metallic coverage and edge cleanliness.
-
-Flatbed hot stamping is driven by pressure uniformity, die temperature, dwell time, and makeready. It suits paper and cartons, but fine lines, solid areas, and laminated surfaces need separate confirmation.
-
-Continuous holographic patterns require checks for orientation, pitch, and seam appearance, not only a local rainbow effect.
-
-## Foil selection and sampling workflow
-
-1. Confirm that the substrate sample matches production, including coating, lamination, varnish, ink, and surface contamination risk.
-2. Confirm the Flatbed or platen hot stamping route and record temperature, pressure, dwell time, speed, web tension, or UV curing conditions as applicable.
-3. Test the difficult area from the real artwork and watch for Continuous holographic pattern, edge cleanliness, registration, gloss, and coverage stability.
-4. Change only one variable per trial and mark the sample with foil family, roll reference, machine route, and settings.
-5. Keep separate visual, durability-tested, and retained production samples so repeat orders can be judged against evidence instead of memory.
-
-## Acceptance checks
-
-- Production-representative substrate, machine, artwork, and speed trial
-- Controlled process-window sampling
-- Job-specific tape pull
-- Dry rub or abrasion comparison
-- Supplier grade selection notes and recorded pass/fail criteria
-
-Define the pass condition before testing. For example, decide whether slight edge residue is allowed after tape pull, how many rub cycles are required, and whether alcohol wiping reflects the final use case. A test without pass criteria is weak for supplier comparison and weak for batch follow-up.
-
-## Common mistakes
-
-- Choosing by color name while ignoring how As-supplied or uncoated surface and Flatbed or platen hot stamping affect adhesive and release behavior.
-- Replacing the finished package with a lab coupon, then discovering Continuous holographic pattern during production.
-- Changing several variables at once, which hides whether the problem came from temperature, pressure, speed, substrate, or foil grade.
-- Failing to keep approved samples and roll labels, making repeat-order color and gloss comparison subjective.
-
-## How to use the sources
-
-- Foil & Specialty Effects Association: FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet, used for process limits, test-method context, or foil grade-selection principles.
-- Foilco Limited: Foilco D4 Foil Grade Guide - Edition 1, used for process limits, test-method context, or foil grade-selection principles.
-- LEONHARD KURZ: Decoration Processes, used for process limits, test-method context, or foil grade-selection principles.
-
-These references are useful for process principles and test boundaries, but they do not replace production sampling. Final purchasing decisions should be based on the actual substrate, machine, artwork, speed, and customer acceptance requirements.
+Related check: [Alcohol Wipes on Foiled ABS Caps: What Actually Failed?](/en/guides/why-alcohol-chemical-resistance-failure-happens-abs-flatbed-platen-hot-stamping-as-sup-0amqn5n/)

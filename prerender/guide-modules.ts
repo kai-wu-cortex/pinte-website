@@ -6,10 +6,10 @@ export function guideModules(): Plugin {
   const prefix = 'virtual:pinte-guides';
   const modules = new Map<string, string>();
   const summaries = records.filter(guide => guide.status === 'published').map(guide => {
-    const { lang, slug, title, description, cluster } = guide;
+    const { lang, slug, title, description, cluster, heroImage, heroAlt, dateModified } = guide;
     const id = prefix + '/' + lang + '/' + slug;
     modules.set(id, 'export default ' + JSON.stringify(guide));
-    return { lang, slug, title, description, cluster };
+    return { lang, slug, title, description, cluster, heroImage, heroAlt, dateModified };
   });
   const loaders = Array.from(modules.keys(), id =>
     JSON.stringify(id.slice(prefix.length + 1)) + ': () => import(' + JSON.stringify(id) + ')');

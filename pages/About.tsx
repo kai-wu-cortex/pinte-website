@@ -10,16 +10,11 @@ const About: React.FC = () => {
   const { lang } = useLanguage();
 
   const pageTitle = lang === 'cn'
-    ? '关于品特 - PINTE烫金箔 | 东莞佰仕特旗下高端烫金箔品牌'
-    : 'About PINTE - Premium Hot Stamping Foil Brand from Dongguan BEST';
-
+    ? '关于品特 PINTE | 东莞烫金膜与冷烫膜制造商'
+    : 'About PINTE | Hot Stamping & Cold Foil Manufacturer in Dongguan';
   const pageDesc = lang === 'cn'
-    ? 'PINTE品特是东莞佰仕特工艺制品有限公司旗下高端烫金箔品牌，母公司1998年成立，200000㎡自有工厂，15%年收入研发投入，通过ISO9001、RoHS、EN71-3、ASTM-F963认证。'
-    : 'PINTE is the premium hot stamping foil brand of Dongguan BEST Craftwork Co., Ltd. Parent company founded in 1998, 200,000㎡ factory, 15% annual revenue in R&D, certified with ISO9001, RoHS, EN71-3, ASTM-F963.';
-
-  const keywords = lang === 'cn'
-    ? ['关于品特', 'PINTE', '品特', '东莞佰仕特', '烫金箔厂家', '1998年成立', '20万平方米厂房', 'ISO9001认证', 'RoHS认证', 'EN71-3', 'ASTM-F963', '烫金箔生产', '金葱粉', '高端烫金膜', '长安镇', '源头工厂', '定制烫金箔']
-    : ['about PINTE', 'PINTE', 'hot stamping foil manufacturer', 'Dongguan BEST', 'founded 1998', '200000 m² factory', 'ISO9001 certified', 'RoHS compliant', 'EN71-3', 'ASTM-F963', 'hot stamping foil production', 'glitter powder', 'premium hot stamping foil', 'Dongguan China', 'manufacturer', 'custom foil'];
+    ? '东莞佰仕特于 2020 年成立烫金事业部，推出品特 PINTE。了解纸包装、塑料件、皮革和标签用烫金膜、颜料箔与冷烫膜的生产和选型服务。'
+    : 'Dongguan Best launched its PINTE foil division in 2020. Explore hot stamping foils, pigment foils and cold foils for packaging, plastics, leather and labels.';
 
   const stats = [
     {
@@ -126,7 +121,6 @@ const About: React.FC = () => {
       <SEOMeta
         title={pageTitle}
         description={pageDesc}
-        keywords={keywords}
         type="website"
         geoRegion="CN"
         geoPlacename="Dongguan, Guangdong"
@@ -157,7 +151,7 @@ const About: React.FC = () => {
             <div className="prose prose-lg max-w-none text-neutral-700">
               {lang === 'cn' ? (
                 <>
-                  <p>
+                  <p data-nosnippet="">
                     我们的母公司<strong>东莞佰仕特工艺制品有限公司</strong>始建于<strong>1998年</strong>，扎根中国制造业名城东莞长安镇，从金葱粉行业起步，
                     至今已有超过二十五年历史，是业内知名的金葱粉标杆企业，长期服务于欧美各大知名客户。
                   </p>
@@ -173,7 +167,7 @@ const About: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <p>
+                  <p data-nosnippet="">
                     Our parent company <strong>Dongguan BEST Craftwork Co., Ltd.</strong> was founded in <strong>1998</strong> in Chang'an Town, Dongguan,
                     the manufacturing hub of South China. Starting as a glitter powder manufacturer,
                     we've grown into an industry benchmark with over 25 years of experience,
@@ -198,6 +192,7 @@ const About: React.FC = () => {
             {stats.map((stat, index) => (
               <div
                 key={index}
+                data-nosnippet=""
                 className="bg-white rounded-2xl p-6 text-center shadow-sm border border-neutral-100"
               >
                 <div className="inline-flex items-center justify-center w-12 h-12 bg-pinte-blue/10 text-pinte-blue rounded-xl mb-4">

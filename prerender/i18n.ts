@@ -73,23 +73,7 @@ const dict = {
   },
 
   // Quote page
-  quoteIntro: {
-    en: 'Request a quotation for hot stamping foil, cold foil, pigment foil or glitter powder. PINTE replies to inquiries within one working day and ships free samples globally.',
-    cn: '在线索取烫金箔、冷烫箔、颜料箔或金葱粉报价。品特承诺一个工作日内回复询盘,免费样品全球寄送。',
-  },
   quoteContact: { en: 'Direct contact', cn: '直接联系方式' },
-
-  // Tour
-  tourIntro: {
-    en: 'Take a virtual tour of PINTE\'s Dongguan facility: 20,000+ m² production base, ISO9001-certified coating lines, in-house R&D lab.',
-    cn: '欢迎线上参观品特东莞工厂:20,000+ ㎡ 生产基地、ISO9001 认证的涂布生产线、自有研发实验室。',
-  },
-
-  // About / culture
-  aboutLead: {
-    en: 'PINTE is a Dongguan-based hot stamping foil manufacturer founded in 1999 with 25+ years of coating expertise, serving converters in Vietnam, Thailand, Malaysia, Indonesia and beyond.',
-    cn: '品特(PINTE)是位于中国东莞的烫金箔制造商,创立于 1999 年,拥有 25 年以上涂布经验,长期服务越南、泰国、马来西亚、印度尼西亚等全球客户。',
-  },
 
   // Common
   servedMarketsLead: {

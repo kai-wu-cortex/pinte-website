@@ -5,137 +5,38 @@ slug: foil-grade-selection-continuous-holographic-pattern-folding-carton-board-o
 status: published
 cluster: paper-carton-packaging
 intent: substrate-selection
-title: 折叠纸盒彩盒OPP 或 PET 覆膜表面平压平热烫连续镭射图案选型指南
-description: 围绕折叠纸盒彩盒平压平热烫项目，说明OPP 或 PET 覆膜表面、连续镭射图案、打样测试、供应商询价和量产验收。
-primary_keyword: 折叠纸盒彩盒opp 或 pet 覆膜表面平压平热烫连续镭射图案选型指南
-secondary_keywords:
-  - Selection
-  - Continuous Holographic Pattern
-  - Cosmetics Personal Care
-  - Pigment Paper Hot
-related_products:
-  - PLPY
-related_guides:
-  - paper-box-packaging-hot-stamping-foil-guide
-  - hot-stamping-sampling-checklist
+title: "OPP 与 PET 覆膜纸盒烫镭射，为什么不能只看膜名？"
+description: "核对 OPP 或 PET 外侧处理、烫后衍射效果及折盒开裂，再判断原已签样的镭射箔能否沿用。"
+primary_keyword: "覆膜纸盒镭射烫印"
+related_products: ["PK"]
+related_guides: ["hot-foil-vs-cold-foil-vs-holographic","paper-box-packaging-hot-stamping-foil-guide"]
 author: PINTE 技术团队
 reviewer: PINTE 应用工程师
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-013.avif
-hero_alt: 折叠纸盒彩盒平压平热烫烫金膜应用参考图
-answer: 折叠纸盒彩盒项目不能只按颜色选膜，应同时确认OPP 或 PET 覆膜表面、平压平热烫、连续镭射图案、图稿细节和成品耐性。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/hot-stamping-foil-paper-carton-packaging-1200x675.webp
+hero_alt: "折叠纸盒与硬盒上的金属边框和标志"
+answer: "烫版作用在覆膜外表面，这里可能另有哑光或耐刮层。OPP 换 PET 要重试，同样膜种换了面涂也要复核。"
 faqs:
-  - question: 折叠纸盒彩盒项目能不能直接按颜色下单？
-    answer: 不建议。颜色只是外观目标，真正决定膜材的是OPP 或 PET 覆膜表面、平压平热烫、图稿细节、机台速度和成品耐性测试。
-  - question: 打样时最容易漏掉什么条件？
-    answer: 最容易漏掉真实表面状态和生产速度。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
-  - question: 询价时怎样让供应商回复更准确？
-    answer: 把底材、表面处理、工艺路线、目标效果、图稿难点、测试要求、卷料规格和数量写清楚，并要求供应商给出膜系和测试建议。
+  - question: "只拿单层薄膜试烫可以放行吗？"
+    answer: "不宜。裱合卡纸后的支撑与受热反应会变，需用实际量产结构确认。"
 sources:
-  - label: ASTM International
-    title: >-
-      ASTM D5264-98(2019) Standard Practice for Abrasion Resistance of Printed Materials by the
-      Sutherland Rub Tester
-    publisher: ASTM International
-    url: 'https://store.astm.org/d5264-98r19.html'
-    summary: >-
-      Official active practice for comparative laboratory abrasion testing of flat printed materials
-      including labels and folding cartons. It supports method selection, not an unqualified
-      durability guarantee.
-  - label: Foil & Specialty Effects Association
-    title: 'FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet'
-    publisher: Foil & Specialty Effects Association
-    url: >-
-      https://fsea.com/uncategorized/2020/fsea-and-paperspecs-release-print-decorating-reference-for-designers-foil-cheat-sheet/
-    summary: >-
-      Association overview confirming distinct hot foil, cold foil, toner digital foil, varnish
-      digital foil, and foil-substrate categories for designer process comparison.
-  - label: Foilco Limited
-    title: Foilco D4 Foil Grade Guide - Edition 1
-    publisher: Foilco Limited
-    url: 'https://www.foilco.com/app/uploads/2019/05/Grade-Guide-Booklet_E_Doc.pdf'
-    summary: >-
-      Official grade-selection guide covering finish families, typical applications, and
-      grade-dependent substrate/artwork fit. The guide itself says its information is general and
-      recommends testing and technical support.
-  - label: LEONHARD KURZ
-    title: Decoration Processes
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-world.com/en/solutions/decoration-processes/'
-    summary: >-
-      Official overview of hot stamping and related decoration processes for plastic surfaces,
-      including partial and full-surface decoration and complex geometries. It does not identify
-      PINTE grades or validate every resin.
+  - label: "PostPress"
+    title: "纸张与涂层加工难题"
+    url: "https://postpressmag.com/articles/2021/working-through-challenges-with-todays-paper-stocks-and-coatings/"
+  - label: "KURZ"
+    title: "定位全息效果实例"
+    url: "https://www.kurz-graphics.com/en/hot-stamping/trustseal-sfx/"
 ---
-## 核心判断
 
-这篇指南面向化妆品和个人护理包装中的折叠纸盒彩盒烫金膜项目，重点判断OPP 或 PET 覆膜表面、平压平热烫和连续镭射图案之间的关系。采购时不能只说“亮金”“哑金”或“镭射”，而要把底材结构、表面处理、图稿难度、设备路线和成品测试一起交给供应商判断。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+## 给正反面做标记
 
-## 本文具体解决的问题
+请覆膜方标明贴合面和外露印刷面。两批都寄覆好膜的卡纸。纹样旁留一段不烫的位置，观察热压后有无发亮、收缩或纹理改变。
 
-实际读者通常会问：折叠纸盒纸板连续镭射纹理选膜时要确认哪些条件（适用条件：OPP 或 PET 覆膜 / 平压平热烫 / 纸张纸板颜料箔热烫 / 化妆品和个人护理包装 / 连续镭射纹理）？
+## 压痕以后再看光纹
 
-底材是折叠纸盒彩盒，表面是OPP 或 PET 覆膜表面，工艺是平压平热烫，应用是化妆品和个人护理包装。图稿重点是连续镭射图案。
+同一纹样分别放在平面和折线旁，标观察方向。金属轮廓完整但光纹减弱，检查反光和表面受压变化。若折痕露出覆膜，则另试压线或避让距离。
 
-这篇文章的边界是：Narrows grade selection to Continuous holographic pattern, Folding carton board, OPP or PET lamination, and Flatbed or platen hot stamping. 相关判断词包括 Selection、Continuous Holographic Pattern、Cosmetics Personal Care、Pigment Paper Hot。参考资料方向包括 Astm D5264 98r19 Abrasion、Fsea Foil Cheat Sheet、Foilco D4 Grade Guide、Kurz Decoration Processes、Kurz Hot Stamping。这些信息用于帮助采购、设计、机长和质检用同一套语言讨论问题，不用于替代真实订单打样。
+最终参数需在实际基材、量产设备、正式图稿和目标速度下打样确认。 [热烫试样记录表（PDF）](/resources/hot-stamping-trial-cn.pdf)
 
-## 适用场景与主要风险
-
-- 典型底材：折叠纸盒彩盒
-- 表面条件：OPP 或 PET 覆膜表面
-- 工艺路线：平压平热烫
-- 应用场景：化妆品和个人护理包装
-- 核心关注：连续镭射图案
-- 推荐产品方向：PLPY 系列镭射和颜料膜，用于装饰或防伪效果
-
-图稿中如果包含连续镭射图案，打样区必须保留这些细节，不能只用大面积色块判断转移。
-
-如果同一个包装同时包含大面积实地、细线、小文字、压凸或覆膜后加工，应把这些区域都放进同一轮测试。只在空白底材上做小样，通常无法代表最终包装上的附着、边缘清晰度和耐磨表现。
-
-## 底材专项说明
-
-折叠纸盒纸板通常还会经过印刷、上光、覆膜、模切、压痕和糊盒。烫金膜选择要考虑纸板挺度、折线位置、油墨层和后加工摩擦，不能只按单张平面效果判断。
-
-纸盒项目要把包装正面、折边、压痕附近和大面积装饰区分开观察。礼品和化妆品纸盒尤其要控制批次色差、边缘毛刺和堆叠运输后的耐磨。
-
-## 表面和工艺提示
-
-OPP 或 PET 覆膜表面要看覆膜张力、爽滑剂和表面清洁度。覆膜后的纸板外观稳定，但实际附着窗口通常比未覆膜纸更窄。
-
-平压平热烫主要看压力均匀、版温、停留时间和垫版。适合纸张和纸盒，但细线、大面积实地和覆膜表面需要分别确认。
-
-连续镭射图案要确认方向、节距和拼接视觉，不能只看局部彩虹效果。
-
-## 选膜和打样步骤
-
-1. 先确认底材样品是否与量产一致，包括涂层、覆膜、光油、油墨和表面污染情况。
-2. 再确认平压平热烫的机台条件，记录温度、压力、停留时间、速度、张力或 UV 固化条件。
-3. 用最终图稿中的困难区域打样，重点观察连续镭射图案是否出现，以及边缘、套准、光泽和覆盖是否稳定。
-4. 每一轮打样只改变一个变量，并在样品背面或记录表中写清膜系、卷号、机台和参数。
-5. 把外观确认样、耐性测试样和量产留样分开保存，复购时用样品和卷标沟通，而不是只用颜色名称沟通。
-
-## 验收测试建议
-
-- 使用接近量产的底材、机台、图稿和速度做打样
-- 做受控工艺窗口打样，每次只改变一个变量
-- Visual transfer-completeness inspection
-- Magnified edge and fine-detail inspection
-- 记录供应商选型建议和明确的通过/失败标准
-
-验收时应先定义“通过”标准。例如胶带测试后是否允许边缘轻微残留，耐磨测试做多少次，酒精擦拭是否用于最终使用场景。没有标准的测试结果很难用于供应商比较，也很难追溯后续批次差异。
-
-## 常见误区
-
-- 只按颜色名称选膜，忽略了OPP 或 PET 覆膜表面和平压平热烫对胶层和离型的影响。
-- 用实验室小片代替真实成品，导致量产后才发现连续镭射图案。
-- 多个变量同时调整，无法判断问题来自温度、压力、速度、底材还是膜材。
-- 没有保留确认样和卷标，复购时只能凭印象比较颜色和光泽。
-
-## 资料参考方式
-
-- ASTM International：ASTM D5264-98(2019) Standard Practice for Abrasion Resistance of Printed Materials by the Sutherland Rub Tester，用于理解工艺边界、测试方法或膜材等级选择原则。
-- Foil & Specialty Effects Association：FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet，用于理解工艺边界、测试方法或膜材等级选择原则。
-- Foilco Limited：Foilco D4 Foil Grade Guide - Edition 1，用于理解工艺边界、测试方法或膜材等级选择原则。
-
-这些资料适合用来理解工艺原则和测试边界，但不能替代真实订单打样。最终采购决定应以实际底材、机台、图稿、速度和客户验收要求为准。
+接着核对：[特种纸做镭射烫凸，怎样保住纸纹和亮度？](/cn/guides/foil-grade-selection-continuous-holographic-pattern-textured-specialty-paper-as-suppli-13h8cj2/)

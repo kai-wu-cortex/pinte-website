@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Filter, ChevronDown, ArrowUpRight, Phone } from 'lucide-react';
-import { FOIL_CATALOG } from '../data/foil_data';
+import { FOIL_CATALOG, foilAlt, foilColorLabel } from '../data/foil_data';
 import { FoilItem } from '../types';
 import SEOMeta from '../components/SEOMeta';
 import { LanguageProvider, useLanguage, type Language } from '../contexts/LanguageContext';
@@ -16,7 +16,7 @@ const PinteFoils: React.FC = () => {
 };
 
 const PinteFoilsContent: React.FC = () => {
-  const { lang, setLanguage } = useLanguage();
+  const { lang } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState<string>('all');
   const [filterSeries, setFilterSeries] = useState<string>('all');
@@ -25,7 +25,7 @@ const PinteFoilsContent: React.FC = () => {
   // Content translations - Enriched for SEO
   const content = {
     en: {
-      badge: 'Industrial Excellence Since 2000',
+      badge: 'Dongguan · PINTE Foils',
       titleLine1: 'PRECISION',
       titleLine2: 'HOT STAMPING',
       titleLine3: 'FOIL TECHNOLOGY',
@@ -56,7 +56,7 @@ const PinteFoilsContent: React.FC = () => {
       specsTitle: 'Precision Manufacturing Specifications',
     },
     cn: {
-      badge: '源自2000 行业卓越品质',
+      badge: '东莞 · 品特烫金膜',
       titleLine1: '专业',
       titleLine2: '烫金箔',
       titleLine3: '制造商',
@@ -82,22 +82,21 @@ const PinteFoilsContent: React.FC = () => {
       showingResults: '显示 {count} / 共 {total} 种烫金箔',
       noResults: '没有找到符合条件的烫金箔',
       ctaTitle: '需要定制烫金箔供应？',
-      ctaText: '立即联系PINTE品特获取免费报价和样品。我们为包装印刷厂、 converter 制造商提供高品质烫金箔，产品远销越南、泰国、马来西亚、印尼、新加坡等东南亚地区。',
+      ctaText: '请提供色号、设备型号和底材表面处理信息，向品特咨询适用的烫金膜、分切规格和样品安排。',
       getQuote: '获取报价和样品',
       specsTitle: '精密制造工艺规格',
     }
   };
 
-  // SEO data - Optimized for search engines
   const seo = {
     title: lang === 'cn'
-      ? 'PINTE品特烫金箔完整颜色目录 - 专业烫金箔生产厂家 | Dongguan China'
-      : 'Complete Hot Stamping Foil Color Catalog - PINTE Professional Manufacturer | Dongguan China',
+      ? '烫金膜色号目录与涂布工艺 | 品特 PINTE'
+      : 'Foil Color Codes & Hot Stamping Coating Technology | PINTE',
     description: lang === 'cn'
-      ? 'PINTE品特位于东莞，专业生产各种烫金箔，包括金属烫金箔、颜料烫金箔、镭射全息烫金箔、冷烫箔。浏览完整烫金箔颜色目录，适用于包装、化妆品、皮革、塑胶、纺织品等行业。产品出口越南、泰国、马来西亚、印尼、新加坡等东南亚地区。'
-      : 'PINTE is a leading professional hot stamping foil manufacturer based in Dongguan, China. Browse complete catalog of metallic foil, pigment foil, holographic foil, cold foil. Serving packaging, cosmetics, leather, textile industries exporting to Vietnam, Thailand, Malaysia, Indonesia, Singapore.',
-    image: 'https://www.pintecl.com/og-image-pintefoils.jpg',
-    url: `/${lang}/pintefoils`,
+      ? '按系列、色号和效果查看品特烫金膜，了解涂层、金属光泽及卷材规格。选定色号后，请用实际底材打样比对颜色和转移效果。'
+      : 'Explore PINTE foil codes by series and finish. Check coating and roll specifications, then request a sample to compare color and transfer on your own stock.',
+    image: '/images/guides/source/hot-stamping-foil-metallic-roll-library-1200x675.webp',
+    url: `/${lang}/pintefoils/`,
   };
 
   // Get unique types and series for filters
@@ -126,12 +125,6 @@ const PinteFoilsContent: React.FC = () => {
     });
   }, [searchTerm, filterType, filterSeries]);
 
-  // Smooth scroll to catalog
-  const scrollToCatalog = () => {
-    const element = document.getElementById('catalog');
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   // aurum gradient class
   const aurumGradient = 'bg-gradient-to-br from-[#e9c349] to-[#9f7f00]';
 
@@ -141,14 +134,14 @@ const PinteFoilsContent: React.FC = () => {
         title={seo.title}
         description={seo.description}
         image={seo.image}
-        url={seo.url}
+        canonicalUrl={seo.url}
+        locale={lang === 'cn' ? 'zh_CN' : 'en_US'}
         type="website"
       />
 
       {/* Language Switcher */}
       <div className="fixed top-6 right-6 z-50 flex items-center gap-2 bg-[#111316]/80 backdrop-blur-[24px] border border-[#44474c]/50 rounded-full p-1">
-        <button
-          onClick={() => setLanguage('cn')}
+        <a href="/cn/pintefoils/" hrefLang="zh-CN"
           className={`px-3 py-1 rounded-full text-sm font-medium transition-all ${
             lang === 'cn'
               ? `${aurumGradient} text-[#3c2f00]`
@@ -156,9 +149,8 @@ const PinteFoilsContent: React.FC = () => {
           }`}
         >
           中文
-        </button>
-        <button
-          onClick={() => setLanguage('en')}
+        </a>
+        <a href="/en/pintefoils/" hrefLang="en"
           className={`px-3 py-1 rounded-full text-sm font-medium transition-all ${
             lang === 'en'
               ? `${aurumGradient} text-[#3c2f00]`
@@ -166,12 +158,12 @@ const PinteFoilsContent: React.FC = () => {
           }`}
         >
           EN
-        </button>
+        </a>
       </div>
 
       {/* Logo */}
       <div className="fixed top-6 left-6 z-50">
-        <div className="text-[#e9c349] text-2xl font-black tracking-tighter font-[Manrope]">PINTE</div>
+        <a href={`/${lang}/`} className="text-[#e9c349] text-2xl font-black tracking-tighter font-[Manrope]">PINTE</a>
       </div>
 
       <main>
@@ -196,31 +188,29 @@ const PinteFoilsContent: React.FC = () => {
                 {content[lang].subtitle}
               </p>
               <div className="flex flex-col sm:flex-row gap-6">
-                <button
-                  onClick={scrollToCatalog}
+                <a href="#catalog"
                   className={`${aurumGradient} text-[#3c2f00] font-[Manrope] tracking-tighter uppercase text-sm font-bold px-10 py-5 rounded-[0.125rem] flex items-center group hover:scale-[1.02] active:scale-[0.98] transition-transform`}
                 >
                   {content[lang].explore}
                   <ArrowUpRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </button>
-                <button
-                  onClick={scrollToCatalog}
+                </a>
+                <a href="#specs"
                   className="border-2 border-[#44474c] text-[#e2e2e6] font-[Manrope] tracking-tighter uppercase text-sm font-bold px-10 py-5 rounded-[0.125rem] hover:bg-[#282a2d] transition-colors"
                 >
                   {content[lang].specs}
-                </button>
+                </a>
               </div>
             </div>
           </div>
         </section>
 
         {/* Company About Section - SEO enriched */}
-        <section className="py-24 bg-[#111316]">
+        <section data-nosnippet="" className="py-24 bg-[#111316]">
           <div className="container mx-auto px-12">
             <div className="text-center mb-12">
               <div className="inline-block py-1 px-3 bg-[#221a00] border-l-4 border-[#e9c349] mb-4">
                 <span className="text-[#e9c349] text-[0.6875rem] uppercase tracking-[0.2em] font-semibold">
-                  {lang === 'en' ? 'About Dongguan BEST' : '关于东莞佰仕特'}
+                  <a href={`/${lang}/about/`}>{lang === 'en' ? 'About Dongguan BEST' : '关于东莞佰仕特'}</a>
                 </span>
               </div>
               <h2 className="text-4xl font-[Manrope] font-extrabold tracking-tighter text-[#e2e2e6] uppercase mb-4">
@@ -340,7 +330,7 @@ const PinteFoilsContent: React.FC = () => {
                   <div className="flex items-start gap-3">
                     <span className="w-6 h-6 rounded-full bg-[#e9c349]/10 flex items-center justify-center text-[#e9c349] font-bold text-xs">✦</span>
                     <div>
-                      <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-1">{lang === 'en' ? 'Full Product Range' : '品类齐全'}</h4>
+                      <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-1"><a href={`/${lang}/products/`}>{lang === 'en' ? 'Full Product Range' : '品类齐全'}</a></h4>
                       <p className="text-sm text-[#c5c6cd]">{lang === 'en' ? 'PK for rough surfaces, PC for plastics, pigment foils, holographic foils, cold foils — complete selection' : 'PK粗面烫金箔、PC塑胶烫金箔、颜料烫金箔、镭射全息烫金箔、冷烫箔 — 全系列覆盖'}</p>
                     </div>
                   </div>
@@ -354,15 +344,15 @@ const PinteFoilsContent: React.FC = () => {
                   <div className="flex items-start gap-3">
                     <span className="w-6 h-6 rounded-full bg-[#e9c349]/10 flex items-center justify-center text-[#e9c349] font-bold text-xs">✦</span>
                     <div>
-                      <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-1">{lang === 'en' ? 'Custom Sizes & Colors' : '多色多尺寸定制'}</h4>
+                      <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-1"><a href={`/${lang}/guides/`}>{lang === 'en' ? 'Custom Sizes & Colors' : '多色多尺寸定制'}</a></h4>
                       <p className="text-sm text-[#c5c6cd]">{lang === 'en' ? 'Accept custom specifications for special application requirements' : '接受特殊规格定制，满足不同应用领域需求'}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <span className="w-6 h-6 rounded-full bg-[#e9c349]/10 flex items-center justify-center text-[#e9c349] font-bold text-xs">✦</span>
                     <div>
-                      <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-1">{lang === 'en' ? 'Precision Temperature Control' : '精准温度控制'}</h4>
-                      <p className="text-sm text-[#c5c6cd]">{lang === 'en' ? '±0.5°C accuracy ensures consistent color batch after batch' : '±0.5℃ 精度管控，保证每一批次颜色一致'}</p>
+                      <h4 className="text-[#e2e2e6] font-[Manrope] font-bold uppercase mb-1"><a href={`/${lang}/blog/`}>{lang === 'en' ? 'Printing & Process Notes' : '印刷与工艺笔记'}</a></h4>
+                      <p className="text-sm text-[#c5c6cd]">{lang === 'en' ? 'Read press trials and troubleshooting notes for hot and cold foil.' : '查看热烫与冷烫试机方法、印刷故障及排查记录。'}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -383,10 +373,10 @@ const PinteFoilsContent: React.FC = () => {
                 <div className="mt-8 pt-6 border-t border-[#44474c]/30">
                   <div className="text-center">
                     <p className="text-[#e9c349] font-[Manrope] font-bold uppercase mb-2">
-                      {lang === 'en' ? 'Request Free Sample & Quote' : '索取免费样品  获取报价'}
+                      {lang === 'en' ? 'Request a Sample & Quote' : '申请样品  获取报价'}
                     </p>
                     <a
-                      href={`/${lang}/quote`}
+                      href={`/${lang}/quote/`}
                       className="inline-flex items-center px-6 py-3 bg-gradient-to-br from-[#e9c349] to-[#9f7f00] text-[#3c2f00] font-[Manrope] font-semibold rounded-[0.125rem] hover:scale-[1.02] transition-transform"
                     >
                       {lang === 'en' ? 'Contact Us Now' : '立即联系'}
@@ -405,7 +395,7 @@ const PinteFoilsContent: React.FC = () => {
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
               <div className="max-w-xl">
                 <h2 className="text-4xl font-[Manrope] font-extrabold tracking-tighter text-[#e2e2e6] uppercase mb-4">
-                  {content[lang].catalogTitle}
+                  <a href={`/${lang}/products/foils/`}>{content[lang].catalogTitle}</a>
                 </h2>
                 <p className="text-[#c5c6cd]">{content[lang].catalogDesc}</p>
               </div>
@@ -438,7 +428,7 @@ const PinteFoilsContent: React.FC = () => {
               </div>
 
               {/* Filters */}
-              {(isFilterOpen || window.innerWidth >= 768) && (
+              {(isFilterOpen || typeof window === 'undefined' || window.innerWidth >= 768) && (
                 <div className="flex flex-wrap gap-4 justify-center">
                   <select
                     value={filterType}
@@ -486,7 +476,7 @@ const PinteFoilsContent: React.FC = () => {
         </section>
 
         {/* Technical Specifications Section - SEO enriched */}
-        <section className="py-24 bg-[#111316] relative overflow-hidden">
+        <section id="specs" data-nosnippet="" className="py-24 bg-[#111316] relative overflow-hidden">
           <div className="container mx-auto px-12">
             <h2 className="sr-only">{content[lang].specsTitle}</h2>
             <div className="flex flex-col lg:flex-row gap-24">
@@ -591,7 +581,7 @@ const PinteFoilsContent: React.FC = () => {
               <h2 className="text-3xl md:text-4xl font-[Manrope] font-light mb-6 text-[#e2e2e6]">{content[lang].ctaTitle}</h2>
               <p className="text-xl text-[#c5c6cd] mb-10">{content[lang].ctaText}</p>
               <a
-                href={`/${lang}/quote`}
+                href={`/${lang}/quote/`}
                 className={`inline-flex items-center px-8 py-4 ${aurumGradient} text-[#3c2f00] font-semibold rounded-[0.125rem] transition-all duration-300 transform hover:scale-105`}
               >
                 {content[lang].getQuote}
@@ -706,7 +696,10 @@ const FoilCard: React.FC<{ foil: FoilItem; lang: Language }> = ({ foil, lang }) 
         {foil.previewImage ? (
           <img
             src={foil.previewImage}
-            alt={`${foil.name} preview`}
+            alt={foilAlt(foil, lang, true)}
+            loading="lazy"
+            width={300}
+            height={300}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-100"
           />
         ) : (
@@ -723,7 +716,7 @@ const FoilCard: React.FC<{ foil: FoilItem; lang: Language }> = ({ foil, lang }) 
         <div className="flex items-start justify-between mb-2">
           <div>
             <h3 className="text-lg font-semibold text-[#e2e2e6] group-hover:text-[#e9c349] transition-colors">
-              {foil.code}
+              {foilColorLabel(foil, lang)}
             </h3>
             <p className="text-[#c5c6cd]">{foil.name}</p>
           </div>

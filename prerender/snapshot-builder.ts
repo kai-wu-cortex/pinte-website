@@ -13,15 +13,15 @@
  *   - title/description/keywords 也由本模块产出,prerender.ts 仅做注入。
  */
 
+import { contactPages } from '../data/contactPages.js';
 import { renderStorefront } from './storefront.js';
 import { CONTENT_EN, CONTENT_ZH } from '../data/content.js';
 import generatedGuides from '../data/generatedGuides.js';
-import { GEO_GUIDES, getGeoGuide, guideCustomerText } from '../data/geoGuides.js';
+import { GEO_GUIDES, getGeoGuide } from '../data/geoGuides.js';
 import { findCatalogItem, mergeProductSeoProfile } from '../data/productSeoProfiles.js';
 import sanitizeHtml from 'sanitize-html';
 import type { BlogArticle } from '../services/notionBlog.js';
 import { articleForLanguage, blogContent, blogIndexMeta } from '../services/blogContent.js';
-import { DomUtils, parseDocument } from 'htmlparser2';
 // @ts-ignore - .mjs 配置文件,无类型声明
 import seoSop from '../scripts/seo-geo-sop.config.mjs';
 import { t, htmlLangAttr, type Lang } from './i18n.js';
@@ -70,98 +70,7 @@ export interface SnapshotResult {
 
 export type BlogArticleLike = BlogArticle & { content: string };
 
-interface GeneratedGuideRecord {
-  readonly lang: Lang;
-  readonly slug: string;
-  readonly status: 'published';
-  readonly relatedProducts: readonly string[];
-  readonly relatedGuides: readonly string[];
-  readonly title: string;
-  readonly description: string;
-  readonly primaryKeyword: string;
-  readonly secondaryKeywords: readonly string[];
-  readonly author: string;
-  readonly reviewer: string;
-  readonly datePublished: string;
-  readonly dateModified: string;
-  readonly heroImage: string;
-  readonly heroAlt: string;
-  readonly answer: string;
-  readonly faqs: ReadonlyArray<{
-    readonly question: string;
-    readonly answer: string;
-  }>;
-  readonly sources: ReadonlyArray<{
-    readonly label: string;
-    readonly title: string;
-    readonly publisher?: string;
-    readonly url: string;
-    readonly summary?: string;
-  }>;
-  readonly bodyHtml: string;
-}
-
 const SITE = 'https://www.pintecl.com';
-
-const publishedGeneratedGuides = generatedGuides
-  .filter((guide) => guide.status === 'published') as unknown as readonly GeneratedGuideRecord[];
-
-const GENERATED_GUIDE_DEFAULT_PRIORITY = 100;
-
-interface StaticGuideSummary {
-  readonly slug: string;
-  readonly title: string;
-  readonly description: string;
-  readonly priority: number;
-}
-
-const generatedGuideRecordKey = (lang: Lang, slug: string) => `${lang}:${slug}`;
-const generatedGuidesByLangSlug = new Map<string, GeneratedGuideRecord>();
-const generatedGuideSummariesByLang: Record<Lang, StaticGuideSummary[]> = { cn: [], en: [] };
-
-for (const guide of publishedGeneratedGuides) {
-  const slug = guide.slug.trim();
-  const title = guide.title.trim();
-  if (!slug || !title) continue;
-
-  generatedGuidesByLangSlug.set(generatedGuideRecordKey(guide.lang, slug), guide);
-  generatedGuideSummariesByLang[guide.lang].push({
-    slug,
-    title: guideCustomerText(title, guide.lang),
-    description: guideCustomerText(guide.description.trim(), guide.lang),
-    priority: GENERATED_GUIDE_DEFAULT_PRIORITY,
-  });
-}
-
-const staticGuideCatalogByLang: Record<Lang, readonly StaticGuideSummary[]> = { cn: [], en: [] };
-const staticGuideSummariesByLangSlug = new Map<string, StaticGuideSummary>();
-
-for (const lang of ['cn', 'en'] as const) {
-  const summaries = new Map<string, StaticGuideSummary>();
-
-  for (const guide of GEO_GUIDES) {
-    summaries.set(guide.slug, {
-      slug: guide.slug,
-      title: guideCustomerText(guide.title[lang], lang),
-      description: guideCustomerText(guide.metaDescription[lang], lang),
-      priority: guide.priority,
-    });
-  }
-  for (const guide of generatedGuideSummariesByLang[lang]) {
-    summaries.set(guide.slug, guide);
-  }
-
-  const catalog = [...summaries.values()];
-  staticGuideCatalogByLang[lang] = catalog;
-  for (const guide of catalog) {
-    staticGuideSummariesByLangSlug.set(generatedGuideRecordKey(lang, guide.slug), guide);
-  }
-}
-
-const GENERATED_GUIDE_BODY_TAGS = [
-  'h2', 'h3', 'h4', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'a', 'table', 'thead',
-  'tbody', 'tr', 'th', 'td', 'blockquote', 'code', 'pre', 'hr',
-];
 
 export const escapeHtml = (value: string) =>
   String(value ?? '')
@@ -173,80 +82,6 @@ export const escapeHtml = (value: string) =>
 
 const trim = (s: string, max: number) =>
   s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
-
-const normalizeGuideCatalogCopy = (value: string, lang: Lang): string => {
-  let output = value
-    .replace(/the target packaging application/gi, lang === 'cn' ? '具体包装应用' : 'the packaging application')
-    .replace(/the actual surface treatment/gi, lang === 'cn' ? '实际表面处理' : 'the actual surface treatment')
-    .replace(/the planned stamping process/gi, lang === 'cn' ? '计划烫印工艺' : 'the planned stamping process')
-    .replace(/Combined foil stamping and embossing/gi, lang === 'cn' ? '烫金压凸' : 'combined foil stamping and embossing')
-    .replace(/Flatbed or platen hot stamping/gi, lang === 'cn' ? '平压平热烫' : 'flatbed or platen hot stamping')
-    .replace(/Narrow-web cold foil transfer/gi, lang === 'cn' ? '窄幅冷烫' : 'narrow-web cold foil transfer')
-    .replace(/Corona or plasma treatment/gi, lang === 'cn' ? '电晕或等离子处理' : 'corona or plasma treatment')
-    .replace(/As-supplied or uncoated surface/gi, lang === 'cn' ? '原始或未涂布表面' : 'as-supplied or uncoated surface')
-    .replace(/Roll width, length, winding, and core/gi, lang === 'cn' ? '宽幅、长度、绕向和卷芯' : 'roll width, length, winding, and core')
-    .replace(/Foil web tension and feed/gi, lang === 'cn' ? '膜带张力和走膜' : 'foil web tension and feed')
-    .replace(/MOQ and order quantity/gi, lang === 'cn' ? '起订量和采购数量' : 'MOQ and order quantity')
-    .replace(/Lead time and logistics/gi, lang === 'cn' ? '交期和物流' : 'lead time and logistics')
-    .replace(/Alcohol or chemical resistance failure/gi, lang === 'cn' ? '酒精或化学擦拭失败' : 'alcohol or chemical resistance failure')
-    .replace(/Blurred detail, filling, or loss of negative space/gi, lang === 'cn' ? '糊边、糊版或反白细节丢失' : 'blurred detail, filling, or loss of negative space')
-    .replace(/Color, gloss, or optical-effect variation/gi, lang === 'cn' ? '颜色、光泽或光学效果差异' : 'color, gloss, or optical-effect variation')
-    .replace(/Foil flaking, dusting, or edge debris/gi, lang === 'cn' ? '掉粉、碎金或边缘碎屑' : 'foil flaking, dusting, or edge debris')
-    .replace(/Incomplete or missing transfer/gi, lang === 'cn' ? '缺金或转移不完整' : 'incomplete or missing transfer')
-    .replace(/Mottling, pinholes, or uneven solid coverage/gi, lang === 'cn' ? '发花、针孔或大面积不均' : 'mottling, pinholes, or uneven solid coverage')
-    .replace(/Poor adhesion or peeling/gi, lang === 'cn' ? '附着不牢或掉金' : 'poor adhesion or peeling')
-    .replace(/Register shift or hologram placement error/gi, lang === 'cn' ? '套准偏移或镭射定位偏差' : 'register shift or hologram placement error')
-    .replace(/Scratch, scuff, or rub failure/gi, lang === 'cn' ? '刮擦或耐磨失败' : 'scratch, scuff, or rub failure')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  if (lang === 'cn') {
-    output = output
-      .replace(/^[A-Za-z0-9,&/().\-\s]+：/, '')
-      .replace(/在烫金中的含义在具体包装应用中的采购术语/g, '在烫金中的含义')
-      .replace(/在具体包装应用中的采购术语/g, '在烫金项目中的采购术语')
-      .replace(/，重点处理[^）。]+/g, '，说明打样确认、参数窗口和量产验收')
-      .replace(/重点处理[^）。]+/g, '说明打样确认、参数窗口和量产验收')
-      .replace(/（[^）]*$/g, '')
-      .replace(/。+$/g, '。')
-      .trim();
-  }
-
-  return output;
-};
-
-const cleanGuideCatalogTitle = (value: string, lang: Lang) => {
-  let title = normalizeGuideCatalogCopy(value, lang);
-  if (lang === 'cn') {
-    if (title.length > 42 && title.includes('（')) title = title.split('（')[0].trim();
-    title = title
-      .replace(/^[^：]{1,14}）：/, '')
-      .replace(/出现(.+)的原因$/, '出现$1的原因与处理')
-      .replace(/什么区别？$/, '区别与选型建议')
-      .replace(/采购术语$/, '采购含义')
-      .replace(/指南指南/g, '指南');
-  }
-  return title;
-};
-
-const cleanGuideCatalogDescription = (value: string, lang: Lang) => {
-  let description = normalizeGuideCatalogCopy(value, lang);
-  if (lang === 'cn' && description && !/[。！？]$/.test(description)) {
-    description = `${description}，说明打样确认、参数窗口和量产验收。`;
-  }
-  return description;
-};
-
-const sanitizeGeneratedGuideBody = (bodyHtml: string) => sanitizeHtml(bodyHtml, {
-  allowedTags: GENERATED_GUIDE_BODY_TAGS,
-  allowedAttributes: { a: ['href', 'title', 'target', 'rel'] },
-  allowedSchemes: ['http', 'https', 'mailto'],
-});
-
-const absoluteUrl = (value: string) => {
-  if (!value || value.startsWith('http://') || value.startsWith('https://')) return value;
-  return `${SITE}${value.startsWith('/') ? value : `/${value}`}`;
-};
 
 const isHttpsUrl = (value: string) => {
   try {
@@ -282,12 +117,6 @@ export const buildCanonicalUrl = (route: string, lang: Lang) => {
 const langPath = (route: string, lang: Lang) =>
   route ? `${langPrefix(lang)}/${route}` : langPrefix(lang);
 
-const getStaticGuideSummary = (slug: string | undefined, lang: Lang) =>
-  slug ? staticGuideSummariesByLangSlug.get(generatedGuideRecordKey(lang, slug)) : undefined;
-
-const uniqueNonEmptyValues = (values: readonly string[]) =>
-  Array.from(new Set(values.map((value) => String(value ?? '').trim()).filter(Boolean)));
-
 // ----------------------------- SEO config lookup ----------------------------- //
 
 const seoPagesByCanonical: Map<string, SeoPage> = new Map();
@@ -304,37 +133,8 @@ const defaultGeoTargets = ['Vietnam', 'Thailand', 'Malaysia', 'Indonesia', 'Sout
 
 // ----------------------------- HTML building blocks ----------------------------- //
 
-const linkList = (items: Array<{ label: string; href: string }>) =>
-  `<ul>${items
-    .map((it) => `<li><a href="${escapeHtml(it.href)}">${escapeHtml(it.label)}</a></li>`)
-    .join('')}</ul>`;
-
-const dlList = (pairs: Array<{ label: string; value: string }>) =>
-  `<dl>${pairs
-    .map(
-      (p) =>
-        `<dt>${escapeHtml(p.label)}</dt><dd>${escapeHtml(p.value)}</dd>`
-    )
-    .join('')}</dl>`;
-
 const ul = (items: string[]) =>
   `<ul>${items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
-
-const faqHtml = (lang: Lang, items: Array<{ q: string; a: string }>) => {
-  if (!items.length) return '';
-  return `
-    <section class="seo-faq">
-      <h2>${escapeHtml(t('faq', lang))}</h2>
-      <dl>
-        ${items
-          .map(
-            (it) =>
-              `<dt><strong>Q:</strong> ${escapeHtml(it.q)}</dt><dd><strong>A:</strong> ${escapeHtml(it.a)}</dd>`
-          )
-          .join('')}
-      </dl>
-    </section>`;
-};
 
 const breadcrumbHtml = (
   lang: Lang,
@@ -368,55 +168,6 @@ function sourceReferencesHtml(lang: Lang) {
         <li><a href="https://environment.ec.europa.eu/topics/chemicals/reach-regulation_en" target="_blank" rel="noopener noreferrer">European Commission REACH regulation</a></li>
         <li><a href="https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en" target="_blank" rel="noopener noreferrer">European Commission RoHS directive</a></li>
       </ul>
-    </section>`;
-}
-
-function manufacturingEvidenceHtml(lang: Lang, subject: string) {
-  return `
-    <section class="seo-evidence">
-      <h2>${escapeHtml(lang === 'cn' ? '打样与量产验证' : 'Sampling and production checks')}</h2>
-      <p>${escapeHtml(
-        lang === 'cn'
-          ? `${subject} 的稳定性不能只看色卡颜色。量产前需要把底材材质、表面张力、油墨或 UV 光油状态、烫印版纹深、设备类型和后道包装要求放在同一张打样记录里确认。PINTE 的沟通流程通常先确认应用场景，再用 A4 样卡或小卷样品做转移完整度、边缘清晰度、附着力、耐刮擦和颜色一致性判断。`
-          : `The stability of ${subject} cannot be judged by color cards alone. Before mass production, substrate material, surface energy, ink or UV varnish condition, die engraving depth, press type, and downstream packaging requirements should be checked in one sampling record. PINTE usually confirms the application first, then uses A4 sheets or small sample rolls to evaluate transfer completeness, edge definition, adhesion, rub resistance, and color consistency.`
-      )}</p>
-      <ul>
-        <li>${escapeHtml(lang === 'cn' ? '结构判断：PET 载体、离型层、颜色/金属层和胶层共同决定转移窗口。' : 'Structure check: PET carrier, release layer, color or metallic layer, and adhesive layer jointly determine the transfer window.')}</li>
-        <li>${escapeHtml(lang === 'cn' ? '工艺判断：平烫、圆烫、冷烫、数码增效和大面积实地的压力/速度窗口不同。' : 'Process check: flat stamping, rotary stamping, cold foil, digital enhancement, and large solid areas require different pressure and speed windows.')}</li>
-        <li>${escapeHtml(lang === 'cn' ? '验收判断：建议同时记录温度、压力、速度、膜宽、卷芯、绕向、批号和目标底材。' : 'Acceptance check: record temperature, pressure, speed, roll width, core, winding direction, batch number, and target substrate together.')}</li>
-      </ul>
-    </section>`;
-}
-
-function procurementChecklistHtml(lang: Lang, subject: string) {
-  const rows =
-    lang === 'cn'
-      ? [
-          ['应用', '纸盒彩盒、化妆品包装、酒盒礼盒、塑料件、标签或皮革 Logo。'],
-          ['底材', '纸张克重、覆膜/过油状态、塑料材质、皮革纹理或 UV 表面。'],
-          ['效果', '亮金、哑金、亮银、镭射、颜料色、黑哑、冷烫或定制 Pantone。'],
-          ['设备', '平压平、圆压圆、标签机冷烫、MGI/Scodix 或手动打样机。'],
-          ['规格', '膜宽、长度、卷芯、绕向、分切公差、预计月用量和交付地区。'],
-          ['测试', '附着力、耐刮擦、耐酒精、套准、颜色批差和大面积覆盖稳定性。'],
-        ]
-      : [
-          ['Application', 'Paper cartons, cosmetic packaging, wine and gift boxes, plastic parts, labels, or leather logos.'],
-          ['Substrate', 'Paper weight, lamination or varnish condition, plastic type, leather texture, or UV surface.'],
-          ['Effect', 'Bright gold, matte gold, bright silver, holographic, pigment color, matte black, cold foil, or custom Pantone.'],
-          ['Equipment', 'Flatbed press, rotary press, label cold-foil unit, MGI/Scodix, or manual proofing machine.'],
-          ['Specification', 'Roll width, length, core, winding direction, slitting tolerance, monthly usage, and delivery region.'],
-          ['Testing', 'Adhesion, rub resistance, alcohol resistance, registration, batch color difference, and solid-area stability.'],
-        ];
-
-  return `
-    <section class="seo-procurement">
-      <h2>${escapeHtml(lang === 'cn' ? `${subject} 询价资料清单` : `${subject} RFQ checklist`)}</h2>
-      <table>
-        <thead><tr><th>${escapeHtml(lang === 'cn' ? '字段' : 'Field')}</th><th>${escapeHtml(lang === 'cn' ? '建议提供内容' : 'Recommended detail')}</th></tr></thead>
-        <tbody>${rows
-          .map((row) => `<tr><td>${escapeHtml(row[0])}</td><td>${escapeHtml(row[1])}</td></tr>`)
-          .join('')}</tbody>
-      </table>
     </section>`;
 }
 
@@ -493,21 +244,6 @@ function buildBreadcrumb(
   if (parts[0] === 'terms') return [home, { label: t('terms', lang), href: langPath('terms', lang) + '/' }];
   if (parts[0] === 'pintefoils') return [home, { label: t('pintefoils', lang), href: langPath('pintefoils', lang) + '/' }];
   if (parts[0] === 'seo-geo-sop') return [home, { label: t('seoSop', lang), href: langPath('seo-geo-sop', lang) + '/' }];
-  if (parts[0] === 'guides') {
-    const guide = getStaticGuideSummary(parts[1], lang);
-    const guideListCrumb = {
-      label: lang === 'cn' ? '采购指南' : 'Procurement Guides',
-      href: langPath('guides', lang) + '/',
-    };
-    return [
-      home,
-      guideListCrumb,
-      ...(guide
-        ? [{ label: guide.title, href: langPath(`guides/${guide.slug}`, lang) + '/' }]
-        : []),
-    ];
-  }
-
   if (parts[0] === 'blog') {
     const crumbs = [home, { label: t('blog', lang), href: langPath('blog', lang) + '/' }];
     if (parts[1]) crumbs.push({ label: parts[1], href: langPath(route, lang) + '/' });
@@ -639,7 +375,11 @@ function buildStorefront(route: string, lang: Lang): SnapshotResult {
     if (faq) jsonLd.push(faq);
   }
   jsonLd.push(crumbsToSchema(buildBreadcrumb(route, lang)));
-  if (route === '' || route === 'products') {
+  if (route === 'about' || route === 'culture') {
+    jsonLd.push(pageTypeSchema({ type: 'AboutPage', name: title, description, url }));
+  } else if (route === 'products/foils' || route === 'pintefoils') {
+    jsonLd.push(pageTypeSchema({ type: 'CollectionPage', name: title, description, url }));
+  } else if (route === '' || route === 'products') {
     jsonLd.push(pageTypeSchema({ type: route ? 'CollectionPage' : 'WebPage', name: title, description, url }));
     jsonLd.push(itemListSchema({
       name: lang === 'cn' ? '产品系列' : 'Product series',
@@ -655,218 +395,43 @@ function buildStorefront(route: string, lang: Lang): SnapshotResult {
   };
 }
 
-function buildAboutLikeSnapshot(
-  route: 'about' | 'culture' | 'tour',
-  lang: Lang
-): SnapshotResult {
-  const url = buildCanonicalUrl(route, lang);
-  const geoTargets = defaultGeoForRoute(route, lang);
-  const c = getContent(lang);
-
-  const titles: Record<string, { cn: string; en: string }> = {
-    about: {
-      cn: '关于品特 — PINTE 高端烫金箔制造商｜东莞 25 年涂布经验',
-      en: 'About PINTE — Dongguan Hot Stamping Foil Manufacturer | 25 Years of Coating Expertise',
-    },
-    culture: {
-      cn: '品特企业文化 — 工艺、品质、客户至上',
-      en: 'PINTE Culture — Craftsmanship, Quality, Customer First',
-    },
-    tour: {
-      cn: '工厂在线参观 — PINTE 东莞烫金箔生产基地',
-      en: 'Factory Virtual Tour — PINTE Dongguan Hot Stamping Foil Facility',
-    },
-  };
-
-  const title = titles[route][lang];
-  const lead =
-    route === 'tour'
-      ? t('tourIntro', lang)
-      : t('aboutLead', lang);
-
-  const stats = c.COMPANY_STATS as any[];
-
-  const faq: Array<{ q: string; a: string }> = [
-    {
-      q:
-        lang === 'cn'
-          ? '品特工厂在哪里?生产能力多大?'
-          : 'Where is PINTE\'s factory and what is its production capacity?',
-      a:
-        lang === 'cn'
-          ? '工厂位于中国广东东莞,占地 20,000+ ㎡,3 条以上自动化涂布生产线,月产能超过 180 万米。通过 ISO9001 体系认证。'
-          : 'PINTE operates from Dongguan, Guangdong, China — over 20,000 m² of production area, 3+ automated coating lines, monthly capacity above 1.8 million meters, ISO9001 certified.',
-    },
-    {
-      q: t('qOEM', lang),
-      a: t('aOEM', lang),
-    },
-    {
-      q: t('qMarkets', lang),
-      a:
-        (lang === 'cn' ? '品特长期出口至: ' : 'PINTE exports to: ') +
-        geoTargets.join(', ') +
-        (lang === 'cn'
-          ? ',在越南、泰国、马来西亚、印尼等市场拥有稳定的本地客户群。'
-          : ', with established customer base in Vietnam, Thailand, Malaysia, Indonesia.'),
-    },
-  ];
-
-  const inner = `
-    <h1>${escapeHtml(title)}</h1>
-    <p class="seo-lead">${escapeHtml(lead)}</p>
-
-    ${
-      stats?.length
-        ? `<section>
-        <h2>${escapeHtml(lang === 'cn' ? '关键数据' : 'Key Numbers')}</h2>
-        <ul>${stats
-          .map(
-            (s: any) =>
-              `<li><strong>${escapeHtml(s.targetValue)}${s.suffix || ''}</strong> — ${escapeHtml(s.label)}</li>`
-          )
-          .join('')}</ul>
-      </section>`
-        : ''
-    }
-
-    ${manufacturingEvidenceHtml(lang, lang === 'cn' ? 'PINTE 工厂能力' : 'PINTE factory capability')}
-    ${procurementChecklistHtml(lang, lang === 'cn' ? '工厂审核与样品沟通' : 'Factory audit and sampling')}
-    ${sourceReferencesHtml(lang)}
-    ${faqHtml(lang, faq)}
-    ${geoLine(lang, geoTargets)}
-  `;
-
+// Neither an unbound form nor a WebGL canvas is useful before scripts load.
+// Offer the same sales channels and an accessible description of the tour.
+function buildContactSnapshot(route: 'quote' | 'tour', lang: Lang): SnapshotResult {
+  const { title, description } = contactPages[route][lang];
+  const cn = lang === 'cn';
   const crumbs = buildBreadcrumb(route, lang);
-  const html = wrapMain({
-    route,
-    lang,
-    breadcrumb: breadcrumbHtml(lang, crumbs),
-    inner,
-  });
-
-  const jsonLd: Record<string, unknown>[] = [
-    crumbsToSchema(crumbs),
-    pageTypeSchema({
-      type: route === 'about' || route === 'culture' ? 'AboutPage' : 'WebPage',
-      name: title,
-      description: lead,
-      url,
-    }),
-  ];
-  return {
-    html,
-    jsonLd,
-    meta: {
-      title,
-      description: lead,
-      keywords: defaultKeywords(route, lang),
-      geoTargets,
-      type: 'website',
-    },
-  };
-}
-
-function buildFoilsListSnapshot(lang: Lang): SnapshotResult {
-  const route = 'products/foils';
   const url = buildCanonicalUrl(route, lang);
-  const geoTargets = defaultGeoForRoute(route, lang);
-  const title =
-    lang === 'cn'
-      ? '烫金箔色卡 — PINTE 标准色与定制 Pantone 专色'
-      : 'Hot Stamping Foil Color Range — PINTE Standard & Custom Pantone Colors';
-  const description =
-    lang === 'cn'
-      ? '查看 PINTE 全系列烫金箔标准色卡,包括亮金、亮银、哑金、哑银、玫瑰金、镭射七彩等。支持 Pantone 专色与品牌色定制。'
-      : 'Browse PINTE\'s full hot stamping foil color range — bright gold, silver, matte variants, rose gold, holographic and more. Pantone and brand-color customization available.';
   const inner = `
     <h1>${escapeHtml(title)}</h1>
     <p class="seo-lead">${escapeHtml(description)}</p>
-    <p>${escapeHtml(t('aOEM', lang))}</p>
-    ${manufacturingEvidenceHtml(lang, lang === 'cn' ? '烫金箔色卡' : 'Hot stamping foil color range')}
-    ${procurementChecklistHtml(lang, lang === 'cn' ? '色卡与分切规格' : 'Color range and slitting specification')}
-    ${sourceReferencesHtml(lang)}
-    ${geoLine(lang, geoTargets)}
-  `;
-  const crumbs = buildBreadcrumb(route, lang);
-  return {
-    html: wrapMain({
-      route,
-      lang,
-      breadcrumb: breadcrumbHtml(lang, crumbs),
-      inner,
-    }),
-    jsonLd: [
-      crumbsToSchema(crumbs),
-      pageTypeSchema({ type: 'CollectionPage', name: title, description, url }),
-    ],
-    meta: {
-      title,
-      description,
-      keywords: defaultKeywords(route, lang),
-      geoTargets,
-      type: 'website',
-    },
-  };
-}
-
-function buildQuoteSnapshot(lang: Lang): SnapshotResult {
-  const route = 'quote';
-  const url = buildCanonicalUrl(route, lang);
-  const geoTargets = defaultGeoForRoute(route, lang);
-  const title =
-    lang === 'cn'
-      ? '获取报价 — 联系 PINTE 品特烫金箔｜一个工作日内回复'
-      : 'Get a Quote — Contact PINTE Hot Stamping Foil | 1-Business-Day Reply';
-  const description = t('quoteIntro', lang);
-
-  const faq = [
-    {
-      q:
-        lang === 'cn'
-          ? '索取样品需要哪些信息?'
-          : 'What info do you need to send samples?',
-      a:
-        lang === 'cn'
-          ? '请提供:基材类型(纸/塑胶/皮革/UV 光油等)、烫金面积大致尺寸、是否平烫/圆烫、想要的颜色或 Pantone 编号、印刷设备型号(如有)。我们会推荐合适的型号并寄送 A4 样卡。'
-          : 'Please share: substrate type (paper / plastic / leather / UV varnish, etc.), approximate stamping size, flat or round stamping, target color or Pantone code, and your press model (if available). We will recommend the right SKU and ship an A4 sample card.',
-    },
-    { q: t('qLeadTime', lang), a: t('aLeadTime', lang) },
-    { q: t('qOEM', lang), a: t('aOEM', lang) },
-    { q: t('qMarkets', lang), a: geoTargets.join(', ') },
-  ];
-
-  const inner = `
-    <h1>${escapeHtml(title)}</h1>
-    <p class="seo-lead">${escapeHtml(description)}</p>
-    <section>
+    ${route === 'tour' ? `
+      <p>${cn
+        ? '参观路线分为两条：从厂区入口前往涂布生产线，再进入物流仓库；或从入口进入产品展厅，对照不同系列的颜色与表面效果。请启用 JavaScript 浏览全景。'
+        : 'From the entrance, follow the coating line to the warehouse, or visit the showroom to compare colors and finishes across foil series. Enable JavaScript to explore the panoramas.'}</p>
+      <a href="/${lang}/products/foils/">${cn ? '对照烫金膜色号' : 'Compare foil swatches'}</a>
+      <a href="/${lang}/quote/">${cn ? '询价与打样' : 'Get a quote or sample'}</a>
+    ` : `
       <h2>${escapeHtml(t('quoteContact', lang))}</h2>
+      <p>${cn
+        ? '可直接通过电话、微信或邮件联系销售，或启用 JavaScript 填写在线询价表。样卷规格、分切、费用和发货时间请在打样前确认。'
+        : 'Contact sales by phone, WeChat or email, or enable JavaScript to use the quote form. Confirm roll size, slitting, costs and dispatch date before sampling.'}</p>
       <ul>
-        <li>Email: <a href="mailto:sales@bestglitter.com">sales@bestglitter.com</a></li>
-        <li>${lang === 'cn' ? '电话/微信' : 'Phone / WeChat'}: ${lang === 'cn' ? '吴经理 ' : 'Manager Wu '}<a href="tel:+8613192267509">+86-13192267509</a>; ${lang === 'cn' ? '胡经理 ' : 'Manager Hu '}<a href="tel:+8613316693097">+86-13316693097</a></li>
+        <li>${cn ? '邮箱' : 'Email'}: <a href="mailto:sales9@bestglitter.com">sales9@bestglitter.com</a></li>
+        <li>${cn ? '吴经理' : 'Manager Wu'} <a href="tel:+8613192267509">+86-13192267509</a></li>
+        <li>${cn ? '胡经理' : 'Manager Hu'} <a href="tel:+8613316693097">+86-13316693097</a></li>
       </ul>
-    </section>
-    ${procurementChecklistHtml(lang, lang === 'cn' ? '报价与样品' : 'Quotation and samples')}
-    ${manufacturingEvidenceHtml(lang, lang === 'cn' ? '报价前样品测试' : 'pre-quote sample testing')}
-    ${sourceReferencesHtml(lang)}
-    ${faqHtml(lang, faq)}
-    ${geoLine(lang, geoTargets)}
+      <a href="/resources/hot-stamping-trial-${lang}.pdf">${cn ? '热烫打样记录表' : 'Hot stamping trial sheet'}</a>
+      <a href="/resources/uv-cold-foil-trial-${lang}.pdf">${cn ? 'UV 冷烫打样记录表' : 'UV cold foil trial sheet'}</a>
+    `}
   `;
-  const crumbs = buildBreadcrumb(route, lang);
-  const jsonLd: Record<string, unknown>[] = [
-    crumbsToSchema(crumbs),
-    pageTypeSchema({ type: 'ContactPage', name: title, description, url }),
-  ];
   return {
     html: wrapMain({ route, lang, breadcrumb: breadcrumbHtml(lang, crumbs), inner }),
-    jsonLd,
-    meta: {
-      title,
-      description,
-      keywords: defaultKeywords(route, lang),
-      geoTargets,
-      type: 'website',
-    },
+    jsonLd: [
+      crumbsToSchema(crumbs),
+      pageTypeSchema({ type: route === 'quote' ? 'ContactPage' : 'WebPage', name: title, description, url }),
+    ],
+    meta: { title, description, keywords: defaultKeywords(route, lang), geoTargets: defaultGeoForRoute(route, lang) },
   };
 }
 
@@ -962,190 +527,6 @@ function buildBlogListSnapshot(lang: Lang, articles: BlogArticleLike[]): Snapsho
   };
 }
 
-function buildGuideListSnapshot(lang: Lang): SnapshotResult {
-  const route = 'guides';
-  const url = buildCanonicalUrl(route, lang);
-  const geoTargets = defaultGeoForRoute(route, lang);
-  const title =
-    lang === 'cn'
-      ? '烫金膜采购与技术指南 | PINTE'
-      : 'Hot Stamping Foil Buying Guides | PINTE';
-  const description =
-    lang === 'cn'
-      ? '浏览 PINTE 烫金膜采购指南、底材选型、故障排查、热烫冷烫对比、化妆品包装、纸盒包装和技术资料。'
-      : 'Browse PINTE hot stamping foil procurement guides, substrate selection, troubleshooting, hot foil vs cold foil comparisons, cosmetic packaging, paper box packaging, and technical resources.';
-  const guides = [...staticGuideCatalogByLang[lang]]
-    .map((guide) => ({
-      ...guide,
-      title: cleanGuideCatalogTitle(guide.title, lang),
-      description: cleanGuideCatalogDescription(guide.description, lang),
-    }))
-    .sort((a, b) => (
-      a.priority - b.priority || a.title.localeCompare(b.title) || a.slug.localeCompare(b.slug)
-    ));
-  const selectionMatrix = lang === 'cn'
-    ? [
-      ['纸张 / 纸盒', '铜版纸、白卡、特种纸、覆膜纸板', '确认表面涂层、纹理深浅、细线与大面积实地是否同时存在。', '纸张与纸盒包装'],
-      ['化妆品包装', '纸盒、标签、瓶盖、塑料件', '优先验证色差、耐酒精、耐磨、边缘洁净度和复购批次稳定性。', '化妆品包装'],
-      ['标签冷烫', '薄膜标签、纸质标签、UV 胶层', '重点看张力、胶量、套准、固化和镭射光学效果复现。', '标签印刷'],
-      ['塑料 / 皮革', 'ABS、PP、PE、PU、真皮、合成革', '必须先确认表面能、油污、涂层和耐刮耐磨要求。', '塑料制品 / 皮革制品'],
-    ]
-    : [
-      ['Paper / carton', 'Coated paper, white card, specialty paper, laminated board', 'Confirm coating, texture, fine detail, and large solid areas together.', 'Paper and carton packaging'],
-      ['Cosmetic packaging', 'Cartons, labels, caps, plastic parts', 'Verify color consistency, alcohol resistance, rub resistance, clean edges, and repeat batches.', 'Cosmetic packaging'],
-      ['Cold foil labels', 'Film labels, paper labels, UV adhesive layer', 'Check web tension, adhesive volume, registration, curing, and holographic repeatability.', 'Label printing'],
-      ['Plastic / leather', 'ABS, PP, PE, PU, natural leather, synthetic leather', 'Confirm surface energy, contamination, coating, scratch resistance, and rub resistance first.', 'Plastics / leather'],
-    ];
-  const defectMatrix = lang === 'cn'
-    ? [
-      ['烫不上 / 缺金', '压力接触不足、离型不匹配、底材表面能低', '先固定图稿和速度，只调压力/温度其中一个变量。'],
-      ['掉金 / 附着不牢', '底材污染、涂层相容性差、耐性膜型选错', '做胶带、耐磨、耐酒精或折痕测试，不用手擦代替。'],
-      ['糊边 / 细节丢失', '温度过高、压力过大、版纹磨损或膜释放过宽', '用小字、反白线和 Logo 细节做专门打样区。'],
-      ['色差 / 光泽差异', '批次、底材颜色、烫印温度和观察角度不同', '保留确认样和卷标，复购时按样品和批号沟通。'],
-    ]
-    : [
-      ['Missing transfer', 'Insufficient contact, release mismatch, low surface energy', 'Hold artwork and speed constant; change only pressure or temperature first.'],
-      ['Peeling / poor adhesion', 'Contamination, coating incompatibility, wrong durability grade', 'Use tape, rub, alcohol, or fold tests instead of informal hand rubbing.'],
-      ['Blurred edges', 'Excessive temperature/pressure, worn die, overly broad release', 'Include small text, reverse lines, and logo detail in the sampling area.'],
-      ['Color / gloss variation', 'Batch, substrate color, stamping temperature, or viewing angle', 'Keep approved samples and roll labels for repeat-order communication.'],
-    ];
-  const faq = lang === 'cn'
-    ? [
-      {
-        q: '采购烫金膜时第一步应该确认什么？',
-        a: '第一步不是选金色或银色，而是确认底材、表面处理、工艺路线、图稿难度和成品耐性要求；这些条件决定膜材胶层、离型和打样窗口。',
-      },
-      {
-        q: '同一种烫金膜能不能同时用于纸张、塑料和皮革？',
-        a: '不建议直接通用。纸张、塑料和皮革的表面能、纹理、涂层和耐磨要求不同，需要分别打样并保留确认样。',
-      },
-      {
-        q: '询价时需要给供应商哪些资料？',
-        a: '至少提供底材样、颜色或效果目标、卷宽/卷长/纸芯、烫印设备、温度压力速度范围、图稿难点、测试方法、数量和交期。',
-      },
-      {
-        q: '页面里的指南适合谁使用？',
-        a: '适合包装厂、印刷厂、标签厂、化妆品包材采购、皮具厂和品牌包装负责人，用于选型、打样、故障排查和供应商沟通。',
-      },
-    ]
-    : [
-      {
-        q: 'What should buyers confirm first when sourcing hot stamping foil?',
-        a: 'Start with substrate, surface treatment, process route, artwork difficulty, and durability expectations, because these conditions determine adhesive, release, and sampling window.',
-      },
-      {
-        q: 'Can one foil grade be used on paper, plastic, and leather?',
-        a: 'Do not assume one universal grade. Paper, plastic, and leather differ in surface energy, texture, coating, and abrasion requirements, so each should be sampled separately.',
-      },
-      {
-        q: 'What information should an RFQ include?',
-        a: 'Include substrate samples, target color/effect, roll width/length/core, machine route, temperature-pressure-speed range, artwork risks, test method, quantity, and lead time.',
-      },
-      {
-        q: 'Who are these guides written for?',
-        a: 'They are written for packaging converters, printers, label shops, cosmetic packaging buyers, leather goods manufacturers, and brand packaging teams.',
-      },
-    ];
-  const guideLinks = guides
-    .map(
-      (guide) => `<article><h2><a href="${langPath(`guides/${guide.slug}`, lang)}/">${escapeHtml(
-        guide.title
-      )}</a></h2><p>${escapeHtml(guide.description)}</p></article>`
-    )
-    .join('');
-  const selectionRows = selectionMatrix
-    .map(([application, substrate, check, entry]) => (
-      `<tr><td>${escapeHtml(application)}</td><td>${escapeHtml(substrate)}</td><td>${escapeHtml(check)}</td><td>${escapeHtml(entry)}</td></tr>`
-    ))
-    .join('');
-  const defectRows = defectMatrix
-    .map(([issue, cause, action]) => (
-      `<tr><td>${escapeHtml(issue)}</td><td>${escapeHtml(cause)}</td><td>${escapeHtml(action)}</td></tr>`
-    ))
-    .join('');
-
-  const inner = `
-    <h1>${escapeHtml(title)}</h1>
-    <p class="seo-lead">${escapeHtml(description)}</p>
-    <section>
-      <h2>${escapeHtml(lang === 'cn' ? '如何使用这个烫金膜知识中心' : 'How to use this hot stamping foil knowledge hub')}</h2>
-      <p>${escapeHtml(lang === 'cn'
-        ? '本页不是普通博客列表，而是给采购、打样、机长和质量人员使用的烫金膜选型入口。建议先按底材和应用场景缩小范围，再进入对应指南核对参数、故障原因、打样方法和供应商询价信息。'
-        : 'This page is more than a blog list. It is a selection entry point for buyers, sampling teams, press operators, and quality teams. Start with substrate and application, then use the matching guide to confirm parameters, failure causes, sampling method, and RFQ details.')}</p>
-      <p><strong>${escapeHtml(lang === 'cn' ? '最后更新：2026-07-23' : 'Last updated: 2026-07-23')}</strong> — ${escapeHtml(lang === 'cn'
-        ? '基于 PINTE 工厂打样、订单沟通和量产确认经验整理。'
-        : 'Based on PINTE factory sampling, order communication, and production approval experience.')}</p>
-      <figure>
-        <img src="/images/guides/source/hot-stamping-foil-metallic-roll-library-1200x675.webp" alt="${escapeHtml(lang === 'cn' ? '用于颜色和表面效果选择的金色、银色和镭射烫金膜卷料' : 'Gold, silver, and holographic hot stamping foil rolls for color and finish selection')}" width="1200" height="675" decoding="async">
-        <figcaption>${escapeHtml(lang === 'cn' ? '下单前应通过实物卷料和样品对比确认金属色相、光泽和镭射效果。' : 'Use physical roll and sample comparisons to confirm metallic shade, gloss, and holographic effect before ordering.')}</figcaption>
-      </figure>
-      <figure>
-        <img src="/images/guides/source/hot-stamping-foil-cosmetic-packaging-display-1200x675.webp" alt="${escapeHtml(lang === 'cn' ? '化妆品包装展示，包含镭射和金属烫金膜装饰效果' : 'Cosmetic packaging display with holographic and metallic hot stamping foil decoration')}" width="1200" height="675" loading="lazy" decoding="async">
-        <figcaption>${escapeHtml(lang === 'cn' ? '化妆品包装需要在盒子、标签和容器上保持颜色稳定、边缘干净和表面适配。' : 'Cosmetic packaging requires consistent color, clean edges, and surface compatibility across boxes, labels, and containers.')}</figcaption>
-      </figure>
-    </section>
-    <section>
-      <h2>${escapeHtml(lang === 'cn' ? '烫金膜选型快速判断表' : 'Quick hot stamping foil selection matrix')}</h2>
-      <p>${escapeHtml(lang === 'cn'
-        ? '烫金膜选型的核心是“底材 + 表面处理 + 工艺路线 + 成品测试”。下面的表格用于先判断应该阅读哪个分类，而不是替代真实打样。'
-        : 'Foil selection depends on substrate, surface treatment, process route, and finished-product testing. Use this table to choose the right guide category before production sampling.')}</p>
-      <table><thead><tr><th>${escapeHtml(lang === 'cn' ? '应用场景' : 'Application')}</th><th>${escapeHtml(lang === 'cn' ? '常见底材' : 'Common substrates')}</th><th>${escapeHtml(lang === 'cn' ? '先确认的问题' : 'First checks')}</th><th>${escapeHtml(lang === 'cn' ? '建议入口' : 'Suggested entry')}</th></tr></thead><tbody>${selectionRows}</tbody></table>
-    </section>
-    <section>
-      <h2>${escapeHtml(lang === 'cn' ? '常见故障先这样分流' : 'Route common foil defects this way')}</h2>
-      <table><thead><tr><th>${escapeHtml(lang === 'cn' ? '故障' : 'Defect')}</th><th>${escapeHtml(lang === 'cn' ? '可能原因' : 'Likely cause')}</th><th>${escapeHtml(lang === 'cn' ? '建议动作' : 'Recommended action')}</th></tr></thead><tbody>${defectRows}</tbody></table>
-    </section>
-    <section>
-      <h2>${escapeHtml(lang === 'cn' ? '询价资料建议一次给全' : 'RFQ details to send at once')}</h2>
-      ${ul(lang === 'cn'
-        ? ['真实底材或成品样，不只发照片', '目标颜色、效果和可接受色差范围', '设备路线：热烫、冷烫、平压、圆压或数字烫', '图稿难点：大面积、细线、小字、反白、套准', '测试要求：百格、胶带、耐磨、耐酒精、折痕或运输摩擦', '卷宽、卷长、纸芯、绕向、数量、包装和交期']
-        : ['Actual substrate or finished sample, not only photos', 'Target color/effect and acceptable color tolerance', 'Process route: hot foil, cold foil, flatbed, rotary, or digital foil', 'Artwork risks: large solids, fine lines, small type, reverse detail, registration', 'Test requirements: cross-hatch, tape, rub, alcohol, fold, or transport abrasion', 'Roll width, roll length, core, winding, quantity, packing, and lead time'])}
-      <p>${escapeHtml(lang === 'cn'
-        ? '合规和化学限制可参考欧盟 REACH 与 RoHS 官方页面；具体订单仍需按客户市场、材料体系和测试项目确认。'
-        : 'For compliance and chemical restrictions, refer to official EU REACH and RoHS pages; each order still needs market, material, and test-specific confirmation.')}
-        <a href="https://environment.ec.europa.eu/topics/chemicals/reach-regulation_en" target="_blank" rel="noopener noreferrer">REACH</a> /
-        <a href="https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en" target="_blank" rel="noopener noreferrer">RoHS</a>
-      </p>
-    </section>
-    ${faqHtml(lang, faq)}
-    <section>${guideLinks}</section>
-    ${geoLine(lang, geoTargets)}
-  `;
-  const crumbs = buildBreadcrumb(route, lang);
-  const jsonLd: Record<string, unknown>[] = [
-    crumbsToSchema(crumbs),
-    pageTypeSchema({ type: 'CollectionPage', name: title, description, url }),
-    itemListSchema({
-      name: title,
-      url,
-      items: guides.map((guide) => ({
-        name: guide.title,
-        url: buildCanonicalUrl(`guides/${guide.slug}`, lang),
-      })),
-    }),
-  ];
-  const fq = faqSchema(faq);
-  if (fq) jsonLd.push(fq);
-
-  return {
-    html: wrapMain({ route, lang, breadcrumb: breadcrumbHtml(lang, crumbs), inner }),
-    jsonLd,
-    meta: {
-      title,
-      description,
-      keywords: defaultKeywords(route, lang, [
-        'hot stamping foil guides',
-        'hot stamping foil buying guide',
-        'foil troubleshooting',
-        'foil stamping technical resources',
-        'procurement guide',
-      ]),
-      geoTargets,
-      type: 'website',
-    },
-  };
-}
-
 function buildBlogPostSnapshot(article: BlogArticleLike, lang: Lang): SnapshotResult {
   const route = `blog/${article.slug}`;
   const entry = articleForLanguage(article, lang);
@@ -1210,209 +591,17 @@ function buildSeoSopSnapshot(lang: Lang): SnapshotResult {
   };
 }
 
-function buildPintefoilsSnapshot(lang: Lang): SnapshotResult {
-  const route = 'pintefoils';
-  const url = buildCanonicalUrl(route, lang);
-  const title =
-    lang === 'cn'
-      ? 'PINTE 烫金膜 3D 展示｜全系列烫金箔产品总览'
-      : 'PINTE Foils 3D Showcase | Hot Stamping Foil Full Range Overview';
-  const description =
-    lang === 'cn'
-      ? '3D 互动方式浏览 PINTE 全系列烫金箔产品 — 包括 PK 咖啡底、PC 塑胶/冷烫、PL/PY 颜料、数码冷烫与金葱粉。'
-      : 'Explore PINTE\'s full hot stamping foil range in an interactive 3D showcase — PK Brown Back, PC Plastic/Cold, PL/PY Pigment, Digital Cold Foil, and Premium Glitter Powder.';
-  const inner = `
-    <h1>${escapeHtml(title)}</h1>
-    <p class="seo-lead">${escapeHtml(description)}</p>
-    ${manufacturingEvidenceHtml(lang, lang === 'cn' ? 'PINTE Foils 3D 产品展示' : 'PINTE Foils 3D showcase')}
-    ${procurementChecklistHtml(lang, lang === 'cn' ? '3D 展示后的产品选型' : 'Product selection after 3D review')}
-    ${sourceReferencesHtml(lang)}
-  `;
-  const crumbs = buildBreadcrumb(route, lang);
-  return {
-    html: wrapMain({ route, lang, breadcrumb: breadcrumbHtml(lang, crumbs), inner }),
-    jsonLd: [
-      crumbsToSchema(crumbs),
-      pageTypeSchema({ type: 'WebPage', name: title, description, url }),
-    ],
-    meta: {
-      title,
-      description,
-      keywords: defaultKeywords(route, lang, ['PINTE foils', 'hot stamping foil showcase']),
-      geoTargets: defaultGeoForRoute(route, lang),
-      type: 'website',
-    },
-  };
-}
-
-function buildGeoGuideSnapshot(slug: string, lang: Lang): SnapshotResult | null {
-  const guide = getGeoGuide(slug);
-  if (!guide) return null;
-  // Render the actual document so readers, crawlers and JSON-LD see the same answers.
-  const route = 'guides/' + slug;
-  const { title, description, image, html, jsonLd } = renderStorefront(route, lang);
+function buildGuideSnapshot(route: string, lang: Lang): SnapshotResult | null {
+  const slug = route.slice('guides/'.length);
+  if (slug && !getGeoGuide(slug) && !generatedGuides.some(row => row.slug === slug && row.lang === lang)) return null;
+  const { title, description, image, keywords, publishedTime, html, jsonLd } = renderStorefront(route, lang);
   return {
     html,
     jsonLd,
     meta: {
-      title, description, image,
-      keywords: [guide.primaryKeyword[lang], ...guide.secondaryKeywords[lang], 'PINTE']
-        .map(keyword => guideCustomerText(keyword, lang)),
+      title, description, image, keywords, publishedTime,
       geoTargets: defaultGeoForRoute(route, lang),
-      type: 'article',
-      publishedTime: guide.datePublished ?? '2026-06-26',
-    },
-  };
-}
-
-function buildGeneratedGuideSnapshot(slug: string, lang: Lang): SnapshotResult | null {
-  const guide = generatedGuidesByLangSlug.get(generatedGuideRecordKey(lang, slug));
-  if (!guide) return null;
-
-  const route = `guides/${guide.slug}`;
-  const canonicalPath = `${langPath(route, lang)}/`;
-  const canonicalUrl = `${SITE}${canonicalPath}`;
-  const languageCode = lang === 'cn' ? 'zh-CN' : 'en';
-  const faqTitle = lang === 'cn' ? '常见问题' : 'Frequently Asked Questions';
-  const referencesTitle = lang === 'cn' ? '参考资料' : 'References';
-  const authorLabel = lang === 'cn' ? '作者' : 'Author';
-  const reviewerLabel = lang === 'cn' ? '审核' : 'Reviewer';
-  const publishedLabel = lang === 'cn' ? '发布' : 'Published';
-  const updatedLabel = lang === 'cn' ? '更新' : 'Updated';
-  const heroImage = absoluteUrl(guide.heroImage);
-  const sourceLinks = guide.sources.filter((source) => isHttpsUrl(source.url));
-  const crumbs = buildBreadcrumb(route, lang);
-  const viewProductLabel = lang === 'cn' ? '查看产品' : 'View product';
-  const relatedProducts = uniqueNonEmptyValues(guide.relatedProducts).flatMap((id) => {
-    const product = (getContent(lang).PRODUCT_DATA as Record<string, { name?: string }>)[id];
-    if (!product?.name) return [];
-
-    return [{
-      label: `${product.name} ${viewProductLabel}`,
-      href: langPath(`products/category/${encodeURIComponent(id)}`, lang) + '/',
-    }];
-  });
-  const relatedGuides = uniqueNonEmptyValues(guide.relatedGuides)
-    .filter((relatedSlug) => relatedSlug !== guide.slug)
-    .flatMap((relatedSlug) => {
-      const relatedGuide = getStaticGuideSummary(relatedSlug, lang);
-      if (!relatedGuide) return [];
-
-      return [{
-        label: relatedGuide.title,
-        href: langPath(`guides/${encodeURIComponent(relatedSlug)}`, lang) + '/',
-      }];
-    });
-  const relatedProductsTitle = lang === 'cn' ? '相关产品' : 'Related products';
-  const relatedGuidesTitle = lang === 'cn' ? '相关指南' : 'Related guides';
-
-  const metadata = [
-    { label: authorLabel, value: guide.author },
-    { label: reviewerLabel, value: guide.reviewer },
-  ].map(({ label, value }) => (
-    `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`
-  )).join('');
-  const dates = [
-    { label: publishedLabel, value: guide.datePublished },
-    { label: updatedLabel, value: guide.dateModified },
-  ].map(({ label, value }) => (
-    `<div><dt>${escapeHtml(label)}</dt><dd><time datetime="${escapeHtml(value)}">${escapeHtml(value)}</time></dd></div>`
-  )).join('');
-  const faq = guide.faqs.map((item) => ({ q: item.question, a: item.answer }));
-  const faqSection = `
-    <section class="seo-guide-faq" aria-labelledby="guide-faq-title">
-      <h2 id="guide-faq-title">${escapeHtml(faqTitle)}</h2>
-      <dl>${faq.map((item) => (
-        `<dt>${escapeHtml(item.q)}</dt><dd>${escapeHtml(item.a)}</dd>`
-      )).join('')}</dl>
-    </section>`;
-  const sourcesSection = `
-    <section class="seo-guide-sources" aria-labelledby="guide-references-title">
-      <h2 id="guide-references-title">${escapeHtml(referencesTitle)}</h2>
-      <ol>${sourceLinks.map((source) => `
-        <li>
-          <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
-            `${source.label}: ${source.title}`
-          )}</a>
-          ${source.publisher ? `<p>${escapeHtml(source.publisher)}</p>` : ''}
-          ${source.summary ? `<p>${escapeHtml(source.summary)}</p>` : ''}
-        </li>`).join('')}
-      </ol>
-    </section>`;
-
-  const inner = `
-    <article>
-      <header>
-        <p class="seo-keyword">${escapeHtml(guide.primaryKeyword)}</p>
-        <h1>${escapeHtml(guide.title)}</h1>
-        <p class="seo-description">${escapeHtml(guide.description)}</p>
-        <p class="seo-lead">${escapeHtml(guide.answer)}</p>
-        <dl class="seo-meta">${metadata}${dates}</dl>
-      </header>
-      ${heroImage ? `<figure><img src="${escapeHtml(heroImage)}" alt="${escapeHtml(guide.heroAlt)}">${
-        guide.heroAlt ? `<figcaption>${escapeHtml(guide.heroAlt)}</figcaption>` : ''
-      }</figure>` : ''}
-      <div class="seo-guide-body">${sanitizeGeneratedGuideBody(guide.bodyHtml)}</div>
-      ${faqSection}
-      ${
-        relatedProducts.length
-          ? `<section class="seo-guide-related-products">
-        <h2>${escapeHtml(relatedProductsTitle)}</h2>
-        ${linkList(relatedProducts)}
-      </section>`
-          : ''
-      }
-      ${
-        relatedGuides.length
-          ? `<section class="seo-guide-related-guides">
-        <h2>${escapeHtml(relatedGuidesTitle)}</h2>
-        ${linkList(relatedGuides)}
-      </section>`
-          : ''
-      }
-      ${sourcesSection}
-    </article>`;
-
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: guide.title,
-    description: guide.description,
-    datePublished: guide.datePublished,
-    dateModified: guide.dateModified,
-    author: { '@type': 'Organization', name: guide.author },
-    reviewedBy: { '@type': 'Organization', name: guide.reviewer },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
-    inLanguage: languageCode,
-    ...(heroImage ? {
-      image: {
-        '@type': 'ImageObject',
-        url: heroImage,
-        ...(guide.heroAlt ? { caption: guide.heroAlt } : {}),
-      },
-    } : {}),
-  };
-  const generatedFaqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
-    })),
-  };
-
-  return {
-    html: wrapMain({ route, lang, breadcrumb: breadcrumbHtml(lang, crumbs), inner }),
-    jsonLd: [articleSchema, generatedFaqSchema, crumbsToSchema(crumbs)],
-    meta: {
-      title: guide.title,
-      description: guide.description,
-      keywords: [guide.primaryKeyword],
-      geoTargets: defaultGeoForRoute(route, lang),
-      image: guide.heroImage || undefined,
-      type: 'article',
-      publishedTime: guide.datePublished,
+      type: slug ? 'article' : 'website',
     },
   };
 }
@@ -1424,7 +613,8 @@ export function staticRoutes(lang: Lang) {
   return new Set([
     ...navigationLinks(lang).map(([route]) => route),
     'seo-geo-sop',
-    ...staticGuideCatalogByLang[lang].map(guide => 'guides/' + guide.slug),
+    ...GEO_GUIDES.map(guide => 'guides/' + guide.slug),
+    ...generatedGuides.filter(guide => guide.lang === lang).map(guide => 'guides/' + guide.slug),
     ...Object.keys(content.PRODUCT_DATA).map(id => 'products/category/' + id),
     ...Object.values(content.CATALOG_DATA).flat().map(item => 'products/item/' + item.id),
     ...Object.keys(content.SOLUTIONS_DATA).map(id => 'solutions/' + id),
@@ -1436,24 +626,16 @@ export function buildSnapshot(
   lang: Lang,
   extras?: { article?: BlogArticleLike; articles?: BlogArticleLike[] }
 ): SnapshotResult | null {
-  if (route === '' || route === 'products' || route.startsWith('products/category/') || route.startsWith('solutions/')) {
+  if (['', 'products', 'products/foils', 'pintefoils', 'about', 'culture'].includes(route)
+    || route.startsWith('products/category/') || route.startsWith('solutions/')) {
     return buildStorefront(route, lang);
   }
-  if (route === 'about') return buildAboutLikeSnapshot('about', lang);
-  if (route === 'culture') return buildAboutLikeSnapshot('culture', lang);
-  if (route === 'tour') return buildAboutLikeSnapshot('tour', lang);
-  if (route === 'products/foils') return buildFoilsListSnapshot(lang);
-  if (route === 'quote') return buildQuoteSnapshot(lang);
+  if (route === 'tour' || route === 'quote') return buildContactSnapshot(route, lang);
   if (route === 'privacy') return buildLegalSnapshot('privacy', lang);
   if (route === 'terms') return buildLegalSnapshot('terms', lang);
   if (route === 'blog' && extras?.articles?.length) return buildBlogListSnapshot(lang, extras.articles);
-  if (route === 'guides') return buildGuideListSnapshot(lang);
+  if (route === 'guides' || route.startsWith('guides/')) return buildGuideSnapshot(route, lang);
   if (route === 'seo-geo-sop') return buildSeoSopSnapshot(lang);
-  if (route === 'pintefoils') return buildPintefoilsSnapshot(lang);
-  if (route.startsWith('guides/')) {
-    const slug = route.split('/')[1];
-    return buildGeneratedGuideSnapshot(slug, lang) || buildGeoGuideSnapshot(slug, lang);
-  }
 
   if (route.startsWith('products/item/')) {
     const id = route.split('/')[2];

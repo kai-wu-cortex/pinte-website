@@ -49,32 +49,40 @@ function technicalSection(source, cn) {
   }).join('\n');
 }
 
-function copyFor(post, entry, lang) {
+function copyFor(post, entry, lang, guideLinks) {
   const cn = lang === 'cn';
   const [summary, ...parts] = entry[lang];
   const [enTitle, cnTitle] = entry.titles || post.title.split(' / ');
   const title = cn ? cnTitle : enTitle;
   const [route, enLabel, cnLabel] = nextSteps[entry.next];
+  const guide = entry.guide && guideLinks?.get(entry.guide + ':' + lang);
+  if (guideLinks && entry.guide && !guide) {
+    throw new Error('Unknown guide for blog ' + post.slug + ': ' + entry.guide + ' (' + lang + ')');
+  }
   const sources = entry.sources.map(key => {
     const [publisher, en, zh, url] = reading[key];
     return '[' + publisher + ': ' + (cn ? zh : en) + '](' + url + ')';
   });
   const content = [
     ...(entry.extract ? [technicalSection(post.content, cn)] : parts.length ? parts : [post.content]),
+    ...(entry.trial === 'hot-stamping'
+      ? ['[' + (cn ? '下载热烫版温、速度与停留时间记录表' : 'Record die temperature, speed and dwell time') +
+        ' (PDF)](/resources/hot-stamping-trial-' + lang + '.pdf)'] : []),
     ...(entry.worksheet ? ['[' + (cn ? '下载每千件成本与试机不良率计算表' : 'Download the cost and defect rate calculator') +
       ' (Excel)](/resources/foil-cost-trial-' + lang + '.xlsx)'] : []),
     '[' + (cn ? cnLabel : enLabel) + '](/' + lang + '/' + route + '/)',
     cn ? '## 延伸阅读' : '## Further reading',
+    ...(guide ? ['[' + guide.title + '](/' + lang + '/guides/' + guide.slug + '/)'] : []),
     ...sources,
   ].join('\n\n');
   return { title, summary, content };
 }
 
-export function publication(post) {
+export function publication(post, guideLinks) {
   const entry = editions[post.slug];
   if (!entry || post.cnEdition || sourceRevision(post) !== entry.revision) return post;
-  const en = copyFor(post, entry, 'en');
-  const cnEdition = copyFor(post, entry, 'cn');
+  const en = copyFor(post, entry, 'en', guideLinks);
+  const cnEdition = copyFor(post, entry, 'cn', guideLinks);
   return {
     ...post, ...en, cnEdition,
     dateModified: entry.reviewed,
@@ -109,14 +117,14 @@ function publishCovers(post, folder, write) {
   }
 }
 
-export function publishedIndexItem(item, folder, write = false) {
+export function publishedIndexItem(item, folder, write = false, guideLinks) {
   if (!Object.hasOwn(editions, item.slug) || item.cnEdition) return item;
   const file = path.join(folder, item.slug + '.json');
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (raw.slug !== item.slug || raw.title !== item.title || raw.id !== item.id) {
     throw new Error('Mismatched article: ' + item.slug);
   }
-  const post = publication(raw);
+  const post = publication(raw, guideLinks);
   if (post === raw) return item;
   publishCovers(post, folder, write);
   if (write) fs.writeFileSync(file, JSON.stringify(post) + '\n');
@@ -124,11 +132,11 @@ export function publishedIndexItem(item, folder, write = false) {
 }
 
 // Build-only: never touch the source cache or make a request to Notion.
-export function publishEditions(dist) {
+export function publishEditions(dist, guideLinks) {
   const folder = path.join(dist, 'blog-data');
   const index = path.join(folder, 'index.json');
   const data = JSON.parse(fs.readFileSync(index, 'utf8'));
-  data.articles = data.articles.map(item => publishedIndexItem(item, folder, true));
+  data.articles = data.articles.map(item => publishedIndexItem(item, folder, true, guideLinks));
   fs.writeFileSync(index, JSON.stringify(data) + '\n');
   console.log('Published ' + data.articles.filter(post => post.cnEdition).length + ' reviewed bilingual articles.');
 }

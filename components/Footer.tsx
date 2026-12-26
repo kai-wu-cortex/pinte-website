@@ -76,9 +76,9 @@ const Footer: React.FC = () => {
             </div>
             <p className="text-neutral-500 leading-relaxed mb-6" dangerouslySetInnerHTML={{ __html: ui.footer.desc }} />
             <div className="flex gap-4">
-                <a href="https://www.facebook.com/profile.php?id=61569812755745" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-600 hover:bg-pinte-blue hover:text-white transition-colors cursor-pointer"><Facebook size={18}/></a>
-                <div className="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-600 hover:bg-pinte-blue hover:text-white transition-colors cursor-pointer"><Globe size={18}/></div>
-                <div className="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-600 hover:bg-pinte-blue hover:text-white transition-colors cursor-pointer"><Mail size={18}/></div>
+                <a aria-label="PINTE Facebook" title="PINTE Facebook" href="https://www.facebook.com/profile.php?id=61569812755745" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-600 hover:bg-pinte-blue hover:text-white transition-colors cursor-pointer"><Facebook size={18}/></a>
+                <Link to={`/${lang}/guides/`} title={lang === 'cn' ? '烫金膜采购指南' : 'Foil buying guides'} aria-label={lang === 'cn' ? '烫金膜采购指南' : 'Foil buying guides'} className="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-600 hover:bg-pinte-blue hover:text-white transition-colors cursor-pointer"><Globe size={18}/></Link>
+                <a href="mailto:sales9@bestglitter.com" title="sales9@bestglitter.com" aria-label="sales9@bestglitter.com" className="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-600 hover:bg-pinte-blue hover:text-white transition-colors cursor-pointer"><Mail size={18}/></a>
             </div>
           </div>
 

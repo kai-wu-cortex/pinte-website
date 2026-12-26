@@ -12,6 +12,13 @@
 - [PL/PY pigment foil](https://www.pintecl.com/en/products/category/PLPY/) / [高遮盖颜料箔](https://www.pintecl.com/cn/products/category/PLPY/). Test opacity against the printed background.
 - [Color chart](https://www.pintecl.com/en/products/foils/) / [电子色卡](https://www.pintecl.com/cn/products/foils/). Confirm the final color with a physical sample.
 
+## Trial records and worked comparisons
+
+- [Hot stamping press record](https://www.pintecl.com/resources/hot-stamping-trial-en.pdf) / [热烫试机表](https://www.pintecl.com/resources/hot-stamping-trial-cn.pdf). [Dwell time and press speed](https://www.pintecl.com/en/blog/38cf8285a7fd813db0e5c7cb09b884b8/) / [提速后掉金](https://www.pintecl.com/cn/blog/38cf8285a7fd813db0e5c7cb09b884b8/).
+- [UV cold foil record](https://www.pintecl.com/resources/uv-cold-foil-trial-en.pdf) / [UV 冷烫试机表](https://www.pintecl.com/resources/uv-cold-foil-trial-cn.pdf). [Nip pressure and one weak lane](https://www.pintecl.com/en/guides/nip-pressure-checks-narrow-web-cold-foil-transfer-film-label-facestock-corona-plasma-t-0s6ns0n/) / [单侧压合不实](https://www.pintecl.com/cn/guides/nip-pressure-checks-narrow-web-cold-foil-transfer-film-label-facestock-corona-plasma-t-0s6ns0n/).
+- [Plastic cap defect map](https://www.pintecl.com/resources/cap-foil-trial-en.pdf) / [塑料盖烫印缺陷定位表](https://www.pintecl.com/resources/cap-foil-trial-cn.pdf). Compare part and fixture positions. These worksheets are diagnostic aids, not product certifications.
+- [Cost per 1,000 accepted pieces](https://www.pintecl.com/resources/foil-cost-trial-en.xlsx) / [每千件合格品成本表](https://www.pintecl.com/resources/foil-cost-trial-cn.xlsx). Enter actual job data; example costs are illustrative.
+
 ## Technical answers
 
 - [Foil cost and press trial calculator](https://www.pintecl.com/en/blog/3d5f8285a7fd8166b342ef3431e0db4a/) / [每千件耗膜、成本与试机不良率](https://www.pintecl.com/cn/blog/3d5f8285a7fd8166b342ef3431e0db4a/). Worked example with an editable spreadsheet. Figures are illustrative, not a quotation.

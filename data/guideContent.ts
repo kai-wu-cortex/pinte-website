@@ -39,13 +39,9 @@ export interface GeneratedGuideRecord {
   readonly bodyHtml: string;
 }
 
-export interface GuideSummary {
-  readonly lang: GuideLang;
-  readonly slug: string;
-  readonly title: string;
-  readonly description: string;
-  readonly cluster: string;
-}
+export type GuideSummary = Pick<GeneratedGuideRecord,
+  'lang' | 'slug' | 'title' | 'description' | 'cluster' | 'heroImage' | 'heroAlt' | 'dateModified'
+>;
 
 export const getGeneratedGuide = (slug: string | undefined, lang: GuideLang) =>
   summaries.find(guide => guide.slug === slug && guide.lang === lang);

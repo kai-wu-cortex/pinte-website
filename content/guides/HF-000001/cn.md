@@ -5,129 +5,38 @@ slug: foil-grade-selection-fine-lines-small-type-coated-glass-container-primer-a
 status: published
 cluster: cosmetic-packaging
 intent: substrate-selection
-title: 涂层玻璃容器底涂或增附着涂层异形件滚烫细线和小文字选型指南
-description: 围绕涂层玻璃容器异形件滚烫项目，说明底涂或增附着涂层、细线和小文字、打样测试、供应商询价和量产验收。
-primary_keyword: 涂层玻璃容器底涂或增附着涂层异形件滚烫细线和小文字选型指南
-secondary_keywords:
-  - Selection
-  - Fine Lines Small Type
-  - Cosmetics Personal Care
-  - Coated Glass Specialty Hot
-related_products:
-  - PK
-related_guides:
-  - cosmetic-packaging-foil-guide
-  - hot-stamping-foil-substrate-compatibility-and-compliance
+title: "玻璃瓶滚烫细金线，先查底涂还是换箔？"
+description: "比较玻璃瓶上的底涂图、滚烫后图文和实际接触测试后的成品，定位细线缺口来自哪一步。"
+primary_keyword: "玻璃瓶装饰"
+related_products: ["PC"]
+related_guides: ["cosmetic-packaging-foil-guide","hot-stamping-foil-substrate-compatibility-and-compliance"]
 author: PINTE 技术团队
 reviewer: PINTE 应用工程师
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-001.avif
-hero_alt: 涂层玻璃容器异形件滚烫烫金膜应用参考图
-answer: 涂层玻璃容器项目不能只按颜色选膜，应同时确认底涂或增附着涂层、异形件滚烫、细线和小文字、图稿细节和成品耐性。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/hot-stamping-foil-cosmetic-packaging-1200x675.webp
+hero_alt: "化妆品纸盒、瓶身及容器上的烫印细节"
+answer: "采用可接收烫印箔的印刷底涂时，底涂图先决定可转移区域。玻璃表层、底涂和箔要配套确认，不能拿纸张或塑胶型号直接推定能烫裸玻璃。"
 faqs:
-  - question: 涂层玻璃容器项目能不能直接按颜色下单？
-    answer: 不建议。颜色只是外观目标，真正决定膜材的是底涂或增附着涂层、异形件滚烫、图稿细节、机台速度和成品耐性测试。
-  - question: 打样时最容易漏掉什么条件？
-    answer: 最容易漏掉真实表面状态和生产速度。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
-  - question: 询价时怎样让供应商回复更准确？
-    answer: 把底材、表面处理、工艺路线、目标效果、图稿难点、测试要求、卷料规格和数量写清楚，并要求供应商给出膜系和测试建议。
+  - question: "只按玻璃颜色可以下单吗？"
+    answer: "不可以。请提供装饰顺序、表层与底涂型号、瓶型图及细线限度样。"
 sources:
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
-  - label: Foilco Limited
-    title: Foilco D4 Foil Grade Guide - Edition 1
-    publisher: Foilco Limited
-    url: 'https://www.foilco.com/app/uploads/2019/05/Grade-Guide-Booklet_E_Doc.pdf'
-    summary: >-
-      Official grade-selection guide covering finish families, typical applications, and
-      grade-dependent substrate/artwork fit. The guide itself says its information is general and
-      recommends testing and technical support.
-  - label: LEONHARD KURZ
-    title: Decoration Processes
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-world.com/en/solutions/decoration-processes/'
-    summary: >-
-      Official overview of hot stamping and related decoration processes for plastic surfaces,
-      including partial and full-surface decoration and complex geometries. It does not identify
-      PINTE grades or validate every resin.
-  - label: UNIVACCO Technology Inc.
-    title: Metallic Sheet-fed Offset Cold Foil
-    publisher: UNIVACCO Technology Inc.
-    url: 'https://www.univacco.com/sheet-fed-offset-cold-foil.htm'
-    summary: >-
-      Official description of sheet-fed offset cold foil for coated paper and carton board, with
-      adhesive-system and equipment context. It supports a conditional coated-paper group only.
+  - label: "Marabu"
+    title: "玻璃底涂与热烫工艺示例（PDF）"
+    url: "https://www.marabu-northamerica.com/fileadmin/marabu-druckfarben/PDFs/TechInfos/Hot_stamping_TI_GB_1023.pdf"
+  - label: "ISO 2836:2021"
+    title: "印刷品耐特定介质试验的范围"
+    url: "https://www.iso.org/standard/76452.html"
 ---
-## 核心判断
 
-这篇指南面向化妆品和个人护理包装中的涂层玻璃容器烫金膜项目，重点判断底涂或增附着涂层、异形件滚烫和细线和小文字之间的关系。采购时不能只说“亮金”“哑金”或“镭射”，而要把底材结构、表面处理、图稿难度、设备路线和成品测试一起交给供应商判断。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+## 另留一只只印底涂的瓶子
 
-## 本文具体解决的问题
+同一夹具留一只底涂对照瓶。烫前看细线绕瓶一周是否连续，按配套说明记录固化条件。对照瓶上已经缺了一段，换金色型号也补不回来。
 
-实际读者通常会问：涂层玻璃容器细线和小文字选膜时要确认哪些条件（适用条件：底涂或增附着涂层 / 异形件滚烫 / 涂层玻璃特殊热烫 / 化妆品和个人护理包装 / 细线和小文字）？
+## 标出起滚和收尾位置
 
-底材是涂层玻璃容器，表面是底涂或增附着涂层，工艺是异形件滚烫，应用是化妆品和个人护理包装。图稿重点是细线和小文字。
+底涂完整时，检查起滚与收尾位置的合模线、锥度和承托。不同模穴取瓶比较。放置后把日常摩擦与料液接触分开验收。最终以实际瓶身为准。
 
-这篇文章的边界是：Narrows grade selection to Fine lines and small type, Coated glass container, Primer or adhesion-promoting coating, and Roll-on hot stamping for shaped parts. 相关判断词包括 Selection、Fine Lines Small Type、Cosmetics Personal Care、Coated Glass Specialty Hot。参考资料方向包括 Inx Hot Cold Foil Guide、Foilco D4 Grade Guide、Kurz Decoration Processes、Univacco Sheetfed Cold Foil、Labels Labeling Hot Foiling Process。这些信息用于帮助采购、设计、机长和质检用同一套语言讨论问题，不用于替代真实订单打样。
+最终参数需在实际基材、量产设备、正式图稿和目标速度下打样确认。 [核对瓶身与瓶盖打样条件](/cn/solutions/bottles/)
 
-## 适用场景与主要风险
-
-- 典型底材：涂层玻璃容器
-- 表面条件：底涂或增附着涂层
-- 工艺路线：异形件滚烫
-- 应用场景：化妆品和个人护理包装
-- 核心关注：细线和小文字
-- 推荐产品方向：PK 系列纸张、纸盒、皮革及通用包装热烫膜
-
-图稿中如果包含细线和小文字，打样区必须保留这些细节，不能只用大面积色块判断转移。
-
-如果同一个包装同时包含大面积实地、细线、小文字、压凸或覆膜后加工，应把这些区域都放进同一轮测试。只在空白底材上做小样，通常无法代表最终包装上的附着、边缘清晰度和耐磨表现。
-
-## 表面和工艺提示
-
-底涂或增附着涂层的核心是涂层相容性。它可能改善附着，也可能改变表面硬度、光泽和释放窗口，因此不能直接套用电晕膜的参数。
-
-异形件滚烫要关注工件弧面、夹具稳定、接触线速度和温度补偿。平面样只能初筛，不能替代真实容器或瓶盖。
-
-细线和小文字要用真实最小字号、反白线和 logo 尖角测试，边缘干净度比第一眼亮度更重要。
-
-## 选膜和打样步骤
-
-1. 先确认底材样品是否与量产一致，包括涂层、覆膜、光油、油墨和表面污染情况。
-2. 再确认异形件滚烫的机台条件，记录温度、压力、停留时间、速度、张力或 UV 固化条件。
-3. 用最终图稿中的困难区域打样，重点观察细线和小文字是否出现，以及边缘、套准、光泽和覆盖是否稳定。
-4. 每一轮打样只改变一个变量，并在样品背面或记录表中写清膜系、卷号、机台和参数。
-5. 把外观确认样、耐性测试样和量产留样分开保存，复购时用样品和卷标沟通，而不是只用颜色名称沟通。
-
-## 验收测试建议
-
-- 使用接近量产的底材、机台、图稿和速度做打样
-- 做受控工艺窗口打样，每次只改变一个变量
-- 按订单条件做胶带拉脱或附着检查
-- 做干擦或耐磨对比测试
-- 记录供应商选型建议和明确的通过/失败标准
-
-验收时应先定义“通过”标准。例如胶带测试后是否允许边缘轻微残留，耐磨测试做多少次，酒精擦拭是否用于最终使用场景。没有标准的测试结果很难用于供应商比较，也很难追溯后续批次差异。
-
-## 常见误区
-
-- 只按颜色名称选膜，忽略了底涂或增附着涂层和异形件滚烫对胶层和离型的影响。
-- 用实验室小片代替真实成品，导致量产后才发现细线和小文字。
-- 多个变量同时调整，无法判断问题来自温度、压力、速度、底材还是膜材。
-- 没有保留确认样和卷标，复购时只能凭印象比较颜色和光泽。
-
-## 资料参考方式
-
-- INX International Ink Co.：Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques，用于理解工艺边界、测试方法或膜材等级选择原则。
-- Foilco Limited：Foilco D4 Foil Grade Guide - Edition 1，用于理解工艺边界、测试方法或膜材等级选择原则。
-- LEONHARD KURZ：Decoration Processes，用于理解工艺边界、测试方法或膜材等级选择原则。
-
-这些资料适合用来理解工艺原则和测试边界，但不能替代真实订单打样。最终采购决定应以实际底材、机台、图稿、速度和客户验收要求为准。
+接着核对：[ABS 瓶盖烫金不耐酒精？先看擦掉的是哪一层](/cn/guides/why-alcohol-chemical-resistance-failure-happens-abs-flatbed-platen-hot-stamping-as-sup-0amqn5n/)

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpenText, CalendarCheck, ClipboardCheck, Factory } from 'lucide-react';
 import SEOMeta, { generateBreadcrumbSchema } from '../components/SEOMeta';
-import { getPublishedGuideSummaries } from '../data/guideContent';
+import type { GuideSummary } from '../data/guideContent';
 import {
   GUIDE_CLUSTERS,
   LEGACY_GUIDE_CLUSTERS,
@@ -12,7 +12,6 @@ import {
 import { GEO_GUIDES, guideCustomerText, type GuideLang } from '../data/geoGuides';
 import { useLanguage } from '../contexts/LanguageContext';
 import { GUIDE_IMAGE_ASSETS, resolveGuideImageAsset } from '../data/guideImages';
-import { GUIDE_LIBRARY_IMAGE_ASSETS } from '../data/guideImageLibrary';
 
 const SITE_URL = 'https://www.pintecl.com';
 const GENERATED_GUIDE_DEFAULT_PRIORITY = 100;
@@ -36,96 +35,24 @@ const compareTitles = (a: string, b: string) => {
   return a < b ? -1 : 1;
 };
 
-const normalizeGeneratedCopy = (value: string, lang: GuideLang): string => {
-  let output = value
-    .replace(/the target packaging application/gi, lang === 'cn' ? '具体包装应用' : 'the packaging application')
-    .replace(/the actual surface treatment/gi, lang === 'cn' ? '实际表面处理' : 'the actual surface treatment')
-    .replace(/the planned stamping process/gi, lang === 'cn' ? '计划烫印工艺' : 'the planned stamping process')
-    .replace(/Combined foil stamping and embossing/gi, lang === 'cn' ? '烫金压凸' : 'combined foil stamping and embossing')
-    .replace(/Flatbed or platen hot stamping/gi, lang === 'cn' ? '平压平热烫' : 'flatbed or platen hot stamping')
-    .replace(/Narrow-web cold foil transfer/gi, lang === 'cn' ? '窄幅冷烫' : 'narrow-web cold foil transfer')
-    .replace(/Corona or plasma treatment/gi, lang === 'cn' ? '电晕或等离子处理' : 'corona or plasma treatment')
-    .replace(/As-supplied or uncoated surface/gi, lang === 'cn' ? '原始或未涂布表面' : 'as-supplied or uncoated surface')
-    .replace(/Roll width, length, winding, and core/gi, lang === 'cn' ? '宽幅、长度、绕向和卷芯' : 'roll width, length, winding, and core')
-    .replace(/Foil web tension and feed/gi, lang === 'cn' ? '膜带张力和走膜' : 'foil web tension and feed')
-    .replace(/MOQ and order quantity/gi, lang === 'cn' ? '起订量和采购数量' : 'MOQ and order quantity')
-    .replace(/Lead time and logistics/gi, lang === 'cn' ? '交期和物流' : 'lead time and logistics')
-    .replace(/Alcohol or chemical resistance failure/gi, lang === 'cn' ? '酒精或化学擦拭失败' : 'alcohol or chemical resistance failure')
-    .replace(/Blurred detail, filling, or loss of negative space/gi, lang === 'cn' ? '糊边、糊版或反白细节丢失' : 'blurred detail, filling, or loss of negative space')
-    .replace(/Color, gloss, or optical-effect variation/gi, lang === 'cn' ? '颜色、光泽或光学效果差异' : 'color, gloss, or optical-effect variation')
-    .replace(/Foil flaking, dusting, or edge debris/gi, lang === 'cn' ? '掉粉、碎金或边缘碎屑' : 'foil flaking, dusting, or edge debris')
-    .replace(/Incomplete or missing transfer/gi, lang === 'cn' ? '缺金或转移不完整' : 'incomplete or missing transfer')
-    .replace(/Mottling, pinholes, or uneven solid coverage/gi, lang === 'cn' ? '发花、针孔或大面积不均' : 'mottling, pinholes, or uneven solid coverage')
-    .replace(/Poor adhesion or peeling/gi, lang === 'cn' ? '附着不牢或掉金' : 'poor adhesion or peeling')
-    .replace(/Register shift or hologram placement error/gi, lang === 'cn' ? '套准偏移或镭射定位偏差' : 'register shift or hologram placement error')
-    .replace(/Scratch, scuff, or rub failure/gi, lang === 'cn' ? '刮擦或耐磨失败' : 'scratch, scuff, or rub failure')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  if (lang === 'cn') {
-    output = output
-      .replace(/^[A-Za-z0-9,&/().\-\s]+：/, '')
-      .replace(/在烫金中的含义在具体包装应用中的采购术语/g, '在烫金中的含义')
-      .replace(/在具体包装应用中的采购术语/g, '在烫金项目中的采购术语')
-      .replace(/，重点处理[^）。]+/g, '，说明打样确认、参数窗口和量产验收')
-      .replace(/重点处理[^）。]+/g, '说明打样确认、参数窗口和量产验收')
-      .replace(/（[^）]*$/g, '')
-      .replace(/。+$/g, '。')
-      .trim();
-  }
-
-  return output;
-};
-
-const cleanCatalogTitle = (value: string, lang: GuideLang): string => {
-  let title = normalizeGeneratedCopy(value, lang);
-
-  if (lang === 'cn') {
-    if (title.length > 42 && title.includes('（')) {
-      title = title.split('（')[0].trim();
-    }
-    title = title
-      .replace(/^[^：]{1,14}）：/, '')
-      .replace(/出现(.+)的原因$/, '出现$1的原因与处理')
-      .replace(/什么区别？$/, '区别与选型建议')
-      .replace(/采购术语$/, '采购含义')
-      .replace(/指南指南/g, '指南');
-  }
-
-  return title;
-};
-
-const cleanCatalogDescription = (value: string | undefined, fallback: string, lang: GuideLang): string => {
-  let cleaned = normalizeGeneratedCopy(value?.trim() || fallback, lang);
-  if (!cleaned) return fallback;
-  if (lang === 'cn' && cleaned.length < 26) return fallback;
-  if (lang === 'cn' && !/[。！？]$/.test(cleaned)) {
-    cleaned = `${cleaned}，说明打样确认、参数窗口和量产验收。`;
-  }
-  return cleaned;
-};
-
-const GeoGuideCatalog: React.FC = () => {
+const GeoGuideCatalog: React.FC<{ summaries: readonly GuideSummary[] }> = ({ summaries }) => {
   const { lang: currentLang } = useLanguage();
   const lang = asGuideLang(currentLang);
   const text = (value: string | undefined, fallback = '') => guideCustomerText(value ?? fallback, lang);
-  const descriptionFallback = lang === 'cn'
-    ? '查看本指南，了解烫金膜选型、打样和生产确认要点。'
-    : 'Read this guide for hot stamping foil selection, sampling, and production checks.';
+  const latestUpdate = [
+    ...GEO_GUIDES.map(guide => guide.dateModified || guide.datePublished || ''),
+    ...summaries.filter(guide => guide.lang === lang).map(guide => guide.dateModified),
+  ].sort().at(-1);
   const clusterOrder = new Map(GUIDE_CLUSTERS.map((cluster) => [cluster.id, cluster.order]));
   const mergedGuides = new Map<string, CatalogGuideSummary>();
 
   GEO_GUIDES.forEach((guide) => {
-    const image = resolveGuideImageAsset({
-      slug: guide.slug,
-      cluster: LEGACY_GUIDE_CLUSTERS[guide.slug],
-      primaryKeyword: guide.primaryKeyword[lang],
-    });
+    const image = resolveGuideImageAsset(guide.slug);
 
     mergedGuides.set(guide.slug, {
       slug: guide.slug,
-      title: cleanCatalogTitle(text(guide.title[lang]), lang),
-      description: cleanCatalogDescription(text(guide.metaDescription[lang], descriptionFallback), descriptionFallback, lang),
+      title: text(guide.title[lang]),
+      description: text(guide.metaDescription[lang]),
       cluster: resolveGuideClusterId(LEGACY_GUIDE_CLUSTERS[guide.slug]),
       priority: guide.priority,
       imageSrc: image.src,
@@ -135,26 +62,19 @@ const GeoGuideCatalog: React.FC = () => {
     });
   });
 
-  getPublishedGuideSummaries(lang).forEach((guide) => {
-    const slug = guide.slug?.trim();
-    const title = guide.title?.trim();
-    if (!slug || !title) return;
-    const image = resolveGuideImageAsset({
-      slug,
-      cluster: guide.cluster,
-      primaryKeyword: guide.title,
-    });
-
-    mergedGuides.set(slug, {
-      slug,
-      title: cleanCatalogTitle(text(title), lang),
-      description: cleanCatalogDescription(text(guide.description?.trim(), descriptionFallback), descriptionFallback, lang),
-      cluster: resolveGuideClusterId(guide.cluster?.trim()),
+  summaries.forEach(guide => {
+    if (guide.lang !== lang) return;
+    const cover = resolveGuideImageAsset(guide.slug);
+    mergedGuides.set(guide.slug, {
+      slug: guide.slug,
+      title: text(guide.title),
+      description: text(guide.description),
+      cluster: resolveGuideClusterId(guide.cluster),
       priority: GENERATED_GUIDE_DEFAULT_PRIORITY,
-      imageSrc: image.src,
-      imageAlt: image.alt[lang],
-      imageWidth: image.width,
-      imageHeight: image.height,
+      imageSrc: guide.heroImage || cover.src,
+      imageAlt: guide.heroAlt || cover.alt[lang],
+      imageWidth: cover.width,
+      imageHeight: cover.height,
     });
   });
 
@@ -165,29 +85,18 @@ const GeoGuideCatalog: React.FC = () => {
       || a.priority - b.priority
       || compareTitles(a.title, b.title)
       || compareTitles(a.slug, b.slug)
-    ))
-    .map((guide, index) => {
-      const uniqueImage = GUIDE_LIBRARY_IMAGE_ASSETS[index % GUIDE_LIBRARY_IMAGE_ASSETS.length];
-      if (!uniqueImage) return guide;
-      return {
-        ...guide,
-        imageSrc: uniqueImage.src,
-        imageAlt: uniqueImage.alt[lang],
-        imageWidth: uniqueImage.width,
-        imageHeight: uniqueImage.height,
-      };
-    });
+    ));
   const groupedGuides = new Map<GuideClusterId, CatalogGuideSummary[]>(
     GUIDE_CLUSTERS.map((cluster) => [cluster.id, []]),
   );
   sortedGuides.forEach((guide) => groupedGuides.get(guide.cluster)?.push(guide));
 
   const title = lang === 'cn'
-    ? '烫金膜采购指南与技术文章导航'
-    : 'Hot Stamping Foil Procurement Guides and Technical Article Directory';
+    ? '烫金膜与冷烫膜采购指南'
+    : 'Hot Stamping Foil & Cold Foil Buying Guides';
   const description = lang === 'cn'
-    ? '浏览 PINTE 烫金膜采购指南、底材选型、故障排查、热烫冷烫对比、化妆品包装、纸盒包装和技术资料。'
-    : 'Browse PINTE hot stamping foil procurement guides, substrate selection, troubleshooting, hot foil vs cold foil comparisons, cosmetic packaging, paper box packaging, and technical resources.';
+    ? '纸盒、标签、塑料盖或皮具该选哪种箔？按底材比较热烫与冷烫，查找掉金、针孔和糊边的排查方法，下载试机记录表，核算每千件合格品成本。'
+    : 'Choose hot or cold foil for cartons, labels, caps and leather. Diagnose peeling and pinholes, download press trial sheets and compare cost per 1,000 good units.';
   const canonicalUrl = `/${lang}/guides`;
   const keywords = lang === 'cn'
     ? ['烫金膜采购指南', '烫金膜选型', '烫金膜故障排查', '热烫膜', '冷烫膜', '包装烫金技术']
@@ -199,6 +108,8 @@ const GeoGuideCatalog: React.FC = () => {
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    '@id': SITE_URL + canonicalUrl + '/#guides',
+    numberOfItems: sortedGuides.length,
     name: title,
     description,
     itemListElement: sortedGuides.map((guide, index) => ({
@@ -207,6 +118,16 @@ const GeoGuideCatalog: React.FC = () => {
       name: guide.title,
       url: `${SITE_URL}/${lang}/guides/${guide.slug}/`,
     })),
+  };
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    url: SITE_URL + canonicalUrl + '/',
+    description,
+    inLanguage: lang === 'cn' ? 'zh-CN' : 'en',
+    dateModified: latestUpdate,
+    mainEntity: { '@id': SITE_URL + canonicalUrl + '/#guides' },
   };
   const featuredImages = [
     GUIDE_IMAGE_ASSETS.sourceMetallicFoilRollLibrary,
@@ -291,7 +212,8 @@ const GeoGuideCatalog: React.FC = () => {
   return (
     <>
       <SEOMeta
-        title={`${title} | PINTE`}
+        title={title + ' | PINTE'}
+        image={featuredImages[0].src}
         description={description}
         keywords={keywords}
         type="website"
@@ -299,6 +221,7 @@ const GeoGuideCatalog: React.FC = () => {
         canonicalUrl={canonicalUrl}
       />
       <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(collectionSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 
@@ -316,7 +239,7 @@ const GeoGuideCatalog: React.FC = () => {
             </p>
           </div>
 
-          <section className="mb-12 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]" aria-label={lang === 'cn' ? 'PINTE 烫金膜指南编辑说明' : 'PINTE guide editorial notes'}>
+          <section className="mb-12 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]" aria-label={lang === 'cn' ? '试机与选型' : 'Press trials and foil selection'}>
             <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm">
               <div className="mb-5 flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-pinte-blue/10 px-4 py-2 text-sm font-semibold text-pinte-blue">
@@ -325,21 +248,21 @@ const GeoGuideCatalog: React.FC = () => {
                 </span>
                 <span className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-sm font-semibold text-neutral-700">
                   <CalendarCheck size={16} aria-hidden="true" />
-                  {lang === 'cn' ? '最后更新：2026-07-23' : 'Last updated: 2026-07-23'}
+                  {lang === 'cn' ? '最后更新：' : 'Last updated: '}{latestUpdate}
                 </span>
               </div>
               <h2 className="mb-3 text-2xl font-bold text-neutral-950">
-                {lang === 'cn' ? '如何使用这个烫金膜知识中心' : 'How to use this hot stamping foil knowledge hub'}
+                {lang === 'cn' ? '打样前，先确认箔要粘在哪一层' : 'Which surface will the foil touch?'}
               </h2>
               <p className="mb-4 leading-relaxed text-neutral-600">
                 {lang === 'cn'
-                  ? <>本页不是普通<Link to="/cn/blog/">博客列表</Link>，而是给采购、打样、机长和质量人员使用的<Link to="/cn/products/">烫金膜选型</Link>入口。建议先按底材和应用场景缩小范围，再进入对应指南核对参数、故障原因、打样方法和供应商询价信息。</>
-                  : <>This page is more than a <Link to="/en/blog/">blog list</Link>. It is a <Link to="/en/products/">selection entry point</Link> for buyers, sampling teams, press operators, and quality teams. Start with substrate and application, then use the matching guide to confirm parameters, failure causes, sampling method, and RFQ details.</>}
+                  ? <>同一款白卡，覆哑膜和上 UV 光油后，箔接触的是两种不同的表面。先按成品最外层<Link to="/cn/products/">筛选型号</Link>，用同批印张做对照。试机时记录<a href="/resources/hot-stamping-trial-cn.pdf">热烫的版温和停留时间</a>或<a href="/resources/uv-cold-foil-trial-cn.pdf">冷烫的胶量和固化条件</a>。</>
+                  : <>On the same board, matte film and UV varnish give the foil two different bonding surfaces. <Link to="/en/products/">Shortlist grades</Link> for the outer layer and test sheets from the same run. Record <a href="/resources/hot-stamping-trial-en.pdf">die temperature and dwell for hot stamping</a> or <a href="/resources/uv-cold-foil-trial-en.pdf">adhesive laydown and cure for UV cold foil</a>.</>}
               </p>
               <p className="leading-relaxed text-neutral-600">
                 {lang === 'cn'
-                  ? 'PINTE 建议所有烫金膜订单至少保留三类样品：外观确认样、耐性测试样和量产留样。复购时用样品、卷标、批次和测试记录沟通，比只说“亮金”“哑金”或“镭射”更可靠。'
-                  : 'PINTE recommends keeping three samples for every foil order: visual master, durability test sample, and retained production reference. For repeat orders, communicate with samples, roll labels, batch records, and test notes instead of only saying “bright gold,” “matte gold,” or “holographic.”'}
+                  ? <>保留外观签样、耐性试样和量产留样，标明卷号与批次。发现掉金可查<Link to="/cn/blog/">工艺笔记</Link>；比较报价时，把开机损耗和废品一起计入<a href="/resources/foil-cost-trial-cn.xlsx">每千件成本表</a>。</>
+                  : <>Keep a visual master, a durability sample and a production sample with their roll and lot numbers. Check the <Link to="/en/blog/">press notes</Link> if the foil lifts. Include setup waste and rejects in the <a href="/resources/foil-cost-trial-en.xlsx">cost per 1,000 calculator</a> before comparing quotes.</>}
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">

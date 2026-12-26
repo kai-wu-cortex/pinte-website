@@ -162,8 +162,8 @@ const SEOMeta: React.FC<SEOMetaProps> = ({
 
       {/* Business Info */}
       <meta name="author" content={author || shortSiteName} />
-      <meta name="robots" content={noIndex ? 'noindex, follow' : 'index, follow'} />
-      <meta name="googlebot" content={noIndex ? 'noindex, follow' : 'index, follow'} />
+      <meta name="robots" content={noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+      <meta name="googlebot" content={noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 
     </>
   );

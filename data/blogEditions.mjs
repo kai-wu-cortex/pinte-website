@@ -1,6 +1,7 @@
 // Reviewed website copy, keyed by the original post ID and source revision.
 // Imported by the build only. Changes in Notion take precedence.
 export const reading = {
+  dwell: ["GIETZ","FSA 1060 Foil Commander: dwell settings","FSA 1060 烫印机的停留时间设定","https://www.gietz.ch/en/fsa-1060-foil-commander.html"],
   kurz: ["KURZ","Cold transfer for packaging and labels","包装与标签的冷转印","https://www.kurz-graphics.com/en/cold-transfer/"],
   offset: ["HEIDELBERG","FoilStar applications and metallic effects","FoilStar 单张纸冷烫应用","https://www.heidelberg.com/global/en/print_and_packaging/industries_and_applications/label_production/label_news/expert_talk_foilstar/expert_talk_foilstar_jochen_pecht.jsp"],
   label: ["UNIVACCO","Narrow-web cold foil process notes","窄幅冷烫应用说明","https://www.univacco.com/narrow-web-cold-foil.htm"],
@@ -13,7 +14,7 @@ export const reading = {
   scodix: ["Scodix","How the Scodix foil process works","Scodix 数码烫印流程","https://scodix.com/scodix-foil-breakdown/"],
   toner: ["Duplo USA","DFL-200 toner foiling","DFL-200 碳粉烫印设备示例","https://www.duplousa.com/product/dfl-200-xpress-foil/"],
   gs1: ["GS1","2D barcode implementation in retail","零售二维条码实施指南","https://ref.gs1.org/guidelines/2d-in-retail/1.2.0/"],
-  barcode: ["GS1","Linear barcode verification","一维条码质量验证","https://mocdn.gs1.org/docs/barcodes/GS1_Bar_Code_Verification.pdf"],
+  barcode: ["GS1","Linear barcode verification","一维条码质量验证","https://ref.gs1.org/guidelines/barcode-verification/"],
   food: ["EuPIA","Risk assessment and migration for printing inks","印刷油墨风险评估与迁移","https://www.eupia.org/key-topics/food-contact-materials/risk-assessment/"],
   paper: ["4evergreen","Circularity by Design for fibre-based packaging","纤维基包装循环设计指南","https://4evergreenforum.eu/wp-content/uploads/2026/02/4evergreen-Circularity-by-Design-Version-4-February-2026.pdf"],
   cast: ["Breit Technologies","Cast and Cure film patterns","模压转移膜效果","https://breit-tech.com/cast-and-cure-sample-films/"],
@@ -112,6 +113,7 @@ export const editions = {
   },
   // Cold Foil for Skincare Tube Decoration
   "3d5f8285a7fd81fbb270e1bda20a194c": {
+    guide: "HF-008469",
     revision: "145cd0c1c6c23cd03f9974117177f0904fff47e18d9d8ad2164230887829c1eb",
     reviewed: "2026-12-26",
     next: "cold",
@@ -245,6 +247,7 @@ export const editions = {
   },
   // Cold Foil for Flexo Label Lines
   "3d5f8285a7fd81339201e265324b553d": {
+    guide: "HF-005084",
     revision: "ad4386e267e93080d8e77064c8d8ecd1273ed67c0a96a1fe4802fc06239618ad",
     reviewed: "2026-12-26",
     next: "grade",
@@ -359,6 +362,7 @@ export const editions = {
   },
   // Cold Foil Nip Pressure and Roller Hardness
   "3d5f8285a7fd81609a0cf71ce04597cd": {
+    guide: "HF-005085",
     revision: "58a35ed2eb5976c9c7dfede773c68971ba68c53fbdce1b8b5d50175f7de442b0",
     reviewed: "2026-12-26",
     next: "cold",
@@ -416,6 +420,7 @@ export const editions = {
   },
   // Cold Foil Defect Log Template for QC Teams
   "3d5f8285a7fd8121b893fa9d613a2742": {
+    guide: "HF-007510",
     revision: "365bcb9b446fdf88034620c4fb740d067e844c4bdc609d06ab9f138b7fdeb3c2",
     reviewed: "2026-12-26",
     next: "cold",
@@ -493,6 +498,7 @@ export const editions = {
   },
   // Cold Foil for Thailand Cosmetic Packaging
   "3d5f8285a7fd81b3b1dafbd620f3a5d0": {
+    guide: "hot-foil-vs-cold-foil-cosmetic-packaging",
     revision: "ea0ef7d1fece72abde49746c2cfb8533d99fa9800b8213743f9fb30f9d61eeac",
     reviewed: "2026-12-26",
     next: "grade",
@@ -512,6 +518,7 @@ export const editions = {
   },
   // Cold Foil for Vietnam Label Printers
   "3d5f8285a7fd8186ab42c1f5a23bf7fa": {
+    guide: "HF-007509",
     revision: "846c41db53151f6a4fc5a550c23c5146f8a7197e95ccc442e76ac73195359464",
     reviewed: "2026-12-26",
     next: "quote",
@@ -645,6 +652,7 @@ export const editions = {
   },
   // Cold Foil Abrasion Testing for Shipping Damage
   "3d5f8285a7fd810ebb63c1367e327a5d": {
+    guide: "HF-008502",
     revision: "faae01601952b51751df152f08810016c54951f7d2aa0c85c4839bba23ef6b90",
     reviewed: "2026-12-26",
     next: "cold",
@@ -664,6 +672,7 @@ export const editions = {
   },
   // Cold Foil Tape Test and Cross-Cut Checks
   "3d5f8285a7fd813a898bed87312d6dd9": {
+    guide: "HF-005501",
     revision: "3c2c911490e3d4dfda622ccdde3e1789c635a49d183ae03d47d3f2d7ecad832d",
     reviewed: "2026-12-26",
     next: "cold",
@@ -722,6 +731,7 @@ export const editions = {
   },
   // Cold Foil MOQ and Sample Policy for Overseas Buyers
   "3d5f8285a7fd8147b10bfcaeaabcdd4c": {
+    guide: "HF-008355",
     revision: "1f1e8f40c804dac674a91f71b32cadae6f59a3657613db00a348c38562df6b98",
     reviewed: "2026-12-26",
     next: "quote",
@@ -748,15 +758,25 @@ export const editions = {
     worksheet: true,
     en: [
       "Compare cold foil jobs by cost per thousand accepted labels or cartons, including the foil advanced during setup and rejected output.",
-      "Multiply actual slit width in metres by total advanced length. For example, a 0.25 m lane advancing 800 m consumes 200 square metres. If that produces 40,000 accepted labels, usage is 5 square metres per thousand.",
-      "## A worked example in square metres",
-      "Multiply by the quoted area price, then add adhesive, press time, finishing and scrap costs on the same output basis. These figures illustrate the formula, not a machine yield. Count shared sheet costs only once.",
+      "The gold logo occupies a small corner of a label. The press, however, advances a strip of foil across the whole repeat. Price the strip you use, not the gold left on the finished label.",
+      "## What goes in the width field?",
+      "For two 125 mm lanes that each advance 800 m, enter 250 mm and 800 m. That is 0.25 m × 800 m = 200 m². Entering 1,600 m as well would double the estimate. If the lanes advance separately, calculate each area first and add them. Include setup and restart waste in the measured lengths.",
+      "## Same roll, different cost per thousand",
+      "At 40,000 accepted labels the job uses 5 m² per thousand. If inspection releases only 38,000, it uses 200 ÷ 38 = 5.26 m² per thousand, about 5.3% more. Nothing changed on the supplier’s invoice. The difference came from how many labels you could ship. These are example figures, not a press yield.",
+      "Multiply area by the price per square metre. Put adhesive, time at the agreed hourly rate, finishing and other costs in the second cost field. Use one currency. Do not bill rejected foil twice if the counter already includes it.",
+      "## How to compare a second trial",
+      "Record the job date and roll lot. Inspect the same positions with the same pass criteria. A label with three defects counts as one failed label. Compare the total cost per thousand accepted pieces, not just the two foil prices.",
     ],
     cn: [
       "比较冷烫订单用每千枚合格标签或每千只合格盒的成本，不能漏算校机和废张占用的膜。",
-      "以米为单位，用实际分切宽度乘累计走膜长度。例如 0.25 米宽、走膜 800 米，共用 200 平方米。若产出 4 万枚合格标签，每千枚耗膜 5 平方米。",
-      "## 按平方米算一遍",
-      "再乘每平方米报价，把胶、机时、后道和废料成本按同一合格数分摊。数字只是算法示例，不是机台产能。共版费用不要重复计入。",
+      "标签上只有一个角落烫了金，机台却要走过整个印刷重复长度。采购核价要看实际走了多少膜，不能按成品上金色图案的面积算。",
+      "## 两条窄卷并排走，宽度怎么填？",
+      "两条 125 毫米的膜同步各走 800 米，在表里填总宽 250 毫米、走膜长度 800 米。换算后是 0.25 米 × 800 米 = 200 平方米。宽度已经相加，再填 1,600 米就多算了一倍。若各道独立走膜，要分道算面积再加总。记得算上校机和停机重开消耗的膜。",
+      "## 同样一卷膜，为什么千枚成本会变？",
+      "4 万枚全部验收合格，每千枚耗膜 5 平方米。若最终可交付的只有 3.8 万枚，每千枚耗膜变为 200 ÷ 38 ≈ 5.26 平方米，增加约 5.3%。供应商的报价没变，变的是可以出货的数量。这里是算例，不代表机台良率。",
+      "用耗膜面积乘每平方米单价。胶水、按小时分摊的机时费、后道等填入其他成本，统一币种。走膜计数已经包含废品用膜，就不要再扣一次。",
+      "## 第二次试机，怎样比较才公平？",
+      "记录日期和卷号，在相同位置按同一标准抽查。一枚标签上有三处缺陷，只记一枚不合格。最后比较每千枚合格品的总成本，再决定换卷有没有省钱。",
     ],
   },
   // Cold Foil Waste Control for Production Runs
@@ -800,6 +820,7 @@ export const editions = {
   },
   // Cold Foil with White Ink on Clear Labels
   "3d5f8285a7fd81b08e78ee83238e8e4b": {
+    guide: "HF-005495",
     revision: "878fe9a12e6c61905f4caaf15711ee5df54447ae5d83c927fcfc6144e4ea2927",
     reviewed: "2026-12-26",
     next: "grade",
@@ -876,6 +897,7 @@ export const editions = {
   },
   // Cold Foil Die-Cut Label Edge Problems
   "3d5f8285a7fd8157b708cf6543ee5e1c": {
+    guide: "HF-005494",
     revision: "6abfef1c3eb69a7c9fe5bfda4ea849976e50fd9cbd6d723b6f4afc80313eb216",
     reviewed: "2026-12-26",
     next: "cold",
@@ -895,6 +917,7 @@ export const editions = {
   },
   // Cold Foil Registration Tolerance on Labels
   "3d5f8285a7fd81efa107cb95acb06f63": {
+    guide: "HF-008369",
     revision: "770d9aaca66581f0a1c731866888341dadc61758730d7412f428a3643d0f927e",
     reviewed: "2026-12-26",
     next: "quote",
@@ -990,6 +1013,7 @@ export const editions = {
   },
   // Cold Foil Core Size and Roll Length Planning
   "3d5f8285a7fd81a19376de9bcaf24352": {
+    guide: "HF-008358",
     revision: "c5f345b7c1e6c82233172e8c679a18dc7ab29dc7c45d1e1b2b1e5247a7f79896",
     reviewed: "2026-12-26",
     next: "quote",
@@ -1048,6 +1072,7 @@ export const editions = {
   },
   // Cold Foil for Multi-SKU Brand Packaging
   "3d5f8285a7fd81839b16ffd811cbfc4f": {
+    guide: "HF-006995",
     revision: "b373470c576328d1ca066aa5f2dfcaa88d0cbaea33fcdd02aea5546f1b7ebeed",
     reviewed: "2026-12-26",
     next: "digital",
@@ -1200,6 +1225,7 @@ export const editions = {
   },
   // Cold Foil for Shrink Sleeves and Curved Containers
   "3d5f8285a7fd81a19a73e4187309dd62": {
+    guide: "HF-008368",
     revision: "81c76aa14a372a663d0a9580b785d420ade07c45027f4517899dcf7ed5fd415e",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1219,6 +1245,7 @@ export const editions = {
   },
   // Cold Foil on BOPP Labels for Food Packaging
   "3d5f8285a7fd817eafe5e3b91274eceb": {
+    guide: "HF-002934",
     revision: "47264e60328670ca1ff0df97a3619ebb6870898982991c1a737cf99d9cb7d6cc",
     reviewed: "2026-12-26",
     next: "grade",
@@ -1314,6 +1341,7 @@ export const editions = {
   },
   // Cold Foil on UV Varnished Paper: Compatibility Guide
   "3d5f8285a7fd81b2b179ca738912e613": {
+    guide: "HF-003078",
     revision: "ec2decdbd7304fe18988423fea752cc08d7ab898934ceced200c20a04d6c4f80",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1390,6 +1418,7 @@ export const editions = {
   },
   // Cold Foil vs Toner Foil for Digital Printers
   "3d5f8285a7fd81789a8fdf97ef7b399d": {
+    guide: "HF-005197",
     revision: "853e4ae417db17576c46492d0df36dc2467711ba818cf450ad7ee2113a02ea67",
     reviewed: "2026-12-26",
     next: "digital",
@@ -1448,6 +1477,7 @@ export const editions = {
   },
   // Cold Foil for Fine Lines and Micro Text
   "3d5f8285a7fd81c291b8c2701fc901d2": {
+    guide: "HF-002649",
     revision: "3f874d886f66f1b2e1cc9b104cd9320443d036bae52c64f8c0a472478e0acb9d",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1467,6 +1497,7 @@ export const editions = {
   },
   // UV Cold Foil for Paper Boxes With Large Solid Areas
   "3d5f8285a7fd81a288f4e22a20282599": {
+    guide: "HF-003685",
     revision: "dbf2eadb1a08c6f05d1e48d496cfcb84ea6e28ba1239647fbf0c3eaa8b353b6b",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1486,6 +1517,7 @@ export const editions = {
   },
   // Cold Foil for Tubes and Flexible Packaging
   "3d5f8285a7fd8171afcef201bc7d858e": {
+    guide: "HF-002862",
     revision: "46eb8894aee87a28dc7fdb539ac2fd4d196f333553dc251350bd6b6aa758a58c",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1505,6 +1537,7 @@ export const editions = {
   },
   // Cold Foil for Plastic Caps and ABS Parts
   "3d5f8285a7fd817883bdcd7015e7f773": {
+    guide: "HF-005949",
     revision: "d78462818dd8b06623a9a316605fbb65855e7c4b8ff4e075496108ef06cb19f5",
     reviewed: "2026-12-26",
     next: "plastic",
@@ -1524,6 +1557,7 @@ export const editions = {
   },
   // Cold Foil Alcohol Resistance for Perfume Packaging
   "3d5f8285a7fd8118bbbfe84b21944eaf": {
+    guide: "HF-000001",
     revision: "7ad16da3996d8debf3380cd7e0d8a8356f3cff028e036f065b17e8d921e2a7fb",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1543,6 +1577,7 @@ export const editions = {
   },
   // Cold Foil Rub Resistance for Cosmetic Labels
   "3d5f8285a7fd814fa963df18526aaad4": {
+    guide: "HF-005513",
     revision: "9a6da15bddf1d364f861a63e8ab9e86bd7651c656a95843e906bbb473d86b585",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1562,6 +1597,7 @@ export const editions = {
   },
   // Cold Foil Dull Gloss: Varnish and Pressure Diagnosis
   "3d5f8285a7fd819c8f38f2edb527b6e2": {
+    guide: "HF-008363",
     revision: "4be34caf1e35801016ce69d50e806f91667c53f7666e5eb27571a1008b5699ae",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1581,6 +1617,7 @@ export const editions = {
   },
   // Cold Foil Wrinkling and Foil Tension Control
   "3d5f8285a7fd816cafa0c85abfb95fd6": {
+    guide: "HF-005924",
     revision: "494c4a39b80b4719bb9d52f1389f9736850e40810d0ea267b1a917efd16fee60",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1600,6 +1637,7 @@ export const editions = {
   },
   // Cold Foil Blurry Edges on Fine Text
   "3d5f8285a7fd812db902c4c6bb733cf6": {
+    guide: "HF-008361",
     revision: "c0a3bb13d2e4b0ddc8feae8a413653813b243db9eeecc0efb0889e8bc5fa132a",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1619,6 +1657,7 @@ export const editions = {
   },
   // Cold Foil Pinholes and Speckling on Labels
   "3d5f8285a7fd8180abb8d9d6f7366e29": {
+    guide: "HF-008366",
     revision: "d914c243434f7f47882966f0a310986e0f6e6563d5236edd21631697dd3f696c",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1638,6 +1677,7 @@ export const editions = {
   },
   // Incomplete Cold Foil Transfer: Causes and Fixes
   "3d5f8285a7fd8180b318ed13500ac907": {
+    guide: "HF-008365",
     revision: "62b392a4c6a660b219acc7ce5b200032c51d85871f196a4d0614f8b081649a98",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1714,6 +1754,7 @@ export const editions = {
   },
   // Cold Foil for Holographic Anti-Counterfeit Labels
   "3d5f8285a7fd81e98ea1c56d2cb6c384": {
+    guide: "HF-008391",
     revision: "9a39578e01ceac8e9274df972b6ed4b48de9ab6a2075b6d2c304bd93d9b256bc",
     reviewed: "2026-12-26",
     next: "grade",
@@ -1771,6 +1812,7 @@ export const editions = {
   },
   // Cold Foil for Luxury Business Cards and Cards
   "3d5f8285a7fd81d5be1cf4d4017f5f3a": {
+    guide: "HF-005487",
     revision: "3605587865a90ae6be75541cfcdc7ded45edd677471122c47f11869e155703e8",
     reviewed: "2026-12-26",
     next: "digital",
@@ -1828,6 +1870,7 @@ export const editions = {
   },
   // Cold Foil on PP Film Labels: Surface Treatment Risks
   "3d5f8285a7fd81d49551ea31e4b06aa6": {
+    guide: "HF-005493",
     revision: "88693c8b32cf50b53c547311b37c9a1a692b9c24ff9ca39706802a52005e1a9c",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1847,6 +1890,7 @@ export const editions = {
   },
   // Sheet-Fed Offset Cold Foil for Folding Cartons
   "3d5f8285a7fd81bf80bcdf10a105c4c6": {
+    guide: "HF-003677",
     revision: "51fa10073a15d3996a9fbb93018576b02cb72dd6e88f309978069491a1c0597b",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1904,6 +1948,7 @@ export const editions = {
   },
   // UV Cold Foil Adhesive Selection for Label Printing
   "3d5f8285a7fd810f8277de46d5d6ae06": {
+    guide: "HF-008380",
     revision: "20687617af69430369a3fbae6b84982d3368d731fa55bca08f530b41c4911d66",
     reviewed: "2026-12-26",
     next: "cold",
@@ -1923,6 +1968,7 @@ export const editions = {
   },
   // Screen Printing Cold Foil for Thick Spot UV Effects
   "3d5f8285a7fd8159966ce440b61b6eee": {
+    guide: "HF-006996",
     revision: "18f80bac8ff94d7df72dde72ae04adb3fe88d1603057f6f72b0e61c33b0e3a09",
     reviewed: "2026-12-26",
     next: "digital",
@@ -2542,6 +2588,7 @@ export const editions = {
   },
   // 包装后加工会影响烫金耐磨性吗
   "3b3f8285a7fd816983aac9bc07183540": {
+    guide: "HF-009064",
     revision: "c3794a87580eeb8b16b1190383ad7b58ac83ef53f56d7e6d0820dbe9102f94c3",
     reviewed: "2026-12-26",
     next: "hot",
@@ -2562,6 +2609,7 @@ export const editions = {
   },
   // How Temperature, Pressure and Speed Affect Foil Abrasion Resistance
   "3b3f8285a7fd819e8a9acb8f55e7aabe": {
+    guide: "HF-005233",
     revision: "9bed80ab4e5b481138dbfea77fb9af7afc07ef02330fca3b7feb995ea9d7040f",
     reviewed: "2026-12-26",
     next: "hot",
@@ -2963,6 +3011,7 @@ export const editions = {
   },
   // Abrasion-Resistant Hot Stamping Foil for Gift Boxes
   "3b3f8285a7fd81718288d3535d7fbf0d": {
+    guide: "HF-007747",
     revision: "a4b4ebd8edcb1ab26ea97ed6d8dd9f8e020c57385461f9241579a42e318adb68",
     reviewed: "2026-12-26",
     next: "gift",
@@ -3043,6 +3092,7 @@ export const editions = {
   },
   // 酒盒包装为什么需要耐磨烫金纸
   "3b3f8285a7fd81949d35db1171e2defd": {
+    guide: "HF-005232",
     revision: "5e95c38c010ec5233969a738f1ceb945ee4e3f39956370bd3a90fa1d60f1c74c",
     reviewed: "2026-12-26",
     next: "gift",
@@ -3787,6 +3837,7 @@ export const editions = {
   },
   // Why Scuff-Resistant Hot Stamping Foil Works for Cosmetic Packaging
   "3b3f8285a7fd8160ae9fce10a9e0d96b": {
+    guide: "cosmetic-packaging-hot-stamping-troubleshooting",
     revision: "486557adfea784224675613af1a6bebb5a8f00085c8f1a90051c31a7c04892cc",
     reviewed: "2026-12-26",
     next: "cosmetic",
@@ -3968,6 +4019,7 @@ export const editions = {
   },
   // 技术长评｜皮革 logo 烫金用什么膜？
   "38cf8285a7fd81118ba5ed167f0f87a1": {
+    guide: "HF-003615",
     revision: "e725ab71be1b871e26a35a67c7f0d7076cc443d58d48dc3e0895277d835b132b",
     reviewed: "2026-12-26",
     next: "leather",
@@ -4064,6 +4116,7 @@ export const editions = {
   },
   // 技术长评｜书封、书脊、装帧封面烫金怎么选膜？
   "38cf8285a7fd81e5bbddcc71d92dbef3": {
+    guide: "HF-003623",
     revision: "b5d71d32111758594afe92f9e44a101a040bdaa545f3fd5be11cc264635d03cf",
     reviewed: "2026-12-26",
     next: "paper",
@@ -4140,6 +4193,7 @@ export const editions = {
   },
   // 技术长评｜小字、细线、logo 烫金为什么断线？
   "38cf8285a7fd8126ae55c70937f95735": {
+    guide: "HF-009341",
     revision: "3f574a362988f40aa96b9f55b9e696619c81ca94599d9d74b7ce02737c96ac9d",
     reviewed: "2026-12-26",
     next: "sample",
@@ -4159,6 +4213,7 @@ export const editions = {
   },
   // 技术长评｜酒盒、礼盒大面积烫金为什么发花、有砂眼？
   "38cf8285a7fd81d6a53fc8b4ffd10f7f": {
+    guide: "HF-009344",
     revision: "128b6911f87856f54f4339bccc8e3403f360d5979c812d2ac387d274df6d3cfb",
     reviewed: "2026-12-26",
     next: "gift",
@@ -4257,6 +4312,7 @@ export const editions = {
   },
   // Labels & Labeling｜标签冷烫和热烫怎么选？
   "38cf8285a7fd81839dd7fc7b04c6224a": {
+    guide: "HF-007075",
     revision: "f2ee1a70a30809770d6f3de2c83778378e74901473d631b9bec9cd1d0b9c841c",
     reviewed: "2026-12-26",
     next: "compare",
@@ -4437,6 +4493,7 @@ export const editions = {
   },
   // Graphic Design StackExchange｜烫金文件怎么设置才不出问题？
   "38cf8285a7fd817485e6db27e89d686f": {
+    guide: "HF-006999",
     revision: "f9100286f998785e5bcaaebf19895c9f329b844daa4f4a905ba1c9394e8489e1",
     reviewed: "2026-12-26",
     next: "sample",
@@ -4681,6 +4738,7 @@ export const editions = {
   },
   // Hot Stamping Foil for Gloss Laminated Paper
   "38cf8285a7fd8100b6a8ed28ad1cbe58": {
+    guide: "HF-003805",
     revision: "bfa6a1944a70c8bf9acc76e66578c66976562fce2cb67f8dfcc18b2db70ea831",
     reviewed: "2026-12-26",
     next: "carton",
@@ -4769,24 +4827,40 @@ export const editions = {
   },
   // Dwell Time and Machine Speed in Hot Stamping
   "38cf8285a7fd813db0e5c7cb09b884b8": {
+    guide: "hot-stamping-foil-community-qa-citation-guide",
+    trial: "hot-stamping",
     revision: "96ac692591008275329d5a8d59afe9c79612e618834232dd7d3cff4e25936419",
     reviewed: "2026-12-26",
     next: "hot",
-    sources: ["fine","inks"],
-    titles: ["Dwell Time and Machine Speed in Hot Stamping","烫金打样合格，提速就掉金？排查接触时间与车速"],
+    sources: ["dwell","fine","inks"],
+    titles: ["Hot Stamping Dwell Time: Why Foil Fails at Higher Speed","烫金打样合格，提速就掉金？排查接触时间与车速"],
     en: [
-      "If fine type breaks up at production speed, check actual die contact time before changing foil grades. Compare a slow pull, a line-speed pull and a repeat of the first.",
+      "Foil lifts at production speed? Compare dwell time, actual die temperature and the location of the defect before changing the foil. Includes a press trial sheet.",
+      "A faster press can shorten contact, but it does not always do so. A thin stroke that breaks after several minutes at speed may also point to a change in die temperature. Keep the first faulty sheet and mark its position in the run.",
+      "## Is dwell time the same as cycle time?",
+      "At 6,000 sheets per hour a press averages 0.60 seconds per sheet. That includes movement and release. It is not a 0.60 second dwell setting. On a platen press, check the actual dwell control or timing profile. GIETZ, for example, lists separate dwell settings for its FSA 1060. On a rotary line, note the contact zone and web speed in metres per minute. Do not transfer a sheets-per-hour setting between machines.",
+      "## Repeat the speed change on the same job",
+      "Keep the board lot, coating, foil roll, die and pressure fixed. Label a slow sample A1 and a production-speed sample B1. Return to slow speed for A2, then repeat production speed for B2. At each step keep the first and a settled pull, noting the measured die temperature, available dwell reading and sheet position.",
+      "Compare a fine stroke, a reversed letter and a solid patch after the same cooling interval. Check transfer first and adhesion separately: a gap visible straight off the press is different from foil that lifts during a rub test.",
+      "## Which change should you test next?",
+      "If both B runs fail and both A runs recover, compare dwell and heat recovery before raising the set point. A missing strip in the same lane at both speeds warrants a contact check first. If the fine gaps are already closing up, extra heat may worsen the edge.",
+      "For a trial request, send all four labelled samples, the target speed and the surface specification. Change only one setting at a time within the press and foil suppliers’ limits.",
     ],
     cn: [
-      "慢速打样清晰，量产一提速就断线，先核对烫版实际接触时间。对比慢速、量产速度和回到慢速后的样张，再决定是否换膜。",
+      "慢速打样清晰，量产提速就掉金？先比较烫版接触时间、实测版温和缺陷位置，再决定是否换膜。附可下载的热烫试机记录表。",
+      "刚提速就断线，和连续生产几分钟后才开始断线，是两条不同的线索。先留下第一张不合格样，把它出现的时间和位置标在纸边。",
+      "## 每小时 6,000 张，停留时间就是 0.60 秒吗？",
+      "3,600 秒除以 6,000 张，平均每张用 0.60 秒。这段时间还包括走纸和离版，不能把它当成版面接触时间。平压平看机台的停留设定和动作曲线，例如 GIETZ 的 FSA 1060 列有分段停留设置。圆压圆则记录接触区和每分钟走料米数，不直接套用单张纸机的每小时张数。",
       "## 接触时间为什么重要？\n\n在烫版、烫金膜和纸面接触的这段时间里，热量和压力共同促成转移。接触过短，胶层可能没有充分活化，表现为缺金、附着偏弱或细线断开。接触过久，图文也可能向外扩，反白空隙变窄，金属光泽发暗。",
       "## 提高车速后，机台上什么变了？\n\n有的机台提速会缩短有效接触时间，有的机台则可单独控制停留时间。先确认机型，再看烫版实际温度是否随连续运转而变化。面板上两个相同的温度设定值，不能证明慢车和快车时的版面状态相同。",
-      "## 怎样做一组能比较的试烫？\n\n用同一批纸、同一卷膜和同一块版，先慢车，再到量产速度，最后回到慢车。每段稳定后从同一位置留样，分别圈出小字、细线、标志和实地。记下膜型号、纸面涂层、版温、车速、接触时间和异常位置。",
-      "如果回慢车后细线恢复，重点检查提速对接触时间和供热的影响。若依然缺金，要查版面、纸张和胶层匹配。需要调整时，在供应商和设备允许的范围内一次只动一个变量。",
+      "## 怎样做一组能比较的试烫？",
+      "用同一批纸、相同涂层、同一卷膜和同一块版，保持压力不变。先慢车 A1，再到量产速度 B1，回到慢车 A2，最后重复量产速度 B2。每段各留首张和稳定后的样张，记录实测版温、可读到的停留时间及缺陷位置。",
+      "等相同的冷却时间，再比较细线、反白字和实地。刚离版就缺了一块，和图案完整却在摩擦时脱落，要分开记录。前者先查转移，后者再查附着。",
+      "如果两次快车都失败、两次慢车都正常，先检查停留时间和供热恢复情况。若快慢车都在同一条位置漏烫，先检查局部接触。不要一上来就升温；在设备和材料允许的范围内，每次只改一项。",
       "### 车越慢越好吗？",
       "不是。已经出现糊边时再延长停留时间，反而可能让小字更难辨认。",
       "### 寄样时带什么资料？",
-      "请把慢车与量产样张同时寄出，标明机型、目标速度和烫印面积。比起单独寄一张最好的样品，这组对照更有助于确定下一次试机条件。",
+      "请把四组样张标号，注明机型、目标速度、纸面处理和烫印面积。这比单寄一张最好的样品更有助于确定下一次试机条件。",
     ],
   },
   // Hot Stamping Foil for Embossed Rigid Boxes
@@ -4808,6 +4882,7 @@ export const editions = {
   },
   // Hot Stamping Temperature Guide for Paper Boxes
   "38cf8285a7fd816cad6eeb8f5d194718": {
+    guide: "hot-stamping-foil-community-qa-citation-guide",
     revision: "fb9b3de326674b12ef0db9db6d67377a4a4d1fdb87a8ae7ea3e7310a6b62b9db",
     reviewed: "2026-12-26",
     next: "hot",
@@ -4928,6 +5003,7 @@ export const editions = {
   },
   // How Hot Stamping Foil Structure Affects Paper Box Results
   "38cf8285a7fd813b9833d59622f50ee9": {
+    guide: "hot-stamping-foil-structure-selection-guide",
     revision: "6de12d2ebfb06c250f61314634bf3cb442f8ef64f9cc5b1911265c5fabb34d0a",
     reviewed: "2026-12-26",
     next: "carton",
@@ -5038,6 +5114,7 @@ export const editions = {
   },
   // Hot Stamping Foil for Textured Specialty Paper
   "38cf8285a7fd81f69ef5cd61f2ee6cf5": {
+    guide: "HF-003789",
     revision: "0fd8804308aec95407fb1249abca1fcf63c51623ca7592aacc2622a75f7f4f99",
     reviewed: "2026-12-26",
     next: "paper",
@@ -5101,6 +5178,7 @@ export const editions = {
   },
   // 皮革 Logo 烫金膜怎么选？
   "38cf8285a7fd81c3ac5ccb6ecf100e1b": {
+    guide: "HF-003607",
     revision: "ff3502cce9c9f297bf97bbcacd46e2d1c58b11801c14f664bf8c4436f72cf7aa",
     reviewed: "2026-12-26",
     next: "buyer",
@@ -5221,6 +5299,7 @@ export const editions = {
   },
   // 不同底材如何判断烫金膜是否适配？
   "38cf8285a7fd81bcb571c089d34bfbde": {
+    guide: "hot-stamping-foil-buying-guide",
     revision: "d7e1bddcd8e95420d8e6532dd09653ba6dd48e40573f7287e8b810586d3f9912",
     reviewed: "2026-12-26",
     next: "buyer",
@@ -5260,6 +5339,7 @@ export const editions = {
   },
   // 从中国进口烫金箔需要注意什么？
   "33bf8285a7fd81329043c291e61adc49": {
+    guide: "HF-008353",
     revision: "c768c0bf1c50f43f95b1ef1e1319cde426f2fc4099a33c340743573e76a8d16b",
     reviewed: "2026-12-26",
     next: "buyer",
@@ -5471,6 +5551,7 @@ export const editions = {
   },
   // 为什么ROHS认证对烫金箔出口很重要？
   "33bf8285a7fd81e28d2cf7c49b0f046f": {
+    guide: "hot-stamping-foil-substrate-compatibility-and-compliance",
     revision: "4e072986e3d3e63799d72423bd2db04189f10b8227f85bbb3038c5eb64978030",
     reviewed: "2026-12-26",
     next: "buyer",
@@ -5568,6 +5649,7 @@ export const editions = {
   },
   // 化妆品包装烫金选用指南：耐酒精烫金箔推荐
   "33bf8285a7fd81c48053dd9cc683c99e": {
+    guide: "HF-009107",
     revision: "8ddab8ed64089967740572ba1744403521e3d4b100efaa1c569af00da7ee816c",
     reviewed: "2026-12-26",
     next: "plastic",
@@ -5640,6 +5722,7 @@ export const editions = {
   },
   // 什么是烫金箔？烫金箔完整入门指南
   "33bf8285a7fd81748679f75698345063": {
+    guide: "hot-stamping-transfer-foil-product-introduction",
     revision: "ceeeafc1377669e2c45777fee61b04c0c70e2a52f6dad1af2b9dcb1c3188ad49",
     reviewed: "2026-12-26",
     next: "hot",
@@ -5906,6 +5989,7 @@ export const editions = {
   },
   // Understanding Holographic Hot Stamping Foil: Applications and Benefits
   "33bf8285a7fd81679e04e2f0e0bba2f4": {
+    guide: "HF-001813",
     revision: "9df4f521040f9000cfccad4f6440b613bcdf929525d44c9a66ac316a13b2055d",
     reviewed: "2026-12-26",
     next: "bottle",

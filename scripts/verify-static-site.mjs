@@ -15,7 +15,7 @@ function one(nodes, label) {
   return nodes[0];
 }
 
-function sitemapPaths(xml, blogImages, exists) {
+function sitemapPaths(xml, sitemapImages, exists) {
   const doc = parseDocument(xml, { xmlMode: true });
   const paths = new Set();
   for (const element of tags(one(tags(doc, 'urlset'), 'urlset'), 'url')) {
@@ -30,9 +30,12 @@ function sitemapPaths(xml, blogImages, exists) {
       assert(url.protocol === 'https:' && url.hostname !== 'cos.pintecl.com', 'Invalid image: ' + url);
       if (url.origin === site) assert(exists(decodeURIComponent(url.pathname.slice(1))), 'Missing image: ' + url);
     }
-    if (/^\/(en|cn)\/blog\/[^/]+\/$/.test(pathname)) {
-      const images = tags(element, 'image:loc').map(text);
-      blogImages.set(pathname, images);
+    const images = tags(element, 'image:loc').map(text);
+    assert.equal(new Set(images).size, images.length, 'Duplicate sitemap image: ' + pathname);
+    sitemapImages.set(pathname, images);
+    if (pathname.includes('/guides/')) {
+      const captions = tags(element, 'image:caption').map(text);
+      assert(captions.length === images.length && captions.every(Boolean), 'Missing guide image caption: ' + pathname);
     }
   }
   for (const lang of ['en', 'cn']) {
@@ -88,11 +91,18 @@ function checkBundle(read, exists) {
   return doc => assert.deepEqual(assetUrls(doc), expected, 'Styles or preloads differ from Vite shell');
 }
 
-function checkMetadata(doc, pathname, noIndex) {
+function checkMetadata(doc, pathname, noIndex, sitemapImages) {
   const head = one(tags(doc, 'head'), 'head');
   const cn = pathname.startsWith('/cn/');
   const suffix = pathname.slice(3);
   const canonical = site + pathname;
+  const listed = sitemapImages.get(pathname);
+  if (listed?.length) {
+    const main = one(tags(doc, 'main'), 'main');
+    const visible = new Set(tags(main, 'img').filter(img => img.attribs.src)
+      .map(img => new URL(img.attribs.src, canonical).href));
+    for (const src of listed) assert(visible.has(src), 'Sitemap image missing from page: ' + src);
+  }
   const lang = cn ? 'zh-CN' : 'en';
   assert.equal(one(tags(doc, 'html'), 'html').attribs.lang, lang);
   const links = tags(head, 'link');
@@ -133,7 +143,7 @@ function checkMetadata(doc, pathname, noIndex) {
   const schema = type => one(schemas.filter(s => s['@type'] === type), type + ' JSON-LD');
   schema('Organization');
   schema('WebSite');
-  if (suffix === '/' || suffix.startsWith('/products/category/') || /^\/products\/item\/(?!G-)/.test(suffix)) {
+  if (suffix === '/' || suffix.startsWith('/guides/') || suffix.startsWith('/products/category/') || /^\/products\/item\/(?!G-)/.test(suffix)) {
     const questions = schema('FAQPage').mainEntity;
     const copy = text(one(tags(doc, 'main'), 'main')).replace(/\s+/g, ' ');
     assert(questions.length, 'Missing FAQs');
@@ -142,6 +152,32 @@ function checkMetadata(doc, pathname, noIndex) {
     }
   }
   assert.equal(schema('BreadcrumbList').itemListElement.at(-1).item, canonical);
+  if (suffix.startsWith('/guides/')) {
+    const main = one(tags(doc, 'main'), 'guide content');
+    const image = meta('og:image');
+    assert(sitemapImages.get(pathname)?.includes(image), 'Guide cover differs from sitemap');
+    assert(tags(main, 'img').some(el => el.attribs.alt && new URL(el.attribs.src, canonical).href === image),
+      'Guide cover is missing or lacks a description');
+    const links = new Set(tags(main, 'a').map(a => new URL(a.attribs.href, canonical).href));
+    if (article) {
+      const guide = schema('Article');
+      assert.equal(guide.inLanguage, lang);
+      assert.equal(guide.headline, text(one(tags(main, 'h1'), 'guide headline')));
+      assert.equal(guide.description, description);
+      assert.equal(guide.image?.url, image);
+      assert(new Set(guide.citation).size >= 2, 'Missing guide sources');
+      for (const url of guide.citation) assert(links.has(url), 'Guide source is not visible: ' + url);
+    } else {
+      const list = schema('ItemList');
+      const expected = new Set([...sitemapImages.keys()].filter(p => p.startsWith(pathname) && p !== pathname));
+      assert.equal(list.numberOfItems, expected.size, 'Incorrect guide count');
+      for (const [index, item] of list.itemListElement.entries()) {
+        assert.equal(item.position, index + 1);
+        assert(expected.delete(new URL(item.url).pathname) && links.has(item.url), 'Incorrect guide listing: ' + item.url);
+      }
+      assert.equal(expected.size, 0, 'Some published guides are missing from the directory');
+    }
+  }
   if (article) {
     const post = schema('Article');
     assert(post.headline && post.description && post.mainEntityOfPage?.['@id'] === canonical, 'Invalid Article');
@@ -160,7 +196,19 @@ function checkMetadata(doc, pathname, noIndex) {
       }
     }
   } else if (suffix.startsWith('/solutions/')) {
-    assert.equal(schema('Service').url, canonical);
+    const service = schema('Service');
+    assert.equal(service.url, canonical);
+    assert.equal(service.description, description);
+    const main = one(tags(doc, 'main'), 'solution');
+    const targets = new Set(tags(main, 'a').map(a => new URL(a.attribs.href, canonical).href));
+    assert.equal(service.name, text(one(tags(main, 'h1'), 'solution title')));
+    assert.equal(service.mainEntityOfPage.inLanguage, lang);
+    assert(tags(main, 'tbody').some(body => tags(body, 'tr').length >= 3), 'Missing material comparisons');
+    for (const href of [...service.mainEntityOfPage.relatedLink, service.subjectOf.url]) {
+      assert(targets.has(href), 'Missing related resource: ' + href);
+    }
+    if (cn) assert(!text(main).includes('Using PINTE exclusive'), 'English boilerplate');
+    else assert(!/[\u4e00-\u9fa5]/u.test(text(main)), 'Chinese text in English solution');
   } else {
     assert(schemas.some(s => /^(Web|Collection|Contact|About)Page$/.test(s['@type']) && s.url === canonical),
       'Missing page-specific JSON-LD');
@@ -179,6 +227,7 @@ function checkContent(doc, pathname, posts, exists) {
       copy.push(JSON.stringify(json(el), (_, value) =>
         typeof value === 'string' && value.startsWith('https://') ? '' : value));
     }
+    assert(!/The substrate is the actual|the planned process|实际承印材料项目|围绕项目，说明|How PINTE rewrites/i.test(text(main)), 'Placeholder copy in guide');
     assert(!/\b(?:SEO|GEO)\b|AI search optimization|citation guide|采购搜索工具/i.test(copy.join(' ')), 'Internal strategy in customer guide');
   }
   const links = new Set();
@@ -203,6 +252,16 @@ function checkContent(doc, pathname, posts, exists) {
     : [alternate, lang + '/', lang + '/blog/', lang + '/products/', lang + '/guides/', lang + '/quote/'];
   for (const target of required) {
     assert(links.has(target), `Missing navigation link: ${target}`);
+  }
+  if (pathname === lang + '/quote/') {
+    const contacts = tags(main, 'a').map(a => a.attribs.href);
+    for (const channel of ['mailto:sales9@bestglitter.com', 'tel:+8613192267509', 'tel:+8613316693097']) {
+      assert(contacts.includes(channel), 'Quote contact missing: ' + channel);
+    }
+  }
+  if (pathname === lang + '/products/foils/' || pathname === lang + '/pintefoils/') {
+    const codes = tags(main, 'img').filter(el => el.attribs.alt && el.attribs.src?.includes('/product/'));
+    assert(codes.length >= 100 && text(main).includes('PK-001'), 'Missing static swatches or foil codes');
   }
   if (pathname === lang + '/products/') {
     for (const prefix of ['category', 'item']) {
@@ -272,8 +331,8 @@ export function verifyStaticSite(directory = 'dist') {
   }
 
   const checkAssets = checkBundle(read, exists);
-  const blogImages = new Map();
-  const paths = sitemapPaths(read('sitemap.xml'), blogImages, exists);
+  const sitemapImages = new Map();
+  const paths = sitemapPaths(read('sitemap.xml'), sitemapImages, exists);
   const { products } = JSON.parse(read('product-feed.json'));
   assert(products.length && new Set(products.map(item => item.id)).size === products.length, 'Empty or duplicate product feed');
   for (const product of products) {
@@ -284,7 +343,7 @@ export function verifyStaticSite(directory = 'dist') {
     assert(url.origin === site && paths.has(url.pathname), 'Invalid product URL: ' + product.link);
   }
   for (const lang of ['en', 'cn']) {
-    for (const slug of ['hot-stamping', 'uv-cold-foil']) {
+    for (const slug of ['hot-stamping', 'uv-cold-foil', 'cap-foil']) {
       assert(read('resources/' + slug + '-trial-' + lang + '.pdf').startsWith('%PDF-'), 'Invalid trial PDF');
     }
     assert(read('resources/foil-cost-trial-' + lang + '.xlsx').startsWith('PK'), 'Invalid trial spreadsheet');
@@ -293,7 +352,7 @@ export function verifyStaticSite(directory = 'dist') {
   assert(resources.length, 'Missing llms.txt links');
   for (const [, url] of resources) {
     const { pathname } = new URL(url);
-    assert(paths.has(pathname) || (pathname === '/product-feed.json' && exists('product-feed.json')),
+    assert(paths.has(pathname) || ((pathname === '/product-feed.json' || pathname.startsWith('/resources/')) && exists(pathname.slice(1))),
       'Unpublished llms.txt URL: ' + url);
   }
   const robots = read('robots.txt').split(/\r?\n\s*\r?\n/);
@@ -325,13 +384,15 @@ export function verifyStaticSite(directory = 'dist') {
       assert(paths.has(pathname), 'Missing blog sitemap page: ' + pathname);
       const cover = (lang === 'cn' && post.cnEdition?.cover) || post.cover;
       if (post.cnEdition && cover?.startsWith(site + '/images/blog-covers/')) {
-        assert(blogImages.get(pathname)?.includes(cover), 'Wrong sitemap cover: ' + pathname);
+        assert(sitemapImages.get(pathname)?.includes(cover), 'Wrong sitemap cover: ' + pathname);
         assert(exists(new URL(cover).pathname.slice(1)), 'Missing blog cover: ' + cover);
       }
     }
   }
 
   const failures = [];
+  const titles = new Set();
+  const descriptions = new Set();
   for (const pathname of [...paths, ...unlisted]) {
     try {
       const other = pathname.startsWith('/cn/') ? '/en' : '/cn';
@@ -339,7 +400,15 @@ export function verifyStaticSite(directory = 'dist') {
       if (!noIndex) assert(paths.has(other + pathname.slice(3)), 'Missing sitemap alternate');
       const doc = parseDocument(read(pathname.slice(1) + 'index.html'));
       checkAssets(doc);
-      checkMetadata(doc, pathname, noIndex);
+      checkMetadata(doc, pathname, noIndex, sitemapImages);
+      if (!noIndex && !pathname.includes('/blog/')) {
+        const title = text(one(tags(doc, 'title'), 'title'));
+        const description = one(tags(doc, 'meta').filter(m => m.attribs.name === 'description'), 'description').attribs.content;
+        assert(!titles.has(title), 'Duplicate title: ' + title);
+        assert(!descriptions.has(description), 'Duplicate description: ' + description);
+        titles.add(title);
+        descriptions.add(description);
+      }
       checkContent(doc, pathname, posts, exists);
     } catch (error) {
       failures.push(`${pathname}: ${error.message}`);

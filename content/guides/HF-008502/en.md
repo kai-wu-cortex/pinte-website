@@ -5,148 +5,38 @@ slug: why-scratch-scuff-rub-failure-happens-polypropylene-pp-narrow-web-cold-foi
 status: published
 cluster: troubleshooting
 intent: troubleshooting
-title: >-
-  Scratch, scuff, or rub failure on Corona or plasma treatment Polypropylene (PP): troubleshooting
-  guide
-description: >-
-  Covers Polypropylene (PP) Narrow-web cold foil transfer projects, including Corona or plasma
-  treatment, Scratch, scuff, or rub failure, sampling tests, supplier RFQ, and production
-  acceptance.
-primary_keyword: >-
-  scratch, scuff, or rub failure on corona or plasma treatment polypropylene (pp): troubleshooting
-  guide
-secondary_keywords:
-  - Troubleshooting
-  - Scratch Scuff Failure
-  - Dry Rub Abrasion
-related_products:
-  - DIGITAL
-related_guides:
-  - hot-stamping-troubleshooting
-  - hot-stamping-sampling-checklist
+title: "PP Labels Show Scuff Lines After Rewinding: A Roll Check"
+description: "Trace repeated marks to roll position and the face touching the foil. Compare a pre-rewind witness with outer, middle and inner samples."
+primary_keyword: "Scuffed PP labels"
+related_products: ["DIGITAL"]
+related_guides: ["uv-cold-foil-troubleshooting","hot-stamping-foil-substrate-compatibility-and-compliance"]
 author: PINTE Technical Team
 reviewer: PINTE Application Engineer
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-046.avif
-hero_alt: Polypropylene (PP) Narrow-web cold foil transfer hot stamping foil application reference
-answer: >-
-  For Polypropylene (PP), foil selection should match Corona or plasma treatment, Narrow-web cold
-  foil transfer, Scratch, scuff, or rub failure, artwork detail, and finished-package durability.
-  Final settings require sampling on the actual substrate, machine, artwork/design, and speed before
-  bulk production.
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/narrow-web-cold-foil-label-printing-1200x675.webp
+hero_alt: "Silver carrier and printed labels on a narrow-web line"
+answer: "A straight scuff that appears only after winding deserves a check of what touched the surface. Switching foil first removes the best chance to compare the same decoration before and after rewinding."
 faqs:
-  - question: Can Polypropylene (PP) foil be ordered by color name only?
-    answer: >-
-      No. Color is only the visual target; foil choice also depends on Corona or plasma treatment,
-      Narrow-web cold foil transfer, artwork detail, press speed, and durability testing.
-  - question: What condition is most often missed during sampling?
-    answer: >-
-      Real surface condition and production speed are often missed. Final settings must be confirmed
-      on the actual substrate, machine, artwork/design, and speed.
-  - question: How can the RFQ get a more useful supplier answer?
-    answer: >-
-      State substrate, surface treatment, process route, target finish, artwork challenge, test
-      requirement, roll specification, and quantity; ask the supplier to return a foil family and
-      test recommendation.
+  - question: "Should a new varnish be the first trial?"
+    answer: "Only after an intact pre-rewind reference and the contact evidence point to finish durability. Keep the same PP roll for that comparison."
 sources:
-  - label: ASTM International
-    title: >-
-      ASTM D5264-98(2019) Standard Practice for Abrasion Resistance of Printed Materials by the
-      Sutherland Rub Tester
-    publisher: ASTM International
-    url: 'https://store.astm.org/d5264-98r19.html'
-    summary: >-
-      Official active practice for comparative laboratory abrasion testing of flat printed materials
-      including labels and folding cartons. It supports method selection, not an unqualified
-      durability guarantee.
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
-  - label: LEONHARD KURZ
-    title: KURZ Cold Transfer | Fast & Brilliant Finishing
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-graphics.com/en/cold-transfer/'
-    summary: >-
-      Official overview of sheet-fed and web-fed cold transfer, application types, design
-      capabilities, and label substrates. It supports process taxonomy, not PINTE grade
-      compatibility.
-  - label: UNIVACCO Technology Inc.
-    title: Metallic Narrow-web Cold Foil
-    publisher: UNIVACCO Technology Inc.
-    url: 'https://www.univacco.com/narrow-web-cold-foil.htm'
-    summary: >-
-      Official description of narrow-web cold transfer for label and packaging presses, including
-      adhesive, treatment, anilox coat weight, nip, and process-adjustment factors.
+  - label: "ASTM D5264-98 (2019)"
+    title: "Printed material rub testing"
+    url: "https://store.astm.org/d5264-98r19.html"
+  - label: "Coatings"
+    title: "UV LED varnish on cold foil"
+    url: "https://doi.org/10.3390/coatings14050604"
 ---
-## Core decision
 
-This guide is for Polypropylene (PP) foil projects in the packaging application, with attention to Corona or plasma treatment, Narrow-web cold foil transfer, and Scratch, scuff, or rub failure. Do not brief the supplier with only “bright gold,” “matte gold,” or “holographic.” The useful brief connects substrate construction, surface treatment, artwork difficulty, machine route, and finished-package testing. Final settings require sampling on the actual substrate, machine, artwork/design, and speed before bulk production.
+## Map the lane and roll depth
 
-## Specific scope
+Retain an unrewound proof. During a controlled inspection of the finished roll, mark outer, middle and near-core samples with the web direction. Look at the back of the adjacent wrap for colour or metal directly opposite a damaged patch.
 
-The practical buyer question is: How should a converter diagnose scratch, scuff, or rub failure on polypropylene (PP) under Corona or plasma treatment / Narrow-web cold foil transfer / Paper and film label cold transfer / Scratch, scuff, or rub failure?
+## Separate a track from a contact print
 
-The substrate is Polypropylene (PP), the surface is Corona or plasma treatment, the process is Narrow-web cold foil transfer, and the application is the real packaging application. Failure symptom: Scratch, scuff, or rub failure.
+A track at the same distance from the web edge across multiple designs suggests a common contact point. Ask the operator to check the approved web path. A mirrored image on the next wrap warrants a review of drying or cure, winding conditions and storage before dispatch.
 
-The scope is: Diagnoses Scratch, scuff, or rub failure for a defined substrate, surface, and process instead of splitting the same user problem by test method. Useful working terms include Troubleshooting, Scratch Scuff Failure, Dry Rub Abrasion. Reference context includes Astm D5264 98r19 Abrasion, Inx Hot Cold Foil Guide, Kurz Cold Transfer, Univacco Narrow Web Cold Foil, Labels Labeling Hot Foiling Process. These details help buyers, designers, press operators, and quality teams discuss the same production risk; they do not replace job-specific sampling.
+Final settings require a trial with the actual substrate, production press, approved artwork and target speed. [UV cold foil trial record (PDF)](/resources/uv-cold-foil-trial-en.pdf)
 
-## Application context and risk
-
-- Typical substrate: Polypropylene (PP)
-- Surface condition: Corona or plasma treatment
-- Process route: Narrow-web cold foil transfer
-- Application: the packaging application
-- Main concern: Scratch, scuff, or rub failure
-- Related PINTE direction: Digital and cold transfer foil for labels and short-run embellishment
-
-If the same package includes large solid areas, fine lines, small type, embossing, or post-lamination handling, include those areas in the same trial. A small test on blank stock may not represent adhesion, edge definition, rub resistance, or optical consistency on the finished package.
-
-## Substrate-specific notes
-
-Polypropylene is common in caps, label films, food packaging, and cosmetic plastic parts. It is typically stiffer than PE and often appears in high-speed labels or molded components, but surface-treatment stability is still the core risk. Holographic or metallic effects on PP should be checked for curved-part stress, white scuffing, shrinkage, and handling abrasion.
-
-A single successful PP sample is not enough for production approval. Confirm whether corona or plasma treatment covers the full roll, whether storage time has aged the surface, and whether the finished part will face assembly, capping, labeling, or shipping abrasion.
-
-## Surface and process notes
-
-Corona or plasma treatment should be treated as a time-sensitive surface condition. If label film has aged or been contaminated, cold-foil adhesive wetting can change, so surface wetting should be rechecked before scale-up.
-
-Narrow-web cold foil concentrates risk in web tension, adhesive volume, nip pressure, UV curing, and registration. It suits label converting, but it is sensitive to roll consistency and inline control.
-
-## Foil selection and sampling workflow
-
-1. Confirm that the substrate sample matches production, including coating, lamination, varnish, ink, and surface contamination risk.
-2. Confirm the Narrow-web cold foil transfer route and record temperature, pressure, dwell time, speed, web tension, or UV curing conditions as applicable.
-3. Test the difficult area from the real artwork and watch for Scratch, scuff, or rub failure, edge cleanliness, registration, gloss, and coverage stability.
-4. Change only one variable per trial and mark the sample with foil family, roll reference, machine route, and settings.
-5. Keep separate visual, durability-tested, and retained production samples so repeat orders can be judged against evidence instead of memory.
-
-## Acceptance checks
-
-- Production-representative substrate, machine, artwork, and speed trial
-- Dry rub or abrasion comparison
-- Supplier grade selection notes and recorded pass/fail criteria
-
-Define the pass condition before testing. For example, decide whether slight edge residue is allowed after tape pull, how many rub cycles are required, and whether alcohol wiping reflects the final use case. A test without pass criteria is weak for supplier comparison and weak for batch follow-up.
-
-## Common mistakes
-
-- Choosing by color name while ignoring how Corona or plasma treatment and Narrow-web cold foil transfer affect adhesive and release behavior.
-- Replacing the finished package with a lab coupon, then discovering Scratch, scuff, or rub failure during production.
-- Changing several variables at once, which hides whether the problem came from temperature, pressure, speed, substrate, or foil grade.
-- Failing to keep approved samples and roll labels, making repeat-order color and gloss comparison subjective.
-
-## How to use the sources
-
-- ASTM International: ASTM D5264-98(2019) Standard Practice for Abrasion Resistance of Printed Materials by the Sutherland Rub Tester, used for process limits, test-method context, or foil grade-selection principles.
-- INX International Ink Co.: Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques, used for process limits, test-method context, or foil grade-selection principles.
-- LEONHARD KURZ: KURZ Cold Transfer | Fast & Brilliant Finishing, used for process limits, test-method context, or foil grade-selection principles.
-
-These references are useful for process principles and test boundaries, but they do not replace production sampling. Final purchasing decisions should be based on the actual substrate, machine, artwork, speed, and customer acceptance requirements.
+Related check: [How to Compare Dry Scuffing on Clear Foil Labels](/en/guides/dry-rub-abrasion-comparison-film-label-facestock-foil-approval-scratch-scuff-rub-failu-0ty3ta4/)

@@ -79,3 +79,19 @@ test('custom covers remain untouched and categories follow the display language'
   assert.deepEqual(output.category, ['Applications']);
   assert.deepEqual(output.cnEdition.category, item.category);
 });
+
+test('a reviewed blog post links to the published guide in its own language', t => {
+  const { post } = fixture(t);
+  editions[post.slug].guide = 'HF-example';
+  const links = new Map([
+    ['HF-example:en', { slug: 'roll-size', title: 'Which roll width?' }],
+    ['HF-example:cn', { slug: 'roll-size', title: '卷宽怎么定？' }],
+  ]);
+  const published = publication(post, links);
+  assert(published.content.includes('[Which roll width?](/en/guides/roll-size/)'));
+  assert(published.cnEdition.content.includes('[卷宽怎么定？](/cn/guides/roll-size/)'));
+  links.delete('HF-example:cn');
+  assert.throws(() => publication(post, links), /Unknown guide/);
+  const edited = { ...post, title: 'Edited in Notion' };
+  assert.equal(publication(edited, links), edited);
+});

@@ -592,8 +592,8 @@ export const CONTENT_EN: ContentData = {
         title: 'Packaging & Bag Solutions',
         series: 'PK',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/%E5%8C%85%E8%A3%85.png',
-        description: 'Developed high-flex formula for bag crease lines. Foil remains intact even after repeated folding tests.',
-        features: ['Fold Resistant', 'Abrasion Resistant', 'Good for Large Solids'],
+        description: 'Check the foil on the flat sheet, then again on the folded bag with its handles fitted. Keep fold cracks separate from scuffs caused by packing.',
+        features: ['Fold position', 'Handle contact', 'Solid coverage'],
         painPoints: ['Crease Flaking', 'Handle Wear']
     },
     'special_paper': {
@@ -601,8 +601,8 @@ export const CONTENT_EN: ContentData = {
         title: 'Specialty Paper Solutions',
         series: 'PK',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/qdqqd_1766550933958.jpg',
-        description: 'Specialty paper often has deep textures. PK Heavy Duty fills texture well, ensuring flat, bright patterns on textured/leatherette paper.',
-        features: ['High Filling', 'Sharp Edges', 'Opaque'],
+        description: 'Proof PK Heavy on the actual texture. Compare a solid panel with fine lettering, then inspect the sheet for flattened grain.',
+        features: ['Texture coverage', 'Fine edges', 'Grain retention'],
         painPoints: ['Substrate Showing', 'Burrs', 'Poor Adhesion']
     },
     'leather': {
@@ -610,8 +610,8 @@ export const CONTENT_EN: ContentData = {
         title: 'Leather Stamping Solutions',
         series: 'PK',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pige.png',
-        description: 'Designed for PU, PVC faux leather and real leather. Excellent aging resistance, strong initial tack, no peeling or discoloration over time.',
-        features: ['Rub Resistant', 'Age Resistant', 'Low Temp Flexibility'],
+        description: 'Choose the trial foil for the finished face, not just the leather name. Compare the logo before and after sewing and bending.',
+        features: ['Grain and finish', 'Letter spacing', 'Flex after assembly'],
         painPoints: ['Aging/Peeling', 'Crack on Bend']
     },
     'plastic_surface': {
@@ -619,8 +619,8 @@ export const CONTENT_EN: ContentData = {
         title: 'Plastic Surface Solutions',
         series: 'PC',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/sujiaopc2.png',
-        description: 'Match the PC foil grade to the resin, surface treatment and part geometry. Confirm adhesion and alcohol resistance on production parts using the agreed tests.',
-        features: ['Cross-Cut Test', 'Anti-Fingerprint', 'High Gloss Mirror'],
+        description: 'Match the PC grade to the resin, coating and part geometry. Test adhesion, dry rub and alcohol contact separately on finished parts.',
+        features: ['Contact pattern', 'Dry rub', 'Liquid exposure'],
         painPoints: ['Scratches Off', 'Poor Weatherability']
     },
     'digital_cold': {
@@ -637,8 +637,8 @@ export const CONTENT_EN: ContentData = {
         title: 'Bottle & Glass Solutions',
         series: 'PC',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/%E5%A1%91%E6%96%99pc.png',
-        description: 'Optimized for deep draw caps. Maintains high gloss on top/side rolling and withstands filling line friction.',
-        features: ['Deep Draw', 'Friction Res', 'Boil Res'],
+        description: 'Check the cap top and sidewall separately. On glass, identify the printable coating or primer before choosing a foil and setting up a rolling trial.',
+        features: ['Part support', 'Wrap register', 'Wear after filling'],
         painPoints: ['Draw Cracks', 'Transport Wear']
     },
     'gift_pkg': {
@@ -646,8 +646,8 @@ export const CONTENT_EN: ContentData = {
         title: 'Gift Packaging Solutions',
         series: 'PLPY',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pypl%E7%A4%BC%E5%93%81.png',
-        description: 'Pigment foils offer pure color and screen-print like thickness but with higher efficiency and eco-friendly (solvent-free).',
-        features: ['Pure Color', 'Eco/Odorless', 'High Coverage'],
+        description: 'Compare metallic foil with opaque pigment colors on the same wrap. Check the assembled lid and base together under the agreed light.',
+        features: ['Solid coverage', 'Fine lettering', 'Color match'],
         painPoints: ['Ink Odor', 'Slow Drying']
     },
     'reverse_uv': {
@@ -655,8 +655,8 @@ export const CONTENT_EN: ContentData = {
         title: 'Reverse UV/Tactile Solutions',
         series: 'PJ',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/%E9%80%86%E5%90%91uv.png',
-        description: 'Reverse UV varnish is hard to stick to. PJ series uses a special formula to penetrate the varnish layer and lock onto the substrate.',
-        features: ['Penetrates UV', 'High Bond', 'Sharp Edge'],
+        description: 'Compare the gloss, matte and transition zones on the same printed sheet. A PJ trial must use your actual varnish or laminate.',
+        features: ['Surface mapping', 'Coating adhesion', 'Edge definition'],
         painPoints: ['UV Adhesion Fail', 'Bubbling']
     }
   },
@@ -1288,8 +1288,8 @@ export const CONTENT_ZH: ContentData = {
         title: '包装与手提袋专用烫金解决方案',
         series: 'PK',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/%E5%8C%85%E8%A3%85.png',
-        description: '针对纸袋折痕处易掉金粉的痛点，我们开发了高柔韧性配方。即使在反复折叠测试中，烫金层依然完整如初。',
-        features: ['耐折叠', '耐磨擦', '适合大面积实地'],
+        description: '把纸袋平张、折袋和穿绳后的样品放在一起比较，分清折线开裂和装箱接触造成的划伤。',
+        features: ['折边位置', '提绳接触', '实地覆盖'],
         painPoints: ['折痕掉粉', '手提处磨损']
     },
     'special_paper': {
@@ -1297,8 +1297,8 @@ export const CONTENT_ZH: ContentData = {
         title: '印刷特种纸烫金解决方案',
         series: 'PK',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/qdqqd_1766550933958.jpg',
-        description: '特种纸通常纹理较深，普通烫金膜难以完全覆盖。PK系列强力型具有优秀的填充能力，确保在布纹、皮纹纸上也能烫出平整光亮的图案。',
-        features: ['强填充性', '边缘锐利', '不透底'],
+        description: '用实际纹理纸试 PK 强力型，同版比较大实地和细字，检查纹谷是否露底、纸纹有没有压平。',
+        features: ['纹理覆盖', '细线边缘', '保留纸纹'],
         painPoints: ['露底', '毛边', '附着力差']
     },
     'leather': {
@@ -1306,8 +1306,8 @@ export const CONTENT_ZH: ContentData = {
         title: '皮革烫金解决方案',
         series: 'PK',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pige.png',
-        description: '专为 PU、PVC 人造革及真皮设计。耐老化性能优异，不仅初粘力强，且在长期使用中不会脱落或变色。',
-        features: ['耐揉搓', '耐老化', '低温柔韧性'],
+        description: '真皮、PU 和 PVC 都要按表面涂饰选样。用成品背衬打样，对比车缝、弯折前后的标志。',
+        features: ['皮纹与表涂', '字腔间距', '成品弯折'],
         painPoints: ['老化脱落', '弯曲开裂']
     },
     'plastic_surface': {
@@ -1315,8 +1315,8 @@ export const CONTENT_ZH: ContentData = {
         title: '塑胶产品表面烫金解决方案',
         series: 'PC',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/sujiaopc2.png',
-        description: '按树脂、表面处理和工件形状选择 PC 系列型号。注塑件和挤出管材需用量产实件，按约定方法验证附着力及耐酒精表现。',
-        features: ['百格测试', '耐指纹', '高光镜面'],
+        description: '按树脂、涂层和工件形状筛选 PC 型号。用量产实件分别检查附着、干擦和接触酒精后的表现。',
+        features: ['接触印迹', '干擦对照', '液体接触'],
         painPoints: ['一刮就掉', '耐候性差']
     },
     'digital_cold': {
@@ -1333,8 +1333,8 @@ export const CONTENT_ZH: ContentData = {
         title: '酒瓶/化妆瓶/玻璃烫印解决方案',
         series: 'PC',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/%E5%A1%91%E6%96%99pc.png',
-        description: '针对酒盖深拉伸工艺优化。在顶侧面滚烫时，不仅光泽度高，且能承受后续的罐装线摩擦。',
-        features: ['耐深冲', '耐摩擦', '耐水煮'],
+        description: '盖顶与侧壁分别试烫。玻璃瓶先确认可烫印涂层或底涂，再选箔做滚烫试样。',
+        features: ['实件承托', '周向套位', '灌装后磨损'],
         painPoints: ['拉伸破裂', '运输磨损']
     },
     'gift_pkg': {
@@ -1342,8 +1342,8 @@ export const CONTENT_ZH: ContentData = {
         title: '印刷礼品包装解决方案',
         series: 'PLPY',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/pypl%E7%A4%BC%E5%93%81.png',
-        description: '颜料箔色泽纯正，为礼品盒提供类似丝网印刷的厚重感，但效率更高，且环保无溶剂残留。',
-        features: ['色彩纯正', '环保无味', '遮盖力强'],
+        description: '同一张裱纸对比金属箔和实色颜料箔，裱盒后把天地盖放在约定光源下确认色差。',
+        features: ['实地覆盖', '细字清晰', '盖底对色'],
         painPoints: ['油墨异味', '干燥慢']
     },
     'reverse_uv': {
@@ -1351,8 +1351,8 @@ export const CONTENT_ZH: ContentData = {
         title: '逆向UV/触感膜解决方案',
         series: 'PJ',
         img: 'https://pintepic-1300269931.cos.ap-singapore.myqcloud.com/%E9%80%86%E5%90%91uv.png',
-        description: '逆向 UV 光油表面通常极难附着。PJ 系列通过特殊配方，能穿透部分光油层，牢牢锁住基材。',
-        features: ['穿透UV层', '牢固度高', '边缘清晰'],
+        description: '同张印样分亮区、哑区和交界处比较。试 PJ 系列时须使用实际量产的光油或覆膜。',
+        features: ['分区打样', '涂层附着', '边缘清晰'],
         painPoints: ['UV面烫不上', '起泡']
     }
   },

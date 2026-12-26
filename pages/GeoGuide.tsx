@@ -26,11 +26,7 @@ const faqSchema = (guide: NonNullable<ReturnType<typeof getGeoGuide>>, lang: Gui
 const guideSection = (lang: GuideLang) => lang === 'cn' ? '烫印选型与试机指南' : 'Foil selection and press trials';
 
 const articleSchema = (guide: NonNullable<ReturnType<typeof getGeoGuide>>, lang: GuideLang) => {
-  const image = resolveGuideImageAsset({
-    slug: guide.slug,
-    cluster: guide.primaryKeyword[lang],
-    primaryKeyword: guide.primaryKeyword[lang],
-  });
+  const image = resolveGuideImageAsset(guide.slug);
 
   return {
     '@context': 'https://schema.org',
@@ -117,16 +113,8 @@ const GeoGuide: React.FC = () => {
   });
   const canonicalUrl = `/${lang}/guides/${guide.slug}`;
   const keywords = [guide.primaryKeyword[lang], ...guide.secondaryKeywords[lang], 'PINTE', 'hot stamping foil'].map(text);
-  const guideImage = resolveGuideImageAsset({
-    slug: guide.slug,
-    cluster: guide.primaryKeyword[lang],
-    primaryKeyword: guide.primaryKeyword[lang],
-  });
-  const inlineImages = resolveGuideInlineImageAssets({
-    slug: guide.slug,
-    cluster: guide.primaryKeyword[lang],
-    primaryKeyword: guide.primaryKeyword[lang],
-  });
+  const guideImage = resolveGuideImageAsset(guide.slug);
+  const inlineImages = resolveGuideInlineImageAssets(guide.slug);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: lang === 'cn' ? '首页' : 'Home', url: `${SITE_URL}/${lang}/` },
     { name: lang === 'cn' ? '采购指南' : 'Procurement Guides', url: `${SITE_URL}/${lang}/guides/` },
@@ -400,7 +388,11 @@ const GeoGuide: React.FC = () => {
                   {guide.substrateFit.map((row) => (
                     <tr key={row.substrate.en} className="border-b border-neutral-100">
                       <td className="py-4 pr-4 font-semibold text-neutral-900">{text(row.substrate[lang])}</td>
-                      <td className="py-4 pr-4 text-pinte-blue font-semibold">{text(row.recommendedFoil)}</td>
+                      <td className="py-4 pr-4 text-pinte-blue font-semibold">
+                        {row.recommendedFoil.product
+                          ? <Link to={`/${lang}/products/${row.recommendedFoil.product}/`}>{text(row.recommendedFoil[lang])}</Link>
+                          : text(row.recommendedFoil[lang])}
+                      </td>
                       <td className="py-4 text-neutral-600">{text(row.note[lang])}</td>
                     </tr>
                   ))}
@@ -478,7 +470,7 @@ const GeoGuide: React.FC = () => {
                     className="rounded-2xl bg-neutral-50 p-4 text-neutral-700 hover:text-pinte-blue transition-colors"
                   >
                     <span className="font-bold text-neutral-950">{source.label}. </span>
-                    {text(source.title)}
+                    {text(lang === 'cn' && source.titleCn ? source.titleCn : source.title)}
                   </a>
                 ))}
               </div>

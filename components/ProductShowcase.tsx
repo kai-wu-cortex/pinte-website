@@ -15,7 +15,7 @@ import {
 import { Link, useNavigate } from 'react-router-dom';
 import { PinteLogo } from './PinteLogo';
 import { ProductId, ProductDetail, CatalogItem, UILabels, FoilItem } from '../types';
-import { FOIL_CATALOG } from '../data/foil_data'; // Import new data
+import { FOIL_CATALOG, foilAlt, foilColorLabel } from '../data/foil_data';
 import { useLanguage } from '../contexts/LanguageContext';
 
 // Lazy load heavy 3D component
@@ -330,9 +330,9 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
            <div className="max-w-[1600px] mx-auto px-6 py-12">
                <div className="flex justify-between items-end mb-8">
                    <div>
-                       <h2 className="text-3xl font-display font-bold">Foil Selection</h2>
+                       <h1 className="text-3xl font-display font-bold">{lang === 'cn' ? '烫金膜电子色卡' : 'Hot Stamping Foil Color Chart'}</h1>
                        <p className="text-neutral-500 text-sm mt-2">
-                           We found {filteredFoils.length} foils matching your criteria.
+                           {lang === 'cn' ? `共找到 ${filteredFoils.length} 个色号` : `We found ${filteredFoils.length} foils matching your criteria.`}
                        </p>
                    </div>
                </div>
@@ -343,7 +343,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                           key={foil.id}
                           role="button"
                           tabIndex={0}
-                          aria-label={lang === 'cn' ? `查看色卡 3D 效果：${foil.name} ${foil.code}` : `View foil 3D effect: ${foil.name} ${foil.code}`}
+                          aria-label={lang === 'cn' ? `查看色卡 3D 效果：${foilAlt(foil, lang)}` : `View in 3D: ${foilAlt(foil, lang)}`}
                           onClick={() => handleFoilClick(foil)}
                           onKeyDown={(event) => {
                             if (event.key === 'Enter' || event.key === ' ') {
@@ -360,7 +360,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                                {foil.image ? (
                                    <img
                                       src={foil.image}
-                                      alt={foil.name}
+                                      alt={foilAlt(foil, lang)}
                                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                       loading="lazy"
                                       width={300}
@@ -393,7 +393,7 @@ const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onBack, products, cat
                                <h3 className="font-bold text-neutral-900 group-hover:text-pinte-blue transition-colors">
                                    {foil.name}
                                </h3>
-                               <p className="text-xs text-neutral-400 font-mono mt-1">{foil.code}</p>
+                               <p className="text-xs text-neutral-400 font-mono mt-1">{foilColorLabel(foil, lang)}</p>
                                <div className="mt-2 flex justify-center gap-2">
                                    <span className="text-[10px] bg-neutral-100 text-neutral-500 px-2 py-0.5 rounded">
                                        {foil.series}

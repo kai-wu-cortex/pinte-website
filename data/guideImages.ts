@@ -1,5 +1,4 @@
 import type { GuideLang } from './geoGuides';
-import { GUIDE_LIBRARY_IMAGE_ASSETS } from './guideImageLibrary';
 
 export interface GuideImageAsset {
   readonly src: string;
@@ -259,209 +258,53 @@ export const GUIDE_IMAGE_ASSETS = {
   },
 } as const satisfies Record<string, GuideImageAsset>;
 
-interface GuideImageContext {
-  readonly slug?: string;
-  readonly cluster?: string;
-  readonly intent?: string;
-  readonly primaryKeyword?: string;
+// Assign by topic, not sort position: both languages and the sitemap share a cover.
+const images = GUIDE_IMAGE_ASSETS;
+const covers: Record<string, GuideImageAsset> = {
+  'hot-stamping-foil-buying-guide': images.selection,
+  'paper-box-packaging-hot-stamping-foil-guide': images.paperCartonPackaging,
+  'hot-stamping-troubleshooting': images.troubleshooting,
+  'uv-cold-foil-troubleshooting': images.labelColdFoil,
+  'hot-foil-vs-cold-foil-vs-holographic': images.processComparison,
+  'cosmetic-packaging-foil-guide': images.cosmeticPackaging,
+  'hot-stamping-foil-structure-selection-guide': images.sourceRollSizeSpecification,
+  'cosmetic-packaging-hot-stamping-troubleshooting': images.sourceCosmeticPackagingDisplay,
+  'hot-foil-vs-cold-foil-cosmetic-packaging': images.processComparison,
+  'hot-stamping-foil-substrate-compatibility-and-compliance': images.substrateCompatibility,
+  'hot-stamping-sampling-checklist': images.sampling,
+  'hot-stamping-foil-community-qa-citation-guide': images.sampling,
+  'hot-stamping-foil-buyer-questions': images.procurementSpecifications,
+  'hot-stamping-transfer-foil-product-introduction': images.sourceMetallicFoilRollLibrary,
+};
+
+export const resolveGuideImageAsset = (slug: string): GuideImageAsset =>
+  covers[slug] ?? images.selection;
+
+function supportingImages(slug: string) {
+  if (/logistics|moq|roll-width|foil-web-tension|batch|procurement|buyer-questions/.test(slug)) {
+    return [images.procurementSpecifications, images.sourceRollSizeSpecification, images.sourceShippingPackagingRolls, images.sourceMetallicFoilRollLibrary];
+  }
+  if (/glass-container|cosmetic|\babs\b/.test(slug)) {
+    return [images.cosmeticPackaging, images.substrateCompatibility, images.troubleshooting, images.sourceCosmeticPackagingDisplay];
+  }
+  if (/leather/.test(slug)) {
+    return [images.sourceMultiApplicationPackagingSamples, images.substrateCompatibility, images.sampling, images.troubleshooting];
+  }
+  if (/wine-|gift-|paper-box|paperboard|carton-board|emboss|textured-paper/.test(slug)) {
+    return [images.paperCartonPackaging, images.sourceGoldFloralPaperSample, images.sourceGiftPackagingSamples, images.sourcePremiumPackagingSamples];
+  }
+  if (/label|narrow-web|cold-foil-troubleshooting|cold-foil-transfer/.test(slug)) {
+    return [images.labelColdFoil, images.troubleshooting, images.sourceHolographicLabelPrintSample, images.substrateCompatibility];
+  }
+  if (/hot-foil-vs|holographic|digital-|toner-/.test(slug)) {
+    return [images.processComparison, images.labelColdFoil, images.sourceHolographicLabelPrintSample, images.sampling];
+  }
+  if (/troubleshooting|sampling|compatibility|qa-/.test(slug)) {
+    return [images.troubleshooting, images.sampling, images.substrateCompatibility, images.sourceGoldFloralPaperSample];
+  }
+  return [images.selection, images.sourceMetallicFoilRollLibrary, images.substrateCompatibility, images.procurementSpecifications];
 }
 
-const stableImageIndex = (seed: string, offset = 0): number => {
-  if (!GUIDE_LIBRARY_IMAGE_ASSETS.length) return 0;
-
-  let hash = 2166136261;
-  for (let index = 0; index < seed.length; index += 1) {
-    hash ^= seed.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-
-  return (Math.abs(hash) + offset) % GUIDE_LIBRARY_IMAGE_ASSETS.length;
-};
-
-export const resolveGuideLibraryImageAsset = (seed: string, offset = 0): GuideImageAsset => {
-  if (!GUIDE_LIBRARY_IMAGE_ASSETS.length) return GUIDE_IMAGE_ASSETS.selection;
-  return GUIDE_LIBRARY_IMAGE_ASSETS[stableImageIndex(seed, offset)] ?? GUIDE_IMAGE_ASSETS.selection;
-};
-
-export const resolveGuideImageAsset = ({
-  slug = '',
-  cluster = '',
-  intent = '',
-  primaryKeyword = '',
-}: GuideImageContext): GuideImageAsset => {
-  const haystack = `${slug} ${cluster} ${intent} ${primaryKeyword}`.toLowerCase();
-
-  if (slug === 'uv-cold-foil-troubleshooting') return GUIDE_IMAGE_ASSETS.labelColdFoil;
-  if (slug === 'hot-stamping-troubleshooting') return GUIDE_IMAGE_ASSETS.troubleshooting;
-  if (slug === 'hot-stamping-foil-community-qa-citation-guide') return GUIDE_IMAGE_ASSETS.sampling;
-  if (slug || primaryKeyword) {
-    return resolveGuideLibraryImageAsset(haystack);
-  }
-
-  if (haystack.includes('troubleshooting')
-    || haystack.includes('defect')
-    || haystack.includes('failure')
-    || haystack.includes('peel')
-    || haystack.includes('adhesion')
-    || haystack.includes('blur')
-    || haystack.includes('register')
-    || haystack.includes('scratch')
-    || haystack.includes('rub')
-    || haystack.includes('掉')
-    || haystack.includes('故障')
-    || haystack.includes('偏移')
-    || haystack.includes('不牢')) {
-    return GUIDE_IMAGE_ASSETS.troubleshooting;
-  }
-
-  if (haystack.includes('sampling')
-    || haystack.includes('checklist')
-    || haystack.includes('parameter')
-    || haystack.includes('temperature')
-    || haystack.includes('pressure')
-    || haystack.includes('dwell')
-    || haystack.includes('speed')
-    || haystack.includes('nip')
-    || haystack.includes('test')
-    || haystack.includes('打样')
-    || haystack.includes('测试')
-    || haystack.includes('参数')
-    || haystack.includes('温度')
-    || haystack.includes('压力')) {
-    return GUIDE_IMAGE_ASSETS.sampling;
-  }
-
-  return GUIDE_IMAGE_ASSETS.selection;
-};
-
-export const resolveGuideInlineImageAssets = (context: GuideImageContext): readonly GuideImageAsset[] => {
-  const {
-    slug = '',
-    cluster = '',
-    intent = '',
-    primaryKeyword = '',
-  } = context;
-  const haystack = `${slug} ${cluster} ${intent} ${primaryKeyword}`.toLowerCase();
-
-  if (haystack.includes('cosmetic') || haystack.includes('化妆')) {
-    return [
-      resolveGuideLibraryImageAsset(haystack, 1),
-      GUIDE_IMAGE_ASSETS.sourceCosmeticPackagingDisplay,
-      resolveGuideLibraryImageAsset(haystack, 2),
-    ];
-  }
-
-  if (haystack.includes('paper-carton-packaging')
-    || haystack.includes('folding-carton')
-    || haystack.includes('paper-box')
-    || haystack.includes('carton')
-    || haystack.includes('paperboard')
-    || haystack.includes('paper label')
-    || haystack.includes('纸')
-    || haystack.includes('纸盒')) {
-    return [
-      resolveGuideLibraryImageAsset(haystack, 1),
-      GUIDE_IMAGE_ASSETS.sourcePremiumPackagingSamples,
-      resolveGuideLibraryImageAsset(haystack, 2),
-    ];
-  }
-
-  if (haystack.includes('label')
-    || haystack.includes('narrow-web')
-    || haystack.includes('cold-foil')
-    || haystack.includes('cold foil')
-    || haystack.includes('标签')
-    || haystack.includes('冷烫')) {
-    return [
-      resolveGuideLibraryImageAsset(haystack, 1),
-      GUIDE_IMAGE_ASSETS.sourceHolographicLabelPrintSample,
-      resolveGuideLibraryImageAsset(haystack, 2),
-    ];
-  }
-
-  if (haystack.includes('process-comparison')
-    || haystack.includes(' vs ')
-    || haystack.includes('-vs-')
-    || haystack.includes('comparison')
-    || haystack.includes('对比')) {
-    return [
-      resolveGuideLibraryImageAsset(haystack, 1),
-      GUIDE_IMAGE_ASSETS.processComparison,
-      resolveGuideLibraryImageAsset(haystack, 2),
-    ];
-  }
-
-  if (haystack.includes('procurement')
-    || haystack.includes('specification')
-    || haystack.includes('lead-time')
-    || haystack.includes('moq')
-    || haystack.includes('roll-width')
-    || haystack.includes('winding')
-    || haystack.includes('采购')
-    || haystack.includes('规格')
-    || haystack.includes('起订')
-    || haystack.includes('交期')) {
-    return [
-      resolveGuideLibraryImageAsset(haystack, 1),
-      GUIDE_IMAGE_ASSETS.sourceRollSizeSpecification,
-      resolveGuideLibraryImageAsset(haystack, 2),
-    ];
-  }
-
-  if (haystack.includes('plastic')
-    || haystack.includes('leather')
-    || haystack.includes('substrate')
-    || haystack.includes('compatibility')
-    || haystack.includes('holographic')
-    || haystack.includes('security')
-    || haystack.includes('塑料')
-    || haystack.includes('皮革')
-    || haystack.includes('底材')
-    || haystack.includes('镭射')
-    || haystack.includes('防伪')) {
-    return [
-      resolveGuideLibraryImageAsset(haystack, 1),
-      GUIDE_IMAGE_ASSETS.sourceMultiApplicationPackagingSamples,
-      resolveGuideLibraryImageAsset(haystack, 2),
-    ];
-  }
-
-  if (haystack.includes('troubleshooting')
-    || haystack.includes('defect')
-    || haystack.includes('failure')
-    || haystack.includes('adhesion')
-    || haystack.includes('scratch')
-    || haystack.includes('rub')
-    || haystack.includes('故障')
-    || haystack.includes('掉')
-    || haystack.includes('不牢')) {
-    return [
-      resolveGuideLibraryImageAsset(haystack, 1),
-      GUIDE_IMAGE_ASSETS.troubleshooting,
-      resolveGuideLibraryImageAsset(haystack, 2),
-    ];
-  }
-
-  if (haystack.includes('parameter')
-    || haystack.includes('testing')
-    || haystack.includes('sampling')
-    || haystack.includes('checklist')
-    || haystack.includes('temperature')
-    || haystack.includes('pressure')
-    || haystack.includes('speed')
-    || haystack.includes('参数')
-    || haystack.includes('测试')
-    || haystack.includes('打样')) {
-    return [
-      resolveGuideLibraryImageAsset(haystack, 1),
-      GUIDE_IMAGE_ASSETS.sampling,
-      resolveGuideLibraryImageAsset(haystack, 2),
-    ];
-  }
-
-  return [
-    resolveGuideLibraryImageAsset(haystack, 1),
-    GUIDE_IMAGE_ASSETS.sourceMetallicFoilRollLibrary,
-    resolveGuideLibraryImageAsset(haystack, 2),
-  ];
-};
+export function resolveGuideInlineImageAssets(slug: string, cover = resolveGuideImageAsset(slug).src) {
+  return supportingImages(slug).filter(image => image.src !== cover).slice(0, 3);
+}

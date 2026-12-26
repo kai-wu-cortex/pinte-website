@@ -5,146 +5,38 @@ slug: why-color-gloss-optical-effect-variation-happens-film-label-facestock-narr
 status: published
 cluster: troubleshooting
 intent: troubleshooting
-title: >-
-  Color, gloss, or optical-effect variation on Corona or plasma treatment Film label facestock:
-  troubleshooting guide
-description: >-
-  Covers Film label facestock Narrow-web cold foil transfer projects, including Corona or plasma
-  treatment, Color, gloss, or optical-effect variation, sampling tests, supplier RFQ, and production
-  acceptance.
-primary_keyword: >-
-  color, gloss, or optical-effect variation on corona or plasma treatment film label facestock:
-  troubleshooting guide
-secondary_keywords:
-  - Troubleshooting
-  - Color Gloss Variation
-  - Repeat Run Stability
-related_products:
-  - DIGITAL
-related_guides:
-  - hot-stamping-troubleshooting
-  - hot-stamping-sampling-checklist
+title: "Cold Foil Looks Dull: Is It the Silver, Ink or Varnish?"
+description: "Use adjacent bare silver, overprint and varnish patches to track a change in gloss without confusing reflection angle with a foil batch issue."
+primary_keyword: "Cold foil gloss variation"
+related_products: ["DIGITAL"]
+related_guides: ["uv-cold-foil-troubleshooting","hot-stamping-foil-substrate-compatibility-and-compliance"]
 author: PINTE Technical Team
 reviewer: PINTE Application Engineer
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-038.avif
-hero_alt: Film label facestock Narrow-web cold foil transfer hot stamping foil application reference
-answer: >-
-  For Film label facestock, foil selection should match Corona or plasma treatment, Narrow-web cold
-  foil transfer, Color, gloss, or optical-effect variation, artwork detail, and finished-package
-  durability. Final settings require sampling on the actual substrate, machine, artwork/design, and
-  speed before bulk production.
+date_modified: '2026-12-26'
+hero_image: /images/guides/source/hot-stamping-foil-cosmetic-packaging-display-1200x675.webp
+hero_alt: "Colour and foil samples on cartons and cosmetic packs"
+answer: "Compare the same highlight at the same angle. For a transparent film, use the same backing too. Otherwise a perfectly good metallic label can look darker simply because someone moved it."
 faqs:
-  - question: Can Film label facestock foil be ordered by color name only?
-    answer: >-
-      No. Color is only the visual target; foil choice also depends on Corona or plasma treatment,
-      Narrow-web cold foil transfer, artwork detail, press speed, and durability testing.
-  - question: What condition is most often missed during sampling?
-    answer: >-
-      Real surface condition and production speed are often missed. Final settings must be confirmed
-      on the actual substrate, machine, artwork/design, and speed.
-  - question: How can the RFQ get a more useful supplier answer?
-    answer: >-
-      State substrate, surface treatment, process route, target finish, artwork challenge, test
-      requirement, roll specification, and quantity; ask the supplier to return a foil family and
-      test recommendation.
+  - question: "Can purchasing approve from a phone photo?"
+    answer: "Use the photo to locate the patch. Approve against physical references under agreed conditions, especially for directional effects."
 sources:
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
-  - label: LEONHARD KURZ
-    title: KURZ Cold Transfer | Fast & Brilliant Finishing
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-graphics.com/en/cold-transfer/'
-    summary: >-
-      Official overview of sheet-fed and web-fed cold transfer, application types, design
-      capabilities, and label substrates. It supports process taxonomy, not PINTE grade
-      compatibility.
-  - label: UNIVACCO Technology Inc.
-    title: Hot Stamping Foil | Univacco High-Quality Metallic Foil Supplier
-    publisher: UNIVACCO Technology Inc.
-    url: 'https://www.univacco.com/hot-stamping-foil.htm'
-    summary: >-
-      Official hot-stamping overview listing heat-and-pressure transfer, machine categories, and
-      substrate categories. It demonstrates why substrate-specific grades exist but does not
-      validate a PINTE series.
-  - label: UNIVACCO Technology Inc.
-    title: Metallic Narrow-web Cold Foil
-    publisher: UNIVACCO Technology Inc.
-    url: 'https://www.univacco.com/narrow-web-cold-foil.htm'
-    summary: >-
-      Official description of narrow-web cold transfer for label and packaging presses, including
-      adhesive, treatment, anilox coat weight, nip, and process-adjustment factors.
+  - label: "Coatings"
+    title: "UV LED varnish on cold foil"
+    url: "https://doi.org/10.3390/coatings14050604"
+  - label: "UNIVACCO"
+    title: "Narrow-web cold foil process notes"
+    url: "https://www.univacco.com/narrow-web-cold-foil.htm"
 ---
-## Core decision
 
-This guide is for Film label facestock foil projects in the packaging application, with attention to Corona or plasma treatment, Narrow-web cold foil transfer, and Color, gloss, or optical-effect variation. Do not brief the supplier with only “bright gold,” “matte gold,” or “holographic.” The useful brief connects substrate construction, surface treatment, artwork difficulty, machine route, and finished-package testing. Final settings require sampling on the actual substrate, machine, artwork/design, and speed before bulk production.
+## Leave three witness patches
 
-## Specific scope
+In the trim, reserve a plain silver patch, silver with the production ink and the complete stack with varnish. Place the approved sample beside each one under the agreed lighting. Mark the machine direction so neither sample is inadvertently turned around.
 
-The practical buyer question is: How should a converter diagnose color, gloss, or optical-effect variation on film label facestock under Corona or plasma treatment / Narrow-web cold foil transfer / Paper and film label cold transfer / Color, gloss, or optical-effect variation?
+## Find the first dull patch
 
-The substrate is Film label facestock, the surface is Corona or plasma treatment, the process is Narrow-web cold foil transfer, and the application is the real packaging application. Failure symptom: Color, gloss, or optical-effect variation.
+When bare silver still matches, changing foil is a poor first experiment. Compare ink deposit if colour printing changes the highlight, or varnish coverage and cure if the difference appears only after finishing. Retain a sample from before rewinding to check for later scuffing.
 
-The scope is: Diagnoses Color, gloss, or optical-effect variation for a defined substrate, surface, and process instead of splitting the same user problem by test method. Useful working terms include Troubleshooting, Color Gloss Variation, Repeat Run Stability. Reference context includes Inx Hot Cold Foil Guide, Kurz Cold Transfer, Univacco Hot Stamping Foil, Univacco Narrow Web Cold Foil, Labels Labeling Hot Foiling Process. These details help buyers, designers, press operators, and quality teams discuss the same production risk; they do not replace job-specific sampling.
+Final settings require a trial with the actual substrate, production press, approved artwork and target speed. [UV cold foil trial record (PDF)](/resources/uv-cold-foil-trial-en.pdf)
 
-## Application context and risk
-
-- Typical substrate: Film label facestock
-- Surface condition: Corona or plasma treatment
-- Process route: Narrow-web cold foil transfer
-- Application: the packaging application
-- Main concern: Color, gloss, or optical-effect variation
-- Related PINTE direction: Digital and cold transfer foil for labels and short-run embellishment
-
-If the same package includes large solid areas, fine lines, small type, embossing, or post-lamination handling, include those areas in the same trial. A small test on blank stock may not represent adhesion, edge definition, rub resistance, or optical consistency on the finished package.
-
-## Substrate-specific notes
-
-Film label facestock is roll-fed, so risk concentrates in web tension, liner stability, surface treatment, UV adhesive, and high-speed registration. Unlike carton sheets, it must stay consistent through continuous converting.
-
-Label projects should also consider bending after application, bottle squeeze, refrigeration, humidity, and shipping abrasion. Keep both an un-applied roll sample and a sample applied to the real container.
-
-## Surface and process notes
-
-Corona or plasma treatment should be treated as a time-sensitive surface condition. If label film has aged or been contaminated, cold-foil adhesive wetting can change, so surface wetting should be rechecked before scale-up.
-
-Narrow-web cold foil concentrates risk in web tension, adhesive volume, nip pressure, UV curing, and registration. It suits label converting, but it is sensitive to roll consistency and inline control.
-
-## Foil selection and sampling workflow
-
-1. Confirm that the substrate sample matches production, including coating, lamination, varnish, ink, and surface contamination risk.
-2. Confirm the Narrow-web cold foil transfer route and record temperature, pressure, dwell time, speed, web tension, or UV curing conditions as applicable.
-3. Test the difficult area from the real artwork and watch for Color, gloss, or optical-effect variation, edge cleanliness, registration, gloss, and coverage stability.
-4. Change only one variable per trial and mark the sample with foil family, roll reference, machine route, and settings.
-5. Keep separate visual, durability-tested, and retained production samples so repeat orders can be judged against evidence instead of memory.
-
-## Acceptance checks
-
-- Production-representative substrate, machine, artwork, and speed trial
-- Repeat-run and batch stability check
-- Supplier grade selection notes and recorded pass/fail criteria
-
-Define the pass condition before testing. For example, decide whether slight edge residue is allowed after tape pull, how many rub cycles are required, and whether alcohol wiping reflects the final use case. A test without pass criteria is weak for supplier comparison and weak for batch follow-up.
-
-## Common mistakes
-
-- Choosing by color name while ignoring how Corona or plasma treatment and Narrow-web cold foil transfer affect adhesive and release behavior.
-- Replacing the finished package with a lab coupon, then discovering Color, gloss, or optical-effect variation during production.
-- Changing several variables at once, which hides whether the problem came from temperature, pressure, speed, substrate, or foil grade.
-- Failing to keep approved samples and roll labels, making repeat-order color and gloss comparison subjective.
-
-## How to use the sources
-
-- INX International Ink Co.: Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques, used for process limits, test-method context, or foil grade-selection principles.
-- LEONHARD KURZ: KURZ Cold Transfer | Fast & Brilliant Finishing, used for process limits, test-method context, or foil grade-selection principles.
-- UNIVACCO Technology Inc.: Hot Stamping Foil | Univacco High-Quality Metallic Foil Supplier, used for process limits, test-method context, or foil grade-selection principles.
-
-These references are useful for process principles and test boundaries, but they do not replace production sampling. Final purchasing decisions should be based on the actual substrate, machine, artwork, speed, and customer acceptance requirements.
+Related check: [Why Does Holographic Cold Foil Change on a New PP Reel?](/en/guides/foil-grade-selection-continuous-holographic-pattern-polypropylene-pp-corona-plasma-tre-0o2l26t/)

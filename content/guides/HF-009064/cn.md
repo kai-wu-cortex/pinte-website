@@ -5,126 +5,38 @@ slug: why-foil-flaking-dusting-edge-debris-happens-laminated-paper-paperboard-fl
 status: published
 cluster: troubleshooting
 intent: troubleshooting
-title: 覆膜纸板防刮涂层或保护膜表面掉粉、碎金或边缘碎屑排查指南
-description: 围绕覆膜纸板平压平热烫项目，说明防刮涂层或保护膜表面、掉粉、碎金或边缘碎屑、打样测试、供应商询价和量产验收。
-primary_keyword: 覆膜纸板防刮涂层或保护膜表面掉粉、碎金或边缘碎屑排查指南
-secondary_keywords:
-  - Troubleshooting
-  - Foil Flaking Dusting
-  - Tape Adhesion Job Specific
-  - Dry Rub Abrasion
-  - Fold Crease Durability
-related_products:
-  - PK
-related_guides:
-  - hot-stamping-troubleshooting
-  - hot-stamping-sampling-checklist
+title: "抗刮膜纸盒烫金掉粉，烫完就有还是模切后才有？"
+description: "分开检查烫印后、堆叠后和模切后的金属边缘，区分抗刮膜表面转移不净和后道加工带来的碎屑。"
+primary_keyword: "抗刮膜烫金掉粉"
+related_products: ["PK"]
+related_guides: ["hot-stamping-troubleshooting","hot-stamping-sampling-checklist"]
 author: PINTE 技术团队
 reviewer: PINTE 应用工程师
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-047.avif
-hero_alt: 覆膜纸板平压平热烫烫金膜应用参考图
-answer: 覆膜纸板项目不能只按颜色选膜，应同时确认防刮涂层或保护膜表面、平压平热烫、掉粉、碎金或边缘碎屑、图稿细节和成品耐性。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/hot-stamping-foil-paper-carton-packaging-1200x675.webp
+hero_alt: "折叠纸盒与硬盒上的金属边框和标志"
+answer: "抗刮说的是覆膜表面，不能说明后来烫上去的图案一定牢。刚烫完就单独留一张，不让堆叠摩擦改变原来的边缘。"
 faqs:
-  - question: 覆膜纸板项目能不能直接按颜色下单？
-    answer: 不建议。颜色只是外观目标，真正决定膜材的是防刮涂层或保护膜表面、平压平热烫、图稿细节、机台速度和成品耐性测试。
-  - question: 打样时最容易漏掉什么条件？
-    answer: 最容易漏掉真实表面状态和生产速度。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
-  - question: 询价时怎样让供应商回复更准确？
-    answer: 把底材、表面处理、工艺路线、目标效果、图稿难点、测试要求、卷料规格和数量写清楚，并要求供应商给出膜系和测试建议。
+  - question: "升温就能止住掉粉吗？"
+    answer: "模切产生的碎屑不能靠升温解决。先在未切张上确认转移问题，再决定要不要调温。"
 sources:
-  - label: ASTM International
-    title: ASTM D3359-23 Standard Test Methods for Rating Adhesion by Tape Test
-    publisher: ASTM International
-    url: 'https://store.astm.org/d3359-23.html'
-    summary: >-
-      Official scope, significance, and limitations for tape-test ratings of relatively ductile
-      coatings, developed for metallic substrates. The page explicitly notes limitations for
-      non-metallic substrates, tape selection, and operator technique.
-  - label: ASTM International
-    title: >-
-      ASTM D5264-98(2019) Standard Practice for Abrasion Resistance of Printed Materials by the
-      Sutherland Rub Tester
-    publisher: ASTM International
-    url: 'https://store.astm.org/d5264-98r19.html'
-    summary: >-
-      Official active practice for comparative laboratory abrasion testing of flat printed materials
-      including labels and folding cartons. It supports method selection, not an unqualified
-      durability guarantee.
-  - label: Foil & Specialty Effects Association
-    title: 'FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet'
-    publisher: Foil & Specialty Effects Association
-    url: >-
-      https://fsea.com/uncategorized/2020/fsea-and-paperspecs-release-print-decorating-reference-for-designers-foil-cheat-sheet/
-    summary: >-
-      Association overview confirming distinct hot foil, cold foil, toner digital foil, varnish
-      digital foil, and foil-substrate categories for designer process comparison.
-  - label: LEONHARD KURZ
-    title: Decoration Processes
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-world.com/en/solutions/decoration-processes/'
-    summary: >-
-      Official overview of hot stamping and related decoration processes for plastic surfaces,
-      including partial and full-surface decoration and complex geometries. It does not identify
-      PINTE grades or validate every resin.
+  - label: "PostPress"
+    title: "纸张与涂层加工难题"
+    url: "https://postpressmag.com/articles/2021/working-through-challenges-with-todays-paper-stocks-and-coatings/"
+  - label: "KURZ"
+    title: "热烫工艺与应用"
+    url: "https://www.kurz-graphics.com/en/hot-stamping/faq-hot-stamping/"
 ---
-## 核心判断
 
-这篇指南面向包装应用中的覆膜纸板烫金膜项目，重点判断防刮涂层或保护膜表面、平压平热烫和掉粉、碎金或边缘碎屑之间的关系。采购时不能只说“亮金”“哑金”或“镭射”，而要把底材结构、表面处理、图稿难度、设备路线和成品测试一起交给供应商判断。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+## 看碎屑从哪条边来
 
-## 本文具体解决的问题
+把废箔和图案轮廓对起来看。刚出机时版边已有毛刺，先看离型和校机。首张轮廓干净、下一张背面却粘了金属点，查堆纸和搬运时两面是否相蹭。
 
-实际读者通常会问：覆膜纸板出现掉粉、碎金或边缘碎屑时应如何排查（适用条件：耐刮膜或耐刮涂层 / 平压平热烫 / 覆膜纸板热烫 / 掉粉、碎金或边缘碎屑）？
+## 沿模切刀线再查
 
-底材是覆膜纸板，表面是防刮涂层或保护膜表面，工艺是平压平热烫，应用是实际包装应用。故障表现是掉粉、碎金或边缘碎屑。
+比较靠刀线的边框和版面内部同宽边框。只有刀口侧掉屑，先用白样试着把烫位内收一点。再看碎片上除了金属层，是否连透明膜也被带起。
 
-这篇文章的边界是：Diagnoses Foil flaking, dusting, or edge debris for a defined substrate, surface, and process instead of splitting the same user problem by test method. 相关判断词包括 Troubleshooting、Foil Flaking Dusting、Tape Adhesion Job Specific、Dry Rub Abrasion、Fold Crease Durability。参考资料方向包括 Astm D3359 23 Tape Test、Astm D5264 98r19 Abrasion、Fsea Foil Cheat Sheet、Kurz Decoration Processes、Kurz Hot Stamping。这些信息用于帮助采购、设计、机长和质检用同一套语言讨论问题，不用于替代真实订单打样。
+最终参数需在实际基材、量产设备、正式图稿和目标速度下打样确认。 [热烫试样记录表（PDF）](/resources/hot-stamping-trial-cn.pdf)
 
-## 适用场景与主要风险
-
-- 典型底材：覆膜纸板
-- 表面条件：防刮涂层或保护膜表面
-- 工艺路线：平压平热烫
-- 应用场景：包装应用
-- 核心关注：掉粉、碎金或边缘碎屑
-- 推荐产品方向：PK 系列纸张、纸盒、皮革及通用包装热烫膜
-
-如果同一个包装同时包含大面积实地、细线、小文字、压凸或覆膜后加工，应把这些区域都放进同一轮测试。只在空白底材上做小样，通常无法代表最终包装上的附着、边缘清晰度和耐磨表现。
-
-## 表面和工艺提示
-
-平压平热烫主要看压力均匀、版温、停留时间和垫版。适合纸张和纸盒，但细线、大面积实地和覆膜表面需要分别确认。
-
-## 选膜和打样步骤
-
-1. 先确认底材样品是否与量产一致，包括涂层、覆膜、光油、油墨和表面污染情况。
-2. 再确认平压平热烫的机台条件，记录温度、压力、停留时间、速度、张力或 UV 固化条件。
-3. 用最终图稿中的困难区域打样，重点观察掉粉、碎金或边缘碎屑是否出现，以及边缘、套准、光泽和覆盖是否稳定。
-4. 每一轮打样只改变一个变量，并在样品背面或记录表中写清膜系、卷号、机台和参数。
-5. 把外观确认样、耐性测试样和量产留样分开保存，复购时用样品和卷标沟通，而不是只用颜色名称沟通。
-
-## 验收测试建议
-
-- 使用接近量产的底材、机台、图稿和速度做打样
-- 按订单条件做胶带拉脱或附着检查
-- 做干擦或耐磨对比测试
-- Fold or crease durability
-- 记录供应商选型建议和明确的通过/失败标准
-
-验收时应先定义“通过”标准。例如胶带测试后是否允许边缘轻微残留，耐磨测试做多少次，酒精擦拭是否用于最终使用场景。没有标准的测试结果很难用于供应商比较，也很难追溯后续批次差异。
-
-## 常见误区
-
-- 只按颜色名称选膜，忽略了防刮涂层或保护膜表面和平压平热烫对胶层和离型的影响。
-- 用实验室小片代替真实成品，导致量产后才发现掉粉、碎金或边缘碎屑。
-- 多个变量同时调整，无法判断问题来自温度、压力、速度、底材还是膜材。
-- 没有保留确认样和卷标，复购时只能凭印象比较颜色和光泽。
-
-## 资料参考方式
-
-- ASTM International：ASTM D3359-23 Standard Test Methods for Rating Adhesion by Tape Test，用于理解工艺边界、测试方法或膜材等级选择原则。
-- ASTM International：ASTM D5264-98(2019) Standard Practice for Abrasion Resistance of Printed Materials by the Sutherland Rub Tester，用于理解工艺边界、测试方法或膜材等级选择原则。
-- Foil & Specialty Effects Association：FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet，用于理解工艺边界、测试方法或膜材等级选择原则。
-
-这些资料适合用来理解工艺原则和测试边界，但不能替代真实订单打样。最终采购决定应以实际底材、机台、图稿、速度和客户验收要求为准。
+接着核对：[OPP 与 PET 覆膜纸盒烫镭射，为什么不能只看膜名？](/cn/guides/foil-grade-selection-continuous-holographic-pattern-folding-carton-board-opp-pet-lamin-1cbqwdp/)

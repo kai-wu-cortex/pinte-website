@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
-import { getGeneratedGuide, loadGeneratedGuide } from '../data/guideContent';
+import { getGeneratedGuide, getPublishedGuideSummaries, loadGeneratedGuide } from '../data/guideContent';
 import type { GuideLang } from '../data/geoGuides';
 import GeoGuide from './GeoGuide';
 import LongFormGuide from './LongFormGuide';
@@ -15,7 +15,7 @@ function articleComponent(slug: string, lang: GuideLang) {
   if (!Article) {
     Article = React.lazy<React.FC>(async () => {
       const { default: guide } = await loadGeneratedGuide(slug, lang);
-      return { default: () => <LongFormGuide guide={guide} lang={lang} /> };
+      return { default: () => <LongFormGuide guide={guide} lang={lang} summaries={getPublishedGuideSummaries(lang)} /> };
     });
     articles.set(key, Article);
   }

@@ -5,150 +5,38 @@ slug: why-register-shift-hologram-placement-error-happens-film-label-facestock-n
 status: published
 cluster: troubleshooting
 intent: troubleshooting
-title: >-
-  Register shift or hologram placement error on Primer or adhesion-promoting coating Film label
-  facestock: troubleshooting guide
-description: >-
-  Covers Film label facestock Narrow-web cold foil transfer projects, including Primer or
-  adhesion-promoting coating, Register shift or hologram placement error, sampling tests, supplier
-  RFQ, and production acceptance.
-primary_keyword: >-
-  register shift or hologram placement error on primer or adhesion-promoting coating film label
-  facestock: troubleshooting guide
-secondary_keywords:
-  - Troubleshooting
-  - Register Shift
-  - Repeat Run Stability
-related_products:
-  - DIGITAL
-related_guides:
-  - hot-stamping-troubleshooting
-  - hot-stamping-sampling-checklist
+title: "A Missing Foil Edge Can Look Like a Primer Register Error"
+description: "Compare primer, adhesive and metal against one reference. A missing edge with no gain on the opposite side can imitate shifted artwork."
+primary_keyword: "Primer edge mismatch"
+related_products: ["DIGITAL"]
+related_guides: ["uv-cold-foil-troubleshooting","hot-stamping-foil-substrate-compatibility-and-compliance"]
 author: PINTE Technical Team
 reviewer: PINTE Application Engineer
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-043.avif
-hero_alt: Film label facestock Narrow-web cold foil transfer hot stamping foil application reference
-answer: >-
-  For Film label facestock, foil selection should match Primer or adhesion-promoting coating,
-  Narrow-web cold foil transfer, Register shift or hologram placement error, artwork detail, and
-  finished-package durability. Final settings require sampling on the actual substrate, machine,
-  artwork/design, and speed before bulk production.
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/hot-stamping-foil-substrate-compatibility-1200x675.webp
+hero_alt: "Paper, film and moulded samples prepared for foil comparison"
+answer: "A displaced print generally gains on one side as it loses on the other. When just one side of a foil border vanishes on spot-primed film, compare the primer footprint with the intended foil area."
 faqs:
-  - question: Can Film label facestock foil be ordered by color name only?
-    answer: >-
-      No. Color is only the visual target; foil choice also depends on Primer or adhesion-promoting
-      coating, Narrow-web cold foil transfer, artwork detail, press speed, and durability testing.
-  - question: What condition is most often missed during sampling?
-    answer: >-
-      Real surface condition and production speed are often missed. Final settings must be confirmed
-      on the actual substrate, machine, artwork/design, and speed.
-  - question: How can the RFQ get a more useful supplier answer?
-    answer: >-
-      State substrate, surface treatment, process route, target finish, artwork challenge, test
-      requirement, roll specification, and quantity; ask the supplier to return a foil family and
-      test recommendation.
+  - question: "Can I apply this to a flood primer?"
+    answer: "A continuous flood coat has no local motif to register. Check coat skips, edge bands and the actual coated side first."
 sources:
-  - label: BOBST
-    title: >-
-      BOBST combines a new benchmark hologram application system with connected tools to achieve
-      maximum quality and efficiency
-    publisher: BOBST
-    url: >-
-      https://media.bobst.com/en/news/detail/article/1692017402-bobst-combines-a-new-benchmark-hologram-application-system-with-connected-tools-to-achieve-maximum-quality-and-efficiency/
-    summary: >-
-      Official equipment release describing a hot-foil press configured for hologram application,
-      including dwell, platen temperature, pressure, register, and foil-use considerations. Claims
-      are machine-specific.
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
-  - label: LEONHARD KURZ
-    title: KURZ Cold Transfer | Fast & Brilliant Finishing
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-graphics.com/en/cold-transfer/'
-    summary: >-
-      Official overview of sheet-fed and web-fed cold transfer, application types, design
-      capabilities, and label substrates. It supports process taxonomy, not PINTE grade
-      compatibility.
-  - label: UNIVACCO Technology Inc.
-    title: Hot Stamping Foil | Univacco High-Quality Metallic Foil Supplier
-    publisher: UNIVACCO Technology Inc.
-    url: 'https://www.univacco.com/hot-stamping-foil.htm'
-    summary: >-
-      Official hot-stamping overview listing heat-and-pressure transfer, machine categories, and
-      substrate categories. It demonstrates why substrate-specific grades exist but does not
-      validate a PINTE series.
+  - label: "UNIVACCO"
+    title: "Narrow-web cold foil process notes"
+    url: "https://www.univacco.com/narrow-web-cold-foil.htm"
+  - label: "K Laser Technology"
+    title: "Flexo cold foil troubleshooting"
+    url: "https://coldfoil.com/2026/04/13/cold-foil-troubleshooting-for-flexo-printers/"
 ---
-## Core decision
 
-This guide is for Film label facestock foil projects in the packaging application, with attention to Primer or adhesion-promoting coating, Narrow-web cold foil transfer, and Register shift or hologram placement error. Do not brief the supplier with only “bright gold,” “matte gold,” or “holographic.” The useful brief connects substrate construction, surface treatment, artwork difficulty, machine route, and finished-package testing. Final settings require sampling on the actual substrate, machine, artwork/design, and speed before bulk production.
+## Locate the clear layer
 
-## Specific scope
+Ask the converter for a proof or inspection image of the primer made by its approved inspection method. Register it to a print mark alongside the adhesive proof. Record the smallest overlap at corners and curves, not just along the straight side.
 
-The practical buyer question is: How should a converter diagnose register shift or hologram placement error on film label facestock under Primer or adhesion-promoting coating / Narrow-web cold foil transfer / Paper and film label cold transfer / Register shift or hologram placement error?
+## Test the overlap without moving the logo
 
-The substrate is Film label facestock, the surface is Primer or adhesion-promoting coating, the process is Narrow-web cold foil transfer, and the application is the real packaging application. Failure symptom: Register shift or hologram placement error.
+If permitted, compare a test patch with wider primer coverage to the original at the same adhesive position. Recovery limited to the wider patch points to coverage. If both versions still fail in the same lane, inspect contact and coating uniformity there.
 
-The scope is: Diagnoses Register shift or hologram placement error for a defined substrate, surface, and process instead of splitting the same user problem by test method. Useful working terms include Troubleshooting, Register Shift, Repeat Run Stability. Reference context includes Bobst Novafoil 106 Hologram, Inx Hot Cold Foil Guide, Kurz Cold Transfer, Univacco Hot Stamping Foil, Univacco Narrow Web Cold Foil. These details help buyers, designers, press operators, and quality teams discuss the same production risk; they do not replace job-specific sampling.
+Final settings require a trial with the actual substrate, production press, approved artwork and target speed. [UV cold foil trial record (PDF)](/resources/uv-cold-foil-trial-en.pdf)
 
-## Application context and risk
-
-- Typical substrate: Film label facestock
-- Surface condition: Primer or adhesion-promoting coating
-- Process route: Narrow-web cold foil transfer
-- Application: the packaging application
-- Main concern: Register shift or hologram placement error
-- Related PINTE direction: Digital and cold transfer foil for labels and short-run embellishment
-
-If the same package includes large solid areas, fine lines, small type, embossing, or post-lamination handling, include those areas in the same trial. A small test on blank stock may not represent adhesion, edge definition, rub resistance, or optical consistency on the finished package.
-
-## Substrate-specific notes
-
-Film label facestock is roll-fed, so risk concentrates in web tension, liner stability, surface treatment, UV adhesive, and high-speed registration. Unlike carton sheets, it must stay consistent through continuous converting.
-
-Label projects should also consider bending after application, bottle squeeze, refrigeration, humidity, and shipping abrasion. Keep both an un-applied roll sample and a sample applied to the real container.
-
-## Surface and process notes
-
-Primer or adhesion-promoting coating is mainly a compatibility question. It can improve bonding while changing hardness, gloss, and release behavior, so it should not reuse corona-treated film settings without a trial.
-
-Narrow-web cold foil concentrates risk in web tension, adhesive volume, nip pressure, UV curing, and registration. It suits label converting, but it is sensitive to roll consistency and inline control.
-
-## Foil selection and sampling workflow
-
-1. Confirm that the substrate sample matches production, including coating, lamination, varnish, ink, and surface contamination risk.
-2. Confirm the Narrow-web cold foil transfer route and record temperature, pressure, dwell time, speed, web tension, or UV curing conditions as applicable.
-3. Test the difficult area from the real artwork and watch for Register shift or hologram placement error, edge cleanliness, registration, gloss, and coverage stability.
-4. Change only one variable per trial and mark the sample with foil family, roll reference, machine route, and settings.
-5. Keep separate visual, durability-tested, and retained production samples so repeat orders can be judged against evidence instead of memory.
-
-## Acceptance checks
-
-- Production-representative substrate, machine, artwork, and speed trial
-- Repeat-run and batch stability check
-- Supplier grade selection notes and recorded pass/fail criteria
-
-Define the pass condition before testing. For example, decide whether slight edge residue is allowed after tape pull, how many rub cycles are required, and whether alcohol wiping reflects the final use case. A test without pass criteria is weak for supplier comparison and weak for batch follow-up.
-
-## Common mistakes
-
-- Choosing by color name while ignoring how Primer or adhesion-promoting coating and Narrow-web cold foil transfer affect adhesive and release behavior.
-- Replacing the finished package with a lab coupon, then discovering Register shift or hologram placement error during production.
-- Changing several variables at once, which hides whether the problem came from temperature, pressure, speed, substrate, or foil grade.
-- Failing to keep approved samples and roll labels, making repeat-order color and gloss comparison subjective.
-
-## How to use the sources
-
-- BOBST: BOBST combines a new benchmark hologram application system with connected tools to achieve maximum quality and efficiency, used for process limits, test-method context, or foil grade-selection principles.
-- INX International Ink Co.: Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques, used for process limits, test-method context, or foil grade-selection principles.
-- LEONHARD KURZ: KURZ Cold Transfer | Fast & Brilliant Finishing, used for process limits, test-method context, or foil grade-selection principles.
-
-These references are useful for process principles and test boundaries, but they do not replace production sampling. Final purchasing decisions should be based on the actual substrate, machine, artwork, speed, and customer acceptance requirements.
+Related check: [Cold Foil Register Drifts After a Label Press Restart](/en/guides/why-register-shift-hologram-placement-error-happens-film-label-facestock-narrow-web-co-0gwjhwv/)

@@ -5,126 +5,41 @@ slug: narrow-web-cold-foil-transfer-vs-flatbed-platen-hot-stamping-paper-label-f
 status: published
 cluster: process-comparison
 intent: comparison
-title: 纸质标签面材窄幅冷烫与平压平热烫对比指南
-description: 围绕纸质标签面材项目，说明UV 油墨印刷表面、选型稳定性、打样测试、供应商询价和量产验收。
-primary_keyword: 纸质标签面材窄幅冷烫与平压平热烫对比指南
-secondary_keywords:
-  - Comparison
-  - Cold Foil Narrow Web
-  - Hot Stamping Flatbed
-  - Label Paper Facestock
-related_products:
-  - PK
-related_guides:
-  - hot-foil-vs-cold-foil-vs-holographic
-  - hot-stamping-foil-buying-guide
+title: "纸质标签选联机冷烫还是平压平热烫？"
+description: "从纸面吸收、金属细节、版费和成品交付方式判断，哪些纸质标签值得联机冷烫，哪些适合平压平热烫。"
+primary_keyword: "纸标签烫印工艺比较"
+related_products: ["PK","DIGITAL"]
+related_guides: ["hot-foil-vs-cold-foil-vs-holographic","hot-stamping-foil-buying-guide"]
 author: PINTE 技术团队
 reviewer: PINTE 应用工程师
 date_published: '2026-07-16'
-date_modified: '2026-07-25'
-hero_image: /images/guides/library/hot-stamping-foil-guide-photo-030.avif
-hero_alt: 纸质标签面材计划烫印工艺烫金膜应用参考图
-answer: >-
-  纸质标签面材项目不能只按颜色选膜，应同时确认UV
-  油墨印刷表面、计划烫印工艺、窄幅冷烫与平压平热烫的工艺选择、图稿细节和成品耐性。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+date_modified: '2026-12-26'
+hero_image: /images/guides/inline/hot-foil-cold-foil-holographic-process-comparison-1200x675.webp
+hero_alt: "热烫、卷材转移和镭射加工设备示意"
+answer: "先问纸面是什么、成品怎么交。平滑涂布卷筒纸要在银底上叠印彩色，可先试联机冷烫。纹理纸上的徽章要有凹凸手感，则值得一起看热烫压凸样。"
 faqs:
-  - question: 纸质标签面材项目能不能直接按颜色下单？
-    answer: 不建议。颜色只是外观目标，真正决定膜材的是UV 油墨印刷表面、计划烫印工艺、图稿细节、机台速度和成品耐性测试。
-  - question: 打样时最容易漏掉什么条件？
-    answer: 最容易漏掉真实表面状态和生产速度。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
-  - question: 询价时怎样让供应商回复更准确？
-    answer: 把底材、表面处理、工艺路线、目标效果、图稿难点、测试要求、卷料规格和数量写清楚，并要求供应商给出膜系和测试建议。
+  - question: "平压平是不是只能做单张纸？"
+    answer: "不是。要看实际设备的进出料方式，能直接处理卷材就不要重复计入切张与复卷费。"
 sources:
-  - label: Foil & Specialty Effects Association
-    title: 'FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet'
-    publisher: Foil & Specialty Effects Association
-    url: >-
-      https://fsea.com/uncategorized/2020/fsea-and-paperspecs-release-print-decorating-reference-for-designers-foil-cheat-sheet/
-    summary: >-
-      Association overview confirming distinct hot foil, cold foil, toner digital foil, varnish
-      digital foil, and foil-substrate categories for designer process comparison.
-  - label: INX International Ink Co.
-    title: 'Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques'
-    publisher: INX International Ink Co.
-    url: >-
-      https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques
-    summary: >-
-      Technical overview by an ink and coating manufacturer covering foil construction, hot versus
-      cold transfer, adhesive curing, design preparation, and process tradeoffs. Use for process
-      explanation, not machine- or foil-grade guarantees.
-  - label: Foilco Limited
-    title: Foilco D4 Foil Grade Guide - Edition 1
-    publisher: Foilco Limited
-    url: 'https://www.foilco.com/app/uploads/2019/05/Grade-Guide-Booklet_E_Doc.pdf'
-    summary: >-
-      Official grade-selection guide covering finish families, typical applications, and
-      grade-dependent substrate/artwork fit. The guide itself says its information is general and
-      recommends testing and technical support.
-  - label: LEONHARD KURZ
-    title: KURZ Cold Transfer | Fast & Brilliant Finishing
-    publisher: LEONHARD KURZ
-    url: 'https://www.kurz-graphics.com/en/cold-transfer/'
-    summary: >-
-      Official overview of sheet-fed and web-fed cold transfer, application types, design
-      capabilities, and label substrates. It supports process taxonomy, not PINTE grade
-      compatibility.
+  - label: "INX International"
+    title: "热烫与冷烫的工艺区别"
+    url: "https://www.inxinternational.com/blog/shelf-appeal/mastering-art-foil-printing-complete-guide-hot-and-cold-techniques"
+  - label: "UNIVACCO"
+    title: "窄幅冷烫应用说明"
+    url: "https://www.univacco.com/narrow-web-cold-foil.htm"
+  - label: "PostPress"
+    title: "为印刷订单选择金属效果工艺"
+    url: "https://postpressmag.com/articles/2025/metallic-embellishments-for-print-finding-the-right-fit/"
 ---
-## 核心判断
 
-这篇指南面向包装应用中的纸质标签面材烫金膜项目，重点判断UV 油墨印刷表面、计划烫印工艺和窄幅冷烫与平压平热烫的工艺选择之间的关系。采购时不能只说“亮金”“哑金”或“镭射”，而要把底材结构、表面处理、图稿难度、设备路线和成品测试一起交给供应商判断。最终设置必须通过实际承印物、机台、图稿/设计和速度条件下的打样确认。
+## 比较时别换掉面纸
 
-## 本文具体解决的问题
+两种方案都用量产纸样，不干胶要连同底纸和胶层一起试。重点看最小反白字和最宽边框。吸收性强的纸面可能吃掉冷烫胶；热烫版则可能把设计师想保留的纹理压平。
 
-实际读者通常会问：纸质标签面材应选择窄幅冷烫还是平压平热烫（适用条件：UV 或 LED-UV 油墨层 / 窄幅冷烫 / 装饰性连续镭射转印）？
+## 把后道做到贴标机再算价
 
-底材是纸质标签面材，表面是UV 油墨印刷表面，工艺是计划工艺，应用是实际包装应用。比较对象是窄幅冷烫和平压平热烫。
+列出开机损耗、版费、过机次数以及切张、复卷成本。按相同数量、指定出标方向的合格标签比较报价。
 
-这篇文章的边界是：Compares two compatible processes for the same Paper label facestock and surface condition instead of describing foil transfer in general. 相关判断词包括 Comparison、Cold Foil Narrow Web、Hot Stamping Flatbed、Label Paper Facestock。参考资料方向包括 Fsea Foil Cheat Sheet、Inx Hot Cold Foil Guide、Foilco D4 Grade Guide、Kurz Cold Transfer、Kurz Decoration Processes。这些信息用于帮助采购、设计、机长和质检用同一套语言讨论问题，不用于替代真实订单打样。
+最终参数需在实际基材、量产设备、正式图稿和目标速度下打样确认。 [比较每单耗材成本与不良率（Excel）](/resources/foil-cost-trial-cn.xlsx)
 
-## 适用场景与主要风险
-
-- 典型底材：纸质标签面材
-- 表面条件：UV 油墨印刷表面
-- 工艺路线：计划烫印工艺
-- 应用场景：包装应用
-- 核心关注：窄幅冷烫与平压平热烫的工艺选择
-- 推荐产品方向：PK 系列纸张、纸盒、皮革及通用包装热烫膜
-
-如果同一个包装同时包含大面积实地、细线、小文字、压凸或覆膜后加工，应把这些区域都放进同一轮测试。只在空白底材上做小样，通常无法代表最终包装上的附着、边缘清晰度和耐磨表现。
-
-## 表面和工艺提示
-
-UV 油墨印刷表面要看墨层厚度、固化程度和残留助剂。细线位置和大面积位置可能需要不同观察点。
-
-## 选膜和打样步骤
-
-1. 先确认底材样品是否与量产一致，包括涂层、覆膜、光油、油墨和表面污染情况。
-2. 再确认计划烫印工艺的机台条件，记录温度、压力、停留时间、速度、张力或 UV 固化条件。
-3. 用最终图稿中的困难区域打样，重点观察窄幅冷烫与平压平热烫的工艺选择是否出现，以及边缘、套准、光泽和覆盖是否稳定。
-4. 每一轮打样只改变一个变量，并在样品背面或记录表中写清膜系、卷号、机台和参数。
-5. 把外观确认样、耐性测试样和量产留样分开保存，复购时用样品和卷标沟通，而不是只用颜色名称沟通。
-
-## 验收测试建议
-
-- 使用接近量产的底材、机台、图稿和速度做打样
-- Visual transfer-completeness inspection
-- Registration and pitch measurement
-- Color and gloss comparison to approved master
-- 记录供应商选型建议和明确的通过/失败标准
-
-验收时应先定义“通过”标准。例如胶带测试后是否允许边缘轻微残留，耐磨测试做多少次，酒精擦拭是否用于最终使用场景。没有标准的测试结果很难用于供应商比较，也很难追溯后续批次差异。
-
-## 常见误区
-
-- 只按颜色名称选膜，忽略了UV 油墨印刷表面和计划烫印工艺对胶层和离型的影响。
-- 用实验室小片代替真实成品，导致量产后才发现窄幅冷烫与平压平热烫的工艺选择。
-- 多个变量同时调整，无法判断问题来自温度、压力、速度、底材还是膜材。
-- 没有保留确认样和卷标，复购时只能凭印象比较颜色和光泽。
-
-## 资料参考方式
-
-- Foil & Specialty Effects Association：FSEA and PaperSpecs Release Print Decorating Reference for Designers: Foil Cheat Sheet，用于理解工艺边界、测试方法或膜材等级选择原则。
-- INX International Ink Co.：Mastering the Art of Foil Printing: A Complete Guide to Hot and Cold Techniques，用于理解工艺边界、测试方法或膜材等级选择原则。
-- Foilco Limited：Foilco D4 Foil Grade Guide - Edition 1，用于理解工艺边界、测试方法或膜材等级选择原则。
-
-这些资料适合用来理解工艺原则和测试边界，但不能替代真实订单打样。最终采购决定应以实际底材、机台、图稿、速度和客户验收要求为准。
+接着核对：[薄膜标签冷烫能开多快？用升速和回速找稳定区间](/cn/guides/machine-web-speed-checks-narrow-web-cold-foil-transfer-film-label-facestock-corona-pla-1t8eoim/)
