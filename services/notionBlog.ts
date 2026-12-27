@@ -17,6 +17,7 @@ export interface BlogArticle {
   tags: string[];
   status: string;
   content?: string;
+  search?: Partial<Record<'en' | 'cn', { title: string; description: string }>>;
   seo: {
     title: string;
     description: string;

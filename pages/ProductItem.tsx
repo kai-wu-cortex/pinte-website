@@ -25,7 +25,7 @@ const ProductItem: React.FC = () => {
 
   const { item, seriesId } = selection;
   const enrichedItem = mergeProductSeoProfile(item, cn ? 'cn' : 'en');
-  const description = enrichedItem.description;
+  const description = enrichedItem.search?.description || enrichedItem.description;
   const selectedSeries = content.PRODUCT_DATA[seriesId];
   const canonicalUrl = `/${lang}/products/item/${enrichedItem.id}`;
   const keywords = [
@@ -88,7 +88,7 @@ const ProductItem: React.FC = () => {
   return (
     <>
       <SEOMeta
-        title={`${enrichedItem.name} | ${cn ? '品特' : 'PINTE'}`}
+        title={`${enrichedItem.search?.title || enrichedItem.name} | ${cn ? '品特' : 'PINTE'}`}
         description={description}
         keywords={keywords}
         image={enrichedItem.image}

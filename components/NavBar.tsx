@@ -65,7 +65,7 @@ const NavBar: React.FC = () => {
          </Link>
          
          {/* Navigation Items with Dropdowns */}
-         <div className="hidden lg:flex items-center gap-1 h-full">
+         <div data-nosnippet="" className="hidden lg:flex items-center gap-1 h-full">
             {content.NAV_MENU_ITEMS.map((item) => (
                <div key={item.id} className="relative group h-full flex items-center px-1">
                   <Link
@@ -190,7 +190,7 @@ const NavBar: React.FC = () => {
       </nav>
 
       {/* === MOBILE MENU === */}
-      <div className={`fixed inset-0 z-[60] bg-white transition-transform duration-300 ease-in-out flex flex-col ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div data-nosnippet="" className={`fixed inset-0 z-[60] bg-white transition-transform duration-300 ease-in-out flex flex-col ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
            <div className="px-6 h-20 flex items-center justify-between border-b border-neutral-100 shrink-0">
               <div className="flex items-center gap-2">
                  <PinteLogo originalColors className="h-8 w-auto" />

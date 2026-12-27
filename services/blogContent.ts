@@ -30,6 +30,8 @@ export const blogIndexMeta = {
 // Link at most one existing phrase per topic. Avoid changing headings, links,
 // technical markup or the copy stored in Notion.
 const topics: Array<[RegExp, string]> = [
+  [/\b(?:PET carrier(?: film)?|release layer|metalli[sz]ed alumin(?:i)?um layer)\b|PET\s*基膜|离型层|镀铝层/i, 'guides/hot-stamping-foil-structure-selection-guide'],
+  [/\b(?:foil colou?r (?:chart|card)s?|colou?r cards?)\b|烫金(?:膜|箔)?色卡|实物色卡/i, 'products/foils'],
   [/\b(?:digital foil|cold (?:stamping )?foil)(?:ing|s)?\b|数码烫金膜|冷烫(?:金膜|箔|膜)?/i, 'products/category/DIGITAL'],
   [/\b(?:UV|LED)[ -]?(?:curable )?(?:adhesive|varnish|curing)|UV光油|UV固化|固化能量|丝印冷烫|数码冷烫/i, 'solutions/digital_cold'],
   [/\bplastic (?:caps?|parts?|hot stamping foils?)\b|塑(?:胶|料)(?:烫金膜|瓶盖|件)/i, 'products/category/PC'],
@@ -76,6 +78,7 @@ export function blogContent(article: PublishedPost, language: string) {
     const matches: Array<{ start: number; end: number; route: string }> = [];
     for (const [pattern, target] of topics) {
       if (links.size >= 2) break;
+      if (cold && target === 'guides/hot-stamping-foil-structure-selection-guide') continue;
       const match = pattern.exec(escaped);
       if (!match) continue;
       const start = match.index;

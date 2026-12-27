@@ -69,6 +69,7 @@ for (const id of productItems) {
 const staticPages = [
   {
     loc: '',
+    lastmod: '2026-12-27',
     images: [{
       loc: CONTENT_EN.HERO_SLIDES[0].image,
       caption: { en: 'PINTE hot stamping foil for packaging, labels, plastic parts and leather', cn: '品特烫金膜：纸盒包装、标签、塑料件与皮革烫印' },
@@ -84,6 +85,7 @@ const staticPages = [
   },
   {
     loc: 'products',
+    lastmod: '2026-12-27',
     images: [...catalogImages.values()],
     changefreq: 'weekly',
     priority: '0.9',
@@ -97,7 +99,7 @@ const staticPages = [
   },
   {
     loc: 'culture',
-    lastmod: '2026-12-26',
+    lastmod: '2026-12-27',
     changefreq: 'monthly',
     priority: '0.7',
   },
@@ -290,7 +292,10 @@ function cachedArticleToBlogSitemapEntry(article) {
 
   return {
     loc: `${siteUrl}/blog/${slug}`,
-    lastmod: normalizedDateModified(article?.dateModified || article?.date),
+    lastmod: [
+      normalizedDateModified(article.dateModified || article.date),
+      normalizedDateModified(article.searchUpdated),
+    ].sort().at(-1),
     changefreq: 'weekly',
     priority: 0.8,
     images: cover ? [{
@@ -513,6 +518,7 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
     const cnProduct = CONTENT_ZH.PRODUCT_DATA[categoryId] || product;
     addUrl({
       route: `products/category/${categoryId}`,
+      lastmod: ['GLITTER', 'DIGITAL'].includes(categoryId) ? '2026-12-27' : undefined,
       changefreq: 'weekly',
       priority: '0.8',
       images: product?.heroImage ? [{
@@ -534,6 +540,7 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
     const cnItem = cnRaw ? mergeProductSeoProfile(cnRaw, 'cn') : item;
     addUrl({
       route: `products/item/${productId}`,
+      lastmod: productId === 'PK-Matte' ? '2026-12-27' : undefined,
       changefreq: 'weekly',
       priority: '0.8',
       images: item?.image ? [{
@@ -552,7 +559,7 @@ ${imageXml ? `${imageXml}\n` : ''}  </url>
     const cnSolution = CONTENT_ZH.SOLUTIONS_DATA[solutionId] || solution;
     addUrl({
       route: `solutions/${solutionId}`,
-      lastmod: '2026-12-26',
+      lastmod: solutionId === 'bottles' ? '2026-12-27' : '2026-12-26',
       changefreq: 'weekly',
       priority: '0.8',
       images: solution?.img ? [{

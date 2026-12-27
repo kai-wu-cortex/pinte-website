@@ -273,6 +273,11 @@ function checkContent(doc, pathname, posts, exists) {
   for (const target of required) {
     assert(links.has(target), `Missing navigation link: ${target}`);
   }
+  if (pathname === lang + '/') {
+    const hero = one(tags(main, 'section').filter(el => el.attribs.id === 'home'), 'home hero');
+    assert(tags(hero, 'a').some(link => link.attribs.href === lang + '/products/'),
+      'Product link must point directly to the catalog in the same language');
+  }
   if (pathname === lang + '/quote/') {
     const contacts = tags(main, 'a').map(a => a.attribs.href);
     for (const channel of ['mailto:sales9@bestglitter.com', 'tel:+8613192267509', 'tel:+8613316693097']) {
@@ -313,6 +318,14 @@ function checkContent(doc, pathname, posts, exists) {
     const article = tags(doc, 'script').filter(el => el.attribs.type === 'application/ld+json')
       .map(json).find(schema => schema['@type'] === 'Article');
     assert.equal(article.headline, heading, 'Article headline differs from heading');
+    const search = post.search?.[lang.slice(1)];
+    if (search) {
+      const title = text(one(tags(doc, 'title'), 'search title'));
+      const description = one(tags(doc, 'meta').filter(e => e.attribs.name === 'description'), 'search description');
+      const brand = lang === '/cn' ? '品特' : 'PINTE';
+      assert.equal(title, /pinte|品特/i.test(search.title) ? search.title : search.title + ' | ' + brand);
+      assert.equal(description.attribs.content, search.description);
+    }
     if (post.cnEdition) {
       assert.equal(article.inLanguage, lang === '/cn' ? 'zh-CN' : 'en');
       assert.equal(body.attribs.lang, article.inLanguage);
@@ -408,7 +421,7 @@ export function verifyStaticSite(directory = 'dist') {
     const post = posts.get(slug);
     assert.equal(item.title, post.title);
     assert.equal(item.cnEdition?.title, post.cnEdition?.title);
-    assert(!item.content && !item.cnEdition?.content, 'Article body must not be shipped in list data');
+    assert(!item.content && !item.cnEdition?.content && !item.search, 'Article-only fields must not be shipped in list data');
     for (const lang of ['en', 'cn']) {
       const pathname = `/${lang}/blog/${slug}/`;
       assert(paths.has(pathname), 'Missing blog sitemap page: ' + pathname);
@@ -431,7 +444,7 @@ export function verifyStaticSite(directory = 'dist') {
       const doc = parseDocument(read(pathname.slice(1) + 'index.html'));
       checkAssets(doc);
       checkMetadata(doc, pathname, noIndex, sitemapImages);
-      if (!noIndex && !pathname.includes('/blog/')) {
+      if (!noIndex) {
         const title = text(one(tags(doc, 'title'), 'title'));
         const description = one(tags(doc, 'meta').filter(m => m.attribs.name === 'description'), 'description').attribs.content;
         assert(!titles.has(title), 'Duplicate title: ' + title);

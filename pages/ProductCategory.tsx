@@ -77,25 +77,25 @@ const ProductCategory: React.FC = () => {
     },
     DIGITAL: {
       cn: {
-        title: 'UV 冷烫膜与数码烫金膜：标签、丝印和包装增效 | 品特',
-        description: '按 MGI、Scodix、丝印或标签设备选择试样。核对 UV 胶、固化路径、速度、剥离与叠印附着，再确定冷烫膜型号与分切宽幅。',
+        title: 'UV 冷烫膜怎么选？标签、丝印与数码冷烫 | 品特',
+        description: '标签机、丝印线和数码增效设备对冷烫膜的要求不同。按机型、UV 胶、固化路径与剥离方式筛选 PC-Cold 样卷，试印后再确认叠印附着和分切宽幅。',
         keywords: ['数码冷烫', '冷烫箔', '数码烫金', '无需制版烫金', '个性化烫金', '小批量烫金', '数码增效烫金', 'MGI冷烫', 'Scodix烫金', 'UV冷烫箔', '东莞数码冷烫箔厂家', '东南亚数码烫金供应商'],
       },
       en: {
-        title: 'UV Cold Stamping Foil for Labels & Digital Foiling | PINTE',
-        description: 'Select cold foil for label, screen and digital jobs. Match the adhesive, cure path and press model, including MGI or Scodix, before ordering a trial roll.',
+        title: 'Cold Stamping Foil for Labels, Screen & Digital | PINTE',
+        description: 'Compare UV cold foil for labels, screen printing and digital presses. Check adhesive, curing and peel on your stock before requesting a PC-Cold sample roll.',
         keywords: ['digital cold foil', 'cold foil stamping', 'digital hot stamping', 'plate-free foil', 'personalized packaging foil', 'short-run foil', 'digital enhancement foil', 'MGI compatible foil', 'Scodix compatible foil', 'UV curable cold foil', 'digital foil manufacturer China'],
       },
     },
     GLITTER: {
       cn: {
-        title: '金葱粉厂家：丝印、包装与美甲闪粉选样 | 品特',
-        description: '按粒径、形状与胶黏剂选择丝印金葱粉或装饰亮片。美甲闪粉需单独核对具体型号、目标市场的用途文件及配方相容性，不以工艺品样品代替。',
+        title: '金葱粉厂家｜美甲闪粉、丝印金葱粉粒径怎么选 | 品特',
+        description: '丝印包装先看粒径、网版和胶黏剂，再查折盒后是否掉粉。美甲闪粉需按具体型号核对用途文件，并在实际甲油配方中验证相容性。',
         keywords: ['金葱粉', '闪粉', '六角形金葱粉', '耐高温金葱粉', '耐溶剂金葱粉', '高品质闪粉', '美甲金葱粉', '圣诞饰品金葱粉', '丝网印刷金葱粉', '东莞金葱粉厂家'],
       },
       en: {
-        title: 'Glitter Powder Manufacturer: Screen Print & Nail Art | PINTE',
-        description: 'Compare glitter cuts for screen printing and packaging. For nail polish enquiries, request grade-specific documentation and test the intended base before ordering.',
+        title: 'Glitter Powder Manufacturer | Nail Art & Printing | PINTE',
+        description: 'Compare glitter particle sizes and shapes for printed packaging. For nail polish, request grade documents and check compatibility with your base before ordering.',
         keywords: ['premium glitter powder', 'hexagonal glitter', 'heat resistant glitter', 'solvent resistant glitter', 'glitter for nail art', 'glitter for Christmas decorations', 'glitter for screen printing', 'glitter manufacturer Dongguan China'],
       },
     },

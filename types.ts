@@ -59,6 +59,7 @@ export interface CatalogItem {
   temp?: { flat: string; round: string };
   detailImage?: string; // New field for the long technical image
   seoTitle?: string;
+  search?: { title: string; description: string };
   compatibleSubstrates?: string[];
   colors?: string[];
   specifications?: { label: string; value: string }[];

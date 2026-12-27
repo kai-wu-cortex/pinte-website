@@ -265,8 +265,8 @@ const SolutionDetail: React.FC = () => {
         },
     bottles: lang === 'cn'
       ? {
-          seoTitle: '瓶盖和玻璃瓶烫金：盖顶、侧壁与底涂打样',
-          meta: '瓶盖完整、瓶身却断线？对比塑料盖与涂层玻璃瓶的试烫条件，分开检查圆面滚烫、底涂边界、灌装磨损和酒精擦拭。',
+          seoTitle: '瓶盖烫金掉字、玻璃瓶断线怎么查？附缺陷定位表',
+          meta: '瓶盖固定角度缺字，先查夹具和滚烫接触；玻璃瓶细线断开，再看底涂套位。下载塑料盖缺陷定位表，记录工件、模穴和治具位置。',
           answer: '塑料盖先确认裸树脂还是喷涂面。玻璃瓶不能直接套用塑料盖的工艺：若图案先印底涂，须核对底涂图与金线位置。若同一角度反复缺字，先查滚烫接触和夹具偏心，再对比膜型。',
           substrateRows: [
             { substrate: 'ABS / PS 化妆品件', foil: 'PC 塑胶专用烫金膜', risk: '掉字、酒精擦拭失败', test: '百格、耐酒精、耐磨和耐刮' },
@@ -281,8 +281,8 @@ const SolutionDetail: React.FC = () => {
           sampleCta: '请提供瓶身与瓶盖实件、树脂或底涂资料、图案展开图、曲率及实际接触液体和验收方法。',
         }
       : {
-          seoTitle: 'Hot Foil for Cosmetic Caps and Coated Glass Bottles',
-          meta: 'Compare cap tops, curved walls and primed glass. Check roll-on contact, primer register, wear after filling and alcohol wipe results before bulk approval.',
+          seoTitle: 'Hot Stamping on Caps & Glass Bottles: Defect Chart',
+          meta: 'Missing foil at the same point on every cap? Download the cap defect chart to check fixture position. Compare roller contact and primer alignment on coated glass.',
           answer: 'For a cap, establish whether the foil touches molded resin or paint. Do not assume that a plastic cap grade will adhere to glass. Where a bottle carries a printed primer, compare its outline to the foil line. If the same angle fails on every part, check rolling contact and fixture alignment before changing grades.',
           substrateRows: [
             { substrate: 'ABS / PS cosmetic parts', foil: 'PC plastic hot stamping foil', risk: 'Logo peeling, alcohol-rub failure', test: 'Cross-cut, alcohol, rub and scratch tests' },

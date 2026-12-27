@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react
 import { photoProps } from '../services/productImages';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Section, ProductId } from '../types';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight, ChevronLeft, ChevronRight, Play, ArrowUpRight, X,
   Award, Factory, Users, PenTool, Laptop, Target, HeartHandshake, Trophy, Globe,
@@ -182,7 +182,6 @@ const FAQItem = ({ q, a }: any) => {
 // --- Main Home Component ---
 const Home: React.FC = () => {
   const { content, ui, lang } = useLanguage();
-  const navigate = useNavigate();
   const [heroImageIndex, setHeroImageIndex] = useState(0);
   const [showVideoModal, setShowVideoModal] = useState(false);
   const autoSlideRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -208,13 +207,10 @@ const Home: React.FC = () => {
     }
   };
 
-  const handleHeroButtonClick = (slideId: number) => {
-      if (slideId === 1) navigate('/products');
-      else if (slideId === 2) navigate('/tour');
-      else if (slideId === 3) {
-          const element = document.getElementById(Section.CONTACT);
-          if (element) element.scrollIntoView({ behavior: 'smooth' });
-      }
+  const heroLinks: Record<number, string> = {
+    1: `/${lang}/products/`,
+    2: `/${lang}/tour/`,
+    3: `#${Section.CONTACT}`,
   };
 
   const ADVANTAGE_ICONS: Record<string, any> = { Cpu, Crown, Users, HeartHandshake };
@@ -257,10 +253,10 @@ const Home: React.FC = () => {
                            <p className="text-white/80 font-bold tracking-widest text-sm uppercase mb-4 animate-in fade-in duration-1000 delay-100">{slide.subtitle}</p>
                            <h1 className="font-display font-bold text-5xl md:text-7xl lg:text-8xl leading-[1.1] mb-8 tracking-tight animate-in fade-in slide-in-from-left-4 duration-700 delay-200" dangerouslySetInnerHTML={{ __html: slide.title }} />
                            <p className="text-lg text-white/90 mb-10 max-w-lg leading-relaxed font-light animate-in fade-in duration-700 delay-300">{slide.description}</p>
-                           <button onClick={() => handleHeroButtonClick(slide.id)} className="bg-white text-neutral-900 px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-50 transition-all flex items-center gap-3 w-fit group animate-in fade-in duration-700 delay-500">
+                           <Link to={heroLinks[slide.id]} className="bg-white text-neutral-900 px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-50 transition-all flex items-center gap-3 w-fit group animate-in fade-in duration-700 delay-500">
                               {slide.buttonText} 
                               <div className="w-8 h-8 rounded-full bg-pinte-blue text-white flex items-center justify-center group-hover:translate-x-1 transition-transform"><ArrowRight size={16}/></div>
-                           </button>
+                           </Link>
                         </div>
                     )
                 ))}
@@ -389,7 +385,7 @@ const Home: React.FC = () => {
                 <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-neutral-900 leading-[1.1]" dangerouslySetInnerHTML={{ __html: ui.products.discoverTitle }} />
                 <div className="lg:pl-12 flex flex-col items-start gap-8">
                    <p className="text-neutral-500 text-lg leading-relaxed">{ui.products.discoverDesc}</p>
-                   <Link to={`/${lang}/products`} className="group flex items-center gap-2 text-pinte-blue font-bold text-sm tracking-widest uppercase border-b-2 border-pinte-blue/20 pb-1 hover:border-pinte-blue transition-all">
+                   <Link to={`/${lang}/products/`} className="group flex items-center gap-2 text-pinte-blue font-bold text-sm tracking-widest uppercase border-b-2 border-pinte-blue/20 pb-1 hover:border-pinte-blue transition-all">
                      {ui.products.viewCatalog} <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                    </Link>
                 </div>
@@ -600,7 +596,7 @@ const Home: React.FC = () => {
              <div>
                 <h2 className="text-4xl font-display font-bold text-neutral-900 mb-6">{ui.faq.title}</h2>
                 <p className="text-neutral-500 mb-8">{ui.faq.subtitle}</p>
-                <Link to={`/${lang}/quote`} className="bg-pinte-blue text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-pinte-dark transition-colors inline-block">{ui.faq.contactBtn}</Link>
+                <Link to={`/${lang}/quote/`} className="bg-pinte-blue text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-pinte-dark transition-colors inline-block">{ui.faq.contactBtn}</Link>
              </div>
              <div className="lg:col-span-2 space-y-4">
                 {content.FAQ_ITEMS.map((faq, i) => (
@@ -610,11 +606,11 @@ const Home: React.FC = () => {
           </div>
        </section>
       <SEOMeta
-        title={lang === 'cn' ? '品特 PINTE 烫金膜与冷烫膜厂家｜纸盒、标签与塑胶烫印' : 'PINTE | Hot Stamping Foil & Cold Foil Manufacturer'}
+        title={lang === 'cn' ? '品特 PINTE｜东莞烫金膜与冷烫膜厂家，支持来样试烫' : 'PINTE | Hot Stamping Foil & Cold Foil Manufacturer in China'}
         image={content.HERO_SLIDES[0].image}
         description={lang === 'cn'
-          ? '东莞品特生产烫金膜（电化铝）、冷烫膜、镭射箔与颜料箔，适用于纸盒彩盒、标签、化妆品瓶盖和皮革标志。提供色卡、样卷、按底材打样与定制分切。'
-          : 'PINTE makes hot stamping foil and cold foil in Dongguan for cartons, labels, plastic caps and leather. Request a colour card, a trial roll or custom slitting.'
+          ? '纸盒烫金、标签冷烫，还是塑胶瓶盖和皮革压印？东莞品特生产烫金膜（电化铝）、冷烫膜、镭射箔和颜料箔。提供实物色卡、样卷和来样试烫。'
+          : 'Choose foil for cartons, labels, plastic caps or leather. Send your stock to our Dongguan factory for a transfer test, or request a colour card and trial roll.'
         }
         keywords={lang === 'cn'
           ? ['烫金箔', '烫金膜', '电化铝', '冷烫箔', '颜料箔', '全息烫金箔', '烫金', '包装印刷', '东莞', '中国', '东南亚', '越南', '东莞烫金膜', '塑胶烫金膜', '颜料箔', '化妆品烫印箔', '化妆品烫金', '纸张烫印', '纸张烫金加工', '东莞高端烫金箔生产厂家', '中国冷烫箔供应商', '东南亚烫金膜批发', '越南电化铝定制', '全息烫金箔厂家直销', '颜料箔生产厂家', '包装印刷用烫金箔', '塑胶皮革烫金膜', '数码冷烫', '数码冷烫烫金膜', '丝印冷烫', '丝印冷烫烫金膜', '数码印刷烫金箔', '出口东南亚烫金箔', '品特PINTE烫金箔', '烫金膜涂布', '定制化烫金箔']

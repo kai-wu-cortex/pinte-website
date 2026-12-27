@@ -138,6 +138,36 @@ test('split a synced Notion page without changing the original page or duplicati
   assert(edit.cnEdition.content.includes('覆膜后'));
 });
 
+test('search copy follows only the reviewed edition, never the article heading or the list preview', t => {
+  const { post, dist, file, index } = fixture(t);
+  const search = {
+    en: { title: 'How to test foil', description: 'Check the printed proof.' },
+    cn: { title: '怎样试烫？', description: '用实物核对试烫效果。' },
+  };
+  editions[post.slug].search = search;
+  editions[post.slug].searchUpdated = '2026-12-27';
+  publishEditions(dist);
+  const published = JSON.parse(readFileSync(file));
+  assert.deepEqual(published.search, search);
+  assert.equal(published.title, 'Foil check');
+  assert.equal(published.dateModified, '2026-12-26');
+  assert.equal(JSON.parse(readFileSync(index)).articles[0].searchUpdated, '2026-12-27');
+  assert.equal(published.cnEdition.summary, '中文摘要');
+  assert(!('search' in JSON.parse(readFileSync(index)).articles[0]));
+
+  const synced = {
+    ...post,
+    content: '# Foil check\n\n> English summary\n\nThe proof.\n\n---\n\n# 烫印核对\n\n> 中文摘要\n\n试烫。',
+  };
+  assert.deepEqual(publication(synced).search, search);
+  const changed = content => publication({ ...synced, content });
+  assert.deepEqual(changed(synced.content.replace('中文摘要', '新摘要')).search, { en: search.en });
+  assert.deepEqual(changed(synced.content.replace('Foil check', 'New heading')).search, { cn: search.cn });
+  const newHeadings = changed(synced.content.replace('Foil check', 'New').replace('烫印核对', '新标题'));
+  assert.equal(newHeadings.search, undefined);
+  assert.equal(newHeadings.searchUpdated, undefined);
+});
+
 test('reject damaged bilingual boundaries instead of silently publishing both languages on both pages', t => {
   const { post } = fixture(t);
   const update = content => publication({ ...post, content, seo: { title: 'Foil\n烫印', description: 'Summary\n摘要' } });

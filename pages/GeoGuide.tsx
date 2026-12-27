@@ -32,7 +32,7 @@ const articleSchema = (guide: NonNullable<ReturnType<typeof getGeoGuide>>, lang:
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: guideCustomerText(guide.title[lang], lang),
-    description: guideCustomerText(guide.metaDescription[lang], lang),
+    description: guideCustomerText(guide.search?.[lang].description ?? guide.metaDescription[lang], lang),
     author: {
       '@type': 'Organization',
       name: 'PINTE',
@@ -124,8 +124,8 @@ const GeoGuide: React.FC = () => {
   return (
     <>
       <SEOMeta
-        title={`${text(guide.title[lang])} | PINTE`}
-        description={text(guide.metaDescription[lang])}
+        title={`${text(guide.search?.[lang].title ?? guide.title[lang])} | PINTE`}
+        description={text(guide.search?.[lang].description ?? guide.metaDescription[lang])}
         keywords={keywords}
         type="article"
         publishedTime={guide.datePublished ?? '2026-06-26'}

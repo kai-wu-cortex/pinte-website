@@ -12,10 +12,10 @@ const Culture: React.FC = () => {
   return (
     <>
       <SEOMeta
-        title={lang === 'cn' ? '品特团队与企业文化：质量培训和员工活动 | PINTE' : 'Team Life and Quality Training at PINTE'}
+        title={lang === 'cn' ? '走进东莞品特烫金膜团队｜质量培训与研发交流' : 'Meet the PINTE Foil Team | Dongguan Factory Life'}
         description={lang === 'cn'
-          ? '了解品特团队在东莞工厂的日常工作与交流，从质量管理培训、团队协作到员工活动，认识烫金膜生产背后的人。'
-          : 'Meet the people behind PINTE foil production in Dongguan through quality management workshops, team activities and company events.'}
+          ? '从质量管理周、研发团队的材料交流到周年庆，看看品特东莞工厂的日常，认识参与烫金膜生产的同事。'
+          : 'Meet the people who make PINTE hot stamping foil in Dongguan. See photos from Quality Management Week, materials discussions and the company anniversary.'}
         type="website"
         locale={lang === 'cn' ? 'zh_CN' : 'en_US'}
         canonicalUrl={`/${lang}/culture`}

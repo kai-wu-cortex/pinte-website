@@ -141,6 +141,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
   ]);
 
   const { html, description, relatedLinks } = blogContent(article, lang);
+  const search = article.search?.[lang === 'cn' ? 'cn' : 'en'];
   // 文章结构化数据
   const articleSchema = generateArticleSchema({
     title: article.title,
@@ -160,8 +161,8 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
   return (
     <>
       <SEOMeta
-        title={article.seo?.title || article.title}
-        description={description}
+        title={search?.title || article.seo?.title || article.title}
+        description={search?.description || description}
         keywords={article.seo?.keywords || article.tags}
         image={article.seo?.ogImage || article.cover}
         url={`/${lang}/blog/${article.slug}/`}
@@ -207,7 +208,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
           <div className="absolute bottom-0 left-0 right-0 p-8">
             <div className="max-w-[800px] mx-auto">
               {/* Category & GEO */}
-              <div className="flex flex-wrap gap-2 mb-4">
+              <div data-nosnippet="" className="flex flex-wrap gap-2 mb-4">
                 {article.category?.map((cat, i) => (
                   <Link
                     key={i}
@@ -253,7 +254,7 @@ const BlogItem: React.FC<{ initialArticle?: BlogArticle; staticBody?: string }> 
         {/* Article Content */}
         <div className="max-w-[800px] mx-auto px-6 py-12">
           {/* Share & Tags */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-8 border-b border-neutral-200">
+          <div data-nosnippet="" className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-8 border-b border-neutral-200">
             {/* Tags */}
             <div className="flex flex-wrap gap-2">
               {article.tags?.map((tag, i) => (

@@ -369,6 +369,12 @@ export const editions = {
   },
   // Cold Foil Nip Pressure and Roller Hardness
   "3d5f8285a7fd81609a0cf71ce04597cd": {
+    titles: ["Cold Foil Nip Pressure and Roller Hardness","冷烫压合压力和胶辊硬度怎么影响转移"],
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Cold Foil Nip Pressure: When Fine Lines Fill In", description: "Solid areas improve but reverse lines close up? Compare roller hardness and contact across the web before carrying a pressure setting to another roller." },
+      cn: { title: "冷烫实地完整、反白却堵了？检查压合压力和辊硬度", description: "同版横排实地、反白线和细边，比较横向接触。记录辊号、辊面状况与负载，判断实地覆盖是否以牺牲细节为代价。" },
+    },
     guide: "HF-005085",
     revision: "58a35ed2eb5976c9c7dfede773c68971ba68c53fbdce1b8b5d50175f7de442b0",
     reviewed: "2026-12-27",
@@ -467,6 +473,12 @@ export const editions = {
   },
   // Cold Foil for Malaysia and Singapore Premium Print
   "3d5f8285a7fd81a38d9eee96e863a571": {
+    titles: ["Cold Foil for Malaysia and Singapore Premium Print","马来西亚新加坡高端印刷冷烫选型"],
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Cold Foil Printing: Malaysia & Singapore Proof Checks", description: "Printing at one plant and finishing at another? Use a shared reference carton and uncoated sheet to trace colour differences after varnishing." },
+      cn: { title: "马来西亚与新加坡两地印刷，冷烫样怎么签？", description: "印刷和后加工分在两地，如何避免双方认定的金属色不同？按纸纹、膜向和光油型号留存未罩光样与成盒样，在同一光源下比对。" },
+    },
     revision: "f180b389f059e6a691c697f30bf7eb1a7edc5c2e27c5feb84db37c853a667f42",
     reviewed: "2026-12-27",
     next: "quote",
@@ -866,6 +878,12 @@ export const editions = {
   },
   // Cold Foil Before or After Printing: Process Order
   "3d5f8285a7fd8159a5d8c6fadf7f03e0": {
+    titles: ["Cold Foil Before or After Printing: Process Order","冷烫应该放在印刷前还是印刷后"],
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Cold Foil Printing: Foil Before or After Ink?", description: "Print over silver foil for metallic colours, or test adhesion on existing ink. See where to leave a knockout so the foil stays bright." },
+      cn: { title: "先冷烫还是先印刷？金属色套印与镂空怎么排", description: "想让银底显出金属色，和想让品牌实色不透银，分色做法不同。对照底印、转移、套色和罩光样，确定印胶、冷烫与印刷的顺序。" },
+    },
     revision: "3d2a62e542ba42efe8b86edfcac5a0a2859caf1f9b38a739a3d35f4879742570",
     reviewed: "2026-12-27",
     next: "compare",
@@ -885,6 +903,12 @@ export const editions = {
   },
   // Cold Foil After Lamination: When It Fails
   "3d5f8285a7fd811da88be1169c6cfda4": {
+    titles: ["Cold Foil After Lamination: When It Fails","覆膜后冷烫为什么经常失败"],
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Why Cold Foil Won't Stick After Lamination", description: "Run the same adhesive pattern on bare print, fresh laminate and production stock. Find out when to check the film face and when to check adhesive delivery." },
+      cn: { title: "覆膜后冷烫不牢？用三组印样查附着问题", description: "同一胶图分别在未覆膜印张、新覆膜样和量产垛中取样测试。比较失效位置，再决定核对可印刷面、底涂还是供胶。" },
+    },
     revision: "f3eae6d525bd603dcffa36570dac9df290092669af0d1845dbd2625010c68df0",
     reviewed: "2026-12-27",
     next: "cold",
@@ -944,6 +968,12 @@ export const editions = {
   },
   // Cold Foil Holographic Patterns for Security Packaging
   "3d5f8285a7fd81369d29f46ea68b5fc6": {
+    titles: ["Cold Foil Holographic Patterns for Security Packaging","镭射冷烫防伪图案怎么评估"],
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Cold Foil Security: Registered vs Repeating Holograms", description: "A rainbow pattern alone does not prove authenticity. Check image repeat, register marks and viewing angle on cartons from the start, middle and end of a run." },
+      cn: { title: "镭射冷烫能防伪吗？通版纹和定位图案怎么验", description: "彩虹纹不等于防伪。用实尺寸样核对观察方向、重复长度和定位标，再比对首段、中段与尾段的纸盒，区分装饰效果和验真要求。" },
+    },
     revision: "2de43947afc9c37e08181758332f058a1a38610e2d86ea2a44a7153980f169eb",
     reviewed: "2026-12-27",
     next: "compare",
@@ -1406,6 +1436,12 @@ export const editions = {
   },
   // Cold Foil vs Cast and Cure Holographic Film
   "3d5f8285a7fd81a089f0ca6e43c4fce7": {
+    titles: ["Cold Foil vs Cast and Cure Holographic Film","冷烫和猫眼光柱转移膜怎么区分"],
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Cast and Cure Holographic Film vs Cold Foil", description: "A rainbow can come from a patterned coating or transferred metal. Compare a clear window and a dark backing to identify the finish on your packaging." },
+      cn: { title: "猫眼光柱膜和镭射冷烫有什么区别？看揭膜后的样张", description: "同样会变色，揭膜后留下的可能是带纹透明涂层，也可能是金属转移层。把样品放在深色底和透明窗口上，核对透视与遮盖要求。" },
+    },
     revision: "d8768c2b19c66f598a83fffa823b36eef88ddab449d8ef2149c194436cee4900",
     reviewed: "2026-12-27",
     next: "compare",
@@ -1742,6 +1778,12 @@ export const editions = {
   },
   // Cold Foil Overprinting: CMYK Metallic Color Planning
   "3d5f8285a7fd81bd8a85ede106e089e3": {
+    titles: ["Cold Foil Overprinting: CMYK Metallic Color Planning","冷烫后套印 CMYK 怎么规划金属色"],
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "CMYK Over Silver Cold Foil: How to Proof Metallics", description: "Compare the same ink on paper and silver foil. Four proof patches help separate colour shifts from register errors that leave a silver edge." },
+      cn: { title: "银色冷烫膜上套印 CMYK：用四个色块查偏色和露银", description: "保留裸银、纸上套色、银底同色和罩光后四种色块，判断金属色发脏是分色问题，还是套准和陷印造成的露银边。" },
+    },
     revision: "b6d4229c765a088187be4479cb227f4f191c43332d24af39229d7d9ed7c0ce6b",
     reviewed: "2026-12-27",
     next: "grade",
@@ -3937,6 +3979,11 @@ export const editions = {
   },
   // Why Does Hot Stamping Foil Flake Off? Common Causes and Fixes
   "3b3f8285a7fd8189b56ad38650fde729": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Gold Flakes After Hot Stamping: Is It Poor Adhesion?", description: "Match the used carrier to the same printed sheet. A fringe outside an intact logo points to different checks than a missing patch inside it." },
+      cn: { title: "烫金后有金粉，是否附着不牢？对照废膜查散金", description: "按同一版周对齐废膜与纸面，检查图文外毛边、间隙连桥和实地缺失。分清转移时就有散金，还是成品后来脱片。" },
+    },
     revision: "8533a02b0da2550d211a1d9316974014209cb35a4e8a0e41e2f729ee14297aa9",
     reviewed: "2026-12-27",
     next: "hot",
@@ -4361,6 +4408,11 @@ export const editions = {
   },
   // 知乎｜烫金是不是真金？电化铝是什么？
   "38cf8285a7fd810984f6cf9b66b4fd64": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Is Gold Foil Stamping Real Gold? Foil vs Gold Leaf", description: "Most gold logos get their shine from aluminium and their colour from a coating. See what to put on a purchase order when genuine gold is required." },
+      cn: { title: "包装烫金用的是真金吗？电化铝与金箔的区别", description: "常见烫金膜靠薄镀铝层反光、带色涂层显色。设计稿要求真金时，怎样核实材质说明？如果只需金色效果，采购单又该写什么？" },
+    },
     revision: "58663e12b71845a37c3ec7f651a7c5332c86ec0dc9b1353503b6edc3dacb6868",
     reviewed: "2026-12-26",
     next: "buyer",
@@ -4422,6 +4474,11 @@ export const editions = {
   },
   // 中文包装媒体｜冷烫和热烫有什么区别？
   "38cf8285a7fd819a9da1d9095b57cf86": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Hot Foil vs Cold Foil: Die or Printed Adhesive?", description: "A heated die defines the image in hot stamping. Printed adhesive does that in cold transfer. Compare the proof each process needs for the same artwork." },
+      cn: { title: "热烫和冷烫有什么区别？对比烫版与印胶成像", description: "同一行小字，热烫看烫版边界，常规冷烫看印胶图。对照同一份图稿，了解两种工艺各要什么样张、该问印厂哪些问题。" },
+    },
     revision: "e1d3109acbed4b3fe7c75f6e71a5d6ab2bdab81bf523ef433b7b28a6aadfe526",
     reviewed: "2026-12-26",
     next: "compare",
@@ -4551,6 +4608,11 @@ export const editions = {
   },
   // Commercial Printing｜冷烫、热烫、数字烫金怎么专业区分？
   "38cf8285a7fd815c95f3cc10db863e76": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Hot, Cold or Digital Foil? Compare 3 Print Quotes", description: "Compare a fixed logo, a metallic photo and a personalised pack. Request the right proof and compare setup, finishing passes and accepted output per hour." },
+      cn: { title: "热烫、冷烫、数码烫怎么比价？三种订单看三种样", description: "固定徽标、金属照片和个性化包装分别需要什么样张？用同一底材核对校机费、过机次数和每小时合格产出，再比较报价。" },
+    },
     revision: "3f5da1d4b37922f3636f34cf8331eabd9928709714538c848e0a620d0c138006",
     reviewed: "2026-12-26",
     next: "compare",
@@ -5057,6 +5119,11 @@ export const editions = {
   },
   // What Is Hot Stamping Foil and How Does It Work?
   "38cf8285a7fd81168098dc8d4c910537": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "What Is Hot Stamping? How Foil Works on Packaging", description: "A heated die presses foil onto a box. See which layers transfer, why the PET film peels away and how the paper finish affects your logo." },
+      cn: { title: "Hot Stamping 是什么？纸盒烫金原理与电化铝结构", description: "烫印时，为什么揭掉底膜，金色标志却留在纸盒上？从电化铝的五层结构看懂加热、加压和离型，再按纸面涂层选择试烫样卷。" },
+    },
     revision: "2cb17b0a3a0f34b32e4cf2f40119350cb6a6f2193230df6370b2660ded0c3b8c",
     reviewed: "2026-12-26",
     next: "sample",
@@ -5195,6 +5262,11 @@ export const editions = {
   },
   // Hot Stamping Foil for Matte Laminated Paper
   "38cf8285a7fd81ecbbb3d96a9672da57": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Hot Foil on Matte Lamination: Halo or Edge Lift?", description: "Tilt the carton under side light and compare an unpressed strip. Distinguish a glossy rim from lifting foil before adjusting the press. Includes a trial PDF." },
+      cn: { title: "哑膜纸盒烫金有亮圈还是翘边？附试机记录表", description: "把实样倾斜，用未受压膜面作对照，判断亮圈来自哑膜表面变化还是金边脱落。下载 PDF 表，记录版温、速度和停留时间。" },
+    },
     revision: "c4a6cd1edb609392b782658642685cf3b8de4f9fbaa03359f60a908961862b9f",
     reviewed: "2026-12-26",
     next: "sample",
@@ -6143,6 +6215,11 @@ export const editions = {
   },
   // Common Hot Stamping Foil Problems and How to Fix Them
   "33bf8285a7fd8132a594c74eba0b0e62": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Hot Stamping Defects: Why the First Sheets Look Fine", description: "Foil looks fine at startup but fails after a stop, at speed or after folding? Compare retained sheets to pinpoint when the defect first appears." },
+      cn: { title: "首张烫金合格，量产却漏烫或糊字？按工序排查", description: "停机重启后小字发糊、提速后漏烫，还是折盒后才掉金？把首张、重启样、稳定生产样和成盒样按顺序排开，找到缺陷首次出现的环节。" },
+    },
     revision: "76037e18bb715d7a9f81c9d51f509a5b4d2305777f36dc526494061f8ba5fdbc",
     reviewed: "2026-12-26",
     next: "hot",
@@ -6215,6 +6292,11 @@ export const editions = {
   },
   // Understanding the Coating Process in Hot Stamping Foil Manufacturing
   "33bf8285a7fd8118b95de75f838bb558": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Stripes on Hot Stamping Foil: Roll or Press?", description: "Does the stripe move with the roll or stay on one side of the press? Map both positions and check the slitting record before blaming the coating." },
+      cn: { title: "烫金膜有条纹，是涂布问题还是机台问题？", description: "条纹跟着分切卷走，还是总出现在机台同一侧？标记走向、距卷边的位置和印件上的对应点，再核对分切与涂布记录。" },
+    },
     revision: "c0f4bc7f160016b1e68950bc8458baeeea97da074b31d36481308c9aaa2e33f6",
     reviewed: "2026-12-26",
     next: "hot",
@@ -6263,6 +6345,11 @@ export const editions = {
   },
   // Understanding Holographic Hot Stamping Foil: Applications and Benefits
   "33bf8285a7fd81679e04e2f0e0bba2f4": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Holographic Foil Labels: Pattern Direction & Register", description: "Turn the actual bottle to check the colour shift. See when a repeating pattern works and when an emblem needs a fixed position on every label." },
+      cn: { title: "标签镭射烫金怎么签样？转动实瓶看纹向和套位", description: "平面样片变色明显，贴到瓶身却看不出效果？转动实瓶检查观察方向，再核对通版纹样、固定徽标的定位要求和标签搭接处。" },
+    },
     guide: "HF-001813",
     revision: "9df4f521040f9000cfccad4f6440b613bcdf929525d44c9a66ac316a13b2055d",
     reviewed: "2026-12-26",
@@ -6481,6 +6568,11 @@ export const editions = {
   },
   // Hot Stamping Foil vs Cold Foil: What's the Difference?
   "33bf8285a7fd81818dd9e20e54703c4f": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "Hot vs Cold Foil Cost: Example & Excel Calculator", description: "Compare setup costs and cost per accepted piece. Follow a worked break-even example, then enter your own job costs and reject rates in Excel." },
+      cn: { title: "热烫和冷烫哪个省钱？算例与 Excel 成本表", description: "把制版、校机和每件合格品的费用分开，看一笔示例订单如何算出成本相同的数量。下载 Excel 表，用自己的工单数据比较两种方案。" },
+    },
     revision: "96daf10b69e2182d26766ab910cd6e3c81e9832a21bf1ae976e488dc0544309a",
     reviewed: "2026-12-26",
     next: "compare",
@@ -6554,6 +6646,11 @@ export const editions = {
   },
   // What is Hot Stamping Foil? A Complete Guide for Beginners
   "33bf8285a7fd81e2a5f9c3dfdadcc94e": {
+    searchUpdated: '2026-12-27',
+    search: {
+      en: { title: "How to Request Hot Stamping Foil Samples: An Example", description: "Use a sample enquiry for a gold logo on a matte carton. See which offcut, drawing, colour reference and press details to send your foil supplier." },
+      cn: { title: "烫金膜怎么索样？附哑膜纸盒烫金询样示例", description: "只报金色，厂家很难判断型号。用哑膜纸盒烫暖金的询样实例，列明纸样、图稿、色样、机型与验收条件，让供应商能推荐试样。" },
+    },
     revision: "93d75730bd31688caf23f42f2db624c3b155d002015f91d1bcf52980f11c5775",
     reviewed: "2026-12-26",
     next: "sample",

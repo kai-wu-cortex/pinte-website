@@ -5,6 +5,7 @@ export interface GeoGuide {
   priority: number;
   title: Record<GuideLang, string>;
   metaDescription: Record<GuideLang, string>;
+  search?: Record<GuideLang, { title: string; description: string }>;
   primaryKeyword: Record<GuideLang, string>;
   secondaryKeywords: Record<GuideLang, string[]>;
   audience: Record<GuideLang, string>;
@@ -519,7 +520,11 @@ export const GEO_GUIDES: GeoGuide[] = [
   },
   {
     slug: 'hot-foil-vs-cold-foil-vs-holographic',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
+    search: {
+      en: { title: 'Hot Foil vs Cold Foil: Where Holograms Fit', description: 'Hot and cold describe how foil transfers. Holographic describes what you see. Compare presses, substrates, cost and finish for your packaging job.' },
+      cn: { title: '热烫、冷烫和镭射烫金有什么区别？按设备和效果选膜', description: '热烫和冷烫说的是转移方式，镭射说的是光学效果。对照烫版、印胶、底材、速度与成本，判断包装上的镭射图案该用哪道工艺。' },
+    },
     priority: 3,
     title: { en: 'Hot Foil vs Cold Foil vs Holographic Foil: Which Should You Choose?', cn: '热烫膜、冷烫膜、镭射烫金膜有什么区别？' },
     metaDescription: { en: 'Compare hot foil, cold foil, and holographic foil by process, substrate, cost, speed, visual effect, and best packaging use cases.', cn: '从工艺、底材、成本、速度、视觉效果和包装应用对比热烫膜、冷烫膜和镭射烫金膜。' },
@@ -667,7 +672,11 @@ export const GEO_GUIDES: GeoGuide[] = [
   },
   {
     slug: 'hot-stamping-foil-structure-selection-guide',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
+    search: {
+      en: { title: 'Hot Stamping Foil Structure: 5 Layers Explained', description: 'What stays on the box and what peels away? Trace each layer from PET to adhesive and see why fine lines blur or foil fails to stick.' },
+      cn: { title: '电化铝烫金膜的五层结构：离型、显色和附着原理', description: '烫印时哪一层会留在纸上？从 PET 基膜、离型层、色层、镀铝层到胶层，逐层看懂缺金、糊边和附着不牢的原因。' },
+    },
     priority: 1,
     title: { en: 'Hot Stamping Foil Structure and Selection Guide', cn: '烫金膜结构与选型指南' },
     metaDescription: { en: 'Understand hot stamping foil layers: PET carrier, release layer, color layer, metallized layer, and adhesive layer, and how each layer affects adhesion, transfer, gloss, and defects.', cn: '解释烫金膜的 PET 基膜、离型层、色层、镀铝层和胶层，以及各层如何影响附着、转移、光泽和常见缺陷。' },
@@ -740,7 +749,11 @@ export const GEO_GUIDES: GeoGuide[] = [
   },
   {
     slug: 'cosmetic-packaging-hot-stamping-troubleshooting',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
+    search: {
+      en: { title: 'Foil Peeling on Cosmetic Packaging? 7 Defects to Check', description: 'Compare peeling, pinholes, blurred edges and fold cracks on boxes, labels and caps. Use the fault table to choose a single change for the next press trial.' },
+      cn: { title: '化妆品包装烫金不牢？掉金、糊边等 7 种缺陷排查', description: '化妆品盒缺金、标签有针孔、瓶盖一擦就掉色？按故障表逐项对照表面处理、膜型、烫版接触和试烫条件，每次只调整一个变量。' },
+    },
     priority: 1,
     title: { en: 'Cosmetic Packaging Hot Stamping Troubleshooting Guide', cn: '化妆品包装烫金故障排查指南' },
     metaDescription: { en: 'Troubleshoot poor adhesion, foil peeling, incomplete transfer, blurry edges, pinholes, dull gloss, and cracking when stamping cosmetic boxes, labels, caps, and plastic parts.', cn: '排查化妆品盒、标签、瓶盖和塑料件烫金中的附着不牢、掉金、缺金、糊边、针孔、光泽暗和折后开裂。' },
@@ -870,7 +883,11 @@ export const GEO_GUIDES: GeoGuide[] = [
   },
   {
     slug: 'hot-stamping-foil-substrate-compatibility-and-compliance',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
+    search: {
+      en: { title: 'Hot Foil on Paper, Plastic & Leather: Tests and Specs', description: 'Match foil to the outermost coating on paper, PP, PET, ABS or leather. Separate adhesion and rub tests from requests for REACH and packaging documents.' },
+      cn: { title: '纸张、塑料和皮革烫金膜怎么选？附着测试与合规文件', description: '烫印接触的是涂层、覆膜还是树脂？按真实表面比较纸板、PP、PET、ABS 和皮革，区分附着与耐磨实测、REACH 资料和包装文件。' },
+    },
     priority: 2,
     title: { en: 'Hot Stamping Foil Substrate Compatibility and Compliance Guide', cn: '烫金膜底材适配与合规检测指南' },
     metaDescription: { en: 'Match hot foil to coated board, PP, PET, ABS and leather. Separate adhesion and rub tests from EU packaging, REACH and buyer documentation requests.', cn: '按涂布纸、PP、PET、ABS 和皮革的实际烫印面选箔，分清附着与耐磨试验、欧盟包装与 REACH 要求，以及客户另行指定的材料文件。' },
@@ -943,7 +960,11 @@ export const GEO_GUIDES: GeoGuide[] = [
   },
   {
     slug: 'hot-stamping-sampling-checklist',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
+    search: {
+      en: { title: 'Hot Stamping Foil: 12 Sample Checks + Trial Sheet', description: 'Download a press trial PDF and Excel cost sheet. Check stock, die temperature, dwell time and adhesion before approving a roll for production.' },
+      cn: { title: '烫金膜打样的 12 项检查｜附试机记录表和成本表', description: '版温、压力、停留时间和附着力怎么验？下载 PDF 试机记录表和 Excel 成本表，对照底材、图稿、设备与卷材规格，再确认批量订单。' },
+    },
     priority: 5,
     worksheet: 'hot-stamping',
     title: { en: 'Hot Stamping Foil Sampling Checklist: 12 Parameters to Confirm Before Bulk Purchase', cn: '烫金膜打样测试清单：采购前必须确认的 12 个参数' },
@@ -1323,7 +1344,11 @@ export const GEO_GUIDES: GeoGuide[] = [
   },
   {
     slug: 'hot-stamping-transfer-foil-product-introduction',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
+    search: {
+      en: { title: 'Hot Stamping Transfer Foil: Uses, Types & Roll Specs', description: 'Choosing foil for paper, labels, plastic or leather? Compare finishes, carrier films, roll width and core size, then prepare a proof on your printed stock.' },
+      cn: { title: '烫金转写膜用在哪里？底材、效果与卷材规格', description: '纸盒、标签、塑料和皮革分别适合哪种转写膜？对照热烫、冷烫和金属化膜，核对卷宽、卷长、卷芯与分切要求，准备实际材料打样。' },
+    },
     priority: 1,
     title: {
       en: 'Hot Stamping Transfer Foil Product Introduction: Structure, Features, Uses and Specifications',

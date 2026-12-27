@@ -102,6 +102,15 @@ export function publication(post, guideLinks) {
   if (!pair && (!entry || sourceRevision(post) !== entry.revision)) return post;
   const en = pair?.[0] || copyFor(post, entry, 'en', guideLinks);
   const cnEdition = pair?.[1] || copyFor(post, entry, 'cn', guideLinks);
+  // A new Notion headline or summary retires only that language's search copy.
+  const search = {};
+  if (entry?.search && entry.titles) {
+    for (const [lang, edition, title] of [['en', en, entry.titles[0]], ['cn', cnEdition, entry.titles[1]]]) {
+      if (entry.search[lang] && edition.title === title && edition.summary === entry[lang][0]) {
+        search[lang] = entry.search[lang];
+      }
+    }
+  }
   const references = pair ? citations(en.content, '## Further reading') : entry.sources.map(key => reading[key][3]);
   if (pair) {
     const cnSources = citations(cnEdition.content, '## 延伸阅读');
@@ -109,6 +118,7 @@ export function publication(post, guideLinks) {
   }
   return {
     ...post, ...en, cnEdition,
+    ...(Object.keys(search).length ? { search, searchUpdated: entry.searchUpdated } : {}),
     dateModified: pair ? post.dateModified || post.date : entry.reviewed,
     references,
     seo: { ...post.seo, title: en.title, description: en.summary, keywords: [] },
@@ -116,7 +126,7 @@ export function publication(post, guideLinks) {
   };
 }
 
-function metadata({ content, cnEdition, ...post }) {
+function metadata({ content, search, cnEdition, ...post }) {
   if (!cnEdition) return post;
   const { content: body, ...cn } = cnEdition;
   return { ...post, cnEdition: cn };

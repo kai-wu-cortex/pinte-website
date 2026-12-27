@@ -31,13 +31,13 @@ const ProductCatalog: React.FC = () => {
   ) : (
     lang === 'cn'
       ? {
-          title: '烫金膜与冷烫膜产品目录：按底材和工艺选型 | 品特',
-          description: '纸盒和皮革看 PK 系列，塑胶瓶盖看 PC，深色卡纸烫白色可对照 PL 与 PY。使用 UV 胶或数码设备的工单，另查 PC-Cold 冷烫膜。',
+          title: '烫金膜选型目录：纸盒、塑料件、皮革和冷烫膜 | 品特',
+          description: '纸盒与皮革怎么选烫金膜？塑料瓶盖用哪一款？对比 PK、PC 和 PL/PY 的适用底材、颜色与卷材规格，数码或丝印冷烫可查看 PC-Cold 试样要求。',
           keywords: ['产品目录', '烫金箔', 'PK系列', 'PC系列', 'PLPY颜料箔', '包装烫金', '皮革烫金', '塑胶烫金', 'PK粗面烫金箔规格', 'PC塑胶烫金箔定制', 'PLPY颜料箔厂家', '包装印刷专用烫金箔', '皮革烫金膜批发', '塑胶制品烫金箔', '数码烫金用颜料箔', '品特PINTE烫金箔产品目录', '东莞烫金箔全系列产品', '东南亚适用烫金箔型号'],
         }
       : {
-          title: 'Hot Stamping Foil & Cold Foil Catalog by Substrate | PINTE',
-          description: 'Compare PK for textured paper and leather, PC for plastic caps, PL/PY pigment foils and PC-Cold for digital or screen transfer. Choose a grade for sampling.',
+          title: 'Hot Stamping Foil Catalog: Paper, Plastic & Leather | PINTE',
+          description: 'Compare hot and cold foil grades for cartons, caps and leather logos. Check colours, roll sizes and press requirements, then request a sample for your stock.',
           keywords: ['product catalog', 'hot stamping foil', 'PK series', 'PC series', 'pigment foil', 'packaging', 'leather', 'plastic', 'PK series hot stamping foil for rough surfaces', 'PC series foil for plastic applications', 'PL/PY pigment foil for digital printing', 'hot stamping foil for leather packaging', 'PINTE hot stamping foil full catalog', 'custom hot stamping foil for Southeast Asia markets'],
         }
   );

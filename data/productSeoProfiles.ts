@@ -5,6 +5,7 @@ export type ProductSeoLang = 'cn' | 'en';
 type ProductSeoProfile = Pick<
   CatalogItem,
   | 'seoTitle'
+  | 'search'
   | 'compatibleSubstrates'
   | 'colors'
   | 'specifications'
@@ -146,6 +147,10 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
     },
     'PK-Matte': {
       seoTitle: 'Matte Gold Hot Stamping Foil for Luxury Paper Packaging and Tags',
+      search: {
+        title: 'Matte Gold Hot Stamping Foil for Tags | 640 mm x 120 m',
+        description: 'Compare matte gold and silver foil on coated paper, gift boxes and tags. Check the standard roll size, slitting options and press settings for a trial.',
+      },
       compatibleSubstrates: ['Coated paper', 'White card', 'Art paper', 'Luxury tags', 'Business card stock', 'Electronics packaging board'],
       colors: ['Matte gold', 'Matte silver', 'Satin gold', 'Satin silver', 'Custom matte color'],
       specifications: [
@@ -478,6 +483,10 @@ const PROFILES: Record<ProductSeoLang, Record<string, ProductSeoProfile>> = {
     },
     'PK-Matte': {
       seoTitle: '高端纸质包装和吊牌用哑金烫金膜',
+      search: {
+        title: '纸盒与吊牌用哑金烫金膜｜640 mm x 120 m',
+        description: '对照哑金、哑银和缎面效果，查看 PK 哑光系列标准卷宽、卷长与分切选项。用实际纸张试烫细字和标志，确认温度、压力及光泽。',
+      },
       compatibleSubstrates: ['铜版纸', '白卡纸', '艺术纸', '高档吊牌', '名片纸', '电子产品包装纸板'],
       colors: ['哑金', '哑银', '缎面金', '缎面银', '定制哑光色'],
       specifications: [

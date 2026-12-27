@@ -134,7 +134,7 @@ const Footer: React.FC = () => {
 
         </div>
 
-        <div className="mb-12">
+        <div data-nosnippet="" className="mb-12">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-5">
             <div>
               <h4 className="font-bold text-lg text-neutral-900">
@@ -168,7 +168,7 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-neutral-100 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div data-nosnippet="" className="pt-8 border-t border-neutral-100 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-neutral-400 text-sm">{ui.footer.rights}</p>
             <div className="flex gap-8 text-sm font-medium text-neutral-500">
               <Link to={`/${lang}/privacy/`} className="hover:text-pinte-blue transition-colors">{ui.footer.privacy}</Link>
