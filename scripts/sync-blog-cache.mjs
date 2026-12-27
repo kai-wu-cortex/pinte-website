@@ -20,19 +20,21 @@ const NOTION_VERSION = '2022-06-28';
 const CONCURRENCY = Math.max(1, Number(process.env.NOTION_SYNC_CONCURRENCY || 3));
 const ALLOW_CACHE_FALLBACK = process.argv.includes('--fallback');
 
-function cachedArticleCount() {
+function cachedArticles() {
   const indexPath = path.join(OUTPUT_DIR, 'index.json');
-  if (!fs.existsSync(indexPath)) return 0;
+  if (!fs.existsSync(indexPath)) return [];
   try {
     const payload = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
-    return Array.isArray(payload?.articles) ? payload.articles.length : 0;
+    return Array.isArray(payload?.articles) ? payload.articles : [];
   } catch (_error) {
-    return 0;
+    return [];
   }
 }
 
+const previous = new Map(cachedArticles().map((article, index) => [article.slug, { date: article.date, index }]));
+
 if (!API_KEY || !DATABASE_ID) {
-  const cachedCount = cachedArticleCount();
+  const cachedCount = previous.size;
   if (ALLOW_CACHE_FALLBACK && cachedCount > 0) {
     console.warn(`Notion credentials unavailable; keeping ${cachedCount} cached articles.`);
     process.exit(0);
@@ -108,8 +110,10 @@ function parsePage(page) {
       props['截止日期']?.date?.start ||
       props.Date?.date?.start ||
       props.Published?.date?.start ||
+      previous.get(slug)?.date ||
       page.last_edited_time ||
       new Date().toISOString(),
+    dateModified: page.last_edited_time?.slice(0, 10),
     author: plainText(props.Author || props.author || props.作者),
     category: multiSelectValues(props['主题分类'] || props.Category || props.categories),
     tags: multiSelectValues(props.Tags || props.tag || props.标签),
@@ -222,6 +226,10 @@ async function main() {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
   if (!pages.length) throw new Error("Notion returned no articles");
+  // Editing the whole database can reorder the API response. Keep existing
+  // posts in their original sequence; genuinely new records stay at the front.
+  const position = page => previous.get(page.id.replace(/-/g, ''))?.index ?? -1;
+  pages.sort((a, b) => position(a) - position(b));
   const articles = await mapConcurrent(pages, CONCURRENCY, async (page, index) => {
     const article = parsePage(page);
     article.content = await fetchPageContent(page.id);
@@ -263,7 +271,7 @@ async function main() {
 
 main().catch((error) => {
   console.error(error);
-  const cachedCount = cachedArticleCount();
+  const cachedCount = previous.size;
   if (ALLOW_CACHE_FALLBACK && cachedCount > 0) {
     console.warn(`Notion sync failed; keeping ${cachedCount} cached articles for this build.`);
     process.exit(0);

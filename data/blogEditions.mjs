@@ -57,7 +57,7 @@ export const editions = {
   // Cold Foil for Tobacco and Fragrance Cartons
   "3d5f8285a7fd81e587a5cf3477b977f8": {
     revision: "55b6f3e29647d63b4cf1c447781b3308663dbce599bf90e7b7ba2a7c2218cf31",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["offset","sheet"],
     en: [
@@ -76,7 +76,7 @@ export const editions = {
   // Cold Foil for Spirits Gift Boxes
   "3d5f8285a7fd81ebb171d81390e3dba8": {
     revision: "5f401152c84adc8093c30bf0c5effa61d8c7cdbde55317a8608dca36031f600f",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["offset"],
     en: [
@@ -95,7 +95,7 @@ export const editions = {
   // Cold Foil for Luxury Wine Labels
   "3d5f8285a7fd81b8887bc01f26e74780": {
     revision: "8208d6962726f1af17ab9a3a291cf19a79c05e0d39f263fc07e27dc9ab95642a",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","rub"],
     en: [
@@ -115,7 +115,7 @@ export const editions = {
   "3d5f8285a7fd81fbb270e1bda20a194c": {
     guide: "HF-008469",
     revision: "145cd0c1c6c23cd03f9974117177f0904fff47e18d9d8ad2164230887829c1eb",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label"],
     en: [
@@ -134,7 +134,7 @@ export const editions = {
   // Cold Foil for Makeup Compact Packaging
   "3d5f8285a7fd819ea3b8de9b40c6eb01": {
     revision: "03c100ce8baf903b7cc7fdff950236dc75aa8f4d23cd3c0e622230f4e8afd307",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "plastic",
     sources: ["plastic","sheet"],
     en: [
@@ -153,7 +153,7 @@ export const editions = {
   // Cold Foil for Perfume Box Logos
   "3d5f8285a7fd81e38bedc5795ae13dab": {
     revision: "346987fee5a51b205ed486fb55a3f19d36eca76b68e6af112ccbc6c8bc01c6d3",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["varnish","sheet"],
     en: [
@@ -172,7 +172,7 @@ export const editions = {
   // Cold Foil for Premium Cosmetic Labels
   "3d5f8285a7fd81f9b8c8d947fe3eb4ef": {
     revision: "5f2cf3e6ea0d0668a50c2926283844794cdcec9c621bf93967fb455f4528f27f",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["label","rub"],
     en: [
@@ -191,7 +191,7 @@ export const editions = {
   // Cold Foil for Toner-Based Digital Print Shops
   "3d5f8285a7fd81049d0dc36890ee3248": {
     revision: "ca599a7904bf94ec64d15324e0896a8513700710eb58bdde05ee2ad755339600",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["toner","scodix"],
     en: [
@@ -210,7 +210,7 @@ export const editions = {
   // Cold Foil for UV Inkjet Enhancement Systems
   "3d5f8285a7fd81b89590f81ae55239f8": {
     revision: "c3536c7ce8993ca674c22e2ed78eb49b82b21c70304eb24f5df98f482136cb1e",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["scodix","mgi"],
     en: [
@@ -229,7 +229,7 @@ export const editions = {
   // Cold Foil for Letterpress Label Lines
   "3d5f8285a7fd812e9606dbc2606572be": {
     revision: "0ed4be0b40cff8b102df0ad9f9a347071709647be7c3a3183415a3d0f195ab40",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","flexo"],
     en: [
@@ -249,7 +249,7 @@ export const editions = {
   "3d5f8285a7fd81339201e265324b553d": {
     guide: "HF-005084",
     revision: "ad4386e267e93080d8e77064c8d8ecd1273ed67c0a96a1fe4802fc06239618ad",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["flexo","label"],
     en: [
@@ -268,7 +268,7 @@ export const editions = {
   // Cold Foil for Offset Printed Packaging
   "3d5f8285a7fd81b487e3fef37bbeeb49": {
     revision: "38568bb74b0fdbcaed7ecb6b553e049d5feabd6ccea0c8afb5ccc5028febd86c",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "compare",
     sources: ["offset","sheet"],
     en: [
@@ -287,7 +287,7 @@ export const editions = {
   // Cold Foil for Embellishment After Digital Printing
   "3d5f8285a7fd81d897d6e16db4e95b1b": {
     revision: "282d396107734d3726cd2901f60a8e2cd12f97d909b243486f5289c387d4a2ef",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["toner","scodix","label"],
     guide: "HF-008380",
@@ -313,7 +313,7 @@ export const editions = {
   // Cold Foil for Metallic Gradients and Patterns
   "3d5f8285a7fd8196b64ee860781bfac6": {
     revision: "f5da988b30cd1e01a7413fc6d0dcd4a477ea085c1cdb614316b5505894fdfaa6",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["offset","varnish"],
     en: [
@@ -332,7 +332,7 @@ export const editions = {
   // Cold Foil Solid Area Metallic Coverage
   "3d5f8285a7fd8145b223f797b3d6275f": {
     revision: "15741a2f21ef83c8e87fc12392422e14542a2310830229cfcb354a2ed85c1877",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["sheet","flexo"],
     en: [
@@ -351,7 +351,7 @@ export const editions = {
   // Cold Foil Fine Halftone Metallic Effects
   "3d5f8285a7fd81cf8971f72684e621bd": {
     revision: "0156d082b1cc1c63ab2d815221ceacc4274826057be86fc8d397b87550df1f43",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","flexo"],
     en: [
@@ -371,7 +371,7 @@ export const editions = {
   "3d5f8285a7fd81609a0cf71ce04597cd": {
     guide: "HF-005085",
     revision: "58a35ed2eb5976c9c7dfede773c68971ba68c53fbdce1b8b5d50175f7de442b0",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["flexo","label"],
     en: [
@@ -390,7 +390,7 @@ export const editions = {
   // Cold Foil UV Energy: Under-Cure vs Over-Cure
   "3d5f8285a7fd8198bb66effc1692c84c": {
     revision: "628672d37d3ec4a1f932719f1fcebc7c18aad295c9d2c056dfd91cdcbc4eeb00",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["inks","flexo"],
     en: [
@@ -409,7 +409,7 @@ export const editions = {
   // Cold Foil Varnish Thickness: Why More Is Not Always Better
   "3d5f8285a7fd815ba205d4815435e762": {
     revision: "4b082143db32ab3da29ae65ba9b49973fcc095e28ddfe3946f664e7c1948cbf8",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["varnish","scodix"],
     en: [
@@ -429,7 +429,7 @@ export const editions = {
   "3d5f8285a7fd8121b893fa9d613a2742": {
     guide: "HF-007510",
     revision: "365bcb9b446fdf88034620c4fb740d067e844c4bdc609d06ab9f138b7fdeb3c2",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["flexo"],
     worksheet: true,
@@ -449,7 +449,7 @@ export const editions = {
   // Cold Foil Troubleshooting Flow for Press Operators
   "3d5f8285a7fd8112bc06d0fcfa7511a2": {
     revision: "ccd7e3a8f6e4c3425dcc8f3edd5357a73a1193b6ddd3c2e71d1efc35a1513368",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["flexo","label"],
     en: [
@@ -468,7 +468,7 @@ export const editions = {
   // Cold Foil for Malaysia and Singapore Premium Print
   "3d5f8285a7fd81a38d9eee96e863a571": {
     revision: "f180b389f059e6a691c697f30bf7eb1a7edc5c2e27c5feb84db37c853a667f42",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["offset"],
     en: [
@@ -487,7 +487,7 @@ export const editions = {
   // Cold Foil for Indonesia Food and Beverage Labels
   "3d5f8285a7fd81d8bd1dde4135258ae0": {
     revision: "072d47c2f7d1c40446df28d99a0f86f739eab83fab0da992787262f53eaa1bf2",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["food","label"],
     en: [
@@ -507,7 +507,7 @@ export const editions = {
   "3d5f8285a7fd81b3b1dafbd620f3a5d0": {
     guide: "hot-foil-vs-cold-foil-cosmetic-packaging",
     revision: "ea0ef7d1fece72abde49746c2cfb8533d99fa9800b8213743f9fb30f9d61eeac",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["label","varnish"],
     en: [
@@ -527,7 +527,7 @@ export const editions = {
   "3d5f8285a7fd8186ab42c1f5a23bf7fa": {
     guide: "HF-007509",
     revision: "846c41db53151f6a4fc5a550c23c5146f8a7197e95ccc442e76ac73195359464",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["label","flexo"],
     en: [
@@ -546,7 +546,7 @@ export const editions = {
   // Cold Foil for Southeast Asia Packaging Factories
   "3d5f8285a7fd810bade0e5bc6850fe8a": {
     revision: "5600749ccbc2f240b30b9773774e8234e93b0beaac0a6a78b9ab20168bc634aa",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["kurz","label"],
     en: [
@@ -565,7 +565,7 @@ export const editions = {
   // Cold Foil for Sustainable Packaging Claims
   "3d5f8285a7fd8103b598ff622bf57d9c": {
     revision: "c5a04b8d99ac23d18e70332881877754a6a067b92e8a4b90ba041d59366209a9",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["paper","kurz"],
     en: [
@@ -584,7 +584,7 @@ export const editions = {
   // Cold Foil for QR Code Security Labels
   "3d5f8285a7fd81c8ad83d3e2d3f95aca": {
     revision: "a90bfbe4ef4110453ea60a96a123e013668dd10a6fe5b28dc27dbc7edffc741d",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["gs1"],
     en: [
@@ -603,7 +603,7 @@ export const editions = {
   // Cold Foil for Labels With Barcode and Small Text
   "3d5f8285a7fd813592d6d864b377e736": {
     revision: "39c673cc3fda52a487441194ba239962e4b9fcbf65fd900871f1b1cb88000118",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["barcode"],
     en: [
@@ -622,7 +622,7 @@ export const editions = {
   // Cold Foil Boiling Water and Heat Resistance Checks
   "3d5f8285a7fd8115a099cbc0eee02921": {
     revision: "594a7645d6d3af136e1ae499ed42cfdb6185dc03fac15dd548a9f150f51774f4",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","shrink"],
     en: [
@@ -641,7 +641,7 @@ export const editions = {
   // Cold Foil Alcohol Wipe Test for Beauty Packaging
   "3d5f8285a7fd8135b47deb5c8d0de234": {
     revision: "5b169443ecc5783fa228ca98b8e08f33c9e899ec4db758154b82e7f905e540bd",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["varnish","rub"],
     en: [
@@ -661,7 +661,7 @@ export const editions = {
   "3d5f8285a7fd810ebb63c1367e327a5d": {
     guide: "HF-008502",
     revision: "faae01601952b51751df152f08810016c54951f7d2aa0c85c4839bba23ef6b90",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["rub"],
     en: [
@@ -681,7 +681,7 @@ export const editions = {
   "3d5f8285a7fd813a898bed87312d6dd9": {
     guide: "HF-005501",
     revision: "3c2c911490e3d4dfda622ccdde3e1789c635a49d183ae03d47d3f2d7ecad832d",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label"],
     en: [
@@ -700,7 +700,7 @@ export const editions = {
   // Cold Foil Acceptance Criteria for Brand Owners
   "3d5f8285a7fd81558bede32e7c7f58d0": {
     revision: "d99c14d40adf8d3a9f6d44f750ae1a77078ebaa051ef29305df010ae173f39b4",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["rub","gs1"],
     en: [
@@ -719,7 +719,7 @@ export const editions = {
   // Cold Foil RFQ Template for Printers
   "3d5f8285a7fd81248f53fb597deff1a5": {
     revision: "52bac6571d92189f252e5e2ee96b965f306eec955f5e5a3c23d3585f96355b27",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["label","sheet"],
     worksheet: true,
@@ -740,7 +740,7 @@ export const editions = {
   "3d5f8285a7fd8147b10bfcaeaabcdd4c": {
     guide: "HF-008355",
     revision: "1f1e8f40c804dac674a91f71b32cadae6f59a3657613db00a348c38562df6b98",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["kurz"],
     en: [
@@ -759,7 +759,7 @@ export const editions = {
   // Cold Foil Costing for Labels and Cartons
   "3d5f8285a7fd8166b342ef3431e0db4a": {
     revision: "ee01ba83f0ce894f1d0c751642cc6f8e0333bb8ce7388c938faa5baf20119d98",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["offset","label"],
     worksheet: true,
@@ -789,7 +789,7 @@ export const editions = {
   // Cold Foil Waste Control for Production Runs
   "3d5f8285a7fd8196968afc8a17217666": {
     revision: "fb65e28a10e0a73057319639751ac6a4e8f4859b9ecb8a944e3ba8362f8a276c",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["offset","flexo"],
     worksheet: true,
@@ -809,7 +809,7 @@ export const editions = {
   // Cold Foil on Dark Printed Backgrounds
   "3d5f8285a7fd81efbc80eb2b3d70ecdb": {
     revision: "af0388537fabc8acc602e2a13b3f5d58da1c2d7e177651909e69d509a20927e8",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["sheet","varnish"],
     en: [
@@ -829,7 +829,7 @@ export const editions = {
   "3d5f8285a7fd81b08e78ee83238e8e4b": {
     guide: "HF-005495",
     revision: "878fe9a12e6c61905f4caaf15711ee5df54447ae5d83c927fcfc6144e4ea2927",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["label"],
     en: [
@@ -848,7 +848,7 @@ export const editions = {
   // Cold Foil and Spot UV in One Packaging Workflow
   "3d5f8285a7fd81db8ff5f16c21ee7d05": {
     revision: "d1a3311c763beaa95070ccd8c30e402ca8d3e86df7a40c3617ead0b9ccdb3a36",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["varnish","inks"],
     en: [
@@ -867,7 +867,7 @@ export const editions = {
   // Cold Foil Before or After Printing: Process Order
   "3d5f8285a7fd8159a5d8c6fadf7f03e0": {
     revision: "3d2a62e542ba42efe8b86edfcac5a0a2859caf1f9b38a739a3d35f4879742570",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "compare",
     sources: ["offset","sheet"],
     en: [
@@ -886,7 +886,7 @@ export const editions = {
   // Cold Foil After Lamination: When It Fails
   "3d5f8285a7fd811da88be1169c6cfda4": {
     revision: "f3eae6d525bd603dcffa36570dac9df290092669af0d1845dbd2625010c68df0",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","flexo"],
     en: [
@@ -906,7 +906,7 @@ export const editions = {
   "3d5f8285a7fd8157b708cf6543ee5e1c": {
     guide: "HF-005494",
     revision: "6abfef1c3eb69a7c9fe5bfda4ea849976e50fd9cbd6d723b6f4afc80313eb216",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","flexo"],
     en: [
@@ -926,7 +926,7 @@ export const editions = {
   "3d5f8285a7fd81efa107cb95acb06f63": {
     guide: "HF-008369",
     revision: "770d9aaca66581f0a1c731866888341dadc61758730d7412f428a3643d0f927e",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["label"],
     en: [
@@ -945,7 +945,7 @@ export const editions = {
   // Cold Foil Holographic Patterns for Security Packaging
   "3d5f8285a7fd81369d29f46ea68b5fc6": {
     revision: "2de43947afc9c37e08181758332f058a1a38610e2d86ea2a44a7153980f169eb",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "compare",
     sources: ["kurz"],
     en: [
@@ -983,7 +983,7 @@ export const editions = {
   // Cold Foil Color Matching for Brand Packaging
   "3d5f8285a7fd81ce9eead22136eb8505": {
     revision: "ef9ea43363d6af771610f6eeb28d43347f3b08cf139d53673e394aebf3126196",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["varnish","sheet"],
     en: [
@@ -1002,7 +1002,7 @@ export const editions = {
   // Cold Foil Storage and Shelf Life for Stable Transfer
   "3d5f8285a7fd815b9f21ff4dfcd92647": {
     revision: "26ba7856e3919279a65c8fe073c74d2eee2eaad675b33e8f08ce962816b9889b",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["label"],
     en: [
@@ -1022,7 +1022,7 @@ export const editions = {
   "3d5f8285a7fd81a19376de9bcaf24352": {
     guide: "HF-008358",
     revision: "c5f345b7c1e6c82233172e8c679a18dc7ab29dc7c45d1e1b2b1e5247a7f79896",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["offset"],
     en: [
@@ -1041,7 +1041,7 @@ export const editions = {
   // Cold Foil Roll Width and Slitting Guide
   "3d5f8285a7fd812f8e12c2a6ecd07f11": {
     revision: "970d157eecbb41c47790b872e89ff604bdcb662926b471e3ab08a8d33064d29e",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["offset","label"],
     worksheet: true,
@@ -1061,7 +1061,7 @@ export const editions = {
   // Cold Foil Supplier Questions Before Ordering
   "3d5f8285a7fd81d9ac4fe68daba3c26e": {
     revision: "55aa08d5aa36dc4beffd3b55d706cb28a262514afef097e3905b30a8eb4f1aa9",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["kurz","flexo"],
     en: [
@@ -1081,7 +1081,7 @@ export const editions = {
   "3d5f8285a7fd81839b16ffd811cbfc4f": {
     guide: "HF-006995",
     revision: "b373470c576328d1ca066aa5f2dfcaa88d0cbaea33fcdd02aea5546f1b7ebeed",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["offset","scodix"],
     en: [
@@ -1100,7 +1100,7 @@ export const editions = {
   // Cold Foil for Packaging Prototypes
   "3d5f8285a7fd81d2ae7ed7012a32b8c6": {
     revision: "00d882776e1e2f3d7390b73a6b8e08e097e54ac9cd82f3032d5efeac88c038ce",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["scodix","offset"],
     en: [
@@ -1119,7 +1119,7 @@ export const editions = {
   // Cold Foil for Greeting Cards and Invitations
   "3d5f8285a7fd81789278d5acb53a65f6": {
     revision: "e5f7e0ddb05a7ee3c56f40113562cc689a92cf00ee625e5cc34431a5f2181a47",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["toner","scodix"],
     en: [
@@ -1138,7 +1138,7 @@ export const editions = {
   // Cold Foil for Book Covers and Print Covers
   "3d5f8285a7fd813e8c01f71699ab6324": {
     revision: "28646ab98b5d56a5581192646e443f36ab872fcb95430a33a6cba2ec207f5e2a",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "compare",
     sources: ["inks","fine"],
     en: [
@@ -1157,7 +1157,7 @@ export const editions = {
   // Cold Foil for Premium Stickers and Seals
   "3d5f8285a7fd81218e34e2d31ad47dd2": {
     revision: "62e41ad1dd36fa0ed3f828498246d85cb34b6568d13a2f58142c1d6ba11c5c41",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label"],
     en: [
@@ -1176,7 +1176,7 @@ export const editions = {
   // Cold Foil for Food Packaging: Migration and Scuff Checks
   "3d5f8285a7fd8181ac7bc6e8383849e4": {
     revision: "516fc32a194360e003a5d804e40702e7cdaf3404d447c5bea080a00e17d5c78b",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["food","rub"],
     en: [
@@ -1195,7 +1195,7 @@ export const editions = {
   // Cold Foil for Pharmaceutical and Healthcare Labels
   "3d5f8285a7fd812ba02bebf0aa3d4656": {
     revision: "1ade784d1d464458770ac5d779b954e156d5ca66996eaaf27163fbbea7813347",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["gs1","rub"],
     en: [
@@ -1214,7 +1214,7 @@ export const editions = {
   // Cold Foil for In-Mold Labels
   "3d5f8285a7fd81bdb72ed5a7d2ecd998": {
     revision: "b8461eb2170f226824bf00bb834ded9bfc5e45482c120fab197e644e69dfff64",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["offset"],
     en: [
@@ -1234,7 +1234,7 @@ export const editions = {
   "3d5f8285a7fd81a19a73e4187309dd62": {
     guide: "HF-008368",
     revision: "81c76aa14a372a663d0a9580b785d420ade07c45027f4517899dcf7ed5fd415e",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["shrink","label"],
     en: [
@@ -1254,7 +1254,7 @@ export const editions = {
   "3d5f8285a7fd817eafe5e3b91274eceb": {
     guide: "HF-002934",
     revision: "47264e60328670ca1ff0df97a3619ebb6870898982991c1a737cf99d9cb7d6cc",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["label","food"],
     en: [
@@ -1273,7 +1273,7 @@ export const editions = {
   // Cold Foil on PVC Labels and Plastic Sheets
   "3d5f8285a7fd819dad20ec8c8d588e7f": {
     revision: "55b8ed542af31ad48e46d0fc26e58b6f5012e77c0d577f44362e5238e224c67e",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["label","plastic"],
     en: [
@@ -1292,7 +1292,7 @@ export const editions = {
   // Cold Foil on PE Film Labels: Surface Energy Checklist
   "3d5f8285a7fd81a38d7af1ac655aa7f1": {
     revision: "8c6e7a22a54d09cfcf818c6147cf0d6c1c3110167faf79b067d6f62f0d6af9cf",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","flexo"],
     en: [
@@ -1311,7 +1311,7 @@ export const editions = {
   // Cold Foil on Rough or Textured Paper: Limits
   "3d5f8285a7fd81f4958dc866e429f670": {
     revision: "57fd4234d0dca520a4166cb5443362ff4652087f79b800fb2d5815cde748ac17",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "compare",
     sources: ["sheet","inks"],
     en: [
@@ -1330,7 +1330,7 @@ export const editions = {
   // Cold Foil on Coated Paper for Cosmetics Packaging
   "3d5f8285a7fd8147aaf1e158cd5571bf": {
     revision: "8b25824b55631a944c9e2668e9c53c2cf5a855f45dea9b9a2c55d83b03abf782",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["sheet","offset"],
     en: [
@@ -1350,7 +1350,7 @@ export const editions = {
   "3d5f8285a7fd81b2b179ca738912e613": {
     guide: "HF-003078",
     revision: "ec2decdbd7304fe18988423fea752cc08d7ab898934ceced200c20a04d6c4f80",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["varnish","flexo"],
     en: [
@@ -1369,7 +1369,7 @@ export const editions = {
   // Cold Foil on Gloss Lamination for Premium Boxes
   "3d5f8285a7fd81638f1eeda06608472a": {
     revision: "0e4c68827bcd1c39a8c2cf6f689279bf4bbc1e912853058edf0abda7f68b9663",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["varnish","sheet"],
     en: [
@@ -1388,7 +1388,7 @@ export const editions = {
   // Cold Foil with Matte Lamination: Adhesion Risks
   "3d5f8285a7fd8124bd00d3f7245b5b91": {
     revision: "263233f998af57f74a0852b9f0ff7f505f29175e05d56b6db751b3cac86e86c9",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","flexo"],
     en: [
@@ -1407,7 +1407,7 @@ export const editions = {
   // Cold Foil vs Cast and Cure Holographic Film
   "3d5f8285a7fd81a089f0ca6e43c4fce7": {
     revision: "d8768c2b19c66f598a83fffa823b36eef88ddab449d8ef2149c194436cee4900",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "compare",
     sources: ["cast","kurz"],
     en: [
@@ -1427,7 +1427,7 @@ export const editions = {
   "3d5f8285a7fd81789a8fdf97ef7b399d": {
     guide: "HF-005197",
     revision: "853e4ae417db17576c46492d0df36dc2467711ba818cf450ad7ee2113a02ea67",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["toner","inks"],
     en: [
@@ -1446,7 +1446,7 @@ export const editions = {
   // Cold Foil for Short-Run Luxury Packaging ROI
   "3d5f8285a7fd810e88cbc2844f1c261a": {
     revision: "6a4eff4aac926457809ff100e0598a2be51e01907c827c663e66a97ced615f95",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["scodix","offset"],
     worksheet: true,
@@ -1466,7 +1466,7 @@ export const editions = {
   // Cold Foil for Variable Data Packaging
   "3d5f8285a7fd814291f3d92b5cfc19c5": {
     revision: "6cfb00d650d326865b730573b5e1c16b55832724710958b8bc4b4afd68c7e632",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["scodix","gs1"],
     en: [
@@ -1486,7 +1486,7 @@ export const editions = {
   "3d5f8285a7fd81c291b8c2701fc901d2": {
     guide: "HF-002649",
     revision: "3f874d886f66f1b2e1cc9b104cd9320443d036bae52c64f8c0a472478e0acb9d",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["flexo","label"],
     en: [
@@ -1506,7 +1506,7 @@ export const editions = {
   "3d5f8285a7fd81a288f4e22a20282599": {
     guide: "HF-003685",
     revision: "dbf2eadb1a08c6f05d1e48d496cfcb84ea6e28ba1239647fbf0c3eaa8b353b6b",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["sheet","varnish"],
     en: [
@@ -1526,7 +1526,7 @@ export const editions = {
   "3d5f8285a7fd8171afcef201bc7d858e": {
     guide: "HF-002862",
     revision: "46eb8894aee87a28dc7fdb539ac2fd4d196f333553dc251350bd6b6aa758a58c",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label"],
     en: [
@@ -1546,7 +1546,7 @@ export const editions = {
   "3d5f8285a7fd817883bdcd7015e7f773": {
     guide: "HF-005949",
     revision: "d78462818dd8b06623a9a316605fbb65855e7c4b8ff4e075496108ef06cb19f5",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "plastic",
     sources: ["plastic","label"],
     en: [
@@ -1566,7 +1566,7 @@ export const editions = {
   "3d5f8285a7fd8118bbbfe84b21944eaf": {
     guide: "HF-000001",
     revision: "7ad16da3996d8debf3380cd7e0d8a8356f3cff028e036f065b17e8d921e2a7fb",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["varnish","rub"],
     en: [
@@ -1586,7 +1586,7 @@ export const editions = {
   "3d5f8285a7fd814fa963df18526aaad4": {
     guide: "HF-005513",
     revision: "9a6da15bddf1d364f861a63e8ab9e86bd7651c656a95843e906bbb473d86b585",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["rub","label"],
     en: [
@@ -1606,7 +1606,7 @@ export const editions = {
   "3d5f8285a7fd819c8f38f2edb527b6e2": {
     guide: "HF-008363",
     revision: "4be34caf1e35801016ce69d50e806f91667c53f7666e5eb27571a1008b5699ae",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["varnish","flexo"],
     en: [
@@ -1626,7 +1626,7 @@ export const editions = {
   "3d5f8285a7fd816cafa0c85abfb95fd6": {
     guide: "HF-005924",
     revision: "494c4a39b80b4719bb9d52f1389f9736850e40810d0ea267b1a917efd16fee60",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["flexo","label"],
     en: [
@@ -1646,7 +1646,7 @@ export const editions = {
   "3d5f8285a7fd812db902c4c6bb733cf6": {
     guide: "HF-008361",
     revision: "c0a3bb13d2e4b0ddc8feae8a413653813b243db9eeecc0efb0889e8bc5fa132a",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["flexo","label"],
     en: [
@@ -1666,7 +1666,7 @@ export const editions = {
   "3d5f8285a7fd8180abb8d9d6f7366e29": {
     guide: "HF-008366",
     revision: "d914c243434f7f47882966f0a310986e0f6e6563d5236edd21631697dd3f696c",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["flexo","label"],
     en: [
@@ -1686,7 +1686,7 @@ export const editions = {
   "3d5f8285a7fd8180b318ed13500ac907": {
     guide: "HF-008365",
     revision: "62b392a4c6a660b219acc7ce5b200032c51d85871f196a4d0614f8b081649a98",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["flexo","inks"],
     en: [
@@ -1705,7 +1705,7 @@ export const editions = {
   // Why Cold Foil Has Poor Adhesion After UV Curing
   "3d5f8285a7fd81dd8a41c8da9c4a9e08": {
     revision: "8738a9a77f6279ce8d6377464fb1b4405742ed7f04923d0490066feacccb85d0",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["inks","flexo"],
     en: [
@@ -1724,7 +1724,7 @@ export const editions = {
   // Cold Foil Sampling Checklist Before Bulk Orders
   "3d5f8285a7fd81a6a421d24a140f6150": {
     revision: "413dbd3b45bb95480eb241313187a1fa615d724839f2edfea19d27b374ffd6a4",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["label","sheet"],
     en: [
@@ -1743,7 +1743,7 @@ export const editions = {
   // Cold Foil Overprinting: CMYK Metallic Color Planning
   "3d5f8285a7fd81bd8a85ede106e089e3": {
     revision: "b6d4229c765a088187be4479cb227f4f191c43332d24af39229d7d9ed7c0ce6b",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["offset","sheet"],
     en: [
@@ -1763,7 +1763,7 @@ export const editions = {
   "3d5f8285a7fd81e98ea1c56d2cb6c384": {
     guide: "HF-008391",
     revision: "9a39578e01ceac8e9274df972b6ed4b48de9ab6a2075b6d2c304bd93d9b256bc",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["kurz","gs1"],
     en: [
@@ -1782,7 +1782,7 @@ export const editions = {
   // Scodix Compatible Digital Foil for Premium Packaging
   "3d5f8285a7fd815485e1d0bcdcfa0426": {
     revision: "51d7de9e066c3c34c75427b808120f38b2508ade12fef9f8b84ebaeba5b391d1",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["scodix","foil"],
     titles: ["Scodix vs Hot Foil Stamping for Short-Run Packaging","Scodix 数码增效和传统热烫，短版包装怎样选？"],
@@ -1811,7 +1811,7 @@ export const editions = {
   // MGI Compatible Digital Foil: What Buyers Should Test
   "3d5f8285a7fd81589747ec87aafb477a": {
     revision: "15746fd673d946ab7d162abb09706ce84e7c14c1964505779247afc57055cc91",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["mgi","prepress"],
     titles: ["MGI JETvarnish & iFOIL S: What to Check on a Foil Proof","MGI JETvarnish 与 iFOIL S 打样：先看光油还是金属层？"],
@@ -1839,7 +1839,7 @@ export const editions = {
   "3d5f8285a7fd81d5be1cf4d4017f5f3a": {
     guide: "HF-005487",
     revision: "3605587865a90ae6be75541cfcdc7ded45edd677471122c47f11869e155703e8",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["scodix","sheet"],
     en: [
@@ -1858,7 +1858,7 @@ export const editions = {
   // Cold Foil for Gift Box Packaging Without Metal Dies
   "3d5f8285a7fd8163b824dfe819b6fb02": {
     revision: "36c44342275fa904e60d5bfc9cb8c93ebfe97fbcc94cc275f45fca4f8a3b8099",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "compare",
     sources: ["offset","scodix"],
     en: [
@@ -1877,7 +1877,7 @@ export const editions = {
   // Cold Foil on PET Labels for High-Gloss Metallic Effects
   "3d5f8285a7fd8114a256d3eac2b775ba": {
     revision: "da1f1616cb1b9c1e34b3ffa5ad167afd39367a74790c6f6bbe0d656ace4e6ff1",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["label","varnish"],
     en: [
@@ -1897,7 +1897,7 @@ export const editions = {
   "3d5f8285a7fd81d49551ea31e4b06aa6": {
     guide: "HF-005493",
     revision: "88693c8b32cf50b53c547311b37c9a1a692b9c24ff9ca39706802a52005e1a9c",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","flexo"],
     en: [
@@ -1917,7 +1917,7 @@ export const editions = {
   "3d5f8285a7fd81bf80bcdf10a105c4c6": {
     guide: "HF-003677",
     revision: "51fa10073a15d3996a9fbb93018576b02cb72dd6e88f309978069491a1c0597b",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["offset","sheet"],
     en: [
@@ -1936,7 +1936,7 @@ export const editions = {
   // Narrow-Web Cold Foil for Wine and Beverage Labels
   "3d5f8285a7fd8167bfa9c7399e7e0175": {
     revision: "233806695e3194ffae1fa53b6a0829688b1321b4cf6745ddb440b971ce91a607",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "grade",
     sources: ["label","flexo"],
     en: [
@@ -1955,7 +1955,7 @@ export const editions = {
   // Cold Foil vs Hot Foil for Packaging Buyers
   "3d5f8285a7fd8132b7aed0ceba246bac": {
     revision: "6773f8e52d1002b209b668ef2229a7664ece20a1acf1fe92114b80bef9ac58e1",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "compare",
     sources: ["inks","offset"],
     en: [
@@ -1975,7 +1975,7 @@ export const editions = {
   "3d5f8285a7fd810f8277de46d5d6ae06": {
     guide: "HF-005487",
     revision: "20687617af69430369a3fbae6b84982d3368d731fa55bca08f530b41c4911d66",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cold",
     sources: ["label","flexo","inks"],
     en: [
@@ -2005,7 +2005,7 @@ export const editions = {
   "3d5f8285a7fd8159966ce440b61b6eee": {
     guide: "HF-006996",
     revision: "18f80bac8ff94d7df72dde72ae04adb3fe88d1603057f6f72b0e61c33b0e3a09",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["inks","prepress"],
     titles: ["Screen-Printed UV Cold Foil: Why Raised Edges Break","丝印 UV 冷烫厚版边缘断金：如何分辨胶层扩散和接触不全？"],
@@ -2035,7 +2035,7 @@ export const editions = {
   // Digital Cold Foil for Short-Run Cosmetic Boxes
   "3d5f8285a7fd8195912ff5a217e4c37e": {
     revision: "e05cf7ac16014e80753d86e0597c6c758457229d20393f12f7d55383257174c8",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "digital",
     sources: ["scodix","mgi","prepress"],
     worksheet: true,
@@ -2307,7 +2307,7 @@ export const editions = {
   // 耐磨烫金纸英文采购指南：适合哪些包装材料
   "3b3f8285a7fd8187a389db3a30939f73": {
     revision: "b9c1c2e3106b30c714efe87d4ce315a20f41d6b4dc8b9a3d1db66336b3718716",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["rub"],
     titles: ["An English RFQ for Rub-Resistant Foil on Packaging Stock","耐磨箔英文询价：怎样说明实际烫印面？"],
@@ -2327,7 +2327,7 @@ export const editions = {
   // 烫金纸 4 lb 摩擦测试详解
   "3b3f8285a7fd8190b0d5ea609aa65277": {
     revision: "680c5501bae0ee1a19bcf0db6b308ea510019550c9a93e6c5130b1b3f534ee2a",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["rub"],
     titles: ["Comparing Two 4 lb Rub Reports Without Mixing Methods","两份 4 lb 烫金摩擦报告可以直接比较吗？"],
@@ -2347,7 +2347,7 @@ export const editions = {
   // 触感纸用烫金纸选择指南
   "3b3f8285a7fd81beab74dd9504291d9c": {
     revision: "d1aafee28e359881a2a27136a519d567b087828a7c0604146b38c095805d83ab",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "hot",
     sources: ["rub"],
     titles: ["Foil Selection on Soft-Touch Coated Paper","触感纸先看掉粉还是掉金？"],
@@ -2367,7 +2367,7 @@ export const editions = {
   // PINTE Wear-Resistant Hot Stamping Foil Product Update
   "3b3f8285a7fd81cab7f7f800df63c73c": {
     revision: "334bab75fa9480cd10af644a863ee9021e9f62f9d45f720da62ff59b5dd9a1aa",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["rub"],
     titles: ["Changing to a PINTE Wear-Resistant Grade: What to Reapprove","换用品特耐磨系列，应重新确认哪些项目？"],
@@ -2387,7 +2387,7 @@ export const editions = {
   // 高端包装用抗摩擦烫金纸采购指南
   "3b3f8285a7fd81ccb40cedb27d1501c5": {
     revision: "a7b21a3bcb6df65018f4d01fba2e335cde0ec32f7447f4ac2e0b9c34f0f1b7c9",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["rub"],
     titles: ["A Buyer’s Checklist for Rub-Resistant Premium Packaging Foil","高端包装抗摩擦烫金纸采购清单"],
@@ -2407,7 +2407,7 @@ export const editions = {
   // 纸盒用耐刮金属烫金箔怎么选
   "3b3f8285a7fd81d3b644e0ac00988695": {
     revision: "e63de19d3582f17d075535a55730e5bcf4753fd9f7386629a6942118f4b3d136",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "hot",
     sources: ["rub"],
     titles: ["Scratch-Resistant Metallic Foil for Cartons with Sharp Dividers","带隔板纸盒怎样选耐刮金属箔？"],
@@ -2427,7 +2427,7 @@ export const editions = {
   // Hot Stamping Foil for Soft-Touch Paper
   "3b3f8285a7fd81dfb519cc8f9439e77d": {
     revision: "c1a8522c2459fcb6d5533160d091f28110eb0e733dec8b1fadaf4abd77b44a28",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["rub"],
     titles: ["Soft-Touch Paper: Preserving the Feel Around a Foil Mark","触感纸烫金怎样保住标志周围的手感？"],
@@ -2447,7 +2447,7 @@ export const editions = {
   // 中国抗摩擦烫金纸供应商选择指南
   "3b3f8285a7fd81efa885c80e50d849ad": {
     revision: "0ad148ae6dc26cac514ac1fa107663aeb9232b047511eb9c5b7e822c93b8b286",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["rub"],
     titles: ["Checking a Chinese Foil Supplier’s Technical Response","中国耐磨烫金纸供应商怎样比技术响应？"],
@@ -2669,7 +2669,7 @@ export const editions = {
   "3b3f8285a7fd819e8a9acb8f55e7aabe": {
     guide: "HF-005233",
     revision: "9bed80ab4e5b481138dbfea77fb9af7afc07ef02330fca3b7feb995ea9d7040f",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "hot",
     sources: ["rub"],
     titles: ["Separating Speed, Dwell and Pressure in a Foil Wear Trial","耐磨试机如何拆分车速、停留与压力的影响？"],
@@ -2689,7 +2689,7 @@ export const editions = {
   // 烫金牢度和耐磨性有什么区别
   "3b3f8285a7fd81b1ba74d64dd261373f": {
     revision: "58b291787856357bf491787489b8c7e6dd048a548ed00437d51bd8e07ab2e2ad",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "hot",
     sources: ["rub","structure"],
     titles: ["Foil Adhesion and Surface Wear: Two Different Failures","烫金牢度和表面耐磨性有什么区别？"],
@@ -2709,7 +2709,7 @@ export const editions = {
   // 耐磨烫金纸常见问题 FAQ
   "3b3f8285a7fd81b9b07cf816247e11bc": {
     revision: "99983c3b7a81f9d1441fa6661a0995847b60c1868875c08178ce6e39e9fce4f1",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["rub"],
     titles: ["Rub-Resistant Foil FAQ: Finish, Folding and Handling","耐磨烫金纸问答：亮度、折痕和手持"],
@@ -2729,7 +2729,7 @@ export const editions = {
   // 不同纸张烫金耐磨测试如何进行
   "3b3f8285a7fd81bb90a4d892cb2aecfb": {
     revision: "64f95d69c0347a8e4f11c703f688e12639b6786b8b4f2628f9f82e565963ea22",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["rub"],
     titles: ["Comparing Foil Wear Across Paper Stocks","不同纸张的烫金耐磨怎样公平比较？"],
@@ -2749,7 +2749,7 @@ export const editions = {
   // Can Post-Processing Affect Hot Stamping Foil Abrasion Resistance?
   "3b3f8285a7fd81bd87e8e0d73f8594ef": {
     revision: "fc84275fe061245163c79745feb672fc1f515dbc1507820f91b3f052f39b0897",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["rub","varnish"],
     titles: ["Does a Protective Finish Improve Foil Wear After Printing?","烫金后增加保护涂层，真的更耐磨吗？"],
@@ -2769,7 +2769,7 @@ export const editions = {
   // How to Test Foil Abrasion Resistance on Different Papers
   "3b3f8285a7fd81c68f7ce2e8fbe823fa": {
     revision: "641eff8fa45dda1d589afdb1b10eba9fdd99dca3df85ef4a4186c5e53b457aa7",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["rub"],
     titles: ["A Rub Test Layout for Smooth and Textured Paper","平滑纸和纹路纸怎样布置烫金耐磨试样？"],
@@ -2789,7 +2789,7 @@ export const editions = {
   // What Is the Difference Between Foil Adhesion and Abrasion Resistance?
   "3b3f8285a7fd81dcaac9de6c7c64511b": {
     revision: "01cbf8c9be6769cf599b04465ffe7c1e926d11bdb752f60b5ef64a7e98fc0c49",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "hot",
     sources: ["rub","structure"],
     titles: ["Foil Adhesion or Wear? Read the Face That Came Away","烫金附着差还是表面不耐磨？先看脱落面"],
@@ -2809,7 +2809,7 @@ export const editions = {
   // Abrasion-Resistant Hot Stamping Foil FAQ
   "3b3f8285a7fd81e49ddcd534761c7897": {
     revision: "7a1c4d0c787fad01dce28932d0867895ece39e8e1d669b529d6cf6690906b483",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["rub"],
     titles: ["Can Two Buyers Share a Foil Rub Test Report?","同一份烫金耐磨报告，另一款包装能沿用吗？"],
@@ -2829,7 +2829,7 @@ export const editions = {
   // 如何向供应商确认烫金纸耐磨性能
   "3b3f8285a7fd81ea8b0ed13ce6e47faa": {
     revision: "4de828c9b7432c1bb12d9c712087be67af2e1b68153b8cbb2f19281c6188cba1",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["rub"],
     titles: ["Ask a Foil Supplier for the Failed Samples, Too","向烫金纸供应商确认耐磨性，为什么还要看不合格样？"],
@@ -2849,7 +2849,7 @@ export const editions = {
   // How to Write a Hot Stamping Foil Abrasion Test Report
   "3b3f8285a7fd81f4b159cd8a443c8cd4": {
     revision: "218ade002854e47f6c71cda37d71eaa586386b82a210799762269428baf8bf84",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["rub"],
     titles: ["Writing a Foil Rub Report When the Failure Is Between Checks","烫金磨损发生在两次检查之间，报告怎么写？"],
@@ -3158,7 +3158,7 @@ export const editions = {
   "3b3f8285a7fd81949d35db1171e2defd": {
     guide: "HF-005232",
     revision: "5e95c38c010ec5233969a738f1ceb945ee4e3f39956370bd3a90fa1d60f1c74c",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "gift",
     sources: ["rub","fine"],
     titles: ["Wine Box Medallions: Testing the High Points of Embossed Foil","酒盒烫凸徽章，凸面和边肩怎么验耐磨？"],
@@ -3178,7 +3178,7 @@ export const editions = {
   // No-Flaking Hot Stamping Foil for Labels and Tags
   "3b3f8285a7fd819fb0fbdae265e8fa8e": {
     revision: "0dd863dbfc410e639a459eaf4558ecd959e74d57c84e4f2af0682e3264b8efa7",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["academy","barcode"],
     titles: ["Foil Dust on Labels: Is It Coming from the Die Cut?","标签烫金边缘掉屑，怎样排查模切？"],
@@ -3207,7 +3207,7 @@ export const editions = {
   // A Complete Rub-Resistant Foil Strategy for Premium Paper Packaging
   "3b3f8285a7fd81a7a904d9989962d009": {
     revision: "bcdb9068ea6d4ac3a6a70cb71e2b5c155beaa543ee7587fc1cddf13ef0f9b783",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "carton",
     sources: ["bindery","rub"],
     titles: ["How to Set a Foil Wear Budget Across Finishing Steps","高端纸包装烫金磨损，怎样分工序追踪？"],
@@ -3227,7 +3227,7 @@ export const editions = {
   // 精品盒包装用抗摩擦烫金纸
   "3b3f8285a7fd81b0ad29dcb22092fce6": {
     revision: "d12b545731be248f5a4a84cef5cb73db1447717938ca6527f4b1a40e44c5782f",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "gift",
     sources: ["rub"],
     titles: ["Rigid Box Foil Scuffs Under a Ribbon or Magnetic Flap","精品盒丝带和磁吸翻盖下的金印为什么磨亮？"],
@@ -3247,7 +3247,7 @@ export const editions = {
   // 高端纸包装抗摩擦烫金方案总览
   "3b3f8285a7fd81beaa56c55d8c9548d1": {
     revision: "491254887f7d17be25446705f50e017415266c4cc8f7af7eae4b76cd439beaf9",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["rub"],
     worksheet: true,
@@ -3268,7 +3268,7 @@ export const editions = {
   // Rub-Resistant Hot Stamping Foil for Premium Rigid Boxes
   "3b3f8285a7fd81dbaca9e87f9fadf6a4": {
     revision: "dda310d880519ab3c27a2bca6808848ae60baa664eae40ffd380dbb1a0b76323",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "gift",
     sources: ["rub","stocks"],
     titles: ["Wrapped Rigid Boxes: Does a Board Joint Show Through the Foil?","硬盒裱纸后金面出现直线，底板接缝还是表面磨损？"],
@@ -3569,7 +3569,7 @@ export const editions = {
   // How to Reduce Foil Flaking on Specialty Paper
   "3b3f8285a7fd818796c2f28d70272376": {
     revision: "13773250acaa971f69a063fc1114fff8cf50601a268302ef2d18da708241fcab",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "paper",
     sources: ["prepress","grain"],
     titles: ["Specialty Paper Flaking After Cutting: Start With the Trim Edge","特种纸裁切后掉金，先查出血边"],
@@ -3589,7 +3589,7 @@ export const editions = {
   // How to Improve Foil Adhesion on Rough Paper
   "3b3f8285a7fd819a8bb9fc80d93cbe27": {
     revision: "af812084405359413451fbeac5b370aab025b5007a64dbc6b50d0532e1d83beb",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "texture",
     sources: ["grain","setup"],
     titles: ["Rough Paper: Is the Missing Foil Following the Grain or the Press?","粗纹纸附着不良，怎么区分纸纹和机台方向？"],
@@ -3609,7 +3609,7 @@ export const editions = {
   // 软触感膜烫金牢度如何提升
   "3b3f8285a7fd81a0b6e6e6e338add19e": {
     revision: "75ca9de19c2a6dafc583ad3e22d6a86d446af19f9dcfc12cff52eee496f06458",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["stocks"],
     titles: ["Soft-Touch Laminate Adhesion: Compare the Two Faces Before Stamping","软触膜烫金牢度不稳，怎样核对覆膜方向与批号？"],
@@ -3629,7 +3629,7 @@ export const editions = {
   // 触感膜烫金为什么容易掉金？
   "3b3f8285a7fd81b59fb1ebbab4d8c7f2": {
     revision: "f9132bed71ba0a60a939c35c361d845be3ba168cfaf2b11299f6abb52e236fd7",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "hot",
     sources: ["stocks"],
     titles: ["Why Does Gold Lift Only Around Fingerprints on Soft-Touch Film?","触感膜烫金局部掉落与手印有关吗？"],
@@ -3649,7 +3649,7 @@ export const editions = {
   // 触感纸上可以使用耐磨烫金纸吗？
   "3b3f8285a7fd81d1a854ee3eb37e8ef6": {
     revision: "7b8c7fa0da5ddb92ad341654e42a76a82179157c655f1db5e730c6e709d0bbe4",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["stocks","rub"],
     titles: ["Soft-Touch Paper or Soft-Touch Film? Send the Right Foil Sample","触感纸能用耐磨烫金纸吗？先确认寄样结构"],
@@ -3669,7 +3669,7 @@ export const editions = {
   // 铜版纸耐磨烫金工艺建议
   "3b3f8285a7fd81d9814cd43f73dfa84b": {
     revision: "1e44ae8534cc9ed6ce9508827639854bb850b859fe09ef524d47084e183f5a1a",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "carton",
     sources: ["stocks","structure"],
     titles: ["Foiling Coated Art Paper After Printing: Compare Heavy Ink and Paper White","铜版纸印后烫金，深墨区与留白区怎样对照？"],
@@ -3938,7 +3938,7 @@ export const editions = {
   // Why Does Hot Stamping Foil Flake Off? Common Causes and Fixes
   "3b3f8285a7fd8189b56ad38650fde729": {
     revision: "8533a02b0da2550d211a1d9316974014209cb35a4e8a0e41e2f729ee14297aa9",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "hot",
     sources: ["fine","structure"],
     titles: ["Loose Gold Flakes After Stamping: Compare the Carrier and the Sheet","热烫后有散金，怎样对齐废膜和纸面排查？"],
@@ -3958,7 +3958,7 @@ export const editions = {
   // What to Confirm Before Sampling Abrasion-Resistant Hot Stamping Foil
   "3b3f8285a7fd819a9330cda35451beb2": {
     revision: "abd4340cc7a4ff98091c967105915bbf8f933193fa0dbd15c1b9bf7fd5caa0dc",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["rub","fine"],
     titles: ["What to Send for an Abrasion-Resistant Foil Trial","寄样试耐磨烫金箔，包裹里要放什么？"],
@@ -3978,7 +3978,7 @@ export const editions = {
   // 如何测试烫金纸的耐磨性和附着力
   "3b3f8285a7fd81a5b115c1c08719318e": {
     revision: "4ecd55509637370949cf53e2304d4a9cff9bb19afaada479434bc07ae96e2d33",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["rub"],
     titles: ["Foil Adhesion and Rub Tests: Resolving Two Labs’ Different Results","两家实验室测出的烫金附着和耐磨结果不同怎么办？"],
@@ -3998,7 +3998,7 @@ export const editions = {
   // 什么是耐磨烫金纸？适合哪些包装材料
   "3b3f8285a7fd81b294a7de017ac83180": {
     revision: "5df79b1678bed3e8eb3d71edb37a88e41f3cb7a0ba746e10f3e21549832dff12",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["plastic","stocks"],
     titles: ["Which Packaging Surfaces Need Separate Foil Wear Approval?","耐磨烫金纸可以跨哪些包装材料共用签样？"],
@@ -4018,7 +4018,7 @@ export const editions = {
   // 不掉金烫金纸如何选择？包装厂采购指南
   "3b3f8285a7fd81c781d3e82e19ad5d69": {
     revision: "5a1cdf584765a41ea312a2c86a011068d06eef3da42155635528eab6ec37cfe1",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "buyer",
     sources: ["rub"],
     titles: ["Incoming Inspection for a New Roll of No-Flaking Foil","采购不掉金烫金纸，到货怎样抽卷复验？"],
@@ -4038,7 +4038,7 @@ export const editions = {
   // 耐刮烫金纸为什么适合化妆品包装
   "3b3f8285a7fd81cda3e0cc6c542b4746": {
     revision: "e9dcd7c3c87683becb60df4af2356f2615f5bb3bffab7cf8ad6c1997c7e0bd22",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "cosmetic",
     sources: ["rub"],
     titles: ["Scratch or Scuff on a Cosmetic Box? Choose the Right Comparison","化妆品盒耐刮和耐磨，怎样区分尖划与面擦？"],
@@ -4058,7 +4058,7 @@ export const editions = {
   // 耐磨烫金纸打样前需要确认哪些参数
   "3b3f8285a7fd81d7bff2f8898a810f4f": {
     revision: "b2fc4036c1856679b5779d2d04abb183787a68b306a6bd501de45d975ef55aa0",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "sample",
     sources: ["rub","setup"],
     titles: ["Foil Trial Parameters: What to Fix and What to Vary","耐磨箔打样前，固定哪些参数、改变哪些参数？"],
@@ -4078,7 +4078,7 @@ export const editions = {
   // 耐磨烫金纸和普通烫金纸有什么区别
   "3b3f8285a7fd81f39842d2b69823c30d": {
     revision: "adb33e6a2d82f281afac3d066ae617ab5409011d18ca5d29514e0f2d92b4e5ee",
-    reviewed: "2026-12-26",
+    reviewed: "2026-12-27",
     next: "quote",
     sources: ["rub"],
     worksheet: true,

@@ -95,3 +95,57 @@ test('a reviewed blog post links to the published guide in its own language', t 
   const edited = { ...post, title: 'Edited in Notion' };
   assert.equal(publication(edited, links), edited);
 });
+
+test('split a synced Notion page without changing the original page or duplicating links', t => {
+  const { post, folder, index, file, dist } = fixture(t);
+  const body = [
+    '# Foil and paper', '> English summary', 'Current English text.',
+    '[Press trial](https://www.pintecl.com/resources/hot-stamping-trial-en.pdf)',
+    '## Further reading', '[Source](https://example.org/en/)', '---',
+    '# 纸面烫印', '> 中文摘要', '在印刷后的纸面上测试。',
+    '[试样](https://www.pintecl.com/cn/quote/)', '## 延伸阅读', '[来源](https://example.org/cn/)',
+  ].join('\n\n');
+  const raw = {
+    ...post, content: body, date: '2026-05-03', dateModified: '2026-12-27',
+    seo: { title: 'Foil and paper\n纸面烫印', description: 'English summary\n中文摘要' },
+  };
+  const { content, ...item } = raw;
+  writeFileSync(file, JSON.stringify(raw));
+  writeFileSync(index, JSON.stringify({ articles: [item] }));
+  const projected = publishedIndexItem(item, folder);
+  publishEditions(dist);
+  const published = JSON.parse(readFileSync(file));
+  assert.equal(published.slug, post.slug);
+  assert.equal(published.id, post.id);
+  assert.equal(published.date, raw.date);
+  assert.equal(published.dateModified, raw.dateModified);
+  assert.equal(published.title, 'Foil and paper');
+  assert.equal(published.seo.description, 'English summary');
+  assert.equal(published.cnEdition.title, '纸面烫印');
+  assert.equal(published.cnEdition.summary, '中文摘要');
+  assert.deepEqual(published.references, ['https://example.org/en/']);
+  assert.deepEqual(published.cnEdition.references, ['https://example.org/cn/']);
+  assert.match(published.content, /^Current English text\./);
+  assert(published.content.includes('](/resources/hot-stamping-trial-en.pdf)'));
+  assert(!published.content.includes('纸面'));
+  assert(!published.cnEdition.content.includes('English'));
+  assert(published.cnEdition.content.includes('](/cn/quote/)'));
+  assert.deepEqual(JSON.parse(readFileSync(index)).articles, [projected]);
+  assert.deepEqual(published.cnEdition.category, post.category);
+  assert.equal(publication(published), published);
+  const edit = publication({ ...raw, content: body.replace('印刷后', '覆膜后') });
+  assert.equal(edit.content, published.content);
+  assert(edit.cnEdition.content.includes('覆膜后'));
+});
+
+test('reject damaged bilingual boundaries instead of silently publishing both languages on both pages', t => {
+  const { post } = fixture(t);
+  const update = content => publication({ ...post, content, seo: { title: 'Foil\n烫印', description: 'Summary\n摘要' } });
+  const en = '# Foil\n\n> Summary\n\nBody';
+  assert.throws(() => update(en), /Incomplete bilingual/);
+  assert.throws(() => update('---\n\n# 烫印\n\n> 摘要\n\n正文'), /Incomplete bilingual/);
+  assert.throws(() => update(en + '\n\n---\n\n' + en), /Incomplete bilingual/);
+  assert.throws(() => update(en + '\n\n---\n\n# 烫印\n\n> 摘要'), /Incomplete bilingual/);
+  const single = { ...post, content: en };
+  assert.equal(publication(single), single);
+});

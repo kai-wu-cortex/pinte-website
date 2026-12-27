@@ -318,7 +318,7 @@ function checkContent(doc, pathname, posts, exists) {
       assert.equal(body.attribs.lang, article.inLanguage);
       assert.equal(article.description, edition.summary);
       assert(!text(body).includes('Primary keyword:'), 'Editorial metadata in published article');
-      assert.deepEqual(article.citation, post.references);
+      assert.deepEqual(article.citation ?? [], edition.references ?? post.references);
       const internal = tags(body, 'a').map(a => a.attribs.href).filter(href => href?.startsWith(lang + '/'));
       assert.equal(new Set(internal).size, internal.length, 'Repeated internal link in edited copy');
       const cover = edition.cover || post.cover;
@@ -327,7 +327,7 @@ function checkContent(doc, pathname, posts, exists) {
         assert(tags(doc, 'meta').some(el => el.attribs.property === 'og:image' && el.attribs.content === cover),
           'Incorrect Open Graph cover');
       }
-      for (const url of article.citation) {
+      for (const url of article.citation ?? []) {
         assert(tags(body, 'a').some(a => a.attribs.href === url), 'Missing source: ' + url);
       }
     }

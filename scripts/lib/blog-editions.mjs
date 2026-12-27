@@ -9,8 +9,7 @@ const categories = {
   涂布技术: 'Coatings', 行业趋势: 'Industry',
 };
 
-// Only the reviewed Notion revision may use an edited version. A new title,
-// summary, search description or body automatically hands control back to Notion.
+// Only a matching legacy snapshot may use the local editorial copy.
 export function sourceRevision(post) {
   const copy = [post.title, post.content, post.summary, post.seo?.title, post.seo?.description];
   return createHash('sha256').update(JSON.stringify(copy)).digest('hex');
@@ -66,15 +65,52 @@ function copyFor(post, entry, lang, guideLinks) {
   return { title, summary, content };
 }
 
+// Notion keeps one stable page name and URL. Each edition has its own
+// heading and quoted summary; a divider separates the two bodies.
+function notionEditions(post) {
+  const content = post.content?.replace(/\r\n/g, '\n').trim() || '';
+  const paired = post.seo?.title?.includes('\n') && post.seo?.description?.includes('\n');
+  if (!content.startsWith('# ') && !paired) return;
+  const sections = content.split(/\n+---\n+(?=# )/);
+  if (sections.length === 1 && !paired) return;
+  const parts = sections.map(section => {
+    const match = section.match(/^# ([^\n]+)\n+> ([^\n]+)\n+([\s\S]+)$/);
+    if (!match) return null;
+    const [, title, summary, body] = match;
+    return {
+      title: title.trim(),
+      summary: summary.trim(),
+      content: body.trim().replace(/\]\(https:\/\/www\.pintecl\.com\/(en|cn|resources)\//g, '](/$1/'),
+    };
+  });
+  if (parts.length !== 2 || !parts.every(p => p?.title && p.summary && p.content) ||
+      !/[a-z]/i.test(parts[0].content) || !/\p{Script=Han}/u.test(parts[1].content)) {
+    throw new Error('Incomplete bilingual Notion article: ' + post.slug);
+  }
+  return parts;
+}
+
+function citations(content, heading) {
+  const readingList = content.split(heading).at(1) || '';
+  return [...new Set(Array.from(readingList.matchAll(/\]\((https?:\/\/[^\s)]+)\)/g), match => match[1]))];
+}
+
 export function publication(post, guideLinks) {
+  if (post.cnEdition) return post;
+  const pair = notionEditions(post);
   const entry = editions[post.slug];
-  if (!entry || post.cnEdition || sourceRevision(post) !== entry.revision) return post;
-  const en = copyFor(post, entry, 'en', guideLinks);
-  const cnEdition = copyFor(post, entry, 'cn', guideLinks);
+  if (!pair && (!entry || sourceRevision(post) !== entry.revision)) return post;
+  const en = pair?.[0] || copyFor(post, entry, 'en', guideLinks);
+  const cnEdition = pair?.[1] || copyFor(post, entry, 'cn', guideLinks);
+  const references = pair ? citations(en.content, '## Further reading') : entry.sources.map(key => reading[key][3]);
+  if (pair) {
+    const cnSources = citations(cnEdition.content, '## 延伸阅读');
+    if (cnSources.join('\n') !== references.join('\n')) cnEdition.references = cnSources;
+  }
   return {
     ...post, ...en, cnEdition,
-    dateModified: entry.reviewed,
-    references: entry.sources.map(key => reading[key][3]),
+    dateModified: pair ? post.dateModified || post.date : entry.reviewed,
+    references,
     seo: { ...post.seo, title: en.title, description: en.summary, keywords: [] },
     geo: { ...post.geo, language: 'en' },
   };
@@ -106,7 +142,7 @@ function publishCovers(post, folder, write) {
 }
 
 export function publishedIndexItem(item, folder, write = false, guideLinks) {
-  if (!Object.hasOwn(editions, item.slug) || item.cnEdition) return item;
+  if (item.cnEdition || (!Object.hasOwn(editions, item.slug) && !item.seo?.title?.includes('\n'))) return item;
   const file = path.join(folder, item.slug + '.json');
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (raw.slug !== item.slug || raw.title !== item.title || raw.id !== item.id) {
